@@ -4,62 +4,126 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CPCB Used Oil EPR – Daily Changes</title>
+<!-- UI: Tabler (https://github.com/tabler/tabler, MIT) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.8.1/dist/css/tabler.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.34.0/dist/tabler-icons.min.css">
 <link rel="stylesheet" href="style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%227%22 fill=%22%231f4e78%22/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%227%22 fill=%22%23206bc4%22/%3E%3C/svg%3E">
+<script>document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('theme') || 'light');</script>
 </head>
 <body>
-<header>
-  <div class="wrap head">
-    <div>
-      <h1>CPCB Used Oil EPR – Daily Changes</h1>
-      <p class="sub">Tracked from the public <a href="https://eprusedoil.cpcb.gov.in/national-dashboard" target="_blank" rel="noopener">CPCB national dashboard</a> · <span id="updated">loading…</span></p>
+<div class="page">
+  <!-- top bar -->
+  <header class="navbar navbar-expand-md d-print-none">
+    <div class="container-xl">
+      <a class="navbar-brand d-flex align-items-center gap-2 pe-3" href="./">
+        <span class="brand-mark"><i class="ti ti-droplet-filled"></i></span>
+        <span>
+          <span class="d-block lh-1">CPCB Used Oil EPR</span>
+          <small class="text-secondary fw-normal">Daily changes tracker</small>
+        </span>
+      </a>
+      <div class="navbar-nav flex-row order-md-last align-items-center gap-2">
+        <span id="runmsg" class="small text-secondary d-none d-lg-inline"></span>
+        <button id="runbtn" class="btn btn-success" title="Fetch the CPCB portal right now and record any changes">
+          <i class="ti ti-refresh me-1"></i> Check portal now
+        </button>
+        <button id="theme" class="btn btn-ghost-secondary btn-icon" title="Light / dark"><i class="ti ti-moon"></i></button>
+      </div>
     </div>
-    <div class="run">
-      <button id="runbtn" class="runbtn" title="Fetch the CPCB portal right now and record any changes">⟳ Check portal now</button>
-      <span id="runmsg" class="muted"></span>
+  </header>
+
+  <!-- tabs -->
+  <header class="navbar-expand-md d-print-none">
+    <div class="navbar">
+      <div class="container-xl">
+        <ul class="navbar-nav">
+          <li class="nav-item active" data-view="report"><a class="nav-link" href="#report"><i class="ti ti-report-analytics me-2"></i>Daily Report</a></li>
+          <li class="nav-item" data-view="apps"><a class="nav-link" href="#apps"><i class="ti ti-building-factory-2 me-2"></i>Applications</a></li>
+          <li class="nav-item" data-view="log"><a class="nav-link" href="#log"><i class="ti ti-history me-2"></i>Change Log</a></li>
+        </ul>
+        <div class="ms-auto small text-secondary d-none d-md-block"><i class="ti ti-clock me-1"></i><span id="updated">loading…</span></div>
+      </div>
     </div>
-    <nav>
-      <button data-view="report" class="active">Daily Report</button>
-      <button data-view="apps">Applications</button>
-      <button data-view="log">Change Log</button>
-    </nav>
+  </header>
+
+  <div class="page-wrapper">
+    <div class="page-body">
+      <div class="container-xl">
+        <div id="runmsg-sm" class="d-lg-none small mb-2"></div>
+        <div id="warn" class="alert alert-warning" hidden></div>
+
+        <!-- DAILY REPORT -->
+        <section id="view-report">
+          <div class="d-flex flex-wrap align-items-end gap-3 mb-3">
+            <div>
+              <div class="page-pretitle">Report</div>
+              <h2 class="page-title">Daily changes</h2>
+            </div>
+            <div class="ms-auto d-flex flex-wrap align-items-center gap-2">
+              <span id="dayinfo" class="text-secondary small"></span>
+              <select id="day" class="form-select w-auto" aria-label="Report date"></select>
+              <button class="btn d-print-none" onclick="window.print()"><i class="ti ti-printer me-1"></i>Print / PDF</button>
+            </div>
+          </div>
+          <div class="row row-cards mb-3" id="stats"></div>
+          <div id="report"></div>
+        </section>
+
+        <!-- APPLICATIONS -->
+        <section id="view-apps" hidden>
+          <div class="d-flex flex-wrap align-items-end gap-3 mb-3">
+            <div>
+              <div class="page-pretitle">Current portal data</div>
+              <h2 class="page-title">Applications</h2>
+            </div>
+          </div>
+          <div class="row row-cards mb-3" id="cards"></div>
+          <div class="card">
+            <div class="card-header flex-wrap gap-2">
+              <select id="cat" class="form-select w-auto" aria-label="Category"></select>
+              <select id="status" class="form-select w-auto" aria-label="Status"><option value="">All statuses</option></select>
+              <div class="input-icon flex-fill" style="min-width:220px">
+                <span class="input-icon-addon"><i class="ti ti-search"></i></span>
+                <input id="q" type="search" class="form-control" placeholder="Search name, address, state, city…">
+              </div>
+              <span id="appcount" class="badge bg-secondary-lt"></span>
+            </div>
+            <div class="table-responsive tall"><table id="apptable" class="table table-vcenter card-table table-hover sortable"></table></div>
+          </div>
+        </section>
+
+        <!-- CHANGE LOG -->
+        <section id="view-log" hidden>
+          <div class="d-flex flex-wrap align-items-end gap-3 mb-3">
+            <div>
+              <div class="page-pretitle">Everything detected</div>
+              <h2 class="page-title">Change log</h2>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header flex-wrap gap-2">
+              <select id="logdays" class="form-select w-auto" aria-label="Period">
+                <option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="3650">Everything</option>
+              </select>
+              <select id="logsec" class="form-select w-auto" aria-label="Section"><option value="">All sections</option></select>
+              <span id="logcount" class="badge bg-secondary-lt ms-auto"></span>
+            </div>
+            <div class="table-responsive tall"><table id="logtable" class="table table-vcenter card-table"></table></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="footer footer-transparent d-print-none">
+      <div class="container-xl small text-secondary">
+        The portal is checked every hour; this site is updated whenever something changes.
+        Data: <a href="https://eprusedoil.cpcb.gov.in/national-dashboard" target="_blank" rel="noopener">CPCB national dashboard</a> (public).
+        UI: <a href="https://github.com/tabler/tabler" target="_blank" rel="noopener">Tabler</a>.
+      </div>
+    </footer>
   </div>
-</header>
-
-<main class="wrap">
-  <div id="warn" class="warn" hidden></div>
-
-  <section id="view-report">
-    <div class="toolbar">
-      <label>Report date <select id="day"></select></label>
-      <span id="dayinfo" class="muted"></span>
-      <button class="ghost" onclick="window.print()">Print / Save as PDF</button>
-    </div>
-    <div id="report"></div>
-  </section>
-
-  <section id="view-apps" hidden>
-    <div class="toolbar">
-      <label>Category <select id="cat"></select></label>
-      <label>Status <select id="status"><option value="">All</option></select></label>
-      <input id="q" type="search" placeholder="Search name, address, state, city…">
-      <span id="appcount" class="muted"></span>
-    </div>
-    <div class="cards" id="cards"></div>
-    <div class="tablewrap"><table id="apptable" class="grid"></table></div>
-  </section>
-
-  <section id="view-log" hidden>
-    <div class="toolbar">
-      <label>Show <select id="logdays"><option value="7">last 7 days</option><option value="30" selected>last 30 days</option><option value="3650">everything</option></select></label>
-      <label>Section <select id="logsec"><option value="">All</option></select></label>
-      <span id="logcount" class="muted"></span>
-    </div>
-    <div class="tablewrap"><table id="logtable" class="grid"></table></div>
-  </section>
-</main>
-
-<footer class="wrap muted">The portal is checked every hour; this site is updated whenever something changes. Data: Central Pollution Control Board public dashboard.</footer>
+</div>
 <script src="app.js"></script>
 </body>
 </html>
