@@ -6,6 +6,7 @@ import { fetchCurrent, buildUpdate, istDay, toJson } from '../scripts/tracker.mj
 
 const REPO = process.env.GITHUB_REPO || 'Mew-2026/dailyreports';
 const BRANCH = process.env.GITHUB_BRANCH || 'main';
+const TOKEN = process.env.GITHUB_TOKEN || process.env.Git_hub_token || process.env.GIT_HUB_TOKEN;
 const COOLDOWN_MS = 60_000;
 let lastStart = 0;                                   // per instance; enough to stop accidental double clicks
 
@@ -13,7 +14,7 @@ async function gh(pathPart, { method = 'GET', body, raw = false } = {}) {
   const res = await fetch(`https://api.github.com/repos/${REPO}/${pathPart}`, {
     method,
     headers: {
-      Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
+      Authorization: `Bearer ${TOKEN}`,
       Accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json',
       'X-GitHub-Api-Version': '2022-11-28',
       'User-Agent': 'dailyreports-run-button',
@@ -36,7 +37,7 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'Use POST' });
   const origin = req.headers.origin;
   if (origin && new URL(origin).host !== req.headers.host) return res.status(403).json({ ok: false, error: 'Not allowed' });
-  if (!process.env.GITHUB_TOKEN) return res.status(500).json({ ok: false, error: 'GITHUB_TOKEN is not set in Vercel' });
+  if (!TOKEN) return res.status(500).json({ ok: false, error: 'GITHUB_TOKEN is not set in Vercel' });
   if (Date.now() - lastStart < COOLDOWN_MS) return res.status(429).json({ ok: false, error: 'A check just ran - try again in a minute' });
   lastStart = Date.now();
 
