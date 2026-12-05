@@ -6,6 +6,12 @@
    "count": 0,
    "baseline": true,
    "warnings": []
+  },
+  {
+   "at": "2026-12-05T07:55:30.041Z",
+   "count": 0,
+   "baseline": false,
+   "warnings": []
   }
  ],
  "changes": []
