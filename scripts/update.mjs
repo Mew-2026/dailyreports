@@ -184,8 +184,14 @@ async function main() {
 
   const changes = baseline ? [] : compare(prev, cur, at);
 
-  // per-day change file (several runs a day are appended)
+  // hourly checks: only write (and so publish) when something changed, or on the first check of a new day
   const dayFile = path.join(DATA, 'changes', `${day}.json`);
+  if (!baseline && changes.length === 0 && !warnings.length && existsSync(dayFile)) {
+    console.log(`no changes on ${day} - nothing to publish`);
+    return;
+  }
+
+  // per-day change file (several runs a day are appended)
   const dayData = await readJson(dayFile, { date: day, runs: [], changes: [] });
   dayData.runs.push({ at, count: changes.length, baseline, warnings });
   dayData.changes.push(...changes);
