@@ -18,26 +18,7 @@
    "count": 0,
    "baseline": false,
    "warnings": []
-  },
-  {
-   "at": "2026-12-05T09:41:44.363Z",
-   "count": 1,
-   "baseline": false,
-   "warnings": [],
-   "source": "manual"
   }
  ],
- "changes": [
-  {
-   "at": "2026-12-05T09:41:44.363Z",
-   "section": "Producer",
-   "type": "STATUS CHANGED",
-   "name": "AISIN ASK INDIA PRIVATE LIMITED",
-   "state": "Haryana",
-   "city": "Gurugram",
-   "old": "TEST-PLANTED",
-   "new": "Under Process",
-   "key": "APP|Producer|AISIN ASK INDIA PRIVATE LIMITED|CCI LOGISTIC PARK, BILASPUR TAURU ROAD, PATHRARI, GURUGRAM, HARYANA 122413|23-11-2026"
-  }
- ]
+ "changes": []
 }
