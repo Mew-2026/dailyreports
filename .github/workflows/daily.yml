@@ -1,0 +1,39 @@
+name: Daily portal refresh
+
+on:
+  schedule:
+    - cron: '30 3 * * *'      # 03:30 UTC = 09:00 IST, every day
+  workflow_dispatch:          # "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write             # lets the job commit the new data files
+
+concurrency:
+  group: daily-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch portal and record changes
+        run: node scripts/update.mjs
+
+      - name: Commit updated data
+        run: |
+          git config user.name  "daily-refresh-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data
+          if git diff --cached --quiet; then
+            echo "No data changes to commit."
+          else
+            git commit -m "Daily data refresh $(TZ=Asia/Kolkata date +'%Y-%m-%d %H:%M IST')"
+            git push
+          fi

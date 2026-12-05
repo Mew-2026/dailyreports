@@ -1,0 +1,12 @@
+{
+ "date": "2026-12-05",
+ "runs": [
+  {
+   "at": "2026-12-05T07:44:26.241Z",
+   "count": 0,
+   "baseline": true,
+   "warnings": []
+  }
+ ],
+ "changes": []
+}

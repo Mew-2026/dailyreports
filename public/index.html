@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPCB Used Oil EPR – Daily Changes</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%227%22 fill=%22%231f4e78%22/%3E%3C/svg%3E">
+</head>
+<body>
+<header>
+  <div class="wrap head">
+    <div>
+      <h1>CPCB Used Oil EPR – Daily Changes</h1>
+      <p class="sub">Tracked from the public <a href="https://eprusedoil.cpcb.gov.in/national-dashboard" target="_blank" rel="noopener">CPCB national dashboard</a> · <span id="updated">loading…</span></p>
+    </div>
+    <nav>
+      <button data-view="report" class="active">Daily Report</button>
+      <button data-view="apps">Applications</button>
+      <button data-view="log">Change Log</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="warn" class="warn" hidden></div>
+
+  <section id="view-report">
+    <div class="toolbar">
+      <label>Report date <select id="day"></select></label>
+      <span id="dayinfo" class="muted"></span>
+      <button class="ghost" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+    <div id="report"></div>
+  </section>
+
+  <section id="view-apps" hidden>
+    <div class="toolbar">
+      <label>Category <select id="cat"></select></label>
+      <label>Status <select id="status"><option value="">All</option></select></label>
+      <input id="q" type="search" placeholder="Search name, address, state, city…">
+      <span id="appcount" class="muted"></span>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="tablewrap"><table id="apptable" class="grid"></table></div>
+  </section>
+
+  <section id="view-log" hidden>
+    <div class="toolbar">
+      <label>Show <select id="logdays"><option value="7">last 7 days</option><option value="30" selected>last 30 days</option><option value="3650">everything</option></select></label>
+      <label>Section <select id="logsec"><option value="">All</option></select></label>
+      <span id="logcount" class="muted"></span>
+    </div>
+    <div class="tablewrap"><table id="logtable" class="grid"></table></div>
+  </section>
+</main>
+
+<footer class="wrap muted">Updated automatically every morning (about 9:00 AM IST) by a GitHub Actions job. Data: Central Pollution Control Board public dashboard.</footer>
+<script src="app.js"></script>
+</body>
+</html>

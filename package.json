@@ -1,0 +1,8 @@
+{
+  "name": "dailyreports",
+  "private": true,
+  "type": "module",
+  "description": "Daily change tracker for the CPCB Used Oil EPR national dashboard",
+  "scripts": { "update": "node scripts/update.mjs" },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,214 @@
+// Daily updater for the CPCB Used Oil EPR national dashboard.
+// Pulls the public dashboard + application lists, compares with the previous run and writes
+// JSON files that the static website (public/) reads. No dependencies; Node 20+.
+//
+//   node scripts/update.mjs            -> fetch, compare, write public/data/*
+//
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const BASE = 'https://eprusedoil.cpcb.gov.in';
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const DATA = path.join(ROOT, 'public', 'data');
+
+// application lists: the "received" feed holds every application with its current status code
+const LISTS = [
+  { reqtype: 'pro_received',  category: 'Producer' },
+  { reqtype: 're_received',   category: 'Recycler' },
+  { reqtype: 'ca_received',   category: 'Collection Agent' },
+  { reqtype: 'im_received',   category: 'Used Oil Importer' },
+  { reqtype: 'ca_received1',  category: 'Collection Agent1' },
+];
+const TABS = { menu1: 'Producers', menu2: 'Recyclers', menu3: 'Collection Agents', menu4: 'Used Oil Importer', menu5: 'Collection Agent1' };
+const STATUS = { 2: 'Under Process', 3: 'Granted', 4: 'Rejected', 5: 'Under Process', 7: 'Incomplete' };
+
+// ---------- helpers ----------
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const clean = (s) => String(s ?? '').replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ')
+  .replace(/&#0?39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
+const num = (s) => { const t = String(s ?? '').replace(/[^0-9.\-]/g, ''); return t === '' || isNaN(+t) ? null : +t; };
+const istDate = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(d);
+const readJson = async (f, dflt) => (existsSync(f) ? JSON.parse(await readFile(f, 'utf8')) : dflt);
+const writeJson = (f, v) => writeFile(f, JSON.stringify(v, null, 1) + '\n', 'utf8');
+
+async function retry(fn, label, tries = 3) {
+  for (let i = 1; ; i++) {
+    try { return await fn(); } catch (e) {
+      if (i >= tries) throw new Error(`${label}: ${e.message}`);
+      console.warn(`${label} failed (${e.message}), retrying...`);
+      await sleep(5000 * i);
+    }
+  }
+}
+
+// ---------- portal ----------
+async function openSession() {
+  const res = await fetch(`${BASE}/national-dashboard`, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(90_000) });
+  if (!res.ok) throw new Error(`dashboard page HTTP ${res.status}`);
+  const html = await res.text();
+  const token = (html.match(/_token:\s*"([^"]+)"/) || [])[1];
+  const cookie = res.headers.getSetCookie().map((c) => c.split(';')[0]).join('; ');
+  if (!token || !cookie) throw new Error('could not read a session from the dashboard page (layout changed?)');
+  return { html, token, cookie };
+}
+
+async function getList(sess, reqtype) {
+  const res = await fetch(`${BASE}/GetDashboardData`, {
+    method: 'POST',
+    headers: {
+      'User-Agent': UA, Cookie: sess.cookie, 'X-Requested-With': 'XMLHttpRequest',
+      'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+    },
+    body: new URLSearchParams({ _token: sess.token, reqtype }),
+    signal: AbortSignal.timeout(90_000),
+  });
+  if (res.status === 419) throw new Error('session rejected (419)');
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const j = await res.json();
+  return Array.isArray(j?.data) ? j.data : [];
+}
+
+function parsePage(htmlRaw) {
+  const html = htmlRaw.replace(/<!--[\s\S]*?-->/g, '');          // drop commented-out cards
+  const grab = (name) => JSON.parse((html.match(new RegExp(`const ${name} = (\\{[\\s\\S]*?\\});`)) || [])[1] || '{}');
+  const states = grab('STATES'), districts = grab('DISTRICTS');
+
+  // number cards per tab
+  const cards = [];
+  const tabRe = /id="(menu\d)"\s+class="tab-pane[^"]*"[^>]*>/g;
+  const starts = [...html.matchAll(tabRe)].map((m) => ({ id: m[1], at: m.index + m[0].length }));
+  starts.forEach((t, i) => {
+    const seg = html.slice(t.at, i + 1 < starts.length ? starts[i + 1].at : undefined);
+    for (const m of seg.matchAll(/class="minidash[^"]*"[^>]*>[\s\S]*?<h2[^>]*>([\s\S]*?)<\/h2>[\s\S]*?<h6[^>]*>([\s\S]*?)<\/h6>/g)) {
+      const display = clean(m[1]), card = clean(m[2]);
+      if (card) cards.push({ tab: TABS[t.id] || t.id, card, display, value: num(display) });
+    }
+  });
+
+  // recycler certificate table
+  const certs = [];
+  const tStart = html.indexOf('id="recyclerDetailsTable"');
+  if (tStart >= 0) {
+    const table = html.slice(tStart, html.indexOf('</table>', tStart));
+    for (const tr of table.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)) {
+      const td = [...tr[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => clean(m[1]));
+      if (td.length < 9 || !td[1]) continue;
+      certs.push({
+        key: `CERT|${td[1].toUpperCase()}|${td[2].toUpperCase()}`,
+        company: td[1], user: td[2], address: td[3], state: td[4], district: td[5],
+        generated: num(td[6]), transferred: num(td[7]), available: num(td[8]),
+      });
+    }
+  }
+  return { states, districts, cards, certs };
+}
+
+function toApps(rows, category, states, districts) {
+  return rows.map((r) => {
+    const unit = clean(r.unit), address = clean(r.unit_address), date = clean(r.date_of_submission);
+    return {
+      key: `APP|${category}|${unit.toUpperCase()}|${address.toUpperCase()}|${date}`,
+      category, sno: r.is_test ? null : r.serial_no ?? null, unit, address,
+      state: states[String(r.ref_state_id)] || '', district: districts[String(r.ref_district_id)] || '',
+      date, status: STATUS[r.ref_status_id] || (r.ref_status_id == null ? '' : `Code ${r.ref_status_id}`),
+      statusCode: r.ref_status_id ?? null,
+    };
+  });
+}
+
+// ---------- compare ----------
+// flatten everything into {section, key, name, state, city, watched}
+function flatten(snap) {
+  const items = [];
+  for (const c of snap.cards) items.push({ section: 'Summary', key: `SUMMARY|${c.tab}|${c.card}`, name: c.card, state: c.tab, city: '', watched: c.display });
+  for (const a of snap.apps) items.push({ section: a.category, key: a.key, name: a.unit, state: a.state, city: a.district, watched: a.status });
+  for (const c of snap.certs) items.push({
+    section: 'Recycler Certificates', key: c.key, name: c.company, state: c.state, city: c.district,
+    watched: `Generated: ${c.generated ?? ''} | Transferred: ${c.transferred ?? ''} | Available: ${c.available ?? ''}`,
+  });
+  const seen = new Map();                                       // same unit+address+date twice -> key#2
+  for (const it of items) { const n = (seen.get(it.key) || 0) + 1; seen.set(it.key, n); if (n > 1) it.key += `#${n}`; }
+  return items;
+}
+
+function compare(prevSnap, curSnap, at) {
+  const prev = flatten(prevSnap), cur = flatten(curSnap);
+  const pm = new Map(prev.map((i) => [i.key, i])), cm = new Map(cur.map((i) => [i.key, i]));
+  const changes = [];
+  const typeOf = (s) => (s === 'Summary' ? 'COUNT CHANGED' : s === 'Recycler Certificates' ? 'VALUES CHANGED' : 'STATUS CHANGED');
+  for (const c of cur) {
+    const p = pm.get(c.key);
+    if (!p) changes.push({ at, section: c.section, type: c.section === 'Summary' ? 'NEW CARD' : 'NEW ENTRY', name: c.name, state: c.state, city: c.city, old: '', new: c.watched, key: c.key });
+    else if (p.watched !== c.watched) changes.push({ at, section: c.section, type: typeOf(c.section), name: c.name, state: c.state, city: c.city, old: p.watched, new: c.watched, key: c.key });
+  }
+  for (const p of prev) if (!cm.has(p.key)) changes.push({ at, section: p.section, type: 'REMOVED', name: p.name, state: p.state, city: p.city, old: p.watched, new: '', key: p.key });
+  return changes;
+}
+
+// ---------- main ----------
+async function main() {
+  await mkdir(path.join(DATA, 'changes'), { recursive: true });
+  const at = new Date().toISOString();
+  const day = istDate();
+
+  const sess = await retry(openSession, 'open portal session');
+  const page = parsePage(sess.html);
+  const apps = [];
+  const empty = [];
+  for (const l of LISTS) {
+    const rows = await retry(() => getList(sess, l.reqtype), `list ${l.reqtype}`);
+    if (!rows.length) empty.push(l.category);
+    apps.push(...toApps(rows, l.category, page.states, page.districts));
+  }
+  const cur = { updatedAt: at, cards: page.cards, apps, certs: page.certs };
+  console.log(`fetched: ${cur.cards.length} cards, ${apps.length} applications, ${cur.certs.length} recycler certificate rows`);
+  if (!cur.cards.length && !apps.length) throw new Error('portal returned no data at all');
+
+  const latestFile = path.join(DATA, 'latest.json');
+  const prev = await readJson(latestFile, null);
+  const baseline = !prev;
+  const warnings = [];
+
+  // guard: a section that came back empty but had data before = fetch problem -> keep its previous rows
+  if (prev) {
+    for (const cat of empty) {
+      const old = prev.apps.filter((a) => a.category === cat);
+      if (old.length) { cur.apps.push(...old); warnings.push(`no data returned for ${cat} (kept previous)`); }
+    }
+    if (!cur.cards.length && prev.cards.length) { cur.cards = prev.cards; warnings.push('no dashboard cards returned (kept previous)'); }
+    if (!cur.certs.length && prev.certs.length) { cur.certs = prev.certs; warnings.push('no certificate table returned (kept previous)'); }
+  }
+
+  const changes = baseline ? [] : compare(prev, cur, at);
+
+  // per-day change file (several runs a day are appended)
+  const dayFile = path.join(DATA, 'changes', `${day}.json`);
+  const dayData = await readJson(dayFile, { date: day, runs: [], changes: [] });
+  dayData.runs.push({ at, count: changes.length, baseline, warnings });
+  dayData.changes.push(...changes);
+  await writeJson(dayFile, dayData);
+
+  // card values per day (last run of the day wins) -> day-to-day certificate comparison
+  const histFile = path.join(DATA, 'cards-history.json');
+  const hist = await readJson(histFile, {});
+  hist[day] = Object.fromEntries(cur.cards.map((c) => [`${c.tab}|${c.card}`, c.value]));
+  await writeJson(histFile, hist);
+
+  // index of days
+  const idxFile = path.join(DATA, 'index.json');
+  const idx = await readJson(idxFile, { days: [] });
+  const others = idx.days.filter((d) => d.date !== day);
+  idx.days = [...others, { date: day, count: dayData.changes.length }].sort((a, b) => b.date.localeCompare(a.date));
+  idx.updatedAt = at;
+  idx.lastRun = { at, date: day, count: changes.length, baseline, warnings };
+  await writeJson(idxFile, idx);
+
+  await writeJson(latestFile, cur);
+  console.log(baseline ? 'baseline saved' : `${changes.length} change(s) on ${day}`);
+  if (warnings.length) console.warn('WARNING: ' + warnings.join('; '));
+}
+
+main().catch((e) => { console.error(e.message); process.exit(1); });
