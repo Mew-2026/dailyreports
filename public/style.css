@@ -7,7 +7,12 @@ header { background: #fff; border-bottom: 1px solid #e5e7eb; position: sticky; t
 .head { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; padding-top:12px; padding-bottom:12px; }
 h1 { font-size: 20px; margin: 0; }
 .sub { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
-nav button { border:1px solid #d1d5db; background:#fff; padding:7px 14px; border-radius:6px; cursor:pointer; font:inherit; margin-left:4px; }
+.run { display:flex; align-items:center; gap:8px; margin-left:auto; }
+.runbtn { border:1px solid #0a7a2f; background:#0a7a2f; color:#fff; padding:7px 14px; border-radius:6px; cursor:pointer; font:inherit; font-weight:600; }
+.runbtn:disabled { opacity:.6; cursor:progress; }
+#runmsg { font-size:13px; max-width:320px; }
+#runmsg.ok { color:#0a7a2f; } #runmsg.err { color:#b00020; }
+nav button {border:1px solid #d1d5db; background:#fff; padding:7px 14px; border-radius:6px; cursor:pointer; font:inherit; margin-left:4px; }
 nav button.active { background: var(--accent); color:#fff; border-color: var(--accent); }
 main { padding-top: 16px; padding-bottom: 24px; }
 .toolbar { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:14px; }
@@ -49,7 +54,7 @@ table.grid { border-collapse:collapse; width:100%; font-size:13px; }
 .t-NEW { background:#c6efce; } .t-REMOVED { background:#ffc7ce; } .t-STATUS, .t-COUNT, .t-VALUES { background:#fff2cc; }
 
 @media print {
-  header nav, .toolbar select, .toolbar button, footer, #warn { display:none !important; }
+  header nav, .run, .toolbar select, .toolbar button, footer, #warn { display:none !important; }
   header { position: static; border: 0; }
   body { background:#fff; }
   .block { break-inside: avoid; }

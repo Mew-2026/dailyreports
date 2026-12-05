@@ -107,6 +107,35 @@ async function renderLog() {
   $('#logcount').textContent = `${rows.length} change(s)`;
 }
 
+// ---------- "Check portal now" button ----------
+const istClock = (ts) => new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', timeStyle: 'short' }).format(new Date(ts));
+function runMsg(text, cls = '') { $('#runmsg').textContent = text; $('#runmsg').className = cls ? `muted ${cls}` : 'muted'; }
+async function waitForDeploy(checkedAt) {
+  for (let i = 0; i < 40; i++) {                         // up to ~3 minutes
+    await new Promise((r) => setTimeout(r, 5000));
+    try { const idx = await getJson(`data/index.json?t=${Date.now()}`); if (idx.updatedAt >= checkedAt) return true; } catch { }
+  }
+  return false;
+}
+$('#runbtn').addEventListener('click', async () => {
+  const btn = $('#runbtn');
+  btn.disabled = true;
+  runMsg('Checking the CPCB portal… (about 10–30 seconds)');
+  try {
+    const res = await fetch('api/run', { method: 'POST' });
+    const r = await res.json().catch(() => ({ ok: false, error: `HTTP ${res.status}` }));
+    if (!r.ok) throw new Error(r.error || `HTTP ${res.status}`);
+    if (!r.published) { runMsg(`Checked at ${istClock(r.checkedAt)} – no changes since the last update.`, 'ok'); return; }
+    runMsg(`${r.changes} change(s) found at ${istClock(r.checkedAt)}. Publishing… the page reloads in about a minute.`, 'ok');
+    if (await waitForDeploy(r.checkedAt)) location.reload();
+    else runMsg(`${r.changes} change(s) saved. The site is still updating – reload in a minute.`, 'ok');
+  } catch (e) {
+    runMsg(`Check failed: ${e.message}`, 'err');
+  } finally {
+    btn.disabled = false;
+  }
+});
+
 // ---------- start ----------
 (async function init() {
   try {
@@ -117,7 +146,7 @@ async function renderLog() {
     return;
   }
   const lr = INDEX.lastRun || {};
-  $('#updated').textContent = `last refreshed ${istTime(INDEX.updatedAt)} IST`;
+  $('#updated').textContent = `data last changed ${istTime(INDEX.updatedAt)} IST · checked hourly`;
   if (lr.warnings?.length) { $('#warn').hidden = false; $('#warn').textContent = 'Last refresh warning: ' + lr.warnings.join('; '); }
 
   $('#day').innerHTML = INDEX.days.map((d) => `<option value="${d.date}">${ddmmyyyy(d.date)}${d.count ? ` (${d.count})` : ''}</option>`).join('');
