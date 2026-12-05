@@ -18,7 +18,48 @@
    "count": 0,
    "baseline": false,
    "warnings": []
+  },
+  {
+   "at": "2026-12-05T11:35:08.091Z",
+   "count": 3,
+   "baseline": false,
+   "warnings": [],
+   "source": "hourly"
   }
  ],
- "changes": []
+ "changes": [
+  {
+   "at": "2026-12-05T11:35:08.091Z",
+   "section": "Summary",
+   "type": "COUNT CHANGED",
+   "name": "Under Process",
+   "state": "Recyclers",
+   "city": "",
+   "old": "61",
+   "new": "62",
+   "key": "SUMMARY|Recyclers|Under Process"
+  },
+  {
+   "at": "2026-12-05T11:35:08.091Z",
+   "section": "Summary",
+   "type": "COUNT CHANGED",
+   "name": "Incomplete",
+   "state": "Recyclers",
+   "city": "",
+   "old": "87",
+   "new": "86",
+   "key": "SUMMARY|Recyclers|Incomplete"
+  },
+  {
+   "at": "2026-12-05T11:35:08.091Z",
+   "section": "Recycler",
+   "type": "STATUS CHANGED",
+   "name": "imaran meman",
+   "state": "Gujarat",
+   "city": "Surat",
+   "old": "Incomplete",
+   "new": "Under Process",
+   "key": "APP|Recycler|IMARAN MEMAN|OLD BLOCK NO. 392, NEW BLOCK NO. 397, PLOT NO. 142 TO 148, MOJE DHAM ROAD, N.H.NO. 8, MANGROL, DHAMDOD, MAHUEJ,|03-10-2026"
+  }
+ ]
 }

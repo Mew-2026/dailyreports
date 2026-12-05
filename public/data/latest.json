@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-05T07:56:18.762Z",
+ "updatedAt": "2026-12-05T11:35:08.091Z",
  "cards": [
   {
    "tab": "Producers",
@@ -52,14 +52,14 @@
   {
    "tab": "Recyclers",
    "card": "Under Process",
-   "display": "61",
-   "value": 61
+   "display": "62",
+   "value": 62
   },
   {
    "tab": "Recyclers",
    "card": "Incomplete",
-   "display": "87",
-   "value": 87
+   "display": "86",
+   "value": 86
   },
   {
    "tab": "Recyclers",
@@ -3504,8 +3504,8 @@
    "state": "Gujarat",
    "district": "Surat",
    "date": "03-10-2026",
-   "status": "Incomplete",
-   "statusCode": 7
+   "status": "Under Process",
+   "statusCode": 5
   },
   {
    "key": "APP|Recycler|A S LUBRICANTS|BUILDING NO./FLAT SANGAL SOHAL ROAD NEARBY LANDMARK: OVERSEAS LEATHER LOCALITY/SUB LOCALITY: BASTI PEER DAD, LEATHER COMPLEX EXTENSION CITY/TOWN/VILLAGE: JALANDHAR DISTRICT: JALANDHAR STATE: PUNJAB PIN CODE: 144021|29-09-2026",
@@ -3964,21 +3964,9 @@
    "statusCode": 3
   },
   {
-   "key": "APP|Recycler|SEBI JOSEPH|INDUSTRIAL DEVELOPMENT PLOT, ANANTHAPURAM, KUMBALA VIA, KANNUR (P.O), KASARAGOD, KERALA|16-05-2026",
-   "category": "Recycler",
-   "sno": 55,
-   "unit": "SEBI JOSEPH",
-   "address": "Industrial Development Plot, Ananthapuram, Kumbala via, Kannur (p.o), Kasaragod, Kerala",
-   "state": "Kerala",
-   "district": "Kasaragod",
-   "date": "16-05-2026",
-   "status": "Incomplete",
-   "statusCode": 7
-  },
-  {
    "key": "APP|Recycler|S YUVARANI|PLOT NO: 101, 102, 103 104 SIDCO INDUSTRIAL ESTATE, VENMANIATHUR PATTANAM VILLAGE, TINDIVANAM TALUK VILLUPURAM DISTRICT|16-05-2026",
    "category": "Recycler",
-   "sno": 56,
+   "sno": 55,
    "unit": "S YUVARANI",
    "address": "Plot No: 101, 102, 103 104 SIDCO Industrial Estate, Venmaniathur Pattanam Village, Tindivanam Taluk Villupuram District",
    "state": "Tamil Nadu",
@@ -3986,6 +3974,18 @@
    "date": "16-05-2026",
    "status": "Granted",
    "statusCode": 3
+  },
+  {
+   "key": "APP|Recycler|SEBI JOSEPH|INDUSTRIAL DEVELOPMENT PLOT, ANANTHAPURAM, KUMBALA VIA, KANNUR (P.O), KASARAGOD, KERALA|16-05-2026",
+   "category": "Recycler",
+   "sno": 56,
+   "unit": "SEBI JOSEPH",
+   "address": "Industrial Development Plot, Ananthapuram, Kumbala via, Kannur (p.o), Kasaragod, Kerala",
+   "state": "Kerala",
+   "district": "Kasaragod",
+   "date": "16-05-2026",
+   "status": "Incomplete",
+   "statusCode": 7
   },
   {
    "key": "APP|Recycler|GTL REFINERY PRIVATE LIMITED|KISHANPUR FARM, KICHHA,|16-05-2026",
