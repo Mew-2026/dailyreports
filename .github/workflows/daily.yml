@@ -1,9 +1,10 @@
-name: Daily portal refresh
+name: Manual portal refresh (cloud)
 
+# The daily refresh runs on the office PC (Windows task "CPCB Used Oil - Daily Refresh"), which pushes
+# the new data here: the CPCB portal refuses connections from GitHub's cloud servers (first test run failed
+# at the fetch step). This workflow is kept as a manual button in case that changes.
 on:
-  schedule:
-    - cron: '30 3 * * *'      # 03:30 UTC = 09:00 IST, every day
-  workflow_dispatch:          # "Run workflow" button on the Actions tab
+  workflow_dispatch:
 
 permissions:
   contents: write             # lets the job commit the new data files
@@ -21,7 +22,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
 
       - name: Fetch portal and record changes
         run: node scripts/update.mjs
