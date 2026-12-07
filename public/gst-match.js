@@ -95,16 +95,24 @@
   const getJ = (u) => fetch(u, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
   let loading = null;
   async function fill(rows, nameOf = (r) => r.name, stateOf = (r) => r.state) {
-    loading = loading || Promise.all([getJ('data/gst-index.json'), getJ('data/gst-verified.json')]);
-    const [ix, ver] = await loading;
-    const idx = ix.names || {}, checked = ver.checked || {};
+    loading = loading || Promise.all([getJ('data/gst-index.json'), getJ('data/gst-verified.json'), getJ('data/gst-einvoice.json')]);
+    const [ix, ver, einv] = await loading;
+    const idx = ix.names || {}, checked = ver.checked || {}, ev = einv.names || {};
     let n = 0;
     for (const r of rows) {
       if (r.gst) { if (!r.gstSrc) r.gstSrc = 'portal'; continue; }
       const g = match(idx, nameOf(r), stateOf(r));
       if (g) { r.gst = g; r.gstSrc = 'name'; n++; continue; }
       const p = verifiedFromPan(idx, checked, nameOf(r), stateOf(r));
-      if (p) { r.gst = p; r.gstSrc = 'pan'; n++; }
+      if (p) { r.gst = p; r.gstSrc = 'pan'; n++; continue; }
+      const e = match(ev, nameOf(r), stateOf(r));        // GST e-invoice list: same name, same state, one GSTIN
+      if (e) { r.gst = e; r.gstSrc = 'einv'; n++; }
+    }
+    const lg = typeof document !== 'undefined' && document.getElementById('gstlegend');
+    if (lg && rows.some((r) => r.gst)) {
+      lg.hidden = false;
+      lg.innerHTML = 'GST No: plain = published on the portal · <sup>≈</sup> matched by name on another CPCB portal · '
+        + '<i class="ti ti-circle-check text-green"></i> built from PAN and confirmed in GST records · <sup>e</sup> from the GST e-invoice list (name + state). Marked ones: please verify.';
     }
     return n;
   }
@@ -113,9 +121,10 @@
     if (!r.gst) return '';
     if (r.gstSrc === 'name') return `<span class="font-monospace small text-nowrap text-secondary" title="Matched by company name and state to a registration on another CPCB portal - not published on this portal, please verify">${esc(r.gst)}<sup class="ms-1">≈</sup></span>`;
     if (r.gstSrc === 'pan') return `<span class="font-monospace small text-nowrap text-secondary" title="Built from the company's PAN (known from its GST in another state) and confirmed in official GST records: active, same company name">${esc(r.gst)}<i class="ti ti-circle-check text-green ms-1"></i></span>`;
+    if (r.gstSrc === 'einv') return `<span class="font-monospace small text-nowrap text-secondary" title="Found in the GST e-invoice portal's list of GSTINs (GSTN): same company name, same state - please verify">${esc(r.gst)}<sup class="ms-1">e</sup></span>`;
     return `<span class="font-monospace small text-nowrap">${esc(r.gst)}</span>`;
   }
-  const srcLabel = (r) => (!r.gst ? '' : r.gstSrc === 'name' ? 'Matched by name (verify)' : r.gstSrc === 'pan' ? 'Built from PAN, confirmed in GST records' : 'Portal');
+  const srcLabel = (r) => (!r.gst ? '' : r.gstSrc === 'name' ? 'Matched by name (verify)' : r.gstSrc === 'pan' ? 'Built from PAN, confirmed in GST records' : r.gstSrc === 'einv' ? 'GST e-invoice list, name + state (verify)' : 'Portal');
   const api = { stateCode, exactKey, coreKey, buildIndex, match, fromPan, verifiedFromPan, nameOk, checkDigit, validGst, fill, cell, srcLabel };
   root.GSTMatch = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

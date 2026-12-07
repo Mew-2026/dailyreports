@@ -18,6 +18,7 @@ const istDay = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata
 import { toJson } from './stream-core.mjs';
 import { buildGstIndex, GST_SOURCES, INDEX_PATH } from './gst-index.mjs';
 import { verify } from './gst-verify.mjs';
+import { refreshEinvoice } from './einvoice-gst.mjs';
 
 async function runPortal({ name, mod, dir }, source) {
   await mkdir(path.join(dir, 'changes'), { recursive: true });
@@ -54,5 +55,7 @@ try {
 } catch (e) { console.log(`FAILED GST index: ${e.message}`); }
 // confirm a few new PAN-built GSTINs against official GST records each hour (paced; answers are cached)
 try { await verify({ maxCalls: 40 }); } catch (e) { console.log(`FAILED GST verify: ${e.message}`); }
+// GST e-invoice list: re-downloaded only when NIC publishes a new one; re-matched once a day
+try { await refreshEinvoice(); } catch (e) { console.log(`FAILED e-invoice GST list: ${e.message}`); }
 console.log(`TOTAL ${total} change(s)`);
 if (failed === PORTALS.length) process.exit(1);
