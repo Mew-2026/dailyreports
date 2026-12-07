@@ -39,7 +39,23 @@
     },
     {
       "path": "/api/run",
+      "schedule": "40 1 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "40 2 * * *"
+    },
+    {
+      "path": "/api/run",
       "schedule": "40 3 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "40 4 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "40 5 * * *"
     },
     {
       "path": "/api/run",
@@ -47,7 +63,23 @@
     },
     {
       "path": "/api/run",
+      "schedule": "40 7 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "40 8 * * *"
+    },
+    {
+      "path": "/api/run",
       "schedule": "40 9 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "40 10 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "40 11 * * *"
     },
     {
       "path": "/api/run",
@@ -55,7 +87,23 @@
     },
     {
       "path": "/api/run",
+      "schedule": "40 13 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "40 14 * * *"
+    },
+    {
+      "path": "/api/run",
       "schedule": "40 15 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "40 16 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "40 17 * * *"
     },
     {
       "path": "/api/run",
@@ -63,7 +111,23 @@
     },
     {
       "path": "/api/run",
+      "schedule": "40 19 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "40 20 * * *"
+    },
+    {
+      "path": "/api/run",
       "schedule": "40 21 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "40 22 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "40 23 * * *"
     }
   ]
 }
