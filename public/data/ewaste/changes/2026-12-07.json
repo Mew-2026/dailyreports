@@ -18,7 +18,8 @@
   {"at":"2026-12-07T09:53:56.543Z","count":3,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-07T10:01:13.634Z","count":4,"baseline":false,"warnings":[],"source":"month"},
   {"at":"2026-12-07T10:36:28.541Z","count":13,"baseline":false,"warnings":[],"source":"hourly"},
-  {"at":"2026-12-07T11:36:11.905Z","count":11,"baseline":false,"warnings":[],"source":"hourly"}
+  {"at":"2026-12-07T11:36:11.905Z","count":11,"baseline":false,"warnings":[],"source":"hourly"},
+  {"at":"2026-12-07T12:23:15.206Z","count":4,"baseline":false,"warnings":[],"source":"manual"}
  ],
  "changes": [
   {"at":"2026-12-07T06:09:01.939Z","section":"Dashboard","name":"Iron – Credits Transferred","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Transferred","type":"VALUE CHANGED","old":"2,26,988.72","new":"2,27,102.41"},
@@ -137,6 +138,10 @@
   {"at":"2026-12-07T11:36:11.905Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"2,98,907.52","new":"2,98,629.7"},
   {"at":"2026-12-07T11:36:11.905Z","section":"Dashboard","name":"Copper – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Available","type":"VALUE CHANGED","old":"32,144.66","new":"32,127.61"},
   {"at":"2026-12-07T11:36:11.905Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,862.97","new":"33,843.24"},
-  {"at":"2026-12-07T11:36:11.905Z","section":"Producer","name":"ROOTSBERRY INTERNATIONAL ELECTRICAL PRODUCTS PRIVATE LIMITED","state":"Maharashtra","city":"Mumbai","key":"REG|Producer|92947","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
+  {"at":"2026-12-07T11:36:11.905Z","section":"Producer","name":"ROOTSBERRY INTERNATIONAL ELECTRICAL PRODUCTS PRIVATE LIMITED","state":"Maharashtra","city":"Mumbai","key":"REG|Producer|92947","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
+  {"at":"2026-12-07T12:23:15.206Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,46,265.37","new":"2,46,315.27"},
+  {"at":"2026-12-07T12:23:15.206Z","section":"Dashboard","name":"Aluminium – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Generated","type":"VALUE CHANGED","old":"31,625.41","new":"31,642.41"},
+  {"at":"2026-12-07T12:23:15.206Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"2,98,629.7","new":"2,98,679.6"},
+  {"at":"2026-12-07T12:23:15.206Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,843.24","new":"33,860.24"}
  ]
 }
