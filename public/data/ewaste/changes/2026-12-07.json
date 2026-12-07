@@ -17,7 +17,8 @@
   {"at":"2026-12-07T09:46:11.199Z","count":2,"baseline":false,"warnings":[],"source":"ids"},
   {"at":"2026-12-07T09:53:56.543Z","count":3,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-07T10:01:13.634Z","count":4,"baseline":false,"warnings":[],"source":"month"},
-  {"at":"2026-12-07T10:36:28.541Z","count":13,"baseline":false,"warnings":[],"source":"hourly"}
+  {"at":"2026-12-07T10:36:28.541Z","count":13,"baseline":false,"warnings":[],"source":"hourly"},
+  {"at":"2026-12-07T11:36:11.905Z","count":11,"baseline":false,"warnings":[],"source":"hourly"}
  ],
  "changes": [
   {"at":"2026-12-07T06:09:01.939Z","section":"Dashboard","name":"Iron – Credits Transferred","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Transferred","type":"VALUE CHANGED","old":"2,26,988.72","new":"2,27,102.41"},
@@ -125,6 +126,17 @@
   {"at":"2026-12-07T10:36:28.541Z","section":"Dashboard","name":"Copper – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Available","type":"VALUE CHANGED","old":"32,169","new":"32,144.66"},
   {"at":"2026-12-07T10:36:28.541Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,890.93","new":"33,862.97"},
   {"at":"2026-12-07T10:36:28.541Z","section":"Producer","name":"MODERN WEBTECH PRIVATE LIMITED","state":"Maharashtra","city":"Mumbai","key":"REG|Producer|92429","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
-  {"at":"2026-12-07T10:36:28.541Z","section":"Producer","name":"WINSURGE IMPEX (INDIA) PRIVATE LIMITED","state":"Gujarat","city":"Rajkot","key":"REG|Producer|98510","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
+  {"at":"2026-12-07T10:36:28.541Z","section":"Producer","name":"WINSURGE IMPEX (INDIA) PRIVATE LIMITED","state":"Gujarat","city":"Rajkot","key":"REG|Producer|98510","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
+  {"at":"2026-12-07T11:36:11.905Z","section":"Dashboard","name":"Producer – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Applications Received","type":"VALUE CHANGED","old":"17,119","new":"17,120"},
+  {"at":"2026-12-07T11:36:11.905Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"541","new":"542"},
+  {"at":"2026-12-07T11:36:11.905Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,46,235.33","new":"2,46,265.37"},
+  {"at":"2026-12-07T11:36:11.905Z","section":"Dashboard","name":"Copper – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Generated","type":"VALUE CHANGED","old":"26,305.24","new":"26,308.24"},
+  {"at":"2026-12-07T11:36:11.905Z","section":"Dashboard","name":"Iron – Credits Transferred","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Transferred","type":"VALUE CHANGED","old":"2,27,540.76","new":"2,27,848.62"},
+  {"at":"2026-12-07T11:36:11.905Z","section":"Dashboard","name":"Copper – Credits Transferred","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Transferred","type":"VALUE CHANGED","old":"24,019.51","new":"24,039.57"},
+  {"at":"2026-12-07T11:36:11.905Z","section":"Dashboard","name":"Aluminium – Credits Transferred","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Transferred","type":"VALUE CHANGED","old":"30,516.08","new":"30,535.8"},
+  {"at":"2026-12-07T11:36:11.905Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"2,98,907.52","new":"2,98,629.7"},
+  {"at":"2026-12-07T11:36:11.905Z","section":"Dashboard","name":"Copper – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Available","type":"VALUE CHANGED","old":"32,144.66","new":"32,127.61"},
+  {"at":"2026-12-07T11:36:11.905Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,862.97","new":"33,843.24"},
+  {"at":"2026-12-07T11:36:11.905Z","section":"Producer","name":"ROOTSBERRY INTERNATIONAL ELECTRICAL PRODUCTS PRIVATE LIMITED","state":"Maharashtra","city":"Mumbai","key":"REG|Producer|92947","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
  ]
 }

@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-07T09:44:33.612Z",
+ "updatedAt": "2026-12-07T11:35:05.936Z",
  "cards": [
   {"tab":"Producers","card":"Applications Received (Total)","display":"261","value":261},
   {"tab":"Producers","card":"Under Process","display":"27","value":27},
@@ -9,8 +9,8 @@
   {"tab":"Producers","card":"2024-2025","display":"69701.15 MT","value":69701.15},
   {"tab":"Producers","card":"2025-2026","display":"140438.60 MT","value":140438.6},
   {"tab":"Recyclers","card":"Applications Received (Total)","display":"322","value":322},
-  {"tab":"Recyclers","card":"Under Process","display":"54","value":54},
-  {"tab":"Recyclers","card":"Incomplete","display":"90","value":90},
+  {"tab":"Recyclers","card":"Under Process","display":"55","value":55},
+  {"tab":"Recyclers","card":"Incomplete","display":"89","value":89},
   {"tab":"Recyclers","card":"Granted (Total)","display":"178","value":178},
   {"tab":"Recyclers","card":"Rejected (Total)","display":"0","value":0},
   {"tab":"Recyclers","card":"Certificate Generated","display":"158,102.100","value":158102.1},
@@ -316,7 +316,7 @@
   {"key":"APP|Recycler|SHREE JEE PETRO LUBES|155, NEW INDUSTRIAL AREA, HISAR ROAD, ROHTAK, HARYANA|21-09-2026","category":"Recycler","sno":20,"unit":"SHREE JEE PETRO LUBES","address":"155, NEW INDUSTRIAL AREA, HISAR ROAD, Rohtak, Haryana","state":"Haryana","district":"Rohtak","date":"21-09-2026","status":"Incomplete","statusCode":7,"cid":"CBJCVB834"},
   {"key":"APP|Recycler|PATIDAR INDUSTRIES|PLOT NO A-74, MIDC KURKUMBH, TAL DAUND, DIST. PUNE, MAHARASHTRA|09-09-2026","category":"Recycler","sno":21,"unit":"PATIDAR INDUSTRIES","address":"PLOT NO A-74, MIDC KURKUMBH, TAL DAUND, DIST. PUNE, MAHARASHTRA","state":"Maharashtra","district":"Pune","date":"09-09-2026","status":"Under Process","statusCode":5,"cid":"CW4GFX3FA"},
   {"key":"APP|Recycler|SRISHTI LUBE (INDIA) PRIVATE LIMITED|N H 28, P O BARAUNI, BHAGRAHADIH, BARAUNI, BEGUSARAI, BIHAR|08-09-2026","category":"Recycler","sno":22,"unit":"SRISHTI LUBE (INDIA) PRIVATE LIMITED","address":"N H 28, P O BARAUNI, BHAGRAHADIH, BARAUNI, Begusarai, Bihar","state":"Bihar","district":"Begusarai","date":"08-09-2026","status":"Incomplete","statusCode":7,"cid":"CSH9V4BY2"},
-  {"key":"APP|Recycler|TAMILNADU RECYCLING INDUSTRIES|SECOND FLOOR, NO 1A, MGR NAGAR CHINNA ANDAN KOVIL ROAD, KARUR, KARUR, TAMIL NADU, 639001|04-09-2026","category":"Recycler","sno":23,"unit":"TAMILNADU RECYCLING INDUSTRIES","address":"SECOND FLOOR, NO 1A, MGR NAGAR CHINNA ANDAN KOVIL ROAD, KARUR, Karur, Tamil Nadu, 639001","state":"Tamil Nadu","district":"Karur","date":"04-09-2026","status":"Incomplete","statusCode":7,"cid":"C42954PMT"},
+  {"key":"APP|Recycler|TAMILNADU RECYCLING INDUSTRIES|SECOND FLOOR, NO 1A, MGR NAGAR CHINNA ANDAN KOVIL ROAD, KARUR, KARUR, TAMIL NADU, 639001|04-09-2026","category":"Recycler","sno":23,"unit":"TAMILNADU RECYCLING INDUSTRIES","address":"SECOND FLOOR, NO 1A, MGR NAGAR CHINNA ANDAN KOVIL ROAD, KARUR, Karur, Tamil Nadu, 639001","state":"Tamil Nadu","district":"Karur","date":"04-09-2026","status":"Under Process","statusCode":5,"cid":"C42954PMT"},
   {"key":"APP|Recycler|MINERAL OIL CORPORATION PRIVATE LIMITED|D13 PANKI INDUSTRIAL AREA SITE-1|31-08-2026","category":"Recycler","sno":24,"unit":"MINERAL OIL CORPORATION PRIVATE LIMITED","address":"D13 PANKI INDUSTRIAL AREA SITE-1","state":"Uttar Pradesh","district":"Kanpur Nagar","date":"31-08-2026","status":"Incomplete","statusCode":7,"cid":"C6ESDVK1C"},
   {"key":"APP|Recycler|GLOBAL ENVIRONMENTAL SOLUTIONS|KHASRA 560 GADARPUR ROAD LAMBAKHEDA|27-08-2026","category":"Recycler","sno":25,"unit":"GLOBAL ENVIRONMENTAL SOLUTIONS","address":"KHASRA 560 GADARPUR ROAD LAMBAKHEDA","state":"Uttarakhand","district":"Udam Singh Nagar","date":"27-08-2026","status":"Incomplete","statusCode":7,"cid":"C10PS17PQ"},
   {"key":"APP|Recycler|PIONEER PETRO CHEM PRIVATE LIMITED|KILLA NO-52, JONTI ROAD, VILLAGE KANONDA, BAHADURGARH, JHAJJAR, HARYANA, 124507|25-08-2026","category":"Recycler","sno":26,"unit":"PIONEER PETRO CHEM PRIVATE LIMITED","address":"KILLA NO-52, JONTI ROAD, VILLAGE KANONDA, BAHADURGARH, Jhajjar, Haryana, 124507","state":"Haryana","district":"Jhajjar","date":"25-08-2026","status":"Under Process","statusCode":5,"cid":"CEA422KNY"},

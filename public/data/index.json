@@ -1,8 +1,8 @@
 {
  "days": [
-  {"date":"2026-12-07","count":16},
+  {"date":"2026-12-07","count":19},
   {"date":"2026-12-05","count":3}
  ],
- "updatedAt": "2026-12-07T09:44:33.612Z",
- "lastRun": {"at":"2026-12-07T09:44:33.612Z","date":"2026-12-07","count":0,"baseline":false,"warnings":[],"source":"ids"}
+ "updatedAt": "2026-12-07T11:35:05.936Z",
+ "lastRun": {"at":"2026-12-07T11:35:05.936Z","date":"2026-12-07","count":3,"baseline":false,"warnings":[],"source":"hourly"}
 }
