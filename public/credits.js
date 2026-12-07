@@ -1,7 +1,7 @@
 // Lead report: credit transfers per day (data/credits/*, written by scripts/credits.mjs).
 const D = 'data/credits/';
 const SECTIONS = [
-  { name: 'Battery – credits bought (producers)', title: 'Battery – Credits bought', who: 'Producer', item: 'Metal', icon: 'ti-battery-charging', g: 'pro' },
+  { name: 'Battery – credits bought (producers)', title: 'Battery – Credits bought', who: 'Producer', item: 'Metal', icon: 'ti-battery-charging', g: 'pro', partial: true },
   { name: 'Used Oil – certificates transferred (recyclers)', title: 'Used Oil – Certificates transferred', who: 'Recycler', item: 'Type', icon: 'ti-droplet', g: 're' },
 ];
 const $ = (s) => document.querySelector(s);
@@ -38,15 +38,33 @@ async function renderDay() {
   DAY = await getJson(`${D}changes/${day}.json`).catch(() => ({ runs: [], changes: [] }));
   ROWS = aggregate(DAY.changes);
   const baseline = DAY.runs.length && DAY.runs.every((r) => r.baseline);
+  const NAT = DAY.national || {};
+  const natTotal = Object.values(NAT).reduce((a, v) => a + v, 0);
+  const pct = (found, all) => (all > 0 ? `${Math.min(100, Math.round((found / all) * 100))}%` : '–');
 
   $('#stats').innerHTML = SECTIONS.map((s) => {
     const rows = ROWS.filter((r) => r.section === s.name);
     const total = rows.reduce((a, r) => a + r.delta, 0);
+    const cov = s.partial ? `<div class="small text-secondary">Bought nationally today: ${t3(natTotal)} t · found here ${pct(total, natTotal)}</div>` : '';
     return `<div class="col-sm-6"><div class="card card-sm stat-${s.g}"><div class="card-body d-flex align-items-center gap-3">
       <span class="avatar stat-icon"><i class="ti ${s.icon}"></i></span>
-      <div><div class="text-secondary">${esc(s.title)}</div><div class="h2 mb-0">${t3(total)} t</div>
-      <div class="small text-secondary">${rows.length} ${s.who.toLowerCase()}${rows.length === 1 ? '' : 's'}</div></div></div></div></div>`;
+      <div><div class="text-secondary">${esc(s.title)}${s.partial ? ' <span class="badge bg-orange-lt">Partial</span>' : ''}</div><div class="h2 mb-0">${t3(total)} t</div>
+      <div class="small text-secondary">${rows.length} ${s.who.toLowerCase()}${rows.length === 1 ? '' : 's'}</div>${cov}</div></div></div></div>`;
   }).join('');
+
+  // Battery coverage per metal: what the producer list showed vs what CPCB's national total moved
+  const coverage = () => {
+    const metals = [...new Set([...Object.keys(NAT), ...ROWS.filter((r) => r.section === SECTIONS[0].name).map((r) => r.item)])].sort();
+    const note = `<div class="small text-secondary mb-2"><i class="ti ti-alert-triangle me-1 text-orange"></i><b>Partial list.</b> CPCB's per-producer
+      figures add up to only part of its national "credits procured" total, so many purchases never show against a producer.
+      The table compares what was found here with what moved nationally${DAY.national ? '' : ' (national figures are recorded from the next check onwards)'}.</div>`;
+    if (!metals.length) return `<div class="card-body py-2">${note}</div>`;
+    const found = (m) => ROWS.filter((r) => r.section === SECTIONS[0].name && r.item === m).reduce((a, r) => a + r.delta, 0);
+    return `<div class="card-body py-2">${note}<div class="table-responsive"><table class="table table-sm mb-0">
+      <thead><tr><th>Metal</th><th class="text-end">Found here (t)</th><th class="text-end">Bought nationally (t)</th><th class="text-end">Coverage</th></tr></thead><tbody>
+      ${metals.map((m) => `<tr><td>${esc(m)}</td><td class="text-end">${t3(found(m))}</td><td class="text-end">${NAT[m] != null ? t3(NAT[m]) : '–'}</td><td class="text-end">${pct(found(m), NAT[m])}</td></tr>`).join('')}
+      </tbody></table></div></div>`;
+  };
 
   $('#report').innerHTML = SECTIONS.map((s) => {
     const rows = ROWS.filter((r) => r.section === s.name);
@@ -57,8 +75,10 @@ async function renderDay() {
         + `<tr class="total-row"><td colspan="5" class="text-center fw-bold">Total</td><td class="text-end fw-bold">${t3(total)}</td><td></td></tr>`
       : `<tr><td colspan="7"><div class="empty py-4"><p class="empty-title">${baseline ? 'First day of tracking' : 'No transfers recorded'}</p>
           <p class="empty-subtitle text-secondary">${baseline ? 'Transfers are reported from the next check onwards.' : 'Nothing changed on this day.'}</p></div></td></tr>`;
-    return `<div class="card mb-3 cat-${s.g}"><div class="card-header"><h3 class="card-title"><i class="ti ${s.icon} me-2"></i>${esc(s.title)}</h3>
+    return `<div class="card mb-3 cat-${s.g}"><div class="card-header"><h3 class="card-title"><i class="ti ${s.icon} me-2"></i>${esc(s.title)}
+      ${s.partial ? '<span class="badge bg-orange-lt ms-2">Partial</span>' : ''}</h3>
       <span class="badge bg-secondary-lt ms-auto">${rows.length} entr${rows.length === 1 ? 'y' : 'ies'}</span></div>
+      ${s.partial ? coverage() : ''}
       <div class="table-responsive"><table class="table table-vcenter card-table">
       <thead><tr><th>${s.who} name</th><th>State</th><th>City</th><th>${s.item}</th><th class="text-end">Before → after</th><th class="text-end">Credits (t)</th><th>Detected</th></tr></thead>
       <tbody>${body}</tbody></table></div></div>`;

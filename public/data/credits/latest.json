@@ -1,12 +1,12 @@
 {
- "updatedAt": "2026-12-07T07:23:07.129Z",
+ "updatedAt": "2026-12-07T07:32:00.979Z",
  "rows": [
   {"key":"BAT|lead|167","section":"battery","name":"Zebronics India Private Limited","state":"Tamil Nadu","item":"Lead","value":9.16},
+  {"key":"BAT|lead|820","section":"battery","name":"Wipro Limited","state":"Andhra Pradesh","item":"Lead","value":16},
+  {"key":"BAT|lead|906","section":"battery","name":"Wipro Limited","state":"Uttar Pradesh","item":"Lead","value":3.16},
   {"key":"BAT|lead|958","section":"battery","name":"Wipro Limited","state":"Andhra Pradesh","item":"Lead","value":2},
   {"key":"BAT|lead|1022","section":"battery","name":"Wipro Limited","state":"Rajasthan","item":"Lead","value":0.209},
   {"key":"BAT|lead|1040","section":"battery","name":"Wipro Limited","state":"Haryana","item":"Lead","value":2.302},
-  {"key":"BAT|lead|906","section":"battery","name":"Wipro Limited","state":"Uttar Pradesh","item":"Lead","value":3.16},
-  {"key":"BAT|lead|820","section":"battery","name":"Wipro Limited","state":"Andhra Pradesh","item":"Lead","value":16},
   {"key":"BAT|lead|1233","section":"battery","name":"WIPRO GE HEALTHCARE PVT LTD","state":"Karnataka","item":"Lead","value":2.213},
   {"key":"BAT|lead|1072","section":"battery","name":"Volvo Construction Equipment India Private Limited","state":"Karnataka","item":"Lead","value":0.498},
   {"key":"BAT|lead|2202","section":"battery","name":"VETUS & MAXWELL MARINE INDIA PRIVATE LIMITED","state":"Maharashtra","item":"Lead","value":1.32},
@@ -177,8 +177,8 @@
   {"key":"BAT|lithium|3159","section":"battery","name":"L&T-MHI POWER TURBINE GENERATORS PRIVATE LIMITED","state":"Maharashtra","item":"Lithium","value":0.01},
   {"key":"BAT|lithium|984","section":"battery","name":"KUNHAR PERIPHERALS PRIVATE LIMITED","state":"Maharashtra","item":"Lithium","value":0},
   {"key":"BAT|lithium|697","section":"battery","name":"KRISHA TRADING CO.","state":"Delhi","item":"Lithium","value":0.002},
-  {"key":"BAT|lithium|7538","section":"battery","name":"KOLORS INDIA PRIVATE LIMITED","state":"Himachal Pradesh","item":"Lithium","value":0.142},
   {"key":"BAT|lithium|7496","section":"battery","name":"KOLORS INDIA PRIVATE LIMITED","state":"Uttarakhand","item":"Lithium","value":0},
+  {"key":"BAT|lithium|7538","section":"battery","name":"KOLORS INDIA PRIVATE LIMITED","state":"Himachal Pradesh","item":"Lithium","value":0.142},
   {"key":"BAT|lithium|869","section":"battery","name":"KARCHER CLEANING SYSTEMS PRIVATE LIMITED","state":"Delhi","item":"Lithium","value":0.012},
   {"key":"BAT|lithium|1607","section":"battery","name":"JUMO INDIA PRIVATE LIMITED","state":"Haryana","item":"Lithium","value":0.007},
   {"key":"BAT|lithium|7974","section":"battery","name":"JOHNSON & JOHNSON SURGICAL VISION INDIA PRIVATE LIMITED","state":"Haryana","item":"Lithium","value":0},
@@ -840,5 +840,6 @@
   {"key":"UO|INDIAN PETRO CHEMICALS|VILLAGE SEEKRI BALLABGARH","section":"usedOil","name":"INDIAN PETRO CHEMICALS","state":"Haryana","city":"Faridabad","item":"Used oil","value":0},
   {"key":"UO|SMI INDUSTRIES|#195/D,VASANTHANARASAPURA INDUSTRIAL AREA,1ST PHASE, KORA HOBLI,KIADB, TUMKUR 572128","section":"usedOil","name":"SMI INDUSTRIES","state":"Karnataka","city":"Tumakuru","item":"Used oil","value":0},
   {"key":"UO|MEHER PETROCHEM PRIVATE LIMITED|PLOT NO 17 K P D INDUSTRIAL ESTATE VILLAGE HAMRAPUR WADA","section":"usedOil","name":"MEHER PETROCHEM PRIVATE LIMITED","state":"Maharashtra","city":"Palghar","item":"Used oil","value":0}
- ]
+ ],
+ "national": {"Lead":1624674.361,"Lithium":719.322,"Nickel":922.413,"Cadmium":26.778,"Cobalt":4360.053,"Manganese":2002.222,"Iron":2350.584,"Aluminium":1958.319,"Copper":2248.537,"Zinc":1263.598}
 }

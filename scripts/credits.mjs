@@ -36,11 +36,16 @@ async function batteryMetal(url, metal) {
 async function battery() {
   const { html } = await getPage(`${BAT}/user/nationaldashboard`);
   const metals = [];
+  const national = {};                // national "EPR credits procured so far" per metal, same table row as the link
   for (const chunk of html.split(/<tr\b/)) {
     const link = (chunk.match(/href="(https:\/\/eprbattery\.cpcb\.gov\.in\/producerTargetCredit\/[^"]+)"/) || [])[1];
     if (!link) continue;
-    const metal = [...chunk.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => clean(m[1])).find((t) => /^[a-z ]+$/i.test(t));
-    if (metal) metals.push({ link, metal: metal.toLowerCase() });
+    const cells = [...chunk.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => clean(m[1]));
+    const metal = cells.find((t) => /^[a-z ]+$/i.test(t));
+    if (!metal) continue;
+    metals.push({ link, metal: metal.toLowerCase() });
+    const nums = cells.slice(cells.indexOf(metal) + 1).map(num).filter((v) => v != null);   // [target, procured]
+    if (nums.length >= 2) national[title(metal)] = nums[1];
   }
   if (!metals.length) throw new Error('no metal links on the Battery dashboard (layout changed?)');
   // the portal is slow (~30 s per metal): five at a time
@@ -50,7 +55,7 @@ async function battery() {
     res.forEach((r, k) => (r.status === 'fulfilled' ? rows.push(...r.value) : failed.push(r.reason.message)));
   }
   if (failed.length) throw new Error(failed.join('; '));        // partial data would look like a drop: keep the previous run
-  return rows;
+  return { rows, national };
 }
 
 // ---------- Used Oil: recyclers' certificates transferred ----------
@@ -76,13 +81,29 @@ const SOURCES = { battery, usedOil };
 export async function fetchCurrent() {
   const at = new Date().toISOString();
   const errors = [], empty = [], rows = [];
+  let national = null;
   const res = await Promise.allSettled(Object.values(SOURCES).map((f) => f()));
   Object.keys(SOURCES).forEach((id, i) => {
-    if (res[i].status === 'fulfilled') rows.push(...res[i].value);
-    else { errors.push(`${SECTIONS[id]}: ${res[i].reason.message}`); empty.push(id); }
+    if (res[i].status !== 'fulfilled') { errors.push(`${SECTIONS[id]}: ${res[i].reason.message}`); empty.push(id); return; }
+    const v = res[i].value;
+    rows.push(...(Array.isArray(v) ? v : v.rows));
+    if (v.national && Object.keys(v.national).length) national = v.national;
   });
   if (!rows.length) throw new Error(`no credit data (${errors.join('; ')})`);
-  return { at, cur: { updatedAt: at, rows }, empty, errors };
+  return { at, cur: { updatedAt: at, rows, national }, empty, errors };
+}
+
+// Battery coverage: how much the national "credits procured" total rose between two checks, per metal.
+// The per-producer list covers only part of it (CPCB's per-producer figure counts less than the national one),
+// so the page shows found vs national for each day.
+function nationalRise(prevN, curN) {
+  const out = {};
+  if (!prevN || !curN) return out;
+  for (const [m, v] of Object.entries(curN)) {
+    const d = Math.round((v - (prevN[m] ?? v)) * 1000) / 1000;
+    if (d > 0) out[m] = d;
+  }
+  return out;
 }
 
 // ---------- compare + which files change ----------
@@ -107,11 +128,16 @@ export function buildUpdate({ at, cur, empty = [], errors = [] }, state, { sourc
       if (delta > 0) changes.push({ at, section: SECTIONS[r.section], type: 'CREDITS', key: r.key, name: r.name, state: r.state || '', city: r.city || '', item: r.item, old, new: r.value, delta });
     }
   }
-  if (!baseline && !changes.length && !warnings.length && state.dayData) return { day, changes, warnings, baseline, files: null };
+  if (!cur.national && prev?.national) cur.national = prev.national;          // Battery failed this time: keep the totals
+  const rise = nationalRise(prev?.national, cur.national);
+  const firstTotals = cur.national && !prev?.national;                         // start recording national totals
+  if (!baseline && !changes.length && !warnings.length && !Object.keys(rise).length && !firstTotals && state.dayData) return { day, changes, warnings, baseline, files: null };
 
   const dayData = state.dayData || { date: day, runs: [], changes: [] };
   dayData.runs.push({ at, count: changes.length, baseline, warnings, source });
   dayData.changes.push(...changes);
+  dayData.national = dayData.national || {};                                  // Battery credits procured nationally today, per metal
+  for (const [m, d] of Object.entries(rise)) dayData.national[m] = Math.round(((dayData.national[m] || 0) + d) * 1000) / 1000;
   const idx = state.idx || { days: [] };
   idx.days = [...idx.days.filter((d) => d.date !== day), { date: day, count: dayData.changes.length }].sort((a, b) => b.date.localeCompare(a.date));
   idx.updatedAt = at;
