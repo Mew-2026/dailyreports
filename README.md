@@ -1,4 +1,4 @@
-# CPCB Used Oil EPR – Daily Changes
+# CPCB EPR Tracker – Daily Changes (Used Oil + Battery)
 
 Tracks the public [CPCB Used Oil EPR national dashboard](https://eprusedoil.cpcb.gov.in/national-dashboard)
 and publishes a daily changes report.

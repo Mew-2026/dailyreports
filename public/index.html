@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CPCB Used Oil EPR – Daily Changes</title>
+<title>CPCB EPR Tracker – Used Oil</title>
 <!-- UI: Tabler (https://github.com/tabler/tabler, MIT) -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.8.1/dist/css/tabler.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.34.0/dist/tabler-icons.min.css">
@@ -19,10 +19,14 @@
       <a class="navbar-brand d-flex align-items-center gap-2 pe-3" href="./">
         <span class="brand-mark"><i class="ti ti-droplet-filled"></i></span>
         <span>
-          <span class="d-block lh-1">CPCB Used Oil EPR</span>
-          <small class="text-secondary fw-normal">Daily changes tracker</small>
+          <span class="d-block lh-1">CPCB EPR Tracker</span>
+          <small class="text-secondary fw-normal">Daily changes · Used Oil</small>
         </span>
       </a>
+      <div class="btn-group portal-switch me-auto" role="group" aria-label="Portal">
+        <a class="btn active" href="./"><i class="ti ti-droplet me-1"></i>Used Oil</a>
+        <a class="btn" href="battery.html"><i class="ti ti-battery-charging me-1"></i>Battery</a>
+      </div>
       <div class="navbar-nav flex-row order-md-last align-items-center gap-2">
         <span id="runmsg" class="small text-secondary d-none d-lg-inline"></span>
         <button id="runbtn" class="btn btn-success" title="Fetch the CPCB portal right now and record any changes">

@@ -35,3 +35,10 @@
 /* tab bar: clearer labels in light and dark */
 .navbar .nav-item[data-view] .nav-link { color: var(--tblr-body-color); opacity: .75; }
 .navbar .nav-item[data-view].active .nav-link { color: var(--tblr-primary); opacity: 1; font-weight: 600; }
+
+/* Used Oil | Battery switch */
+.portal-switch .btn { font-weight: 600; }
+.portal-switch .btn.active { background: var(--tblr-primary); color: #fff; border-color: var(--tblr-primary); }
+.brand-battery { background: var(--tblr-green); }
+.rep.num-right td:not(:first-child), .rep.num-right th:not(:first-child) { text-align: right; }
+.rep-reg col, .rep-reg th:first-child { width: auto; }

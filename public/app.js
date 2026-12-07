@@ -160,13 +160,17 @@ async function renderLog() {
 }
 
 // ---------- "Check portal now" button ----------
+const portalSummary = (r) => Object.entries(r.portals || {}).filter(([, v]) => v.changes).map(([k, v]) => `${k === 'battery' ? 'Battery' : 'Used Oil'} ${v.changes}`).join(', ');
+const portalErrors = (r) => Object.entries(r.portals || {}).filter(([, v]) => !v.ok).map(([k, v]) => ` ${k === 'battery' ? 'Battery' : 'Used Oil'} failed: ${v.error}`).join('');
 function runMsg(text, cls = '') {
   for (const id of ['#runmsg', '#runmsg-sm']) { $(id).textContent = text; $(id).classList.remove('ok', 'err'); if (cls) $(id).classList.add(cls); }
 }
-async function waitForDeploy(checkedAt) {
+async function waitForDeploy(publishedAt) {               // either portal's index shows the new publish time
   for (let i = 0; i < 40; i++) {                         // up to ~3 minutes
     await new Promise((r) => setTimeout(r, 5000));
-    try { const idx = await getJson(`data/index.json?t=${Date.now()}`); if (idx.updatedAt >= checkedAt) return true; } catch { }
+    for (const p of ['data/index.json', 'data/battery/index.json']) {
+      try { const idx = await getJson(`${p}?t=${Date.now()}`); if (idx.updatedAt >= publishedAt) return true; } catch { }
+    }
   }
   return false;
 }
@@ -178,9 +182,9 @@ $('#runbtn').addEventListener('click', async () => {
     const res = await fetch('api/run', { method: 'POST' });
     const r = await res.json().catch(() => ({ ok: false, error: `HTTP ${res.status}` }));
     if (!r.ok) throw new Error(r.error || `HTTP ${res.status}`);
-    if (!r.published) { runMsg(`Checked ${istClock(r.checkedAt)} – no changes.`, 'ok'); return; }
-    runMsg(`${r.changes} change(s) found – publishing, page reloads in ~1 min…`, 'ok');
-    if (await waitForDeploy(r.checkedAt)) location.reload();
+    if (!r.published) { runMsg(`Checked both portals ${istClock(r.checkedAt)} – no changes.${portalErrors(r)}`, 'ok'); return; }
+    runMsg(`${r.changes} change(s) found (${portalSummary(r)}) – publishing, page reloads in ~1 min…`, 'ok');
+    if (await waitForDeploy(r.publishedAt || r.checkedAt)) location.reload();
     else runMsg(`${r.changes} change(s) saved – reload in a minute.`, 'ok');
   } catch (e) {
     runMsg(`Check failed: ${e.message}`, 'err');
