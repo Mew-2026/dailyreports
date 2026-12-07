@@ -108,3 +108,7 @@ dialog.pop::backdrop { background: rgba(15, 23, 42, .55); }
 .blog-hit { background: var(--tblr-yellow-lt) !important; }
 .list-group-header.sticky-top { top: 0; z-index: 2; background: var(--tblr-bg-surface-secondary); }
 .home-news .blog-title { font-size: .9rem; }
+.blog-sum { margin-top: .5rem; padding: .5rem .75rem; border-left: 3px solid var(--tblr-green); background: var(--tblr-bg-surface-secondary); border-radius: 0 var(--tblr-border-radius) var(--tblr-border-radius) 0; }
+.blog-sum-head { font-weight: 600; margin-bottom: .25rem; }
+.blog-sum ul li { margin-bottom: .15rem; }
+.blog-sum-note { font-size: .72rem; margin-top: .25rem; }

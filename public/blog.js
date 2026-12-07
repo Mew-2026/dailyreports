@@ -9,6 +9,7 @@ const STREAM_LABEL = { plastic: 'Plastic', battery: 'Battery', ewaste: 'E-Waste'
 const CHIPS = [['', 'All'], ...Object.entries(STREAM_LABEL), ['general', 'General']];
 const PAGE = 40;
 
+let SUMS = {};
 let POSTS = [], tab = 'latest', stream = '', shown = PAGE, updatedAt = '';
 
 const isNew = (p) => Date.now() - new Date(p.date) < 36 * 3600e3;   // published (news) or found (notices) in the last 36 h
@@ -24,8 +25,25 @@ function filtered() {
     if (tab === 'latest' ? p.baseline : p.type !== 'official') return false;
     if (tab === 'latest' && type && p.type !== type) return false;
     if (stream === 'general' ? p.streams.length : stream && !p.streams.includes(stream)) return false;
-    return !q || `${p.title} ${p.source}`.toLowerCase().includes(q);
+    const s = SUMS[p.id];
+    return !q || `${p.title} ${p.source} ${s ? `${s.subject || ''} ${(s.points || []).join(' ')}` : ''}`.toLowerCase().includes(q);
   });
+}
+
+// key points read from the notice PDF (scripts/notice-summary.mjs): subject, notice date, dates mentioned, 2-3 key sentences
+const sameText = (a, b) => a.toLowerCase().replace(/[^a-z0-9]/g, '').includes(b.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 40));
+function summaryHtml(p) {
+  const s = SUMS[p.id];
+  if (!s) return `<div class="blog-sum text-secondary small fst-italic">Key points will appear here after the next hourly check reads this notice.</div>`;
+  if (s.error || (!s.subject && !(s.points || []).length)) return '';
+  const subject = s.subject && !sameText(p.title, s.subject) ? `<div><span class="text-secondary">Subject:</span> ${esc(s.subject)}</div>` : '';
+  const pts = (s.points || []).length ? `<ul class="mb-1 ps-3">${s.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+  const dates = (s.dates || []).length ? `<div class="d-flex flex-wrap gap-1 align-items-center"><span class="text-secondary">Dates mentioned:</span>${s.dates.map((d) => `<span class="badge bg-yellow-lt">${esc(d)}</span>`).join('')}</div>` : '';
+  return `<div class="blog-sum small">
+    <div class="blog-sum-head"><i class="ti ti-list-details me-1"></i>Key points${s.date ? ` · notice dated ${esc(s.date)}` : ''}</div>
+    ${subject}${pts}${dates}
+    <div class="text-secondary blog-sum-note">Picked out automatically from the ${s.method === 'ocr' ? 'scanned ' : ''}PDF${s.method === 'ocr' ? ' by text recognition' : ''}; check the notice itself before acting on it.</div>
+  </div>`;
 }
 
 function item(p) {
@@ -42,6 +60,7 @@ function item(p) {
         </div>
         <a class="blog-title" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}${official ? ' <i class="ti ti-file-type-pdf"></i>' : ''}</a>
         <div class="small text-secondary mt-1">${esc(p.source)} · ${esc(when)}</div>
+        ${official ? summaryHtml(p) : ''}
       </div>
       <button class="btn btn-ghost-secondary btn-icon btn-sm copy-one" data-id="${esc(p.id)}" title="Copy a link to this update"><i class="ti ti-link"></i></button>
     </div>
@@ -134,6 +153,7 @@ $('#theme').addEventListener('click', () => {
   try {
     const d = await fetch('data/news/posts.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))));
     POSTS = d.posts || []; updatedAt = d.updatedAt;
+    SUMS = (await fetch('data/news/summaries.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))) || {};
   } catch (e) {
     $('#list').innerHTML = `<div class="list-group-item text-danger text-center py-4">Could not load the updates (${esc(e.message)}).</div>`;
     return;

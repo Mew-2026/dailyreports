@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "buildCommand": "",
-  "installCommand": "",
+  "installCommand": "npm install --omit=dev --no-audit --no-fund",
   "outputDirectory": "public",
   "headers": [
     {
@@ -29,7 +29,8 @@
   ],
   "functions": {
     "api/run.mjs": {
-      "maxDuration": 300
+      "maxDuration": 300,
+      "includeFiles": "node_modules/{tesseract.js,tesseract.js-core,unpdf}/**"
     }
   },
   "crons": [

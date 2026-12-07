@@ -16,6 +16,7 @@ const istDay = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata
 import { toJson } from '../scripts/stream-core.mjs';
 import { buildGstIndex, GST_SOURCES, INDEX_PATH } from '../scripts/gst-index.mjs';
 import { fetchNews, buildNewsUpdate, NEWS_DIR } from '../scripts/news.mjs';
+const SUMMARIES_PATH = `${NEWS_DIR}/summaries.json`;
 
 async function gh(pathPart, { method = 'GET', body, raw = false } = {}) {
   const res = await fetch(`https://api.github.com/repos/${REPO}/${pathPart}`, {
@@ -104,7 +105,22 @@ export default async function handler(req, res) {
       portals.news = { ok: true, added: newsAdded, errors: news.errors };
       if (news.files) for (const [f, content] of Object.entries(news.files)) tree.push({ path: `${NEWS_DIR}/${f}`, mode: '100644', type: 'blob', content });
     }
-    const summary = { ok: true, checkedAt, changes, newsAdded, portals };
+    // key-points summaries of official notices that have none yet (PDF text, or OCR for scans: scripts/notice-summary.mjs).
+    // Loaded only when a notice is waiting, and only with time to spare; whatever is left waits for the next hour.
+    try {
+      const postsNow = news.files ? JSON.parse(news.files['posts.json']).posts : (await repoFile(`${NEWS_DIR}/posts.json`, head))?.posts || [];
+      const sums = (await repoFile(SUMMARIES_PATH, head)) || {};
+      const pending = postsNow.some((p) => p.type === 'official' && (!sums[p.id] || (sums[p.id].error && (sums[p.id].tries || 0) < 3)));
+      const left = 250_000 - (Date.now() - lastStart);
+      if (pending && left > 45_000) {
+        const ns = await import('../scripts/notice-summary.mjs');
+        const r = await ns.summarizePending(postsNow, sums, { budgetMs: Math.min(cron ? 120_000 : 30_000, left - 40_000), max: cron ? 6 : 2 });
+        await ns.closeOcr();
+        portals.summaries = { ok: true, done: r.done, left: r.left };
+        if (r.done) tree.push({ path: SUMMARIES_PATH, mode: '100644', type: 'blob', content: `${JSON.stringify(sums)}\n` });
+      }
+    } catch (e) { portals.summaries = { ok: false, error: e.message }; }
+    const summary ={ ok: true, checkedAt, changes, newsAdded, portals };
     if (!tree.length) return res.status(200).json({ ...summary, published: false });
 
     // one commit with all changed files
