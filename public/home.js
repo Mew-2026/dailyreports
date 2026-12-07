@@ -197,7 +197,25 @@ $('#runbtn').addEventListener('click', async () => {
   }
 });
 
+// latest 5 EPR updates (news + new official notices) from the blog
+async function renderNews() {
+  const d = await getJson('data/news/posts.json');
+  const posts = (d?.posts || []).filter((p) => !p.baseline).slice(0, 5);
+  if (!posts.length) return;
+  const LBL = { plastic: 'Plastic', battery: 'Battery', ewaste: 'E-Waste', usedOil: 'Used Oil', tyre: 'Tyre', elv: 'ELV' };
+  $('#newslist').innerHTML = posts.map((p) => {
+    const official = p.type === 'official';
+    return `<div class="list-group-item py-2"><div class="d-flex gap-2 align-items-start">
+      <span class="badge ${official ? 'bg-green text-green-fg' : 'bg-blue-lt'} mt-1">${official ? 'Official' : 'News'}</span>
+      <div class="min-w-0"><a class="blog-title" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a>
+      <div class="small text-secondary">${esc(p.source)} · ${esc(istTime(p.date))}${p.streams.length ? ' · ' + p.streams.map((s) => esc(LBL[s] || s)).join(', ') : ''}</div></div>
+    </div></div>`;
+  }).join('');
+  $('#newscard').hidden = false;
+}
+
 (async function init() {
+  renderNews();
   await load();
   renderKpis(); renderStreams(); renderFeed();
 })();

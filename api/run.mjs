@@ -15,6 +15,7 @@ let lastStart = 0;                                   // per instance; enough to 
 const istDay = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(d);
 import { toJson } from '../scripts/stream-core.mjs';
 import { buildGstIndex, GST_SOURCES, INDEX_PATH } from '../scripts/gst-index.mjs';
+import { fetchNews, buildNewsUpdate, NEWS_DIR } from '../scripts/news.mjs';
 
 async function gh(pathPart, { method = 'GET', body, raw = false } = {}) {
   const res = await fetch(`https://api.github.com/repos/${REPO}/${pathPart}`, {
@@ -37,6 +38,11 @@ async function gh(pathPart, { method = 'GET', body, raw = false } = {}) {
   return raw ? JSON.parse(await res.text()) : res.json();
 }
 const repoFile = (p, sha) => gh(`contents/${p}?ref=${sha}`, { raw: true });
+
+async function checkNews(head) {
+  const [fetched, posts, seen] = await Promise.all([fetchNews(), repoFile(`${NEWS_DIR}/posts.json`, head), repoFile(`${NEWS_DIR}/seen.json`, head)]);
+  return buildNewsUpdate(fetched, { posts, seen });
+}
 
 async function checkPortal(p, head, source = 'manual') {
   const fetched = await p.mod.fetchCurrent();
@@ -62,6 +68,7 @@ export default async function handler(req, res) {
 
   try {
     const head = (await gh(`git/ref/heads/${BRANCH}`)).object.sha;
+    const newsJob = checkNews(head).catch((e) => ({ error: e.message }));   // EPR updates blog, alongside the portals
     const results = await Promise.all(PORTALS.map((p) => checkPortal(p, head, cron ? 'scheduled' : 'manual').then((x) => ({ p, ...x }), (e) => ({ p, error: e.message }))));
     if (results.every((x) => x.error)) throw new Error(results.map((x) => `${x.p.name}: ${x.error}`).join('; '));
 
@@ -89,7 +96,15 @@ export default async function handler(req, res) {
 ` });
       } catch (e) { portals.gstIndex = { ok: false, error: e.message }; }
     }
-    const summary = { ok: true, checkedAt, changes, portals };
+    const news = await newsJob;
+    let newsAdded = 0;
+    if (news.error) portals.news = { ok: false, error: news.error };
+    else {
+      newsAdded = news.added.length;
+      portals.news = { ok: true, added: newsAdded, errors: news.errors };
+      if (news.files) for (const [f, content] of Object.entries(news.files)) tree.push({ path: `${NEWS_DIR}/${f}`, mode: '100644', type: 'blob', content });
+    }
+    const summary = { ok: true, checkedAt, changes, newsAdded, portals };
     if (!tree.length) return res.status(200).json({ ...summary, published: false });
 
     // one commit with all changed files
@@ -104,7 +119,7 @@ export default async function handler(req, res) {
     const stamp = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', dateStyle: 'short', timeStyle: 'short', hourCycle: 'h23' }).format(new Date(checkedAt));
     const commit = await gh('git/commits', {
       method: 'POST',
-      body: { message: `Portal data refresh ${stamp} IST (${cron ? 'scheduled, Vercel' : 'manual, from website'})`, tree: newTree.sha, parents: [head] },
+      body: { message: `Portal data refresh ${stamp} IST (${cron ? 'scheduled, Vercel' : 'manual, from website'})${newsAdded ? `, ${newsAdded} new EPR update(s)` : ''}`, tree: newTree.sha, parents: [head] },
     });
     try {
       await gh(`git/refs/heads/${BRANCH}`, { method: 'PATCH', body: { sha: commit.sha, force: false } });

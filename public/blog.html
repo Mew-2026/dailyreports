@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EPR Updates · CPCB EPR Tracker</title>
+<!-- UI: Tabler (https://github.com/tabler/tabler, MIT) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.8.1/dist/css/tabler.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.34.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="alternate" type="application/rss+xml" title="EPR Updates" href="data/news/feed.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%227%22 fill=%22%23206bc4%22/%3E%3C/svg%3E">
+<script>document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('theme') || 'light');</script>
+</head>
+<body data-stream="news">
+<div class="page">
+  <header class="navbar navbar-expand-md d-print-none">
+    <div class="container-xl">
+      <a class="navbar-brand d-flex align-items-center gap-2 pe-3" href="./">
+        <span class="brand-mark"><i class="ti ti-radar-2"></i></span>
+        <span>
+          <span class="d-block lh-1">CPCB EPR Tracker</span>
+          <small class="text-secondary fw-normal">EPR Updates</small>
+        </span>
+      </a>
+      <div id="streams-nav" class="btn-group portal-switch me-auto" role="group" aria-label="Waste stream"></div>
+      <div class="navbar-nav flex-row order-md-last align-items-center gap-2">
+        <button id="theme" class="btn btn-ghost-secondary btn-icon" title="Light / dark"><i class="ti ti-moon"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-wrapper">
+    <div class="page-body">
+      <div class="container-xl">
+        <div class="home-hero mb-3">
+          <div class="page-pretitle">EPR news and official notices · collected automatically every hour</div>
+          <h1 class="home-title">EPR Updates</h1>
+          <p class="text-secondary mb-3">New notices, orders and guidelines published on the CPCB EPR portals, and EPR news from across India
+            (rules, deadlines, enforcement, industry), gathered every hour. Each update links to the original source.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-outline-primary btn-sm" href="data/news/feed.xml" target="_blank" rel="noopener" title="Subscribe in Outlook, Feedly or any RSS reader"><i class="ti ti-rss me-1"></i>RSS feed</a>
+            <button id="copypage" class="btn btn-outline-secondary btn-sm"><i class="ti ti-link me-1"></i>Copy page link</button>
+            <span id="status" class="small text-secondary align-self-center ms-1"></span>
+          </div>
+        </div>
+
+        <div class="row row-cards mb-3" id="kpis"></div>
+
+        <div class="card">
+          <div class="card-header flex-wrap gap-2">
+            <ul class="nav nav-tabs card-header-tabs" role="tablist">
+              <li class="nav-item"><a class="nav-link active" href="#" data-tab="latest"><i class="ti ti-bell me-1"></i>Latest updates <span id="cnt-latest" class="badge bg-blue-lt ms-1"></span></a></li>
+              <li class="nav-item"><a class="nav-link" href="#" data-tab="docs"><i class="ti ti-file-certificate me-1"></i>Portal documents <span id="cnt-docs" class="badge bg-green-lt ms-1"></span></a></li>
+            </ul>
+          </div>
+          <div class="card-body border-bottom py-2">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <div id="chips" class="d-flex flex-wrap gap-1"></div>
+              <select id="type" class="form-select form-select-sm w-auto ms-md-auto">
+                <option value="">Notices and news</option>
+                <option value="official">Official notices only</option>
+                <option value="news">News only</option>
+              </select>
+              <div class="input-icon" style="min-width:220px">
+                <span class="input-icon-addon"><i class="ti ti-search"></i></span>
+                <input id="q" type="search" class="form-control form-control-sm" placeholder="Search updates" autocomplete="off">
+              </div>
+            </div>
+          </div>
+          <div id="list" class="list-group list-group-flush"></div>
+          <div id="more" class="card-footer text-center" hidden><button class="btn btn-sm btn-outline-secondary">Show more</button></div>
+        </div>
+      </div>
+    </div>
+    <footer class="footer footer-transparent d-print-none">
+      <div class="container-xl small text-secondary">
+        Sources: notices listed on the CPCB Battery, Tyre, ELV and Used Oil EPR portals, and Google News searches for EPR topics in India.
+        Only headlines, sources, dates and links are shown; the full text stays with the publisher.
+      </div>
+    </footer>
+  </div>
+</div>
+<script src="streams-config.js"></script>
+<script src="nav.js"></script>
+<script src="blog.js"></script>
+</body>
+</html>

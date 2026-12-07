@@ -100,3 +100,11 @@ dialog.pop::backdrop { background: rgba(15, 23, 42, .55); }
 .home-cats > div + div:not(.home-sub) { margin-top: .2rem; }
 .home-sub { margin-top: -.1rem; font-size: .72rem; }
 .home-hit { cursor: pointer; }
+
+/* EPR Updates blog */
+.blog-title { font-weight: 600; color: var(--tblr-body-color); text-decoration: none; line-height: 1.35; }
+.blog-title:hover { color: var(--tblr-primary); text-decoration: underline; }
+.blog-item { transition: background-color .2s; }
+.blog-hit { background: var(--tblr-yellow-lt) !important; }
+.list-group-header.sticky-top { top: 0; z-index: 2; background: var(--tblr-bg-surface-secondary); }
+.home-news .blog-title { font-size: .9rem; }
