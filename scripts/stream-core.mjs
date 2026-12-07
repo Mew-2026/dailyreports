@@ -127,3 +127,15 @@ export function buildUpdate({ at, cur, empty = [], errors = [] }, state, { sourc
     files: { [`changes/${day}.json`]: dayData, 'cards-history.json': hist, 'index.json': idx, 'latest.json': cur },
   };
 }
+
+// ---------- file format ----------
+// Top-level arrays of objects are written one object per line: much smaller than fully indented JSON, still
+// line-based so git stores each hourly change as a small diff.
+export function toJson(v) {
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return JSON.stringify(v, null, 1) + '\n';
+  const parts = Object.entries(v).map(([k, x]) => {
+    const rows = Array.isArray(x) && x.length && x.every((e) => e && typeof e === 'object' && !Array.isArray(e));
+    return rows ? ` ${JSON.stringify(k)}: [\n${x.map((e) => '  ' + JSON.stringify(e)).join(',\n')}\n ]` : ` ${JSON.stringify(k)}: ${JSON.stringify(x)}`;
+  });
+  return `{\n${parts.join(',\n')}\n}\n`;
+}

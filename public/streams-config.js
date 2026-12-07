@@ -33,4 +33,26 @@ window.STREAMS = {
     ],
     summary: { table: 'Application Status', main: 'Granted', mainLabel: 'granted', sub: ['In Process', 'Incomplete'] },
   },
+  plastic: {
+    label: 'Plastic', icon: 'ti-bottle', href: 'stream.html?s=plastic', dir: 'data/plastic/',
+    portal: 'https://eprplastic.cpcb.gov.in/#/plastic/home/main_dashboard', portalName: 'CPCB Plastic Packaging EPR national dashboard',
+    categories: [
+      { section: 'Producer', label: 'Producers', icon: 'ti-building-factory', g: 'pro' },
+      { section: 'Brand Owner', label: 'Brand Owners', icon: 'ti-tag', g: 'ca' },
+      { section: 'Importer', label: 'Importers', icon: 'ti-ship', g: 'im' },
+      { section: 'PWP', label: 'Plastic Waste Processors', icon: 'ti-recycle', g: 're' },
+    ],
+    summary: { table: 'Application Status', main: 'Registration Issued', mainLabel: 'registration issued', sub: ['In Progress', 'Not Approved'] },
+  },
+  ewaste: {
+    label: 'E-Waste', icon: 'ti-device-laptop', href: 'stream.html?s=ewaste', dir: 'data/ewaste/',
+    portal: 'https://eprewaste.cpcb.gov.in/#/epr/dashboard', portalName: 'CPCB E-Waste EPR dashboard',
+    categories: [
+      { section: 'Producer', label: 'Producers', icon: 'ti-building-factory', g: 'pro' },
+      { section: 'Manufacturer', label: 'Manufacturers', icon: 'ti-cpu', g: 'ca' },
+      { section: 'Refurbisher', label: 'Refurbishers', icon: 'ti-tool', g: 'im' },
+      { section: 'Recycler', label: 'Recyclers', icon: 'ti-recycle', g: 're' },
+    ],
+    summary: { table: 'Application Status', main: 'Registration Granted', mainLabel: 'registration granted', sub: ['Pending at Applicant', 'Under Process'] },
+  },
 };

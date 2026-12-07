@@ -15,7 +15,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PORTALS = STREAMS.map((s) => ({ name: s.name, mod: s.mod, dir: path.join(ROOT, s.dir) }));
 const readJson = async (f) => (existsSync(f) ? JSON.parse(await readFile(f, 'utf8')) : null);
 const istDay = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(d);
-const toJson = (v) => JSON.stringify(v, null, 1) + '\n';
+import { toJson } from './stream-core.mjs';
 
 async function runPortal({ name, mod, dir }, source) {
   await mkdir(path.join(dir, 'changes'), { recursive: true });

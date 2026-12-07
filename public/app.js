@@ -160,15 +160,16 @@ async function renderLog() {
 }
 
 // ---------- "Check portal now" button ----------
-const portalSummary = (r) => Object.entries(r.portals || {}).filter(([, v]) => v.changes).map(([k, v]) => `${k === 'battery' ? 'Battery' : 'Used Oil'} ${v.changes}`).join(', ');
-const portalErrors = (r) => Object.entries(r.portals || {}).filter(([, v]) => !v.ok).map(([k, v]) => ` ${k === 'battery' ? 'Battery' : 'Used Oil'} failed: ${v.error}`).join('');
+const nameOf = (k) => (window.STREAMS?.[k] || {}).label || k;
+const portalSummary = (r) => Object.entries(r.portals || {}).filter(([, v]) => v.changes).map(([k, v]) => `${nameOf(k)} ${v.changes}`).join(', ');
+const portalErrors = (r) => Object.entries(r.portals || {}).filter(([, v]) => !v.ok).map(([k, v]) => ` ${nameOf(k)} failed: ${v.error}`).join('');
 function runMsg(text, cls = '') {
   for (const id of ['#runmsg', '#runmsg-sm']) { $(id).textContent = text; $(id).classList.remove('ok', 'err'); if (cls) $(id).classList.add(cls); }
 }
-async function waitForDeploy(publishedAt) {               // either portal's index shows the new publish time
+async function waitForDeploy(publishedAt) {               // any stream's index shows the new publish time
   for (let i = 0; i < 40; i++) {                         // up to ~3 minutes
     await new Promise((r) => setTimeout(r, 5000));
-    for (const p of ['data/index.json', 'data/battery/index.json']) {
+    for (const p of Object.values(window.STREAMS || {}).map((s) => (s.dir || 'data/') + 'index.json')) {
       try { const idx = await getJson(`${p}?t=${Date.now()}`); if (idx.updatedAt >= publishedAt) return true; } catch { }
     }
   }
@@ -182,7 +183,7 @@ $('#runbtn').addEventListener('click', async () => {
     const res = await fetch('api/run', { method: 'POST' });
     const r = await res.json().catch(() => ({ ok: false, error: `HTTP ${res.status}` }));
     if (!r.ok) throw new Error(r.error || `HTTP ${res.status}`);
-    if (!r.published) { runMsg(`Checked both portals ${istClock(r.checkedAt)} – no changes.${portalErrors(r)}`, 'ok'); return; }
+    if (!r.published) { runMsg(`Checked all portals ${istClock(r.checkedAt)} – no changes.${portalErrors(r)}`, 'ok'); return; }
     runMsg(`${r.changes} change(s) found (${portalSummary(r)}) – publishing, page reloads in ~1 min…`, 'ok');
     if (await waitForDeploy(r.publishedAt || r.checkedAt)) location.reload();
     else runMsg(`${r.changes} change(s) saved – reload in a minute.`, 'ok');

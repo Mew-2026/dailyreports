@@ -13,7 +13,7 @@ const PORTALS = STREAMS;
 let lastStart = 0;                                   // per instance; enough to stop accidental double clicks
 
 const istDay = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(d);
-const toJson = (v) => JSON.stringify(v, null, 1) + '\n';
+import { toJson } from '../scripts/stream-core.mjs';
 
 async function gh(pathPart, { method = 'GET', body, raw = false } = {}) {
   const res = await fetch(`https://api.github.com/repos/${REPO}/${pathPart}`, {
@@ -77,6 +77,12 @@ export default async function handler(req, res) {
     if (!tree.length) return res.status(200).json({ ...summary, published: false });
 
     // one commit with all changed files
+    // big files (Plastic / E-Waste lists are several MB) go up as blobs first instead of inline tree content
+    await Promise.all(tree.map(async (t) => {
+      if (t.content.length < 900_000) return;
+      t.sha = (await gh('git/blobs', { method: 'POST', body: { content: t.content, encoding: 'utf-8' } })).sha;
+      delete t.content;
+    }));
     const baseTree = (await gh(`git/commits/${head}`)).tree.sha;
     const newTree = await gh('git/trees', { method: 'POST', body: { base_tree: baseTree, tree } });
     const stamp = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', dateStyle: 'short', timeStyle: 'short', hourCycle: 'h23' }).format(new Date(checkedAt));
