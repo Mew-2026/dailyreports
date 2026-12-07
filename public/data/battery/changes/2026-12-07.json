@@ -7,7 +7,59 @@
    "baseline": true,
    "warnings": [],
    "source": "hourly"
+  },
+  {
+   "at": "2026-12-07T05:37:15.524Z",
+   "count": 4,
+   "baseline": false,
+   "warnings": [],
+   "source": "hourly"
   }
  ],
- "changes": []
+ "changes": [
+  {
+   "at": "2026-12-07T05:37:15.524Z",
+   "section": "Dashboard",
+   "type": "VALUE CHANGED",
+   "name": "Producer – In-Process",
+   "state": "Application Status",
+   "city": "",
+   "old": "302",
+   "new": "300",
+   "key": "METRIC|Application Status|Producer|In-Process"
+  },
+  {
+   "at": "2026-12-07T05:37:15.524Z",
+   "section": "Dashboard",
+   "type": "VALUE CHANGED",
+   "name": "Producer – Incomplete",
+   "state": "Application Status",
+   "city": "",
+   "old": "1224",
+   "new": "1226",
+   "key": "METRIC|Application Status|Producer|Incomplete"
+  },
+  {
+   "at": "2026-12-07T05:37:15.524Z",
+   "section": "Dashboard",
+   "type": "VALUE CHANGED",
+   "name": "Recycler – In-Process",
+   "state": "Application Status",
+   "city": "",
+   "old": "75",
+   "new": "76",
+   "key": "METRIC|Application Status|Recycler|In-Process"
+  },
+  {
+   "at": "2026-12-07T05:37:15.524Z",
+   "section": "Dashboard",
+   "type": "VALUE CHANGED",
+   "name": "Recycler – Incomplete",
+   "state": "Application Status",
+   "city": "",
+   "old": "148",
+   "new": "147",
+   "key": "METRIC|Application Status|Recycler|Incomplete"
+  }
+ ]
 }

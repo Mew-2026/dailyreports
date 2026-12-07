@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-07T05:21:01.626Z",
+ "updatedAt": "2026-12-07T05:37:15.524Z",
  "metrics": [
   {
    "table": "EPR Targets",
@@ -152,8 +152,8 @@
    "table": "Application Status",
    "row": "Producer",
    "col": "In-Process",
-   "display": "302",
-   "value": 302
+   "display": "300",
+   "value": 300
   },
   {
    "table": "Application Status",
@@ -166,8 +166,8 @@
    "table": "Application Status",
    "row": "Producer",
    "col": "Incomplete",
-   "display": "1224",
-   "value": 1224
+   "display": "1226",
+   "value": 1226
   },
   {
    "table": "Application Status",
@@ -187,8 +187,8 @@
    "table": "Application Status",
    "row": "Recycler",
    "col": "In-Process",
-   "display": "75",
-   "value": 75
+   "display": "76",
+   "value": 76
   },
   {
    "table": "Application Status",
@@ -201,8 +201,8 @@
    "table": "Application Status",
    "row": "Recycler",
    "col": "Incomplete",
-   "display": "148",
-   "value": 148
+   "display": "147",
+   "value": 147
   },
   {
    "table": "Application Status",
