@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-07T05:53:07.765Z",
+ "updatedAt": "2026-12-07T05:57:49.999Z",
  "metrics": [
   {
    "table": "Application Status",
@@ -313,8 +313,8 @@
    "table": "EPR Certificates (MT)",
    "row": "FY 2026-2027",
    "col": "Generated – domestic",
-   "display": "1474290.892",
-   "value": 1474290.892
+   "display": "1474420.352",
+   "value": 1474420.352
   },
   {
    "table": "EPR Certificates (MT)",
@@ -341,8 +341,8 @@
    "table": "EPR Certificates (MT)",
    "row": "FY 2026-2027",
    "col": "Available – domestic",
-   "display": "777842.887",
-   "value": 777842.887
+   "display": "777972.347",
+   "value": 777972.347
   },
   {
    "table": "EPR Certificates (MT)",
@@ -635,15 +635,15 @@
    "table": "EPR Obligation (MT)",
    "row": "FY 2027-2028",
    "col": "P6",
-   "display": "159460.331",
-   "value": 159460.331
+   "display": "159594.531",
+   "value": 159594.531
   },
   {
    "table": "EPR Obligation (MT)",
    "row": "FY 2027-2028",
    "col": "Total",
-   "display": "1126654.593",
-   "value": 1126654.593
+   "display": "1126788.793",
+   "value": 1126788.793
   },
   {
    "table": "EPR Obligation (MT)",
