@@ -57,4 +57,6 @@ window.STREAMS = {
   },
   // not a waste stream: the credit-transfer lead report (credits.html)
   credits: { label: 'Credit Transfers', icon: 'ti-arrows-exchange', href: 'credits.html', dir: 'data/credits/' },
+  // not a waste stream: the monthly report across all streams (month.html)
+  month: { label: 'Monthly report', icon: 'ti-calendar-stats', href: 'month.html', page: true },
 };

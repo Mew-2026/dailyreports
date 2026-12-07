@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPCB EPR Tracker – Monthly report</title>
+<!-- UI: Tabler (https://github.com/tabler/tabler, MIT) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.8.1/dist/css/tabler.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.34.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%227%22 fill=%22%232fb344%22/%3E%3C/svg%3E">
+<script>document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('theme') || 'light');</script>
+</head>
+<body data-stream="month">
+<div class="page">
+  <header class="navbar navbar-expand-md d-print-none">
+    <div class="container-xl">
+      <a class="navbar-brand d-flex align-items-center gap-2 pe-3" href="./">
+        <span class="brand-mark brand-battery"><i class="ti ti-calendar-stats"></i></span>
+        <span>
+          <span class="d-block lh-1">CPCB EPR Tracker</span>
+          <small class="text-secondary fw-normal">Monthly report · all streams</small>
+        </span>
+      </a>
+      <div id="streams-nav" class="btn-group portal-switch me-auto" role="group" aria-label="Waste stream"></div>
+      <div class="navbar-nav flex-row order-md-last align-items-center gap-2">
+        <button id="theme" class="btn btn-ghost-secondary btn-icon" title="Light / dark"><i class="ti ti-moon"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-wrapper">
+    <div class="page-body">
+      <div class="container-xl">
+        <div class="d-flex flex-wrap align-items-end gap-3 mb-3">
+          <div>
+            <div class="page-pretitle">Monthly report</div>
+            <h2 class="page-title">Registrations – <span id="ptitle"></span></h2>
+          </div>
+          <div class="ms-auto d-flex flex-wrap align-items-center gap-2">
+            <select id="period" class="form-select w-auto" aria-label="Period"></select>
+            <button class="btn d-print-none" onclick="window.print()"><i class="ti ti-printer me-1"></i>Print / PDF</button>
+          </div>
+        </div>
+
+        <div class="alert alert-info d-print-none">
+          <i class="ti ti-info-circle me-1"></i>
+          Built from the dates the CPCB portals publish for each company: <b>applications received / submitted</b> and
+          <b>certificates issued</b> (registration granted) in the period. The portals do not date status changes, and Plastic
+          and E-Waste recyclers have no dates at all, so those appear only under <b>tracked changes</b> below, which this site
+          has recorded hourly since tracking began.
+        </div>
+
+        <div class="row row-cards mb-3" id="stats"></div>
+
+        <div class="card mb-3">
+          <div class="card-header"><h3 class="card-title"><i class="ti ti-table me-2"></i>By category</h3><span id="catnote" class="ms-auto small text-secondary"></span></div>
+          <div class="table-responsive"><table id="cattable" class="table table-vcenter card-table"></table></div>
+        </div>
+
+        <div class="card mb-3">
+          <div class="card-header flex-wrap gap-2">
+            <select id="fstream" class="form-select w-auto" aria-label="Stream"></select>
+            <select id="fev" class="form-select w-auto" aria-label="Event">
+              <option value="">Received + certificates</option><option value="Received">Applications received</option><option value="Certificate">Certificates issued</option>
+            </select>
+            <select id="fstate" class="form-select w-auto" aria-label="State"></select>
+            <div class="input-icon flex-fill" style="min-width:200px">
+              <span class="input-icon-addon"><i class="ti ti-search"></i></span>
+              <input id="q" type="search" class="form-control" placeholder="Search name, company ID, GST no, state…">
+            </div>
+            <span id="count" class="badge bg-secondary-lt"></span>
+            <button id="csv" class="btn btn-sm d-print-none" title="Download everything that matches the filters"><i class="ti ti-file-spreadsheet me-1"></i>Excel</button>
+          </div>
+          <div id="gstlegend" class="small text-secondary px-3 py-2 border-bottom" hidden></div>
+          <div class="table-responsive tall"><table id="table" class="table table-vcenter card-table table-hover"></table></div>
+        </div>
+
+        <div class="card mb-3">
+          <div class="card-header"><h3 class="card-title"><i class="ti ti-history me-2"></i>Tracked changes in the period</h3><span id="tracknote" class="ms-auto small text-secondary"></span></div>
+          <div class="table-responsive"><table id="tracktable" class="table table-vcenter card-table"></table></div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer footer-transparent d-print-none">
+      <div class="container-xl small text-secondary">
+        Data: public CPCB EPR national dashboards (contact details are not stored).
+        UI: <a href="https://github.com/tabler/tabler" target="_blank" rel="noopener">Tabler</a>.
+      </div>
+    </footer>
+  </div>
+</div>
+<script src="streams-config.js"></script>
+<script src="nav.js"></script>
+<script src="gst-match.js"></script>
+<script src="month.js"></script>
+</body>
+</html>

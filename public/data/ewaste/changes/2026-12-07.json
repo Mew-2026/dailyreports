@@ -15,7 +15,8 @@
   {"at":"2026-12-07T08:36:09.722Z","count":11,"baseline":false,"warnings":[],"source":"hourly"},
   {"at":"2026-12-07T09:36:21.300Z","count":17,"baseline":false,"warnings":[],"source":"hourly"},
   {"at":"2026-12-07T09:46:11.199Z","count":2,"baseline":false,"warnings":[],"source":"ids"},
-  {"at":"2026-12-07T09:53:56.543Z","count":3,"baseline":false,"warnings":[],"source":"manual"}
+  {"at":"2026-12-07T09:53:56.543Z","count":3,"baseline":false,"warnings":[],"source":"manual"},
+  {"at":"2026-12-07T10:01:13.634Z","count":4,"baseline":false,"warnings":[],"source":"month"}
  ],
  "changes": [
   {"at":"2026-12-07T06:09:01.939Z","section":"Dashboard","name":"Iron – Credits Transferred","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Transferred","type":"VALUE CHANGED","old":"2,26,988.72","new":"2,27,102.41"},
@@ -106,6 +107,10 @@
   {"at":"2026-12-07T09:46:11.199Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"2,99,141.14","new":"2,99,197.57"},
   {"at":"2026-12-07T09:53:56.543Z","section":"Dashboard","name":"Producer – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Applications Received","type":"VALUE CHANGED","old":"17,116","new":"17,117"},
   {"at":"2026-12-07T09:53:56.543Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"538","new":"539"},
-  {"at":"2026-12-07T09:53:56.543Z","section":"Producer","name":"VRUDDHI ENGINEERING WORKS LIMITED","state":"Maharashtra","city":"Mumbai","key":"REG|Producer|98373","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
+  {"at":"2026-12-07T09:53:56.543Z","section":"Producer","name":"VRUDDHI ENGINEERING WORKS LIMITED","state":"Maharashtra","city":"Mumbai","key":"REG|Producer|98373","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
+  {"at":"2026-12-07T10:01:13.634Z","section":"Dashboard","name":"Copper – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Generated","type":"VALUE CHANGED","old":"26,267.78","new":"26,305.24"},
+  {"at":"2026-12-07T10:01:13.634Z","section":"Dashboard","name":"Aluminium – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Generated","type":"VALUE CHANGED","old":"31,605.73","new":"31,615.91"},
+  {"at":"2026-12-07T10:01:13.634Z","section":"Dashboard","name":"Copper – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Available","type":"VALUE CHANGED","old":"32,131.54","new":"32,169"},
+  {"at":"2026-12-07T10:01:13.634Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,880.75","new":"33,890.93"}
  ]
 }

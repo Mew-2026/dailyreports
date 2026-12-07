@@ -90,9 +90,10 @@ async function roleList(r) {
     r.gstList ? get(`${r.gstList}?page=1&size=100000`).catch(() => null) : null,   // GST only; optional
   ]);
   // producers: the submitted list has no GST, so take it from the received-applications list (latest application wins)
-  const gstById = new Map();
+  const gstById = new Map(), recvById = new Map();
   for (const g of (gstSrc?.content || []).slice().sort((a, b) => String(a.lastReceived || '').localeCompare(String(b.lastReceived || '')))) {
     const v = gstOf(g.gstNo); if (v) gstById.set(g[r.id], v);
+    if (g.lastReceived) recvById.set(g[r.id], fmtDate(g.lastReceived));          // latest application received
   }
   const capacity = new Map((granted?.content || []).filter((g) => g.ctoUnderCapacity != null).map((g) => [g[r.id], g.ctoUnderCapacity]));
   const rows = (list?.content || []).map((x) => {
@@ -104,6 +105,7 @@ async function roleList(r) {
     if (gst) reg.gst = gst;
     if (r.keepAddress) reg.address = clean(x.address);
     if (x.lastReceived) { reg.date = fmtDate(x.lastReceived); reg.dateLabel = 'Received'; }
+    else if (recvById.has(x[r.id])) reg.received = recvById.get(x[r.id]);   // producers: for the monthly report (not watched)
     const info = [clean(x.type), capacity.has(x[r.id]) && `Capacity ${fmt(capacity.get(x[r.id]))} MTA`].filter(Boolean).join(' | ');
     if (info) reg.info = info;
     return reg;
