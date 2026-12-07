@@ -131,23 +131,6 @@ function renderStats(ch, day, tag = 'today') {
   }).join('');
 }
 
-// portal-dated entries (received / certificate) in the chosen day or period, for one category
-let DATED = [];
-function portalDated(c, R) {
-  const all = DATED.filter((x) => x.row.category === c.section);
-  if (!all.length) return '<div class="small text-secondary mb-3"><i class="ti ti-info-circle me-1"></i>The portal publishes no dates for this list, so only changes tracked by this site are shown.</div>';
-  const inR = all.filter((x) => x.iso >= R.from && x.iso <= R.to).sort((p, q) => (p.iso < q.iso ? 1 : -1));
-  const head = ['Company ID', 'Name', 'GST', 'State', ...(HAS.status ? ['Status'] : []), 'Date'];
-  const MAX = 300;
-  const rows = (list) => list.slice(0, MAX).map((x) => [`<span class="font-monospace small text-nowrap">${esc(x.row.cid || '')}</span>`, esc(x.row.name), GSTMatch.cell(x.row, esc), esc(x.row.state),
-    ...(HAS.status ? [statusBadge(x.row.status)] : []), `<span class="text-nowrap">${DayPick.dmy(x.iso)}</span>`]);
-  const more = (list) => (list.length > MAX ? ` (first ${MAX} of ${list.length}; see Registrations for all)` : '');
-  const rec = inR.filter((x) => x.ev === 'Received'), cert = inR.filter((x) => x.ev === 'Certificate');
-  const when = R.single ? 'on this date' : 'in this period';
-  return (all.some((x) => x.ev === 'Received') ? subTable('ti-inbox', `Applications received (portal date)${more(rec)}`, head, rows(rec), `No applications received ${when}`) : '')
-    + (all.some((x) => x.ev === 'Certificate') ? subTable('ti-certificate', `Certificates issued (portal date)${more(cert)}`, head, rows(cert), `No certificates issued ${when}`) : '');
-}
-
 async function renderReport() {
   const v = $('#day').value;
   if (!v) { $('#report').innerHTML = '<div class="empty"><p class="empty-title">No data yet</p></div>'; return; }
@@ -156,10 +139,8 @@ async function renderReport() {
   const datas = await Promise.all(tracked.map(getDay));
   const runs = datas.flatMap((d) => d.runs || []), ch = datas.flatMap((d) => d.changes || []);
   const base = runs.length && runs.every((r) => r.baseline);
-  const nDated = DATED.filter((x) => x.iso >= R.from && x.iso <= R.to).length;
   $('#dayinfo').innerHTML = (R.single ? '' : `${esc(R.label)} · `)
-    + (runs.length ? `${runs.length} update${runs.length > 1 ? 's' : ''} recorded · ${badge(`${ch.length} tracked change(s)`, ch.length ? 'bg-red-lt' : 'bg-secondary-lt')}` : 'no tracked updates')
-    + (DATED.length ? ` · ${badge(`${nDated} portal-dated entr${nDated === 1 ? 'y' : 'ies'}`, nDated ? 'bg-blue-lt' : 'bg-secondary-lt')}` : '')
+    + (runs.length ? `${runs.length} update${runs.length > 1 ? 's' : ''} recorded · ${badge(`${ch.length} change(s)`, ch.length ? 'bg-red-lt' : 'bg-secondary-lt')}` : 'no tracked updates')
     + (base ? ' · first day of tracking: changes are reported from the next update' : '');
   renderStats(ch, day, R.single ? (day === DayPick.today() ? 'today' : 'that day') : 'in period');
 
@@ -168,7 +149,6 @@ async function renderReport() {
   const dateOf = (x) => esc((x.new.match(/(?:Issued|Submitted|Received) ([^|]+)/) || [])[1]?.trim() || '');
   for (const c of CATS) {
     const mine = ch.filter((x) => x.section === c.section);
-    const dated = portalDated(c, R);
     const added = mine.filter((x) => x.type === 'NEW REGISTRATION' || x.type === 'NEW ENTRY');
     const st = mine.filter((x) => x.type === 'STATUS CHANGED');
     const other = mine.filter((x) => !added.includes(x) && !st.includes(x));
@@ -176,11 +156,10 @@ async function renderReport() {
     const addRows = added.map((x) => [esc(x.name), esc(x.state), ...(HAS.district ? [esc(x.city)] : []), ...(HAS.status ? [statusBadge(x.status)] : []), dateOf(x)]);
     html += `<div class="card cat-card g-${c.g} mb-3">
       <div class="card-header"><h3 class="card-title d-flex align-items-center gap-2"><i class="ti ${c.icon} cat-icon fs-2"></i>${esc(c.label)}</h3>
-        <div class="card-actions">${mine.length ? badge(`${mine.length} tracked change(s)`, 'bg-red-lt') : badge('No tracked changes', 'bg-secondary-lt')}</div></div>
+        <div class="card-actions">${mine.length ? badge(`${mine.length} change(s)`, 'bg-red-lt') : badge('No changes', 'bg-secondary-lt')}</div></div>
       <div class="card-body pb-0">
-        ${subTable('ti-circle-plus', HAS.status ? 'New entries (tracked)' : 'New registration issued (tracked)', addHead, addRows, HAS.status ? 'No new entries' : 'No new registration issued')}
+        ${subTable('ti-circle-plus', HAS.status ? 'New entries' : 'New registration issued', addHead, addRows, HAS.status ? 'No new entries' : 'No new registration issued')}
         ${HAS.status ? subTable('ti-arrows-exchange', 'Status changes', ['Name', 'State', 'Previous status', 'Current status'], st.map((x) => [esc(x.name), esc(x.state), statusBadge(x.oldStatus), statusBadge(x.status)]), 'No status changes') : ''}
-        ${dated}
         ${other.length ? subTable('ti-alert-triangle', 'Removed / details changed', ['Change', 'Name', 'State', 'Before', 'Now'], other.map((x) => [badge(x.type, TYPE_BADGE(x.type)), esc(x.name), esc(x.state), esc(x.old), esc(x.new)]), '') : ''}
       </div></div>`;
   }
@@ -300,9 +279,7 @@ $('#runbtn').addEventListener('click', async () => {
   $('#updated').textContent = `Data last changed ${istTime(INDEX.updatedAt)} IST · checked hourly`;
   if (lr.warnings?.length) { $('#warn').hidden = false; $('#warn').textContent = 'Last refresh warning: ' + lr.warnings.join('; '); }
 
-  DATED = DayPick.dated(LATEST.regs, SID);
-  $('#day').innerHTML = DayPick.options(INDEX.days, DATED);
-  $('#day').value = DayPick.today();
+  $('#day').innerHTML = DayPick.options(INDEX.days);
   $('#day').onchange = renderReport;
   renderReport();
 

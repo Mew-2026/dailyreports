@@ -91,18 +91,6 @@ function renderStats(ch, tag = 'today') {
   }).join('');
 }
 
-// applications the portal dates (submitted) in the chosen day or period, for one category
-let DATED = [];
-function portalDated(c, R) {
-  const list = DATED.filter((x) => x.row.category === c.section && x.iso >= R.from && x.iso <= R.to).sort((p, q) => (p.iso < q.iso ? 1 : -1));
-  const MAX = 300;
-  const rows = list.slice(0, MAX).map((x) => [`<span class="text-nowrap">${DayPick.dmy(x.iso)}</span>`, `<span class="font-monospace small text-nowrap">${esc(x.row.cid || '')}</span>`,
-    esc(x.row.unit), GSTMatch.cell(x.row, esc), esc(x.row.state), esc(x.row.district), statusBadge(x.row.status)]);
-  const more = list.length > MAX ? ` (first ${MAX} of ${list.length}; see Applications for all)` : '';
-  return subTable('ti-inbox', `Applications submitted (portal date)${more}`, ['Submitted', 'Company ID', `${c.who} name`, 'GST', 'State', 'District', 'Current stage'], rows,
-    `No applications submitted ${R.single ? 'on this date' : 'in this period'}`);
-}
-
 async function renderReport() {
   const v = $('#day').value;
   if (!v) { $('#report').innerHTML = '<div class="empty"><p class="empty-title">No data yet</p></div>'; return; }
@@ -111,10 +99,8 @@ async function renderReport() {
   const datas = await Promise.all(tracked.map(getDay));
   const runs = datas.flatMap((d) => d.runs || []), ch = datas.flatMap((d) => d.changes || []);
   const base = runs.length && runs.every((r) => r.baseline);
-  const nDated = DATED.filter((x) => x.iso >= R.from && x.iso <= R.to).length;
   $('#dayinfo').innerHTML = (R.single ? '' : `${esc(R.label)} · `)
-    + (runs.length ? `${runs.length} update${runs.length > 1 ? 's' : ''} recorded · ${badge(`${ch.length} tracked change(s)`, ch.length ? 'bg-red-lt' : 'bg-secondary-lt')}` : 'no tracked updates')
-    + ` · ${badge(`${nDated} application${nDated === 1 ? '' : 's'} submitted (portal date)`, nDated ? 'bg-blue-lt' : 'bg-secondary-lt')}`
+    + (runs.length ? `${runs.length} update${runs.length > 1 ? 's' : ''} recorded · ${badge(`${ch.length} change(s)`, ch.length ? 'bg-red-lt' : 'bg-secondary-lt')}` : 'no tracked updates')
     + (base ? ' · first day of tracking' : '');
   renderStats(ch, R.single ? (day === DayPick.today() ? 'today' : 'that day') : 'in period');
 
@@ -127,13 +113,12 @@ async function renderReport() {
     const st = mine.filter((x) => x.type === 'STATUS CHANGED' && x.new !== 'Granted').map((x) => [d(x), esc(x.name), esc(x.state), esc(x.city), statusBadge(x.old), statusBadge(x.new)]);
     html += `<div class="card cat-card g-${c.g} mb-3">
       <div class="card-header"><h3 class="card-title d-flex align-items-center gap-2"><i class="ti ${c.icon} cat-icon fs-2"></i>${esc(c.label)}</h3>
-        <div class="card-actions">${mine.length ? badge(`${mine.length} tracked change(s)`, 'bg-red-lt') : badge('No tracked changes', 'bg-secondary-lt')}</div></div>
+        <div class="card-actions">${mine.length ? badge(`${mine.length} change(s)`, 'bg-red-lt') : badge('No changes', 'bg-secondary-lt')}</div></div>
       <div class="card-body pb-0">
         ${c.cert ? certTable(day) : ''}
-        ${portalDated(c, R)}
-        ${subTable('ti-user-plus', 'New registration (tracked)', ['Date', `${c.who} name`, 'State', 'City', 'Stage'], reg, 'No new registration')}
-        ${subTable('ti-circle-check', 'New granted (tracked)', ['Date', `${c.who} name`, 'State', 'City', 'Stage'], gr, 'No new granted')}
-        ${subTable('ti-arrows-exchange', 'Stage changes (tracked)', ['Date', `${c.who} name`, 'State', 'City', 'Previous stage', 'Current stage'], st, 'No stage changes')}
+        ${subTable('ti-user-plus', 'New registration', ['Date', `${c.who} name`, 'State', 'City', 'Stage'], reg, 'No new registration')}
+        ${subTable('ti-circle-check', 'New granted', ['Date', `${c.who} name`, 'State', 'City', 'Stage'], gr, 'No new granted')}
+        ${subTable('ti-arrows-exchange', 'Stage changes', ['Date', `${c.who} name`, 'State', 'City', 'Previous stage', 'Current stage'], st, 'No stage changes')}
       </div></div>`;
   }
   $('#report').innerHTML = html;
@@ -240,9 +225,7 @@ $('#runbtn').addEventListener('click', async () => {
   $('#updated').textContent = `Data last changed ${istTime(INDEX.updatedAt)} IST · checked hourly`;
   if (lr.warnings?.length) { $('#warn').hidden = false; $('#warn').textContent = 'Last refresh warning: ' + lr.warnings.join('; '); }
 
-  DATED = DayPick.dated(LATEST.apps, 'usedOil');
-  $('#day').innerHTML = DayPick.options(INDEX.days, DATED);
-  $('#day').value = DayPick.today();
+  $('#day').innerHTML = DayPick.options(INDEX.days);
   $('#day').onchange = renderReport;
   renderReport();
 

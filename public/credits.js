@@ -151,8 +151,7 @@ $('#runbtn').addEventListener('click', async () => {
   $('#updated').textContent = `Last change ${istTime(INDEX.updatedAt)} IST`;
   const w = INDEX.lastRun?.warnings;
   if (w?.length) { $('#warn').hidden = false; $('#warn').textContent = 'Last check warning: ' + w.join('; '); }
-  $('#day').innerHTML = DayPick.options(INDEX.days, []);
-  $('#day').value = DayPick.today();
+  $('#day').innerHTML = DayPick.options(INDEX.days);
   $('#day').onchange = renderDay;
   renderDay();
 })();
