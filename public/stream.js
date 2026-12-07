@@ -1,18 +1,12 @@
-// CPCB Battery EPR – daily changes page. Reads data/battery/*.json written by scripts/battery.mjs.
-// UI built with Tabler (https://github.com/tabler/tabler).
-const D = 'data/battery/';
-const CATS = [
-  { section: 'Producer',    g: 'pro', label: 'Producers',    icon: 'ti-building-factory' },
-  { section: 'Recycler',    g: 're',  label: 'Recyclers',    icon: 'ti-recycle' },
-  { section: 'Refurbisher', g: 'ca',  label: 'Refurbishers', icon: 'ti-tool' },
-];
-const STATUS_COLS = ['Total Received', 'In-Process', 'Rejected', 'Incomplete', 'Registration Issued'];
-const METALS = ['Lead', 'Lithium', 'Nickel', 'Cadmium', 'Cobalt', 'Manganese', 'Iron', 'Aluminium', 'Copper', 'Zinc'];
-const METAL_COLS = [
-  ['EPR Targets', 'EPR Target (t)', 'EPR target'], ['EPR Targets', 'Credits Procured (t)', 'Credits procured'],
-  ['Recycler Credits', 'Credits Generated (t)', 'Credits generated'], ['Recycler Credits', 'Credits Transferred (t)', 'Credits transferred'],
-  ['Recycler Credits', 'Credits Available (t)', 'Credits available'],
-];
+// CPCB EPR tracker – page for one waste stream (stream.html?s=<id>), driven by streams-config.js.
+// Reads data/<stream>/*.json written by scripts/stream-core.mjs. UI built with Tabler (https://github.com/tabler/tabler).
+const SID = new URLSearchParams(location.search).get('s') || 'battery';
+const CFG = window.STREAMS[SID] || window.STREAMS.battery;
+const D = CFG.dir;
+const GROUPS = ['pro', 're', 'ca', 'im', 'ca1'];
+const ICONS = ['ti-building-factory', 'ti-recycle', 'ti-truck', 'ti-ship', 'ti-tool', 'ti-building-store'];
+const STATUS_BADGE = (s) => (/grant|issued|approved|registered|active|valid/i.test(s) ? 'bg-green-lt' : /reject|cancel|revok|suspend|expired/i.test(s) ? 'bg-red-lt'
+  : /incomplete|pending at applicant|clarif|deficien|return/i.test(s) ? 'bg-orange-lt' : 'bg-blue-lt');
 const TYPE_BADGE = (t) => (t.startsWith('NEW') ? 'bg-green-lt' : t === 'REMOVED' ? 'bg-red-lt' : 'bg-yellow-lt');
 
 const $ = (s) => document.querySelector(s);
@@ -22,20 +16,25 @@ const istTime = (ts) => new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolka
 const istClock = (ts) => new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', timeStyle: 'short' }).format(new Date(ts));
 const fmt = (n, dec = 3) => (n == null || isNaN(n) ? '–' : n.toLocaleString('en-IN', { maximumFractionDigits: dec }));
 const badge = (text, cls) => `<span class="badge ${cls}">${esc(text)}</span>`;
+const statusBadge = (s) => (s ? badge(s, STATUS_BADGE(s)) : '');
 const diffCell = (p, c, dec) => {
   if (p == null || c == null) return '';
   const d = Math.round((c - p) * 1000) / 1000;
-  if (!d) return '';
-  return `<span class="${d > 0 ? 'diffpos' : 'diffneg'}">${d > 0 ? '+' : ''}${fmt(d, dec)}</span>`;
+  return d ? `<span class="${d > 0 ? 'diffpos' : 'diffneg'}">${d > 0 ? '+' : ''}${fmt(d, dec)}</span>` : '';
 };
 const ymd = (dmy) => (dmy || '').split('-').reverse().join('');
 const getJson = async (p) => { const r = await fetch(p, { cache: 'no-store' }); if (!r.ok) throw new Error(`${p}: HTTP ${r.status}`); return r.json(); };
 const dayCache = new Map();
 const getDay = async (d) => { if (!dayCache.has(d)) dayCache.set(d, getJson(`${D}changes/${d}.json`).catch(() => ({ date: d, runs: [], changes: [] }))); return dayCache.get(d); };
 
-let INDEX, LATEST, HIST;
+let INDEX, LATEST, HIST, CATS, TABLES, HAS;
 
-// ---------- views (tabs) ----------
+// ---------- page chrome ----------
+document.title = `CPCB EPR Tracker – ${CFG.label}`;
+document.querySelectorAll('.stream-name').forEach((e) => { e.textContent = CFG.label; });
+$('#brand-icon').className = `ti ${CFG.icon}`;
+if (CFG.portal) { $('#portal-link').href = CFG.portal; $('#portal-link').textContent = CFG.portalName || `CPCB ${CFG.label} EPR portal`; }
+
 function show(view) {
   if (!['report', 'apps', 'log'].includes(view)) view = 'report';
   document.querySelectorAll('[data-view]').forEach((li) => li.classList.toggle('active', li.dataset.view === view));
@@ -45,7 +44,6 @@ function show(view) {
 }
 window.addEventListener('hashchange', () => show(location.hash.slice(1)));
 
-// ---------- theme ----------
 function setThemeIcon() { $('#theme').innerHTML = `<i class="ti ${document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'ti-sun' : 'ti-moon'}"></i>`; }
 $('#theme').addEventListener('click', () => {
   const t = document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
@@ -53,14 +51,32 @@ $('#theme').addEventListener('click', () => {
 });
 setThemeIcon();
 
-// ---------- daily report ----------
+// ---------- helpers on the data ----------
 function histDays(day) {
   const days = Object.keys(HIST).sort();
   const curDay = days.filter((d) => d <= day).pop();
   const prevDay = days.filter((d) => d < (curDay || day)).pop();
   return { curDay, prevDay, v: (d, k) => (d && HIST[d] ? HIST[d][k] ?? null : null) };
 }
+function deriveCategories() {
+  const seen = [...new Set(LATEST.regs.map((r) => r.category))];
+  const conf = CFG.categories || [];
+  const list = conf.filter((c) => seen.includes(c.section) || !seen.length);
+  seen.filter((s) => !list.some((c) => c.section === s)).forEach((s) => list.push({ section: s, label: s }));
+  return list.map((c, i) => ({ icon: ICONS[i % ICONS.length], g: GROUPS[i % GROUPS.length], ...c }));
+}
+function deriveTables() {                                  // [{name, rows:[...], cols:[...]}] in snapshot order
+  const map = new Map();
+  for (const m of LATEST.metrics) {
+    if (!map.has(m.table)) map.set(m.table, { name: m.table, rows: [], cols: [] });
+    const t = map.get(m.table);
+    if (!t.rows.includes(m.row)) t.rows.push(m.row);
+    if (!t.cols.includes(m.col)) t.cols.push(m.col);
+  }
+  return [...map.values()];
+}
 
+// ---------- daily report ----------
 function subTable(icon, title, head, rows, none, extraClass = '', showCount = true) {
   const body = rows.length
     ? rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')
@@ -71,44 +87,46 @@ function subTable(icon, title, head, rows, none, extraClass = '', showCount = tr
       <thead><tr>${head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div></div>`;
 }
 
-function statusCard(day) {
+function tableCard(t, day, i) {
   const { curDay, prevDay, v } = histDays(day);
-  const rows = CATS.map((c) => [`<span class="fw-semibold">${c.label}</span>`, ...STATUS_COLS.map((col) => {
-    const k = `Application Status|${c.section}|${col}`, cur = v(curDay, k), prev = v(prevDay, k);
-    const dc = prevDay ? diffCell(prev, cur, 0) : '';
-    return `${fmt(cur, 0)}${dc ? ` <small class="ms-1">${dc}</small>` : ''}`;
+  const intOnly = t.rows.every((r) => t.cols.every((c) => { const x = v(curDay, `${t.name}|${r}|${c}`); return x == null || Number.isInteger(x); }));
+  const dec = intOnly ? 0 : 3;
+  const rows = t.rows.map((r) => [`<span class="fw-semibold">${esc(r)}</span>`, ...t.cols.map((c) => {
+    const k = `${t.name}|${r}|${c}`, cur = v(curDay, k);
+    const disp = cur == null ? esc((LATEST.metrics.find((m) => m.table === t.name && m.row === r && m.col === c) || {}).display ?? '–') : fmt(cur, dec);
+    const dc = prevDay ? diffCell(v(prevDay, k), cur, dec) : '';
+    return `${disp}${dc ? (t.cols.length > 3 ? `<br><small>${dc}</small>` : ` <small class="ms-1">${dc}</small>`) : ''}`;
   })]);
-  return `<div class="card cat-card g-re mb-3">
-    <div class="card-header"><h3 class="card-title d-flex align-items-center gap-2"><i class="ti ti-clipboard-list cat-icon fs-2"></i>Application status</h3>
+  return `<div class="card cat-card g-${GROUPS[(i + 1) % GROUPS.length]} mb-3">
+    <div class="card-header"><h3 class="card-title d-flex align-items-center gap-2"><i class="ti ti-table cat-icon fs-2"></i>${esc(t.name)}</h3>
       <div class="card-actions small text-secondary">${curDay ? ddmmyyyy(curDay) : ''}${prevDay ? ` vs ${ddmmyyyy(prevDay)}` : ''}</div></div>
-    <div class="card-body pb-0">${subTable('ti-list-numbers', 'Counts (change vs previous day)', ['Category', ...STATUS_COLS], rows, '', 'num-right', false)}</div></div>`;
-}
-
-function metalCard(day) {
-  const { curDay, prevDay, v } = histDays(day);
-  const rows = METALS.map((m) => [`<span class="fw-semibold">${m}</span>`, ...METAL_COLS.map(([t, col]) => {
-    const k = `${t}|${m}|${col}`, cur = v(curDay, k), prev = v(prevDay, k);
-    const dc = prevDay ? diffCell(prev, cur, 3) : '';
-    return `${fmt(cur)}${dc ? `<br><small>${dc}</small>` : ''}`;
-  })]);
-  return `<div class="card cat-card g-im mb-3">
-    <div class="card-header"><h3 class="card-title d-flex align-items-center gap-2"><i class="ti ti-atom cat-icon fs-2"></i>Metal-wise EPR targets &amp; credits (tonnes)</h3>
-      <div class="card-actions small text-secondary">${curDay ? ddmmyyyy(curDay) : ''}${prevDay ? ` vs ${ddmmyyyy(prevDay)}` : ''}</div></div>
-    <div class="card-body pb-0">${subTable('ti-scale', 'Targets (producers) and credits (recyclers)', ['Metal', ...METAL_COLS.map((x) => x[2])], rows, '', 'num-right', false)}</div></div>`;
+    <div class="card-body pb-0">${subTable('ti-list-numbers', prevDay ? 'Current value (change vs previous day)' : 'Current value', ['', ...t.cols], rows, '', 'num-right', false)}</div></div>`;
 }
 
 function renderStats(ch, day) {
   const { curDay, v } = histDays(day);
+  const sm = CFG.summary;
   $('#stats').innerHTML = CATS.map((c) => {
     const n = ch.filter((x) => x.section === c.section).length;
-    const issued = v(curDay, `Application Status|${c.section}|Registration Issued`) ?? LATEST.regs.filter((r) => r.category === c.section).length;
-    const inproc = v(curDay, `Application Status|${c.section}|In-Process`), inc = v(curDay, `Application Status|${c.section}|Incomplete`);
-    return `<div class="col-12 col-sm-4">
+    const regs = LATEST.regs.filter((r) => r.category === c.section);
+    let main, mainLabel, sub;
+    const sv = (col) => (sm ? v(curDay, `${sm.table}|${c.section}|${col}`) : null);
+    if (sm && sv(sm.main) != null) {
+      main = sv(sm.main); mainLabel = sm.mainLabel || sm.main.toLowerCase();
+      sub = sm.sub.map((col) => `${fmt(sv(col), 0)} ${col.toLowerCase()}`).join(' · ');
+    } else {
+      main = regs.length; mainLabel = HAS.status ? 'listed' : 'registered';
+      if (HAS.status) {
+        const by = {}; regs.forEach((r) => { by[r.status || '–'] = (by[r.status || '–'] || 0) + 1; });
+        sub = Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([s, k]) => `${fmt(k, 0)} ${s.toLowerCase()}`).join(' · ');
+      } else sub = '';
+    }
+    return `<div class="col-12 col-sm-6 col-lg">
       <div class="card card-sm g-${c.g} cat-card h-100"><div class="card-body">
-        <div class="d-flex align-items-center mb-1"><i class="ti ${c.icon} cat-icon fs-2 me-2"></i><span class="text-secondary small">${c.label} – registration issued</span>
+        <div class="d-flex align-items-center mb-1"><i class="ti ${c.icon} cat-icon fs-2 me-2"></i><span class="text-secondary small">${esc(c.label)} – ${esc(mainLabel)}</span>
           <span class="ms-auto">${n ? badge(`${n} today`, 'bg-red text-white') : badge('no change', 'bg-secondary-lt')}</span></div>
-        <div class="h1 mb-0">${fmt(issued, 0)}</div>
-        <div class="small text-secondary">${fmt(inproc, 0)} in process · ${fmt(inc, 0)} incomplete</div>
+        <div class="h1 mb-0">${fmt(main, 0)}</div>
+        <div class="small text-secondary">${sub}</div>
       </div></div></div>`;
   }).join('');
 }
@@ -124,26 +142,26 @@ async function renderReport() {
     : '';
   renderStats(ch, day);
 
-  let html = statusCard(day);
+  const summaryTable = CFG.summary && TABLES.find((t) => t.name === CFG.summary.table);
+  let html = summaryTable ? tableCard(summaryTable, day, 0) : '';
+  const dateOf = (x) => esc((x.new.match(/(?:Issued|Submitted|Received) ([^|]+)/) || [])[1]?.trim() || '');
   for (const c of CATS) {
     const mine = ch.filter((x) => x.section === c.section);
-    const issued = (x) => esc((x.new.match(/Issued ([\d-]+)/) || [])[1] || '');
-    const reg = mine.filter((x) => x.type === 'NEW REGISTRATION').map((x) => [esc(x.name), esc(x.state), issued(x)]);
-    const other = mine.filter((x) => x.type !== 'NEW REGISTRATION').map((x) => [badge(x.type, TYPE_BADGE(x.type)), esc(x.name), esc(x.state), esc(x.old), esc(x.new)]);
+    const added = mine.filter((x) => x.type === 'NEW REGISTRATION' || x.type === 'NEW ENTRY');
+    const st = mine.filter((x) => x.type === 'STATUS CHANGED');
+    const other = mine.filter((x) => !added.includes(x) && !st.includes(x));
+    const addHead = ['Name', 'State', ...(HAS.district ? ['District'] : []), ...(HAS.status ? ['Status'] : []), 'Date'];
+    const addRows = added.map((x) => [esc(x.name), esc(x.state), ...(HAS.district ? [esc(x.city)] : []), ...(HAS.status ? [statusBadge(x.status)] : []), dateOf(x)]);
     html += `<div class="card cat-card g-${c.g} mb-3">
-      <div class="card-header"><h3 class="card-title d-flex align-items-center gap-2"><i class="ti ${c.icon} cat-icon fs-2"></i>${c.label}</h3>
+      <div class="card-header"><h3 class="card-title d-flex align-items-center gap-2"><i class="ti ${c.icon} cat-icon fs-2"></i>${esc(c.label)}</h3>
         <div class="card-actions">${mine.length ? badge(`${mine.length} change(s)`, 'bg-red-lt') : badge('No changes', 'bg-secondary-lt')}</div></div>
       <div class="card-body pb-0">
-        ${subTable('ti-circle-check', 'New registration issued', ['Unit name', 'State', 'Certificate issue date'], reg, 'No new registration issued', 'rep-reg')}
-        ${other.length ? subTable('ti-arrows-exchange', 'Removed / details changed', ['Change', 'Unit name', 'State', 'Before', 'Now'], other, '') : ''}
+        ${subTable('ti-circle-plus', HAS.status ? 'New entries' : 'New registration issued', addHead, addRows, HAS.status ? 'No new entries' : 'No new registration issued')}
+        ${HAS.status ? subTable('ti-arrows-exchange', 'Status changes', ['Name', 'State', 'Previous status', 'Current status'], st.map((x) => [esc(x.name), esc(x.state), statusBadge(x.oldStatus), statusBadge(x.status)]), 'No status changes') : ''}
+        ${other.length ? subTable('ti-alert-triangle', 'Removed / details changed', ['Change', 'Name', 'State', 'Before', 'Now'], other.map((x) => [badge(x.type, TYPE_BADGE(x.type)), esc(x.name), esc(x.state), esc(x.old), esc(x.new)]), '') : ''}
       </div></div>`;
   }
-  html += metalCard(day);
-  const dash = ch.filter((x) => x.section === 'Dashboard');
-  if (dash.length) {
-    html += `<div class="card mb-3"><div class="card-header"><h3 class="card-title">Dashboard figures that changed</h3></div><div class="card-body pb-0">
-      ${subTable('ti-chart-bar', 'Old → new', ['Table', 'Figure', 'Old', 'New'], dash.map((x) => [esc(x.state), esc(x.name), esc(x.old), `<b>${esc(x.new)}</b>`]), '')}</div></div>`;
-  }
+  TABLES.filter((t) => t !== summaryTable).forEach((t, i) => { html += tableCard(t, day, i + 1); });
   $('#report').innerHTML = html;
 }
 
@@ -152,18 +170,21 @@ let sortKey = 'date', sortDir = -1;
 function renderApps() {
   const cat = $('#cat').value, st = $('#state').value, q = $('#q').value.trim().toLowerCase();
   const rows = LATEST.regs.filter((a) => a.category === cat && (!st || a.state === st) &&
-    (!q || `${a.name} ${a.address} ${a.state}`.toLowerCase().includes(q)));
+    (!q || `${a.name} ${a.address} ${a.state} ${a.district || ''} ${a.status || ''}`.toLowerCase().includes(q)));
   const val = (a) => (sortKey === 'date' ? ymd(a.date) : a[sortKey] ?? '');
   rows.sort((a, b) => (val(a) > val(b) ? 1 : val(a) < val(b) ? -1 : 0) * sortDir);
-  const cols = [['name', 'Unit name'], ['address', 'Address'], ['state', 'State'], ['date', 'Certificate issued'], ...(cat === 'Producer' ? [['labelling', 'Labelling (Sch. I)']] : [])];
+  const has = (k) => rows.some((r) => r[k]);
+  const cols = [['name', 'Name'], ['address', 'Address'], ['state', 'State'], ...(has('district') ? [['district', 'District']] : []),
+    ...(has('date') ? [['date', 'Date']] : []), ...(has('status') ? [['status', 'Status']] : []), ...(has('info') ? [['info', 'Details']] : [])];
   const arrow = (k) => (k === sortKey ? `<i class="ti ${sortDir > 0 ? 'ti-chevron-up' : 'ti-chevron-down'} ms-1"></i>` : '');
+  const cell = (a, k) => (k === 'status' ? statusBadge(a.status) : k === 'name' ? `<span class="fw-semibold">${esc(a.name)}</span>`
+    : k === 'address' ? `<span class="small text-secondary">${esc(a.address)}</span>` : k === 'date' ? `<span class="text-nowrap">${esc(a.date)}</span>` : esc(a[k]));
   const shown = rows.slice(0, 1000);
   $('#apptable').innerHTML = `<thead><tr><th>#</th>${cols.map(([k, h]) => `<th data-k="${k}">${h}${arrow(k)}</th>`).join('')}</tr></thead><tbody>` +
-    (shown.length ? shown.map((a, i) => `<tr><td class="text-secondary">${i + 1}</td><td class="fw-semibold">${esc(a.name)}</td><td class="small text-secondary">${esc(a.address)}</td>
-      <td>${esc(a.state)}</td><td class="text-nowrap">${esc(a.date)}</td>${cat === 'Producer' ? `<td>${a.labelling ? badge(a.labelling, a.labelling === 'Yes' ? 'bg-green-lt' : 'bg-secondary-lt') : ''}</td>` : ''}</tr>`).join('')
+    (shown.length ? shown.map((a, i) => `<tr><td class="text-secondary">${i + 1}</td>${cols.map(([k]) => `<td>${cell(a, k)}</td>`).join('')}</tr>`).join('')
       : `<tr><td colspan="${cols.length + 1}" class="text-center text-secondary py-4">Nothing matches.</td></tr>`) + '</tbody>';
   $('#apptable').querySelectorAll('th[data-k]').forEach((th) => th.onclick = () => { sortDir = sortKey === th.dataset.k ? -sortDir : 1; sortKey = th.dataset.k; renderApps(); });
-  $('#appcount').textContent = rows.length > shown.length ? `${rows.length} found · first ${shown.length} shown, search to narrow` : `${rows.length} shown`;
+  $('#appcount').textContent = rows.length > shown.length ? `${fmt(rows.length, 0)} found · first ${shown.length} shown, search to narrow` : `${rows.length} shown`;
 }
 function fillStates() {
   const cat = $('#cat').value, cur = $('#state').value;
@@ -180,20 +201,22 @@ async function renderLog() {
   $('#logtable').innerHTML = '<thead><tr><th>Detected</th><th>Section</th><th>Change</th><th>Name / figure</th><th>State / table</th><th>Old</th><th>New</th></tr></thead><tbody>' +
     (rows.length ? rows.map((c) => `<tr><td class="text-nowrap text-secondary">${istTime(c.at)}</td><td>${esc(c.section)}</td><td>${badge(c.type, TYPE_BADGE(c.type))}</td>
       <td class="fw-semibold">${esc(c.name)}</td><td>${esc(c.state)}</td><td class="small">${esc(c.old)}</td><td class="small">${esc(c.new)}</td></tr>`).join('')
-      : '<tr><td colspan="7"><div class="empty py-4"><div class="empty-icon"><i class="ti ti-mood-empty fs-1"></i></div><p class="empty-title">No changes in this period</p><p class="empty-subtitle text-secondary">Tracking started on the first day in the list; changes appear from the next update.</p></div></td></tr>') + '</tbody>';
+      : '<tr><td colspan="7"><div class="empty py-4"><div class="empty-icon"><i class="ti ti-mood-empty fs-1"></i></div><p class="empty-title">No changes in this period</p><p class="empty-subtitle text-secondary">Changes appear from the update after tracking started.</p></div></td></tr>') + '</tbody>';
   $('#logcount').textContent = `${rows.length} change(s)`;
 }
 
-// ---------- "Check portal now" button (checks both portals) ----------
-const portalSummary = (r) => Object.entries(r.portals || {}).filter(([, v]) => v.changes).map(([k, v]) => `${k === 'battery' ? 'Battery' : 'Used Oil'} ${v.changes}`).join(', ');
-const portalErrors = (r) => Object.entries(r.portals || {}).filter(([, v]) => !v.ok).map(([k, v]) => ` ${k === 'battery' ? 'Battery' : 'Used Oil'} failed: ${v.error}`).join('');
+// ---------- "Check portal now" button (checks every portal) ----------
+const nameOf = (k) => (window.STREAMS[k] || {}).label || k;
+const portalSummary = (r) => Object.entries(r.portals || {}).filter(([, v]) => v.changes).map(([k, v]) => `${nameOf(k)} ${v.changes}`).join(', ');
+const portalErrors = (r) => Object.entries(r.portals || {}).filter(([, v]) => !v.ok).map(([k, v]) => ` ${nameOf(k)} failed: ${v.error}`).join('');
 function runMsg(text, cls = '') {
   for (const id of ['#runmsg', '#runmsg-sm']) { $(id).textContent = text; $(id).classList.remove('ok', 'err'); if (cls) $(id).classList.add(cls); }
 }
 async function waitForDeploy(publishedAt) {
+  const idxFiles = Object.values(window.STREAMS).map((s) => (s.dir || 'data/') + 'index.json');
   for (let i = 0; i < 40; i++) {
     await new Promise((r) => setTimeout(r, 5000));
-    for (const p of ['data/battery/index.json', 'data/index.json']) {
+    for (const p of idxFiles) {
       try { const idx = await getJson(`${p}?t=${Date.now()}`); if (idx.updatedAt >= publishedAt) return true; } catch { }
     }
   }
@@ -202,13 +225,13 @@ async function waitForDeploy(publishedAt) {
 $('#runbtn').addEventListener('click', async () => {
   const btn = $('#runbtn');
   btn.disabled = true; btn.classList.add('btn-loading');
-  runMsg('Checking both CPCB portals… (20–40 s)');
+  runMsg('Checking every CPCB EPR portal… (up to a minute)');
   try {
     const res = await fetch('api/run', { method: 'POST' });
     const r = await res.json().catch(() => ({ ok: false, error: `HTTP ${res.status}` }));
     if (!r.ok) throw new Error(r.error || `HTTP ${res.status}`);
-    if (!r.published) { runMsg(`Checked both portals ${istClock(r.checkedAt)} – no changes.${portalErrors(r)}`, 'ok'); return; }
-    runMsg(`${r.changes} change(s) found (${portalSummary(r)}) – publishing, page reloads in ~1 min…`, 'ok');
+    if (!r.published) { runMsg(`Checked all portals ${istClock(r.checkedAt)} – no changes.${portalErrors(r)}`, 'ok'); return; }
+    runMsg(`${r.changes} change(s) found (${portalSummary(r)}) – publishing, page reloads in ~1 min…${portalErrors(r)}`, 'ok');
     if (await waitForDeploy(r.publishedAt || r.checkedAt)) location.reload();
     else runMsg(`${r.changes} change(s) saved – reload in a minute.`, 'ok');
   } catch (e) {
@@ -224,9 +247,12 @@ $('#runbtn').addEventListener('click', async () => {
     [INDEX, LATEST, HIST] = await Promise.all([getJson(`${D}index.json`), getJson(`${D}latest.json`), getJson(`${D}cards-history.json`)]);
   } catch (e) {
     $('#updated').textContent = 'no data yet';
-    $('#report').innerHTML = `<div class="empty"><p class="empty-title">Data not available yet</p><p class="empty-subtitle text-secondary">${esc(e.message)}</p></div>`;
+    $('#report').innerHTML = `<div class="empty"><p class="empty-title">Data not available yet</p><p class="empty-subtitle text-secondary">The first check of this portal has not been published yet (${esc(e.message)}).</p></div>`;
     return;
   }
+  CATS = deriveCategories();
+  TABLES = deriveTables();
+  HAS = { status: LATEST.regs.some((r) => r.status), district: LATEST.regs.some((r) => r.district) };
   const lr = INDEX.lastRun || {};
   $('#updated').textContent = `Data last changed ${istTime(INDEX.updatedAt)} IST · checked hourly`;
   if (lr.warnings?.length) { $('#warn').hidden = false; $('#warn').textContent = 'Last refresh warning: ' + lr.warnings.join('; '); }
@@ -235,13 +261,13 @@ $('#runbtn').addEventListener('click', async () => {
   $('#day').onchange = renderReport;
   renderReport();
 
-  $('#cat').innerHTML = CATS.map((c) => `<option value="${c.section}">${c.label}</option>`).join('');
+  $('#cat').innerHTML = CATS.map((c) => `<option value="${esc(c.section)}">${esc(c.label)}</option>`).join('');
   $('#cat').onchange = () => { fillStates(); renderApps(); };
   $('#state').onchange = renderApps;
   $('#q').oninput = renderApps;
   fillStates(); renderApps();
 
-  $('#logsec').innerHTML = '<option value="">All sections</option>' + ['Dashboard', ...CATS.map((c) => c.section)].map((s) => `<option>${s}</option>`).join('');
+  $('#logsec').innerHTML = '<option value="">All sections</option>' + ['Dashboard', ...CATS.map((c) => c.section)].map((s) => `<option>${esc(s)}</option>`).join('');
   $('#logdays').onchange = renderLog; $('#logsec').onchange = renderLog;
   show(location.hash.slice(1));
 })();

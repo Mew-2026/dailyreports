@@ -3,8 +3,11 @@
 // (Producer / Recycler / Refurbisher). Only public business fields are kept - no contact names, emails or phones.
 // Used by scripts/update.mjs (office PC, hourly) and api/run.mjs (the website button). Node 20+, no dependencies.
 
+import { UA, clean, num, pick, title, fmtDate, retry, getPage as fetchPage, htmlTables, buildUpdate } from './stream-core.mjs';
+export { buildUpdate };
+
 const BASE = 'https://eprbattery.cpcb.gov.in';
-const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36';
+const getPage = (p) => fetchPage(`${BASE}/${p}`);
 
 // registration lists: page path + the DataTables columns that page asks for
 const LISTS = [
@@ -18,38 +21,6 @@ const TABLES = [
   { name: 'Application Status', cols: ['Total Received', 'In-Process', 'Rejected', 'Incomplete', 'Registration Issued'], skip: 0 },
   { name: 'Recycler Credits',   cols: ['Credits Generated (t)', 'Credits Transferred (t)', 'Credits Available (t)'], skip: 1 },
 ];
-
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const clean = (s) => String(s ?? '').replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ')
-  .replace(/&#0?39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
-const num = (s) => { const t = String(s ?? '').replace(/[^0-9.\-]/g, ''); return t === '' || isNaN(+t) ? null : +t; };
-const istDate = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(d);
-const pick = (o, dotted) => dotted.split('.').reduce((v, k) => (v == null ? v : v[k]), o);
-const title = (s) => String(s || '').replace(/\b\w/g, (c) => c.toUpperCase());
-const MONTHS = { jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06', jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12' };
-const fmtDate = (v) => {                                        // "Mar 18, 2024" / "2024-03-18…" -> "18-03-2024"
-  const s = clean(v);
-  let m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
-  if (m) return `${m[3]}-${m[2]}-${m[1]}`;
-  m = s.match(/^([A-Za-z]{3})[a-z]*\.? (\d{1,2}),? (\d{4})/);
-  if (m && MONTHS[m[1].toLowerCase()]) return `${m[2].padStart(2, '0')}-${MONTHS[m[1].toLowerCase()]}-${m[3]}`;
-  return s;
-};
-
-async function retry(fn, label, tries = 3) {
-  for (let i = 1; ; i++) {
-    try { return await fn(); } catch (e) {
-      if (i >= tries) throw new Error(`${label}: ${e.message}`);
-      await sleep(4000 * i);
-    }
-  }
-}
-
-async function getPage(pathPart) {
-  const res = await fetch(`${BASE}/${pathPart}`, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(90_000) });
-  if (!res.ok) throw new Error(`${pathPart} HTTP ${res.status}`);
-  return { html: await res.text(), cookie: res.headers.getSetCookie().map((c) => c.split(';')[0]).join('; ') };
-}
 
 async function getList(l) {
   const { cookie } = await getPage(`user/${l.path}`);
@@ -72,9 +43,9 @@ async function getList(l) {
     return {
       key: `REG|${l.category}|${r.id ?? `${name.toUpperCase()}|${address.toUpperCase()}`}`,
       category: l.category, name, address,
-      state: title(clean(pick(r, stateCol)).toLowerCase()),
+      state: title(clean(pick(r, stateCol))),
       date: fmtDate(pick(r, dateCol)),
-      labelling: labelCol ? clean(pick(r, labelCol)) : '',
+      ...(labelCol && clean(pick(r, labelCol)) ? { labelling: clean(pick(r, labelCol)), info: `Labelling: ${clean(pick(r, labelCol))}` } : {}),
     };
   });
 }
@@ -90,7 +61,7 @@ function parseDashboard(htmlRaw) {
       const td = [...chunk.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => clean(m[1]));
       if (td.length < t.skip + 1 + t.cols.length) continue;
       if (t.cols.every((_, ci) => num(td[t.skip + 1 + ci]) == null)) continue;      // header-like row
-      const row = title(td[t.skip].toLowerCase());
+      const row = title(td[t.skip]);
       t.cols.forEach((col, ci) => {
         const display = td[t.skip + 1 + ci];
         metrics.push({ table: t.name, row, col, display, value: num(display) });
@@ -115,63 +86,4 @@ export async function fetchCurrent() {
   }
   if (!metrics.length && !regs.length) throw new Error(`battery portal returned no data${errors.length ? ` (${errors.join('; ')})` : ''}`);
   return { at, cur: { updatedAt: at, metrics, regs }, empty, errors };
-}
-
-// ---------- compare ----------
-function flatten(snap) {
-  const items = [];
-  for (const m of snap.metrics) items.push({ section: 'Dashboard', key: `METRIC|${m.table}|${m.row}|${m.col}`, name: `${m.row} – ${m.col}`, state: m.table, city: '', watched: m.display });
-  for (const r of snap.regs) items.push({ section: r.category, key: r.key, name: r.name, state: r.state, city: '', watched: `Issued ${r.date}${r.labelling ? ` | Labelling: ${r.labelling}` : ''}` });
-  const seen = new Map();
-  for (const it of items) { const n = (seen.get(it.key) || 0) + 1; seen.set(it.key, n); if (n > 1) it.key += `#${n}`; }
-  return items;
-}
-
-function compare(prevSnap, curSnap, at) {
-  const prev = flatten(prevSnap), cur = flatten(curSnap);
-  const pm = new Map(prev.map((i) => [i.key, i])), cm = new Map(cur.map((i) => [i.key, i]));
-  const changes = [];
-  for (const c of cur) {
-    const p = pm.get(c.key);
-    if (!p) changes.push({ at, section: c.section, type: c.section === 'Dashboard' ? 'NEW FIGURE' : 'NEW REGISTRATION', name: c.name, state: c.state, city: '', old: '', new: c.watched, key: c.key });
-    else if (p.watched !== c.watched) changes.push({ at, section: c.section, type: c.section === 'Dashboard' ? 'VALUE CHANGED' : 'DETAILS CHANGED', name: c.name, state: c.state, city: '', old: p.watched, new: c.watched, key: c.key });
-  }
-  for (const p of prev) if (!cm.has(p.key)) changes.push({ at, section: p.section, type: 'REMOVED', name: p.name, state: p.state, city: '', old: p.watched, new: '', key: p.key });
-  return changes;
-}
-
-// ---------- which files change (paths are relative to public/data/battery) ----------
-export function buildUpdate({ at, cur, empty, errors = [] }, state, { source = 'hourly' } = {}) {
-  const day = istDate(new Date(at));
-  const prev = state.latest || null;
-  const baseline = !prev;
-  const warnings = [...errors];
-
-  if (prev) {
-    for (const cat of empty) {
-      const old = prev.regs.filter((r) => r.category === cat);
-      if (old.length) { cur.regs.push(...old); warnings.push(`no ${cat} list returned (kept previous)`); }
-    }
-    if (!cur.metrics.length && prev.metrics.length) { cur.metrics = prev.metrics; warnings.push('no dashboard tables returned (kept previous)'); }
-  }
-
-  const changes = baseline ? [] : compare(prev, cur, at);
-  if (!baseline && changes.length === 0 && !warnings.length && state.dayData) return { day, changes, warnings, baseline, files: null };
-
-  const dayData = state.dayData || { date: day, runs: [], changes: [] };
-  dayData.runs.push({ at, count: changes.length, baseline, warnings, source });
-  dayData.changes.push(...changes);
-
-  const hist = state.hist || {};
-  hist[day] = Object.fromEntries(cur.metrics.map((m) => [`${m.table}|${m.row}|${m.col}`, m.value]));
-
-  const idx = state.idx || { days: [] };
-  idx.days = [...idx.days.filter((d) => d.date !== day), { date: day, count: dayData.changes.length }].sort((a, b) => b.date.localeCompare(a.date));
-  idx.updatedAt = at;
-  idx.lastRun = { at, date: day, count: changes.length, baseline, warnings, source };
-
-  return {
-    day, changes, warnings, baseline,
-    files: { [`changes/${day}.json`]: dayData, 'cards-history.json': hist, 'index.json': idx, 'latest.json': cur },
-  };
 }

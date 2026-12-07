@@ -23,13 +23,10 @@
           <small class="text-secondary fw-normal">Daily changes · Used Oil</small>
         </span>
       </a>
-      <div class="btn-group portal-switch me-auto" role="group" aria-label="Portal">
-        <a class="btn active" href="./"><i class="ti ti-droplet me-1"></i>Used Oil</a>
-        <a class="btn" href="battery.html"><i class="ti ti-battery-charging me-1"></i>Battery</a>
-      </div>
+      <div id="streams-nav" class="btn-group portal-switch me-auto" role="group" aria-label="Waste stream"></div>
       <div class="navbar-nav flex-row order-md-last align-items-center gap-2">
         <span id="runmsg" class="small text-secondary d-none d-lg-inline"></span>
-        <button id="runbtn" class="btn btn-success" title="Fetch the CPCB portal right now and record any changes">
+        <button id="runbtn" class="btn btn-success" title="Fetch every CPCB EPR portal right now and record any changes">
           <i class="ti ti-refresh me-1"></i> Check portal now
         </button>
         <button id="theme" class="btn btn-ghost-secondary btn-icon" title="Light / dark"><i class="ti ti-moon"></i></button>
@@ -128,6 +125,8 @@
     </footer>
   </div>
 </div>
+<script src="streams-config.js"></script>
+<script src="nav.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

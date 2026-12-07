@@ -1,5 +1,5 @@
 // Hourly updater (office PC): fetch both portals, compare with public/data and write the changed files.
-//   Used Oil EPR -> public/data/*          Battery EPR -> public/data/battery/*
+//   streams are listed in scripts/streams.mjs (Used Oil -> public/data/*, others -> public/data/<stream>/*)
 // Nothing is written for a portal that did not change (so nothing is committed or redeployed).
 // Exit code 1 only when every portal failed; a single failure is reported as "FAILED <portal>: …".
 //
@@ -9,15 +9,10 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import * as usedOil from './tracker.mjs';
-import * as battery from './battery.mjs';
+import { STREAMS } from './streams.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DATA = path.join(ROOT, 'public', 'data');
-const PORTALS = [
-  { name: 'used oil', mod: usedOil, dir: DATA },
-  { name: 'battery',  mod: battery, dir: path.join(DATA, 'battery') },
-];
+const PORTALS = STREAMS.map((s) => ({ name: s.name, mod: s.mod, dir: path.join(ROOT, s.dir) }));
 const readJson = async (f) => (existsSync(f) ? JSON.parse(await readFile(f, 'utf8')) : null);
 const istDay = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(d);
 const toJson = (v) => JSON.stringify(v, null, 1) + '\n';
@@ -44,7 +39,7 @@ const source = process.argv[2] || 'hourly';
 let total = 0, failed = 0;
 for (const p of PORTALS) {
   try { total += await runPortal(p, source); }
-  catch (e) { failed++; console.log(`FAILED ${p.name}: ${e.message}`); }
+  catch (e) { failed++; console.log(`FAILED ${p.name}: ${e.message.replace(/\s+/g, ' ').slice(0, 300)}`); }
 }
 console.log(`TOTAL ${total} change(s)`);
 if (failed === PORTALS.length) process.exit(1);

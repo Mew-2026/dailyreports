@@ -29,7 +29,7 @@
   ],
   "functions": {
     "api/run.mjs": {
-      "maxDuration": 60
+      "maxDuration": 300
     }
   }
 }

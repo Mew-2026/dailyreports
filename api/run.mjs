@@ -1,19 +1,15 @@
 // POST /api/run - the website's "Check portal now" button.
-// Runs in Vercel's Mumbai region (the CPCB portals block most foreign servers), fetches the Used Oil and Battery EPR
-// portals, compares with the data in the GitHub repo and, if anything changed, commits the new data files in one
+// Runs in Vercel's Mumbai region (the CPCB portals block most foreign servers), fetches every EPR portal listed in
+// scripts/streams.mjs, compares with the data in the GitHub repo and, if anything changed, commits the new data files in one
 // commit -> Vercel redeploys the site.
 // Needs the env var GITHUB_TOKEN (fine-grained token, this repo only, Contents: read and write).
-import * as usedOil from '../scripts/tracker.mjs';
-import * as battery from '../scripts/battery.mjs';
+import { STREAMS } from '../scripts/streams.mjs';
 
 const REPO = process.env.GITHUB_REPO || 'Mew-2026/dailyreports';
 const BRANCH = process.env.GITHUB_BRANCH || 'main';
 const TOKEN = process.env.GITHUB_TOKEN || process.env.Git_hub_token || process.env.GIT_HUB_TOKEN;
 const COOLDOWN_MS = 60_000;
-const PORTALS = [
-  { id: 'usedOil', name: 'Used Oil', mod: usedOil, dir: 'public/data' },
-  { id: 'battery', name: 'Battery',  mod: battery, dir: 'public/data/battery' },
-];
+const PORTALS = STREAMS;
 let lastStart = 0;                                   // per instance; enough to stop accidental double clicks
 
 const istDay = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(d);
