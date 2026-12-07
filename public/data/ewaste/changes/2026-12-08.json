@@ -1,7 +1,15 @@
 {
  "date": "2026-12-08",
  "runs": [
-  {"at":"2026-12-07T19:22:53.011Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-07T19:22:53.011Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-07T21:42:21.932Z","count":6,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
- "changes": []
+ "changes": [
+  {"at":"2026-12-07T21:42:21.932Z","section":"Dashboard","name":"Iron – EPR Target","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|EPR Target","type":"VALUE CHANGED","old":"4,29,152.17","new":"4,29,218.2"},
+  {"at":"2026-12-07T21:42:21.932Z","section":"Dashboard","name":"Copper – EPR Target","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|EPR Target","type":"VALUE CHANGED","old":"42,887.27","new":"42,895.21"},
+  {"at":"2026-12-07T21:42:21.932Z","section":"Dashboard","name":"Aluminium – EPR Target","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|EPR Target","type":"VALUE CHANGED","old":"59,459.07","new":"59,482.65"},
+  {"at":"2026-12-07T21:42:21.932Z","section":"Dashboard","name":"Iron – Target Achieved","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Target Achieved","type":"VALUE CHANGED","old":"2,26,596.39","new":"2,27,456.29"},
+  {"at":"2026-12-07T21:42:21.932Z","section":"Dashboard","name":"Copper – Target Achieved","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Target Achieved","type":"VALUE CHANGED","old":"23,843.46","new":"23,902.02"},
+  {"at":"2026-12-07T21:42:21.932Z","section":"Dashboard","name":"Aluminium – Target Achieved","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Target Achieved","type":"VALUE CHANGED","old":"30,372.93","new":"30,484.99"}
+ ]
 }
