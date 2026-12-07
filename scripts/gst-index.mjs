@@ -3,12 +3,14 @@
 import '../public/gst-match.js';            // browser script; sets globalThis.GSTMatch
 const GST = globalThis.GSTMatch;
 
-export const GST_SOURCES = ['battery', 'ewaste'];
+export const GST_SOURCES = ['battery', 'ewaste', 'usedOil', 'elv'];
 export const INDEX_PATH = 'public/data/gst-index.json';
 
 // latests: { battery: latest.json, ewaste: latest.json } (missing ones are skipped)
 export function buildGstIndex(latests) {
-  const records = GST_SOURCES.flatMap((id) => latests[id]?.regs || []);
+  // Used Oil keeps its rows in apps (name = unit); only GST numbers from the portals themselves go in
+  const records = GST_SOURCES.flatMap((id) => latests[id]?.regs || (latests[id]?.apps || []).map((a) => ({ name: a.unit, gst: a.gst })))
+    .filter((r) => !r.gstSrc || r.gstSrc === 'portal');
   const names = GST.buildIndex(records);
   return { sources: GST_SOURCES.filter((id) => latests[id]), count: Object.keys(names).length, names };
 }

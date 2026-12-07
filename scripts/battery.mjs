@@ -3,6 +3,7 @@
 // (Producer / Recycler / Refurbisher). Only public business fields (incl. GST number) are kept - no contact names, emails or phones.
 // Used by scripts/update.mjs (office PC, hourly) and api/run.mjs (the website button). Node 20+, no dependencies.
 
+import '../public/gst-match.js';
 import { UA, clean, num, pick, title, fmtDate, retry, getPage as fetchPage, htmlTables, buildUpdate, cleanGst } from './stream-core.mjs';
 export { buildUpdate };
 
@@ -39,6 +40,12 @@ async function rawList(l) {
   if (!Array.isArray(j.data)) throw new Error('no data array');
   return j.data;
 }
+// the company's legal / trade name when it differs from the listed name (helps match it on other portals)
+const akaOf = (name, r) => {
+  const key = (x) => globalThis.GSTMatch.coreKey(x);
+  const aka = [...new Set([pick(r, 'users.legal_name'), pick(r, 'users.trade_name')].map((x) => clean(x)).filter((x) => x && key(x) !== key(name)))];
+  return aka.length ? { aka } : {};
+};
 const gstOf = (l, r) => l.gst.map((k) => cleanGst(pick(r, k))).find(Boolean) || '';
 
 // producer GST numbers by portal user id (the credit-transfer report links its producers through this)
@@ -58,6 +65,7 @@ async function getList(l) {
       state: title(clean(pick(r, stateCol))),
       date: fmtDate(pick(r, dateCol)),
       ...(gstOf(l, r) ? { gst: gstOf(l, r) } : {}),
+      ...akaOf(name, r),
       ...(labelCol && clean(pick(r, labelCol)) ? { labelling: clean(pick(r, labelCol)), info: `Labelling: ${clean(pick(r, labelCol))}` } : {}),
     };
   });

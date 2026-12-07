@@ -17,6 +17,7 @@ const readJson = async (f) => (existsSync(f) ? JSON.parse(await readFile(f, 'utf
 const istDay = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(d);
 import { toJson } from './stream-core.mjs';
 import { buildGstIndex, GST_SOURCES, INDEX_PATH } from './gst-index.mjs';
+import { verify } from './gst-verify.mjs';
 
 async function runPortal({ name, mod, dir }, source) {
   await mkdir(path.join(dir, 'changes'), { recursive: true });
@@ -51,5 +52,7 @@ try {
   const f = path.join(ROOT, INDEX_PATH);
   if (!existsSync(f) || (await readFile(f, 'utf8')) !== out) { await writeFile(f, out, 'utf8'); console.log('GST index updated'); }
 } catch (e) { console.log(`FAILED GST index: ${e.message}`); }
+// confirm a few new PAN-built GSTINs against official GST records each hour (paced; answers are cached)
+try { await verify({ maxCalls: 40 }); } catch (e) { console.log(`FAILED GST verify: ${e.message}`); }
 console.log(`TOTAL ${total} change(s)`);
 if (failed === PORTALS.length) process.exit(1);

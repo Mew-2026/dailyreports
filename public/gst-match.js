@@ -34,10 +34,12 @@
     const idx = {};
     for (const r of records) {
       if (!r.gst || !r.name) continue;
-      const c = coreKey(r.name);
-      if (c.length < 5) continue;                       // too short to trust
-      const list = idx[c] || (idx[c] = []);
-      if (!list.some(([g]) => g === r.gst)) list.push([r.gst, exactKey(r.name)]);
+      for (const nm of [r.name, ...(r.aka || [])]) {   // listed name + legal / trade names
+        const c = coreKey(nm);
+        if (c.length < 5) continue;                     // too short to trust
+        const list = idx[c] || (idx[c] = []);
+        if (!list.some(([g]) => g === r.gst)) list.push([r.gst, exactKey(nm)]);
+      }
     }
     return idx;
   }
@@ -53,28 +55,68 @@
     const gsts = [...new Set(inState.map(([g]) => g))];
     return gsts.length === 1 ? gsts[0] : '';
   }
-  // browser: fill in GST numbers for rows without one; matched rows get gstSrc = 'name'. Resolves to how many were filled.
+  // GSTIN check digit (the 15th character)
+  const CH = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  function checkDigit(g14) {
+    let sum = 0;
+    for (let i = 0; i < 14; i++) { const p = CH.indexOf(g14[i]) * (i % 2 ? 2 : 1); sum += Math.floor(p / 36) + (p % 36); }
+    return CH[(36 - (sum % 36)) % 36];
+  }
+  const validGst = (g) => /^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(g) && checkDigit(g.slice(0, 14)) === g[14];
+  // same company known only in other states: build the GSTIN for this state from its PAN (entity number 1).
+  // Most companies' first registration in a state is number 1, but it is not certain -> labelled "built from PAN".
+  function fromPan(idx, name, state) {
+    const list = idx && idx[coreKey(name)];
+    const codes = stateCode(state);
+    if (!list || codes.length !== 1) return '';
+    const ex = exactKey(name);
+    const exact = list.filter(([, n]) => n === ex);
+    const pans = [...new Set((exact.length ? exact : list).map(([g]) => g.slice(2, 12)))];
+    if (pans.length !== 1) return '';
+    const g14 = codes[0] + pans[0] + '1Z';
+    return g14 + checkDigit(g14);
+  }
+  // browser: fill in GST numbers for rows without one; matched rows get gstSrc = 'name' or 'pan'. Resolves to how many were filled.
+  // a GSTIN record from official GST records belongs to the company when its legal or trade name is the same name
+  function nameOk(name, rec) {
+    const c = coreKey(name);
+    return [rec.n, rec.t].some((x) => { const k = coreKey(x || ''); return k && (k === c || (Math.min(k.length, c.length) >= 6 && (k.startsWith(c) || c.startsWith(k)))); });
+  }
+  // PAN-built GSTIN that official GST records confirmed (active, same company name): number 1 or 2 in that state
+  function verifiedFromPan(idx, checked, name, state) {
+    const base = fromPan(idx, name, state);
+    if (!base) return '';
+    for (const e of ['1', '2']) {
+      const g14 = base.slice(0, 12) + e + 'Z', g = g14 + checkDigit(g14), rec = checked[g];
+      if (rec && /active/i.test(rec.s) && nameOk(name, rec)) return g;
+    }
+    return '';
+  }
+  const getJ = (u) => fetch(u, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
   let loading = null;
   async function fill(rows, nameOf = (r) => r.name, stateOf = (r) => r.state) {
-    loading = loading || fetch('data/gst-index.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : { names: {} })).catch(() => ({ names: {} }));
-    const idx = (await loading).names || {};
+    loading = loading || Promise.all([getJ('data/gst-index.json'), getJ('data/gst-verified.json')]);
+    const [ix, ver] = await loading;
+    const idx = ix.names || {}, checked = ver.checked || {};
     let n = 0;
     for (const r of rows) {
       if (r.gst) { if (!r.gstSrc) r.gstSrc = 'portal'; continue; }
       const g = match(idx, nameOf(r), stateOf(r));
-      if (g) { r.gst = g; r.gstSrc = 'name'; n++; }
+      if (g) { r.gst = g; r.gstSrc = 'name'; n++; continue; }
+      const p = verifiedFromPan(idx, checked, nameOf(r), stateOf(r));
+      if (p) { r.gst = p; r.gstSrc = 'pan'; n++; }
     }
     return n;
   }
   // table cell: portal GST plain, name-matched GST lighter with a marker and an explanation on hover
   function cell(r, esc) {
     if (!r.gst) return '';
-    return r.gstSrc === 'name'
-      ? `<span class="font-monospace small text-nowrap text-secondary" title="Matched by company name and state to a Battery / E-Waste registration - not published on this portal, please verify">${esc(r.gst)}<sup class="ms-1">≈</sup></span>`
-      : `<span class="font-monospace small text-nowrap">${esc(r.gst)}</span>`;
+    if (r.gstSrc === 'name') return `<span class="font-monospace small text-nowrap text-secondary" title="Matched by company name and state to a registration on another CPCB portal - not published on this portal, please verify">${esc(r.gst)}<sup class="ms-1">≈</sup></span>`;
+    if (r.gstSrc === 'pan') return `<span class="font-monospace small text-nowrap text-secondary" title="Built from the company's PAN (known from its GST in another state) and confirmed in official GST records: active, same company name">${esc(r.gst)}<i class="ti ti-circle-check text-green ms-1"></i></span>`;
+    return `<span class="font-monospace small text-nowrap">${esc(r.gst)}</span>`;
   }
-  const srcLabel = (r) => (!r.gst ? '' : r.gstSrc === 'name' ? 'Matched by name (verify)' : 'Portal');
-  const api = { stateCode, exactKey, coreKey, buildIndex, match, fill, cell, srcLabel };
+  const srcLabel = (r) => (!r.gst ? '' : r.gstSrc === 'name' ? 'Matched by name (verify)' : r.gstSrc === 'pan' ? 'Built from PAN, confirmed in GST records' : 'Portal');
+  const api = { stateCode, exactKey, coreKey, buildIndex, match, fromPan, verifiedFromPan, nameOk, checkDigit, validGst, fill, cell, srcLabel };
   root.GSTMatch = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
