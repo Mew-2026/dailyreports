@@ -55,4 +55,6 @@ window.STREAMS = {
     ],
     summary: { table: 'Application Status', main: 'Registration Granted', mainLabel: 'registration granted', sub: ['Pending at Applicant', 'Under Process'] },
   },
+  // not a waste stream: the credit-transfer lead report (credits.html)
+  credits: { label: 'Credit Transfers', icon: 'ti-arrows-exchange', href: 'credits.html', dir: 'data/credits/' },
 };

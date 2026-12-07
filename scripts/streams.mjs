@@ -6,6 +6,7 @@ import * as tyre from './tyre.mjs';
 import * as elv from './elv.mjs';
 import * as plastic from './plastic.mjs';
 import * as ewaste from './ewaste.mjs';
+import * as credits from './credits.mjs';
 
 export const STREAMS = [
   { id: 'usedOil', name: 'Used Oil', mod: usedOil, dir: 'public/data' },
@@ -14,4 +15,5 @@ export const STREAMS = [
   { id: 'elv',     name: 'ELV',      mod: elv,     dir: 'public/data/elv' },
   { id: 'plastic', name: 'Plastic',  mod: plastic, dir: 'public/data/plastic' },
   { id: 'ewaste',  name: 'E-Waste',  mod: ewaste,  dir: 'public/data/ewaste' },
+  { id: 'credits', name: 'Credit Transfers', mod: credits, dir: 'public/data/credits' },   // lead report (Battery + Used Oil)
 ];

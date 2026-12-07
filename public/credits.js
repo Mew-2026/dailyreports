@@ -1,0 +1,126 @@
+// Lead report: credit transfers per day (data/credits/*, written by scripts/credits.mjs).
+const D = 'data/credits/';
+const SECTIONS = [
+  { name: 'Battery – credits bought (producers)', title: 'Battery – Credits bought', who: 'Producer', item: 'Metal', icon: 'ti-battery-charging', g: 'pro' },
+  { name: 'Used Oil – certificates transferred (recyclers)', title: 'Used Oil – Certificates transferred', who: 'Recycler', item: 'Type', icon: 'ti-droplet', g: 're' },
+];
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ddmmyyyy = (iso) => { const [y, m, d] = iso.split('-'); return `${d}-${m}-${y}`; };
+const istTime = (ts) => new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' }).format(new Date(ts));
+const istClock = (ts) => new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', timeStyle: 'short' }).format(new Date(ts));
+const t3 = (n) => (n == null || isNaN(n) ? '–' : n.toLocaleString('en-IN', { minimumFractionDigits: 3, maximumFractionDigits: 3 }));
+const getJson = async (p) => { const r = await fetch(p, { cache: 'no-store' }); if (!r.ok) throw new Error(`${p}: HTTP ${r.status}`); return r.json(); };
+
+let INDEX, DAY, ROWS = [];
+
+function setThemeIcon() { $('#theme').innerHTML = `<i class="ti ${document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'ti-sun' : 'ti-moon'}"></i>`; }
+$('#theme').addEventListener('click', () => {
+  const t = document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-bs-theme', t); localStorage.setItem('theme', t); setThemeIcon();
+});
+setThemeIcon();
+
+// one row per entity + item for the day: total increase, first/last value, last time seen
+function aggregate(changes) {
+  const m = new Map();
+  for (const c of changes) {
+    const r = m.get(c.key) || { section: c.section, name: c.name, state: c.state, city: c.city, item: c.item, from: c.old, to: c.new, delta: 0, at: c.at };
+    r.delta = Math.round((r.delta + c.delta) * 1000) / 1000; r.to = c.new; r.at = c.at;
+    m.set(c.key, r);
+  }
+  return [...m.values()].sort((a, b) => b.delta - a.delta);
+}
+
+async function renderDay() {
+  const day = $('#day').value;
+  $('#daytitle').textContent = ddmmyyyy(day);
+  DAY = await getJson(`${D}changes/${day}.json`).catch(() => ({ runs: [], changes: [] }));
+  ROWS = aggregate(DAY.changes);
+  const baseline = DAY.runs.length && DAY.runs.every((r) => r.baseline);
+
+  $('#stats').innerHTML = SECTIONS.map((s) => {
+    const rows = ROWS.filter((r) => r.section === s.name);
+    const total = rows.reduce((a, r) => a + r.delta, 0);
+    return `<div class="col-sm-6"><div class="card card-sm stat-${s.g}"><div class="card-body d-flex align-items-center gap-3">
+      <span class="avatar stat-icon"><i class="ti ${s.icon}"></i></span>
+      <div><div class="text-secondary">${esc(s.title)}</div><div class="h2 mb-0">${t3(total)} t</div>
+      <div class="small text-secondary">${rows.length} ${s.who.toLowerCase()}${rows.length === 1 ? '' : 's'}</div></div></div></div></div>`;
+  }).join('');
+
+  $('#report').innerHTML = SECTIONS.map((s) => {
+    const rows = ROWS.filter((r) => r.section === s.name);
+    const total = rows.reduce((a, r) => a + r.delta, 0);
+    const body = rows.length
+      ? rows.map((r) => `<tr><td class="fw-semibold">${esc(r.name)}</td><td>${esc(r.state)}</td><td>${esc(r.city)}</td><td>${esc(r.item)}</td>
+          <td class="text-end text-secondary">${t3(r.from)} → ${t3(r.to)}</td><td class="text-end fw-bold">${t3(r.delta)}</td><td class="text-secondary text-nowrap small">${istClock(r.at)}</td></tr>`).join('')
+        + `<tr class="total-row"><td colspan="5" class="text-center fw-bold">Total</td><td class="text-end fw-bold">${t3(total)}</td><td></td></tr>`
+      : `<tr><td colspan="7"><div class="empty py-4"><p class="empty-title">${baseline ? 'First day of tracking' : 'No transfers recorded'}</p>
+          <p class="empty-subtitle text-secondary">${baseline ? 'Transfers are reported from the next check onwards.' : 'Nothing changed on this day.'}</p></div></td></tr>`;
+    return `<div class="card mb-3 cat-${s.g}"><div class="card-header"><h3 class="card-title"><i class="ti ${s.icon} me-2"></i>${esc(s.title)}</h3>
+      <span class="badge bg-secondary-lt ms-auto">${rows.length} entr${rows.length === 1 ? 'y' : 'ies'}</span></div>
+      <div class="table-responsive"><table class="table table-vcenter card-table">
+      <thead><tr><th>${s.who} name</th><th>State</th><th>City</th><th>${s.item}</th><th class="text-end">Before → after</th><th class="text-end">Credits (t)</th><th>Detected</th></tr></thead>
+      <tbody>${body}</tbody></table></div></div>`;
+  }).join('');
+}
+
+// Excel-friendly CSV (UTF-8 with BOM)
+$('#csv').addEventListener('click', () => {
+  const day = $('#day').value;
+  const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const lines = [['Section', 'Name', 'State', 'City', 'Item', 'Before (t)', 'After (t)', 'Credits (t)', 'Detected (IST)'].map(q).join(',')];
+  for (const r of ROWS) lines.push([r.section, r.name, r.state, r.city, r.item, r.from, r.to, r.delta, istTime(r.at)].map(q).join(','));
+  const url = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+  const a = Object.assign(document.createElement('a'), { href: url, download: `credit-transfers-${ddmmyyyy(day)}.csv` });
+  a.click(); URL.revokeObjectURL(url);
+});
+
+// ---------- "Check portal now" button (same as the other pages) ----------
+const nameOf = (k) => (window.STREAMS[k] || {}).label || k;
+const portalSummary = (r) => Object.entries(r.portals || {}).filter(([, v]) => v.changes).map(([k, v]) => `${nameOf(k)} ${v.changes}`).join(', ');
+const portalErrors = (r) => Object.entries(r.portals || {}).filter(([, v]) => !v.ok).map(([k, v]) => ` ${nameOf(k)} failed: ${v.error}`).join('');
+function runMsg(text, cls = '') {
+  for (const id of ['#runmsg', '#runmsg-sm']) { $(id).textContent = text; $(id).classList.remove('ok', 'err'); if (cls) $(id).classList.add(cls); }
+}
+async function waitForDeploy(publishedAt) {
+  const idxFiles = Object.values(window.STREAMS).map((s) => (s.dir || 'data/') + 'index.json');
+  for (let i = 0; i < 40; i++) {
+    await new Promise((r) => setTimeout(r, 5000));
+    for (const p of idxFiles) {
+      try { const idx = await getJson(`${p}?t=${Date.now()}`); if (idx.updatedAt >= publishedAt) return true; } catch { }
+    }
+  }
+  return false;
+}
+$('#runbtn').addEventListener('click', async () => {
+  const btn = $('#runbtn');
+  btn.disabled = true; btn.classList.add('btn-loading');
+  runMsg('Checking every CPCB EPR portal… (up to two minutes)');
+  try {
+    const res = await fetch('api/run', { method: 'POST' });
+    const r = await res.json().catch(() => ({ ok: false, error: `HTTP ${res.status}` }));
+    if (!r.ok) throw new Error(r.error || `HTTP ${res.status}`);
+    if (!r.published) { runMsg(`Checked all portals ${istClock(r.checkedAt)} – no changes.${portalErrors(r)}`, 'ok'); return; }
+    runMsg(`${r.changes} change(s) found (${portalSummary(r)}) – publishing, page reloads in ~1 min…${portalErrors(r)}`, 'ok');
+    if (await waitForDeploy(r.publishedAt || r.checkedAt)) location.reload();
+    else runMsg(`${r.changes} change(s) saved – reload in a minute.`, 'ok');
+  } catch (e) {
+    runMsg(`Check failed: ${e.message}`, 'err');
+  } finally {
+    btn.disabled = false; btn.classList.remove('btn-loading');
+  }
+});
+
+(async function init() {
+  try { INDEX = await getJson(`${D}index.json`); } catch (e) {
+    $('#report').innerHTML = `<div class="empty"><p class="empty-title">No data yet</p><p class="empty-subtitle text-secondary">${esc(e.message)}</p></div>`;
+    return;
+  }
+  $('#updated').textContent = `Last change ${istTime(INDEX.updatedAt)} IST`;
+  const w = INDEX.lastRun?.warnings;
+  if (w?.length) { $('#warn').hidden = false; $('#warn').textContent = 'Last check warning: ' + w.join('; '); }
+  $('#day').innerHTML = INDEX.days.map((d) => `<option value="${d.date}">${ddmmyyyy(d.date)}${d.count ? ` (${d.count})` : ''}</option>`).join('');
+  $('#day').onchange = renderDay;
+  renderDay();
+})();

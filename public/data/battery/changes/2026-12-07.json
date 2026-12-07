@@ -6,7 +6,8 @@
   {"at":"2026-12-07T05:52:43.346Z","count":2,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-07T06:03:32.069Z","count":2,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-07T06:16:31.002Z","count":2,"baseline":false,"warnings":[],"source":"manual"},
-  {"at":"2026-12-07T06:35:06.923Z","count":2,"baseline":false,"warnings":[],"source":"hourly"}
+  {"at":"2026-12-07T06:35:06.923Z","count":2,"baseline":false,"warnings":[],"source":"hourly"},
+  {"at":"2026-12-07T07:22:11.096Z","count":13,"baseline":false,"warnings":[],"source":"manual"}
  ],
  "changes": [
   {"at":"2026-12-07T05:37:15.524Z","section":"Dashboard","type":"VALUE CHANGED","name":"Producer – In-Process","state":"Application Status","city":"","old":"302","new":"300","key":"METRIC|Application Status|Producer|In-Process"},
@@ -20,6 +21,19 @@
   {"at":"2026-12-07T06:16:31.002Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"274","new":"269"},
   {"at":"2026-12-07T06:16:31.002Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1253","new":"1258"},
   {"at":"2026-12-07T06:35:06.923Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"269","new":"266"},
-  {"at":"2026-12-07T06:35:06.923Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1258","new":"1261"}
+  {"at":"2026-12-07T06:35:06.923Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1258","new":"1261"},
+  {"at":"2026-12-07T07:22:11.096Z","section":"Dashboard","name":"Producer – Total Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Total Received","type":"VALUE CHANGED","old":"6948","new":"6949"},
+  {"at":"2026-12-07T07:22:11.096Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"266","new":"255"},
+  {"at":"2026-12-07T07:22:11.096Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1261","new":"1264"},
+  {"at":"2026-12-07T07:22:11.096Z","section":"Dashboard","name":"Producer – Registration Issued","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Registration Issued","type":"VALUE CHANGED","old":"5421","new":"5430"},
+  {"at":"2026-12-07T07:22:11.096Z","section":"Producer","name":"URSAA ENERGYWORX PRIVATE LIMITED","state":"Uttar Pradesh","city":"","key":"REG|Producer|6563","type":"NEW REGISTRATION","old":"","new":"Issued 07-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-07T07:22:11.096Z","section":"Producer","name":"SINGER INDIA LIMITED","state":"Delhi","city":"","key":"REG|Producer|8511","type":"NEW REGISTRATION","old":"","new":"Issued 07-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-07T07:22:11.096Z","section":"Producer","name":"SHREE HARIHAR E VEHICLES PRIVATE LIMITED","state":"Madhya Pradesh","city":"","key":"REG|Producer|7665","type":"NEW REGISTRATION","old":"","new":"Issued 07-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-07T07:22:11.096Z","section":"Producer","name":"ROYAL KROWWN BEVERAGESS PRIVATE LIMITED","state":"Telangana","city":"","key":"REG|Producer|8552","type":"NEW REGISTRATION","old":"","new":"Issued 07-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-07T07:22:11.096Z","section":"Producer","name":"KK WIND SOLUTIONS INDIA PRIVATE LIMITED","state":"Karnataka","city":"","key":"REG|Producer|6186","type":"NEW REGISTRATION","old":"","new":"Issued 07-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-07T07:22:11.096Z","section":"Producer","name":"IZA MEDI TECHNOLOGIES PRIVATE LIMITED","state":"Telangana","city":"","key":"REG|Producer|8508","type":"NEW REGISTRATION","old":"","new":"Issued 07-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-07T07:22:11.096Z","section":"Producer","name":"GURUDEV ENTERPRISES","state":"Delhi","city":"","key":"REG|Producer|8611","type":"NEW REGISTRATION","old":"","new":"Issued 07-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-07T07:22:11.096Z","section":"Producer","name":"DEWAN CHAND OM PRAKASH","state":"Uttar Pradesh","city":"","key":"REG|Producer|8647","type":"NEW REGISTRATION","old":"","new":"Issued 07-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-07T07:22:11.096Z","section":"Producer","name":"ANUJ SOOD","state":"Maharashtra","city":"","key":"REG|Producer|8650","type":"NEW REGISTRATION","old":"","new":"Issued 07-12-2026 | Labelling: No","status":""}
  ]
 }

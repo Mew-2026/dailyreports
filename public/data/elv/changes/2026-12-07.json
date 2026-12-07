@@ -1,13 +1,12 @@
 {
  "date": "2026-12-07",
  "runs": [
-  {
-   "at": "2026-12-07T05:53:31.813Z",
-   "count": 0,
-   "baseline": true,
-   "warnings": [],
-   "source": "manual"
-  }
+  {"at":"2026-12-07T05:53:31.813Z","count":0,"baseline":true,"warnings":[],"source":"manual"},
+  {"at":"2026-12-07T07:22:49.371Z","count":3,"baseline":false,"warnings":[],"source":"manual"}
  ],
- "changes": []
+ "changes": [
+  {"at":"2026-12-07T07:22:49.371Z","section":"Dashboard","name":"RVSF – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|RVSF|Applications Received","type":"VALUE CHANGED","old":"68","new":"69"},
+  {"at":"2026-12-07T07:22:49.371Z","section":"Dashboard","name":"RVSF – In Process","state":"Application Status","city":"","key":"METRIC|Application Status|RVSF|In Process","type":"VALUE CHANGED","old":"46","new":"47"},
+  {"at":"2026-12-07T07:22:49.371Z","section":"RVSF","name":"HINDUSTAN RECYCLING HUB","state":"Andhra Pradesh","city":"","key":"REG|RVSF|HINDUSTAN RECYCLING HUB|1ST FLOOR, PLOT NO 17 18, BLOCK19PHASE IV, APIIC INDUSTRIAL AREA, GUNTUR 522001","type":"NEW ENTRY","old":"","new":"Status: In Process | Submitted 07-12-2026","status":"In Process"}
+ ]
 }
