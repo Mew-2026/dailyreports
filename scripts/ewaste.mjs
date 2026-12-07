@@ -4,9 +4,11 @@
 //   - EPR targets and credits by end product (Iron / Gold / Copper / Aluminium) for the current financial year
 //   - entity lists: Producers (one row per producer with its status) and the Manufacturer / Refurbisher / Recycler
 //     application lists (one row per application with its status)
-// Contact fields (email, phone, authorised person) and encrypted GST / PAN are never kept.
+// GST numbers come encrypted; they are decrypted with the key from the portal's public web app (see aes96.mjs).
+// Contact fields (email, phone, authorised person) and PAN are never kept.
 import crypto from 'node:crypto';
-import { UA, clean, num, title, fmtDate, retry, buildUpdate } from './stream-core.mjs';
+import { UA, clean, num, title, fmtDate, retry, buildUpdate, cleanGst } from './stream-core.mjs';
+import { makeDecryptor } from './aes96.mjs';
 export { buildUpdate };
 
 const API = 'https://eprewaste.cpcb.gov.in/E-Waste/';
@@ -28,9 +30,11 @@ function plainId(enc) {
     return /^\w+$/.test(out) ? out : enc;
   } catch { return enc; }
 }
+const decGst = makeDecryptor(Buffer.from('cpcbewastezibals', 'base64'));
+const gstOf = (v) => { if (!v) return ''; const s = String(v); return cleanGst(s.length === 24 && s.endsWith('==') ? decGst(s) : s); };
 
 const ROLES = [
-  { category: 'Producer', list: 'getProducerSubmittedApplicationList', id: 'producerId', keepAddress: false,
+  { category: 'Producer', list: 'getProducerSubmittedApplicationList', id: 'producerId', keepAddress: false, gstList: 'getProducerAppRecievedList',
     tiles: { 'Applications Received': 'eprApplicationReceived', 'Registration Granted': 'eprRegistrationGranted', 'Pending at Applicant': 'eprApplicationPendingAtApplicant', 'Under Process': 'eprApplicationUnderProcess' } },
   { category: 'Manufacturer', list: 'getManufacturerRecievedList', id: 'manufacturerId', keepAddress: true,
     tiles: { 'Applications Received': 'applicationrecievedfromtheManufacturers', 'Registration Granted': 'manufacturersRegistrationGranted', 'Pending at Applicant': 'manufacturersApplicationPendingAtApplicant', 'Under Process': 'manufacturersApplicationUnderProcess' } },
@@ -80,16 +84,24 @@ async function credits() {
 }
 
 async function roleList(r) {
-  const [list, granted] = await Promise.all([
+  const [list, granted, gstSrc] = await Promise.all([
     get(`${r.list}?page=1&size=100000`),
     r.granted ? get(`${r.granted}?page=1&size=100000`) : null,
+    r.gstList ? get(`${r.gstList}?page=1&size=100000`).catch(() => null) : null,   // GST only; optional
   ]);
+  // producers: the submitted list has no GST, so take it from the received-applications list (latest application wins)
+  const gstById = new Map();
+  for (const g of (gstSrc?.content || []).slice().sort((a, b) => String(a.lastReceived || '').localeCompare(String(b.lastReceived || '')))) {
+    const v = gstOf(g.gstNo); if (v) gstById.set(g[r.id], v);
+  }
   const capacity = new Map((granted?.content || []).filter((g) => g.ctoUnderCapacity != null).map((g) => [g[r.id], g.ctoUnderCapacity]));
   const rows = (list?.content || []).map((x) => {
     const reg = {
       key: `REG|${r.category}|${plainId(x[r.id]) || clean(x.companyName).toUpperCase()}`, category: r.category,
       name: clean(x.companyName), state: tidyState(x.state || x.addressCity), district: clean(x.district), status: tidyStatus(x.status),
     };
+    const gst = gstOf(x.gstNo) || gstById.get(x[r.id]);
+    if (gst) reg.gst = gst;
     if (r.keepAddress) reg.address = clean(x.address);
     if (x.lastReceived) { reg.date = fmtDate(x.lastReceived); reg.dateLabel = 'Received'; }
     const info = [clean(x.type), capacity.has(x[r.id]) && `Capacity ${fmt(capacity.get(x[r.id]))} MTA`].filter(Boolean).join(' | ');

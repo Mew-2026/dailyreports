@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-07T07:35:31.407Z",
+ "updatedAt": "2026-12-07T07:39:14.148Z",
  "metrics": [
   {"table":"Application Status","row":"Producer","col":"Applications Received","display":"454","value":454},
   {"table":"Application Status","row":"Producer – domestic (P1–P5)","col":"Applications Received","display":"178","value":178},
@@ -45,12 +45,12 @@
   {"table":"EPR Certificates (MT)","row":"FY 2025-2026","col":"Transferred – imported","display":"863311.904","value":863311.904},
   {"table":"EPR Certificates (MT)","row":"FY 2025-2026","col":"Available – domestic","display":"955087.544","value":955087.544},
   {"table":"EPR Certificates (MT)","row":"FY 2025-2026","col":"Available – imported","display":"708835.17","value":708835.17},
-  {"table":"EPR Certificates (MT)","row":"FY 2026-2027","col":"Generated – domestic","display":"1482132.622","value":1482132.622},
-  {"table":"EPR Certificates (MT)","row":"FY 2026-2027","col":"Generated – imported","display":"469262.119","value":469262.119},
+  {"table":"EPR Certificates (MT)","row":"FY 2026-2027","col":"Generated – domestic","display":"1482271.454","value":1482271.454},
+  {"table":"EPR Certificates (MT)","row":"FY 2026-2027","col":"Generated – imported","display":"469401.964","value":469401.964},
   {"table":"EPR Certificates (MT)","row":"FY 2026-2027","col":"Transferred – domestic","display":"696448.005","value":696448.005},
   {"table":"EPR Certificates (MT)","row":"FY 2026-2027","col":"Transferred – imported","display":"78910.24","value":78910.24},
-  {"table":"EPR Certificates (MT)","row":"FY 2026-2027","col":"Available – domestic","display":"785684.617","value":785684.617},
-  {"table":"EPR Certificates (MT)","row":"FY 2026-2027","col":"Available – imported","display":"390351.879","value":390351.879},
+  {"table":"EPR Certificates (MT)","row":"FY 2026-2027","col":"Available – domestic","display":"785823.449","value":785823.449},
+  {"table":"EPR Certificates (MT)","row":"FY 2026-2027","col":"Available – imported","display":"390491.724","value":390491.724},
   {"table":"EPR Obligation (MT)","row":"FY 2022-2023","col":"P1","display":"630860.279","value":630860.279},
   {"table":"EPR Obligation (MT)","row":"FY 2022-2023","col":"P2","display":"9417.675","value":9417.675},
   {"table":"EPR Obligation (MT)","row":"FY 2022-2023","col":"P3","display":"5662.537","value":5662.537},

@@ -167,18 +167,21 @@ async function renderReport() {
 
 // ---------- registrations ----------
 let sortKey = 'date', sortDir = -1;
-function renderApps() {
+function filteredApps() {
   const cat = $('#cat').value, st = $('#state').value, q = $('#q').value.trim().toLowerCase();
-  const rows = LATEST.regs.filter((a) => a.category === cat && (!st || a.state === st) &&
-    (!q || `${a.name} ${a.address} ${a.state} ${a.district || ''} ${a.status || ''}`.toLowerCase().includes(q)));
+  return LATEST.regs.filter((a) => a.category === cat && (!st || a.state === st) &&
+    (!q || `${a.name} ${a.address || ''} ${a.state} ${a.district || ''} ${a.status || ''} ${a.gst || ''}`.toLowerCase().includes(q)));
+}
+function renderApps() {
+  const rows = filteredApps();
   const val = (a) => (sortKey === 'date' ? ymd(a.date) : a[sortKey] ?? '');
   rows.sort((a, b) => (val(a) > val(b) ? 1 : val(a) < val(b) ? -1 : 0) * sortDir);
   const has = (k) => rows.some((r) => r[k]);
-  const cols = [['name', 'Name'], ['address', 'Address'], ['state', 'State'], ...(has('district') ? [['district', 'District']] : []),
+  const cols = [['name', 'Name'], ...(has('gst') ? [['gst', 'GST No']] : []), ...(has('address') ? [['address', 'Address']] : []), ['state', 'State'], ...(has('district') ? [['district', 'District']] : []),
     ...(has('date') ? [['date', 'Date']] : []), ...(has('status') ? [['status', 'Status']] : []), ...(has('info') ? [['info', 'Details']] : [])];
   const arrow = (k) => (k === sortKey ? `<i class="ti ${sortDir > 0 ? 'ti-chevron-up' : 'ti-chevron-down'} ms-1"></i>` : '');
   const cell = (a, k) => (k === 'status' ? statusBadge(a.status) : k === 'name' ? `<span class="fw-semibold">${esc(a.name)}</span>`
-    : k === 'address' ? `<span class="small text-secondary">${esc(a.address)}</span>` : k === 'date' ? `<span class="text-nowrap">${esc(a.date)}</span>` : esc(a[k]));
+    : k === 'gst' ? `<span class="font-monospace small text-nowrap">${esc(a.gst || '')}</span>` : k === 'address' ? `<span class="small text-secondary">${esc(a.address)}</span>` : k === 'date' ? `<span class="text-nowrap">${esc(a.date)}</span>` : esc(a[k]));
   const shown = rows.slice(0, 1000);
   $('#apptable').innerHTML = `<thead><tr><th>#</th>${cols.map(([k, h]) => `<th data-k="${k}">${h}${arrow(k)}</th>`).join('')}</tr></thead><tbody>` +
     (shown.length ? shown.map((a, i) => `<tr><td class="text-secondary">${i + 1}</td>${cols.map(([k]) => `<td>${cell(a, k)}</td>`).join('')}</tr>`).join('')
@@ -186,6 +189,17 @@ function renderApps() {
   $('#apptable').querySelectorAll('th[data-k]').forEach((th) => th.onclick = () => { sortDir = sortKey === th.dataset.k ? -sortDir : 1; sortKey = th.dataset.k; renderApps(); });
   $('#appcount').textContent = rows.length > shown.length ? `${fmt(rows.length, 0)} found · first ${shown.length} shown, search to narrow` : `${rows.length} shown`;
 }
+// Excel download of everything the filters match (not just the first 1,000 shown)
+$('#appcsv')?.addEventListener('click', () => {
+  const rows = filteredApps();
+  const keys = [['name', 'Name'], ['gst', 'GST No'], ['address', 'Address'], ['state', 'State'], ['district', 'District'], ['date', 'Date'], ['status', 'Status'], ['info', 'Details']]
+    .filter(([k]) => rows.some((r) => r[k]));
+  const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const lines = [['Category', ...keys.map(([, h]) => h)].map(q).join(','), ...rows.map((r) => [r.category, ...keys.map(([k]) => r[k])].map(q).join(','))];
+  const url = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+  Object.assign(document.createElement('a'), { href: url, download: `${CFG.label}-${$('#cat').value}-registrations.csv`.replace(/\s+/g, '-') }).click();
+  URL.revokeObjectURL(url);
+});
 function fillStates() {
   const cat = $('#cat').value, cur = $('#state').value;
   const states = [...new Set(LATEST.regs.filter((r) => r.category === cat).map((r) => r.state))].filter(Boolean).sort();

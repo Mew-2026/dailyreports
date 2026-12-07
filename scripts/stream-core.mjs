@@ -139,3 +139,6 @@ export function toJson(v) {
   });
   return `{\n${parts.join(',\n')}\n}\n`;
 }
+
+// GSTIN: 15 chars, upper case; anything that doesn't look like one is dropped
+export const cleanGst = (v) => { const g = String(v ?? '').replace(/\s+/g, '').toUpperCase(); return /^\d{2}[A-Z0-9]{10}[A-Z0-9]Z[A-Z0-9]$/.test(g) ? g : ''; };

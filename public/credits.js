@@ -1,7 +1,7 @@
 // Lead report: credit transfers per day (data/credits/*, written by scripts/credits.mjs).
 const D = 'data/credits/';
 const SECTIONS = [
-  { name: 'Battery – credits bought (producers)', title: 'Battery – Credits bought', who: 'Producer', item: 'Metal', icon: 'ti-battery-charging', g: 'pro', partial: true },
+  { name: 'Battery – credits bought (producers)', title: 'Battery – Credits bought', who: 'Producer', item: 'Metal', icon: 'ti-battery-charging', g: 'pro', partial: true, gst: true },
   { name: 'Used Oil – certificates transferred (recyclers)', title: 'Used Oil – Certificates transferred', who: 'Recycler', item: 'Type', icon: 'ti-droplet', g: 're' },
 ];
 const $ = (s) => document.querySelector(s);
@@ -25,7 +25,7 @@ setThemeIcon();
 function aggregate(changes) {
   const m = new Map();
   for (const c of changes) {
-    const r = m.get(c.key) || { section: c.section, name: c.name, state: c.state, city: c.city, item: c.item, from: c.old, to: c.new, delta: 0, at: c.at };
+    const r = m.get(c.key) || { section: c.section, name: c.name, gst: c.gst || '', state: c.state, city: c.city, item: c.item, from: c.old, to: c.new, delta: 0, at: c.at };
     r.delta = Math.round((r.delta + c.delta) * 1000) / 1000; r.to = c.new; r.at = c.at;
     m.set(c.key, r);
   }
@@ -70,17 +70,17 @@ async function renderDay() {
     const rows = ROWS.filter((r) => r.section === s.name);
     const total = rows.reduce((a, r) => a + r.delta, 0);
     const body = rows.length
-      ? rows.map((r) => `<tr><td class="fw-semibold">${esc(r.name)}</td><td>${esc(r.state)}</td><td>${esc(r.city)}</td><td>${esc(r.item)}</td>
+      ? rows.map((r) => `<tr><td class="fw-semibold">${esc(r.name)}</td>${s.gst ? `<td class="font-monospace small text-nowrap">${esc(r.gst)}</td>` : ''}<td>${esc(r.state)}</td><td>${esc(r.city)}</td><td>${esc(r.item)}</td>
           <td class="text-end text-secondary">${t3(r.from)} → ${t3(r.to)}</td><td class="text-end fw-bold">${t3(r.delta)}</td><td class="text-secondary text-nowrap small">${istClock(r.at)}</td></tr>`).join('')
-        + `<tr class="total-row"><td colspan="5" class="text-center fw-bold">Total</td><td class="text-end fw-bold">${t3(total)}</td><td></td></tr>`
-      : `<tr><td colspan="7"><div class="empty py-4"><p class="empty-title">${baseline ? 'First day of tracking' : 'No transfers recorded'}</p>
+        + `<tr class="total-row"><td colspan="${s.gst ? 6 : 5}" class="text-center fw-bold">Total</td><td class="text-end fw-bold">${t3(total)}</td><td></td></tr>`
+      : `<tr><td colspan="${s.gst ? 8 : 7}"><div class="empty py-4"><p class="empty-title">${baseline ? 'First day of tracking' : 'No transfers recorded'}</p>
           <p class="empty-subtitle text-secondary">${baseline ? 'Transfers are reported from the next check onwards.' : 'Nothing changed on this day.'}</p></div></td></tr>`;
     return `<div class="card mb-3 cat-${s.g}"><div class="card-header"><h3 class="card-title"><i class="ti ${s.icon} me-2"></i>${esc(s.title)}
       ${s.partial ? '<span class="badge bg-orange-lt ms-2">Partial</span>' : ''}</h3>
       <span class="badge bg-secondary-lt ms-auto">${rows.length} entr${rows.length === 1 ? 'y' : 'ies'}</span></div>
       ${s.partial ? coverage() : ''}
       <div class="table-responsive"><table class="table table-vcenter card-table">
-      <thead><tr><th>${s.who} name</th><th>State</th><th>City</th><th>${s.item}</th><th class="text-end">Before → after</th><th class="text-end">Credits (t)</th><th>Detected</th></tr></thead>
+      <thead><tr><th>${s.who} name</th>${s.gst ? '<th>GST No</th>' : ''}<th>State</th><th>City</th><th>${s.item}</th><th class="text-end">Before → after</th><th class="text-end">Credits (t)</th><th>Detected</th></tr></thead>
       <tbody>${body}</tbody></table></div></div>`;
   }).join('');
 }
@@ -89,8 +89,8 @@ async function renderDay() {
 $('#csv').addEventListener('click', () => {
   const day = $('#day').value;
   const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-  const lines = [['Section', 'Name', 'State', 'City', 'Item', 'Before (t)', 'After (t)', 'Credits (t)', 'Detected (IST)'].map(q).join(',')];
-  for (const r of ROWS) lines.push([r.section, r.name, r.state, r.city, r.item, r.from, r.to, r.delta, istTime(r.at)].map(q).join(','));
+  const lines = [['Section', 'Name', 'GST No', 'State', 'City', 'Item', 'Before (t)', 'After (t)', 'Credits (t)', 'Detected (IST)'].map(q).join(',')];
+  for (const r of ROWS) lines.push([r.section, r.name, r.gst, r.state, r.city, r.item, r.from, r.to, r.delta, istTime(r.at)].map(q).join(','));
   const url = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
   const a = Object.assign(document.createElement('a'), { href: url, download: `credit-transfers-${ddmmyyyy(day)}.csv` });
   a.click(); URL.revokeObjectURL(url);

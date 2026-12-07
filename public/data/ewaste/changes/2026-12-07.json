@@ -8,7 +8,8 @@
   {"at":"2026-12-07T07:22:56.993Z","count":17,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-07T07:28:03.748Z","count":4,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-07T07:30:36.380Z","count":5,"baseline":false,"warnings":[],"source":"manual"},
-  {"at":"2026-12-07T07:36:14.758Z","count":2,"baseline":false,"warnings":[],"source":"hourly"}
+  {"at":"2026-12-07T07:36:14.758Z","count":2,"baseline":false,"warnings":[],"source":"hourly"},
+  {"at":"2026-12-07T07:39:45.635Z","count":2,"baseline":false,"warnings":[],"source":"manual"}
  ],
  "changes": [
   {"at":"2026-12-07T06:09:01.939Z","section":"Dashboard","name":"Iron – Credits Transferred","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Transferred","type":"VALUE CHANGED","old":"2,26,988.72","new":"2,27,102.41"},
@@ -53,6 +54,8 @@
   {"at":"2026-12-07T07:30:36.380Z","section":"Dashboard","name":"Copper – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Available","type":"VALUE CHANGED","old":"32,081.81","new":"32,091.76"},
   {"at":"2026-12-07T07:30:36.380Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,837.76","new":"33,840.62"},
   {"at":"2026-12-07T07:36:14.758Z","section":"Dashboard","name":"Aluminium – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Generated","type":"VALUE CHANGED","old":"31,532.94","new":"31,542.79"},
-  {"at":"2026-12-07T07:36:14.758Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,840.62","new":"33,850.46"}
+  {"at":"2026-12-07T07:36:14.758Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,840.62","new":"33,850.46"},
+  {"at":"2026-12-07T07:39:45.635Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,45,874.62","new":"2,45,895.52"},
+  {"at":"2026-12-07T07:39:45.635Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"2,98,863.06","new":"2,98,883.96"}
  ]
 }

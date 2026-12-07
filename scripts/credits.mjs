@@ -6,6 +6,7 @@
 // Decreases (e.g. a new financial year resetting the counters) are stored but not reported.
 // The person names in the Used Oil table ("User Name") and all emails are never kept.
 import { UA, clean, num, title, istDate, retry, getPage } from './stream-core.mjs';
+import { producerGstByUser } from './battery.mjs';
 
 export const SECTIONS = {
   battery: 'Battery – credits bought (producers)',
@@ -48,13 +49,16 @@ async function battery() {
     if (nums.length >= 2) national[title(metal)] = nums[1];
   }
   if (!metals.length) throw new Error('no metal links on the Battery dashboard (layout changed?)');
-  // the portal is slow (~30 s per metal): five at a time
+  // the portal is slow (~30 s per metal): five at a time. GST numbers come from the producer list (optional)
+  const gstP = producerGstByUser().catch(() => new Map());
   const rows = [], failed = [];
   for (let i = 0; i < metals.length; i += 5) {
     const res = await Promise.allSettled(metals.slice(i, i + 5).map((m) => retry(() => batteryMetal(m.link, m.metal), `Battery ${m.metal}`, 2)));
     res.forEach((r, k) => (r.status === 'fulfilled' ? rows.push(...r.value) : failed.push(r.reason.message)));
   }
   if (failed.length) throw new Error(failed.join('; '));        // partial data would look like a drop: keep the previous run
+  const gst = await gstP;
+  for (const r of rows) { const g = gst.get(+r.key.split('|')[2]) || gst.get(r.key.split('|')[2]); if (g) r.gst = g; }
   return { rows, national };
 }
 
@@ -125,7 +129,7 @@ export function buildUpdate({ at, cur, empty = [], errors = [] }, state, { sourc
       if (!known.has(r.section)) continue;
       const old = pm.get(r.key)?.value ?? 0;
       const delta = Math.round((r.value - old) * 1000) / 1000;
-      if (delta > 0) changes.push({ at, section: SECTIONS[r.section], type: 'CREDITS', key: r.key, name: r.name, state: r.state || '', city: r.city || '', item: r.item, old, new: r.value, delta });
+      if (delta > 0) changes.push({ at, section: SECTIONS[r.section], type: 'CREDITS', key: r.key, name: r.name, gst: r.gst || '', state: r.state || '', city: r.city || '', item: r.item, old, new: r.value, delta });
     }
   }
   if (!cur.national && prev?.national) cur.national = prev.national;          // Battery failed this time: keep the totals

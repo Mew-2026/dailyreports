@@ -1,9 +1,9 @@
 // Battery EPR tracker (https://eprbattery.cpcb.gov.in/user/nationaldashboard).
 // Tracks the three national-dashboard tables and the public "Registration Issued" lists
-// (Producer / Recycler / Refurbisher). Only public business fields are kept - no contact names, emails or phones.
+// (Producer / Recycler / Refurbisher). Only public business fields (incl. GST number) are kept - no contact names, emails or phones.
 // Used by scripts/update.mjs (office PC, hourly) and api/run.mjs (the website button). Node 20+, no dependencies.
 
-import { UA, clean, num, pick, title, fmtDate, retry, getPage as fetchPage, htmlTables, buildUpdate } from './stream-core.mjs';
+import { UA, clean, num, pick, title, fmtDate, retry, getPage as fetchPage, htmlTables, buildUpdate, cleanGst } from './stream-core.mjs';
 export { buildUpdate };
 
 const BASE = 'https://eprbattery.cpcb.gov.in';
@@ -11,9 +11,9 @@ const getPage = (p) => fetchPage(`${BASE}/${p}`);
 
 // registration lists: page path + the DataTables columns that page asks for
 const LISTS = [
-  { category: 'Producer',    path: 'producerview',    cols: ['DT_RowIndex', 'producer_name', 'reg_producer_address', 'users.state_name', 'latest_active_certificate.certificate_date', 'labelling_requirement'] },
-  { category: 'Recycler',    path: 'recyclerview',    cols: ['DT_RowIndex', 'recycler_name', 'recycler_address', 'statelists.name', 'certificate_date'] },
-  { category: 'Refurbisher', path: 'refurbisherView', cols: ['DT_RowIndex', 'users.legal_name', 'users.reg_address', 'users.state_name', 'certificate_issue_date'] },
+  { category: 'Producer',    path: 'producerview',    cols: ['DT_RowIndex', 'producer_name', 'reg_producer_address', 'users.state_name', 'latest_active_certificate.certificate_date', 'labelling_requirement'], gst: ['users.gst_no', 'Gst_No'] },
+  { category: 'Recycler',    path: 'recyclerview',    cols: ['DT_RowIndex', 'recycler_name', 'recycler_address', 'statelists.name', 'certificate_date'], gst: ['recycler_gst_no'] },
+  { category: 'Refurbisher', path: 'refurbisherView', cols: ['DT_RowIndex', 'users.legal_name', 'users.reg_address', 'users.state_name', 'certificate_issue_date'], gst: ['users.gst_no'] },
 ];
 // dashboard tables, in page order
 const TABLES = [
@@ -22,7 +22,7 @@ const TABLES = [
   { name: 'Recycler Credits',   cols: ['Credits Generated (t)', 'Credits Transferred (t)', 'Credits Available (t)'], skip: 1 },
 ];
 
-async function getList(l) {
+async function rawList(l) {
   const { cookie } = await getPage(`user/${l.path}`);
   const q = new URLSearchParams({ draw: '1', start: '0', length: '-1', 'search[value]': '', 'search[regex]': 'false', 'order[0][column]': '1', 'order[0][dir]': 'desc' });
   l.cols.forEach((c, i) => {
@@ -37,14 +37,27 @@ async function getList(l) {
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const j = JSON.parse(await res.text());
   if (!Array.isArray(j.data)) throw new Error('no data array');
+  return j.data;
+}
+const gstOf = (l, r) => l.gst.map((k) => cleanGst(pick(r, k))).find(Boolean) || '';
+
+// producer GST numbers by portal user id (the credit-transfer report links its producers through this)
+export async function producerGstByUser() {
+  const rows = await retry(() => rawList(LISTS[0]), 'Battery producer list');
+  return new Map(rows.map((r) => [r.users?.id ?? r.user_id, gstOf(LISTS[0], r)]).filter(([id, g]) => id != null && g));
+}
+
+async function getList(l) {
+  const data = await rawList(l);
   const [, nameCol, addrCol, stateCol, dateCol, labelCol] = l.cols;
-  return j.data.map((r) => {
+  return data.map((r) => {
     const name = clean(pick(r, nameCol)), address = clean(pick(r, addrCol));
     return {
       key: `REG|${l.category}|${r.id ?? `${name.toUpperCase()}|${address.toUpperCase()}`}`,
       category: l.category, name, address,
       state: title(clean(pick(r, stateCol))),
       date: fmtDate(pick(r, dateCol)),
+      ...(gstOf(l, r) ? { gst: gstOf(l, r) } : {}),
       ...(labelCol && clean(pick(r, labelCol)) ? { labelling: clean(pick(r, labelCol)), info: `Labelling: ${clean(pick(r, labelCol))}` } : {}),
     };
   });
