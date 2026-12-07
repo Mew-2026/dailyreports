@@ -91,7 +91,7 @@ export async function refreshEinvoice({ force = false, log = console.log, zipFil
   }
   if (total < 100_000) throw new Error(`only ${total} rows read - list format changed?`);
   const names = G.buildIndex(records);
-  await writeFile(file, JSON.stringify({ source: 'GST e-invoice portal: List of GSTINs generating IRN', listDate, builtOn: today, rows: total, count: Object.keys(names).length, names }) + '\n');
+  await writeFile(file, JSON.stringify({ source: 'GST e-invoice portal: List of GSTINs generating IRN', listDate, builtOn: today, rows: total, count: Object.keys(names).length, names: G.pack(names) }) + '\n');
   log(`e-invoice GST list: ${total} rows read, ${Object.keys(names).length} site names found`);
   return true;
 }

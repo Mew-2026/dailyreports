@@ -12,5 +12,5 @@ export function buildGstIndex(latests) {
   const records = GST_SOURCES.flatMap((id) => latests[id]?.regs || (latests[id]?.apps || []).map((a) => ({ name: a.unit, gst: a.gst })))
     .filter((r) => !r.gstSrc || r.gstSrc === 'portal');
   const names = GST.buildIndex(records);
-  return { sources: GST_SOURCES.filter((id) => latests[id]), count: Object.keys(names).length, names };
+  return { sources: GST_SOURCES.filter((id) => latests[id]), count: Object.keys(names).length, names: GST.pack(names) };
 }

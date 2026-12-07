@@ -46,7 +46,7 @@ async function einvoiceByName(cores) {
 // plans: [{ key, kind: 'pan' | 'pin', name, pin, gsts }] for companies still without a GST number
 export async function plans(rows) {
   const J = async (p) => (await readJson(path.join(ROOT, 'public/data', p))) || {};
-  const idx = (await J('gst-index.json')).names || {}, ev = (await J('gst-einvoice.json')).names || {};
+  const idx = G.unpack((await J('gst-index.json')).names), ev = G.unpack((await J('gst-einvoice.json')).names);
   const open = rows.filter((r) => !r.gst && !G.match(idx, r.name, r.state) && !G.match(ev, r.name, r.state)
     && G.coreKey(r.name).length >= 5 && G.stateCode(r.state).length === 1);
   const full = await einvoiceByName(new Set(open.map((r) => G.coreKey(r.name))));

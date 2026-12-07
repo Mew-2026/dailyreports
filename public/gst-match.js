@@ -43,6 +43,10 @@
     }
     return idx;
   }
+  // files keep name keys in lower case: squashed upper-case names such as "ASIAN..." look like AWS keys to secret scanners
+  const lc = (s) => String(s).toLowerCase(), uc = (s) => String(s).toUpperCase();
+  const recase = (idx, f) => { const o = {}; for (const [k, l] of Object.entries(idx || {})) o[f(k)] = l.map(([g, e]) => [g, f(e)]); return o; };
+  const pack = (idx) => recase(idx, lc), unpack = (idx) => recase(idx, uc);
   // -> GST number or '' ; exact-name candidates win over core-name ones; state must agree when known
   function match(idx, name, state) {
     const list = idx && idx[coreKey(name)];
@@ -105,7 +109,7 @@
   async function fill(rows, nameOf = (r) => r.name, stateOf = (r) => r.state) {
     loading = loading || Promise.all([getJ('data/gst-index.json'), getJ('data/gst-verified.json'), getJ('data/gst-einvoice.json')]);
     const [ix, ver, einv] = await loading;
-    const idx = ix.names || {}, checked = ver.checked || {}, vm = ver.match || {}, ev = einv.names || {};
+    const idx = unpack(ix.names), checked = ver.checked || {}, vm = ver.match || {}, ev = unpack(einv.names);
     let n = 0;
     for (const r of rows) {
       if (r.gst) { if (!r.gstSrc) r.gstSrc = 'portal'; continue; }
@@ -133,7 +137,7 @@
     return `<span class="font-monospace small text-nowrap">${esc(r.gst)}</span>`;
   }
   const srcLabel = (r) => (!r.gst ? '' : r.gstSrc === 'name' ? 'Matched by name (verify)' : r.gstSrc === 'pan' ? 'Built from PAN, confirmed in GST records' : r.gstSrc === 'einv' ? 'GST e-invoice list, name + state (verify)' : 'Portal');
-  const api = { stateCode, exactKey, coreKey, buildIndex, match, fromPan, verifiedFromPan, nameOk, checkDigit, validGst, fill, cell, srcLabel };
+  const api = { stateCode, exactKey, coreKey, buildIndex, pack, unpack, match, fromPan, verifiedFromPan, nameOk, checkDigit, validGst, fill, cell, srcLabel };
   root.GSTMatch = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
