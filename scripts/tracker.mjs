@@ -199,6 +199,9 @@ export function buildUpdate({ at, cur, empty }, state, { source = 'hourly' } = {
       const old = prev.apps.filter((a) => a.category === cat);
       if (old.length) { cur.apps.push(...old); warnings.push(`no data returned for ${cat} (kept previous)`); }
     }
+    // GST call failed or skipped this time -> keep the GST numbers already known
+    const prevGst = new Map(prev.apps.filter((a) => a.gst).map((a) => [a.key, a.gst]));
+    for (const a of cur.apps) if (!a.gst && prevGst.has(a.key)) a.gst = prevGst.get(a.key);
     if (!cur.cards.length && prev.cards.length) { cur.cards = prev.cards; warnings.push('no dashboard cards returned (kept previous)'); }
     if (!cur.certs.length && prev.certs.length) { cur.certs = prev.certs; warnings.push('no certificate table returned (kept previous)'); }
   }
