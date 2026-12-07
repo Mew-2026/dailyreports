@@ -4,7 +4,8 @@
   {"at":"2026-12-07T05:12:56.791Z","count":16,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-07T08:01:27.652Z","count":0,"baseline":false,"warnings":[],"source":"test"},
   {"at":"2026-12-07T09:44:33.612Z","count":0,"baseline":false,"warnings":[],"source":"ids"},
-  {"at":"2026-12-07T11:35:05.936Z","count":3,"baseline":false,"warnings":[],"source":"hourly"}
+  {"at":"2026-12-07T11:35:05.936Z","count":3,"baseline":false,"warnings":[],"source":"hourly"},
+  {"at":"2026-12-07T12:02:36.039Z","count":3,"baseline":false,"warnings":[],"source":"manual"}
  ],
  "changes": [
   {"at":"2026-12-07T05:12:56.791Z","section":"Summary","type":"COUNT CHANGED","name":"Under Process","state":"Recyclers","city":"","old":"62","new":"54","key":"SUMMARY|Recyclers|Under Process"},
@@ -25,6 +26,9 @@
   {"at":"2026-12-07T05:12:56.791Z","section":"Collection Agent","type":"STATUS CHANGED","name":"GORA COLLECTION CENTER LLP","state":"Gujarat","city":"Ahmedabad","old":"Under Process","new":"Incomplete","key":"APP|Collection Agent|GORA COLLECTION CENTER LLP|208/7, JAWRAWALA COMPOUND, NAROL, B/H KASHIRAM MILL, AHMEDABAD, GUJARAT|29-01-2026"},
   {"at":"2026-12-07T11:35:05.936Z","section":"Summary","type":"COUNT CHANGED","name":"Under Process","state":"Recyclers","city":"","old":"54","new":"55","key":"SUMMARY|Recyclers|Under Process"},
   {"at":"2026-12-07T11:35:05.936Z","section":"Summary","type":"COUNT CHANGED","name":"Incomplete","state":"Recyclers","city":"","old":"90","new":"89","key":"SUMMARY|Recyclers|Incomplete"},
-  {"at":"2026-12-07T11:35:05.936Z","section":"Recycler","type":"STATUS CHANGED","name":"TAMILNADU RECYCLING INDUSTRIES","state":"Tamil Nadu","city":"Karur","old":"Incomplete","new":"Under Process","key":"APP|Recycler|TAMILNADU RECYCLING INDUSTRIES|SECOND FLOOR, NO 1A, MGR NAGAR CHINNA ANDAN KOVIL ROAD, KARUR, KARUR, TAMIL NADU, 639001|04-09-2026"}
+  {"at":"2026-12-07T11:35:05.936Z","section":"Recycler","type":"STATUS CHANGED","name":"TAMILNADU RECYCLING INDUSTRIES","state":"Tamil Nadu","city":"Karur","old":"Incomplete","new":"Under Process","key":"APP|Recycler|TAMILNADU RECYCLING INDUSTRIES|SECOND FLOOR, NO 1A, MGR NAGAR CHINNA ANDAN KOVIL ROAD, KARUR, KARUR, TAMIL NADU, 639001|04-09-2026"},
+  {"at":"2026-12-07T12:02:36.039Z","section":"Summary","type":"COUNT CHANGED","name":"Applications Received (Total)","state":"Producers","city":"","old":"261","new":"260","key":"SUMMARY|Producers|Applications Received (Total)"},
+  {"at":"2026-12-07T12:02:36.039Z","section":"Summary","type":"COUNT CHANGED","name":"Incomplete","state":"Producers","city":"","old":"110","new":"109","key":"SUMMARY|Producers|Incomplete"},
+  {"at":"2026-12-07T12:02:36.039Z","section":"Producer","type":"REMOVED","name":"ARISTO OIL CHEM PRIVATE LIMITED","state":"Maharashtra","city":"Mumbai Suburban","old":"Incomplete","new":"","key":"APP|Producer|ARISTO OIL CHEM PRIVATE LIMITED|204 QUANTUM TOWER RAMBAUG LANE S V ROAD CHINCHOLI PHATAK|17-04-2025"}
  ]
 }
