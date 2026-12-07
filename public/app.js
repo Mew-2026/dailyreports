@@ -175,9 +175,31 @@ $('#appcsv')?.addEventListener('click', () => {
 function renderApps() {
   const cat = $('#cat').value;
   const meta = CATS.find((c) => c.section === cat);
-  $('#cards').innerHTML = LATEST.cards.filter((c) => c.tab === meta.tab).map((c) => `<div class="col-6 col-md-4 col-xl-2">
-      <div class="card card-sm cat-card g-${meta.g} h-100"><div class="card-body">
-        <div class="text-secondary small">${esc(c.card)}</div><div class="h2 mb-0">${esc(c.display)}</div></div></div></div>`).join('');
+  // portal figure cards, one line; status cards filter the table ("…Received (Total)" = all statuses)
+  const statuses = [...new Set(LATEST.apps.filter((a) => a.category === cat).map((a) => a.status))];
+  const filterOf = (label) => {
+    const base = label.replace(/\(.*?\)/g, '').trim().toLowerCase();
+    if (/^applications received/.test(base)) return '';
+    return statuses.find((st) => st.toLowerCase() === base) ?? (/^(granted|rejected|under process|incomplete)$/.test(base) ? label.replace(/\(.*?\)/g, '').trim() : null);
+  };
+  const cur = $('#status').value;
+  $('#cards').innerHTML = LATEST.cards.filter((c) => c.tab === meta.tab).map((c) => {
+    const f = filterOf(c.card), on = f !== null && f === cur;
+    return `<div class="col">
+      <div class="card card-sm cat-card g-${meta.g} h-100${f !== null ? ' filter-card' : ''}${on ? ' active' : ''}"${f !== null ? ` data-filter="${esc(f)}" role="button" tabindex="0" title="${f ? `Show only ${esc(f)}` : 'Show all statuses'}"` : ''}><div class="card-body">
+        <div class="text-secondary small lh-sm mb-1">${esc(c.card)}</div><div class="h2 mb-0 text-nowrap">${esc(c.display)}</div></div></div></div>`;
+  }).join('');
+  $('#cards').querySelectorAll('.filter-card').forEach((el) => {
+    const go = () => {
+      const f = el.dataset.filter;
+      const sel = $('#status');
+      if (f && ![...sel.options].some((o) => o.value === f)) sel.insertAdjacentHTML('beforeend', `<option>${esc(f)}</option>`);
+      sel.value = sel.value === f ? '' : f;          // clicking the active card again clears the filter
+      renderApps();
+    };
+    el.onclick = go;
+    el.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
+  });
   const rows = sortedApps();
   const cols = [['sno', 'S. No.'], ['cid', 'Company ID'], ['unit', 'Unit name'], ['gst', 'GST No'], ['address', 'Address'], ['state', 'State'], ['district', 'City / District'], ['date', 'Submitted'], ['status', 'Status']];
   const arrow = (k) => (k === sortKey ? `<i class="ti ${sortDir > 0 ? 'ti-chevron-up' : 'ti-chevron-down'} ms-1"></i>` : '');

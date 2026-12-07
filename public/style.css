@@ -61,3 +61,9 @@ dialog.pop::backdrop { background: rgba(15, 23, 42, .55); }
 .pop-kpi { border: 1px solid var(--tblr-border-color); border-radius: .5rem; padding: .5rem .7rem; }
 .pop-kpi .v { font-size: 1.3rem; font-weight: 700; line-height: 1.2; }
 .pop-kpi .l { font-size: .75rem; color: var(--tblr-secondary); }
+
+/* portal figure cards on one line; status cards filter the table */
+.one-line > .col { min-width: 150px; }
+.filter-card { cursor: pointer; transition: transform .12s ease, box-shadow .12s ease; }
+.filter-card:hover, .filter-card:focus-visible { transform: translateY(-2px); box-shadow: 0 .4rem 1rem rgba(0,0,0,.12); outline: none; }
+.filter-card.active { box-shadow: 0 0 0 2px var(--tblr-primary); }
