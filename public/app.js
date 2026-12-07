@@ -152,15 +152,19 @@ async function renderReport() {
 
 // ---------- applications ----------
 let sortKey = 'sno', sortDir = 1;
-function filteredApps() {
+const TS = TT.state();                         // column filters + page size of the Applications table
+const valOf = (r, k) => r[k];
+// rows of the chosen category that match the status select and the search box
+function baseApps() {
   const cat = $('#cat').value, status = $('#status').value, q = $('#q').value.trim().toLowerCase();
   return LATEST.apps.filter((a) => a.category === cat && (!status || a.status === status) &&
     (!q || `${a.unit} ${a.address} ${a.state} ${a.district} ${a.gst || ''} ${a.cid || ''}`.toLowerCase().includes(q)));
 }
+const filteredApps = () => TT.filterRows(baseApps(), TS, valOf);   // + Excel-style column filters
 // filtered rows in the table's current order (S. No. is the position in this list)
 function sortedApps() {
   const rows = filteredApps();
-  const val = (a) => (sortKey === 'date' ? a.date.split('-').reverse().join('') : a[sortKey] ?? '');
+  const val = (a) => (sortKey === 'date' ? a.date.split('-').reverse().join('') : typeof a[sortKey] === 'number' ? a[sortKey] : String(a[sortKey] ?? '').toLowerCase());
   return rows.sort((a, b) => (val(a) > val(b) ? 1 : val(a) < val(b) ? -1 : 0) * sortDir);
 }
 // Excel download of everything the filters match
@@ -200,15 +204,26 @@ function renderApps() {
     el.onclick = go;
     el.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
   });
-  const rows = sortedApps();
+  TT.sync(TS, cat, `${$('#status').value}|${$('#q').value}|${sortKey}|${sortDir}`);
+  const base = baseApps(), rows = sortedApps();
   const cols = [['sno', 'S. No.'], ['cid', 'Company ID'], ['unit', 'Unit name'], ['gst', 'GST No'], ['address', 'Address'], ['state', 'State'], ['district', 'City / District'], ['date', 'Submitted'], ['status', 'Status']];
   const arrow = (k) => (k === sortKey ? `<i class="ti ${sortDir > 0 ? 'ti-chevron-up' : 'ti-chevron-down'} ms-1"></i>` : '');
-  $('#apptable').innerHTML = `<thead><tr>${cols.map(([k, h]) => `<th data-k="${k}">${h}${arrow(k)}</th>`).join('')}</tr></thead><tbody>` +
-    (rows.length ? rows.map((a, i) => `<tr><td class="text-secondary">${i + 1}</td><td class="font-monospace small text-nowrap">${esc(a.cid || '')}</td><td class="fw-semibold">${esc(a.unit)}</td><td>${GSTMatch.cell(a, esc)}</td><td class="small text-secondary">${esc(a.address)}</td>
-      <td>${esc(a.state)}</td><td>${esc(a.district)}</td><td class="text-nowrap">${esc(a.date)}</td><td>${statusBadge(a.status)}</td></tr>`).join('')
-      : '<tr><td colspan="9" class="text-center text-secondary py-4">Nothing matches.</td></tr>') + '</tbody>';
-  $('#apptable').querySelectorAll('th').forEach((th) => th.onclick = () => { sortDir = sortKey === th.dataset.k ? -sortDir : 1; sortKey = th.dataset.k; renderApps(); });
-  $('#appcount').textContent = `${rows.length} shown`;
+  const t = $('#apptable');
+  t.innerHTML = `<thead><tr>${cols.map(([k, h]) => TT.th(k, h, TS, arrow(k), k !== 'sno')).join('')}</tr></thead><tbody></tbody>`;
+  const nf = Object.keys(TS.filters).length;
+  TT.render(t.tBodies[0], rows, (a, i) => `<tr><td class="text-secondary">${i + 1}</td><td class="font-monospace small text-nowrap">${esc(a.cid || '')}</td><td class="fw-semibold">${esc(a.unit)}</td><td>${GSTMatch.cell(a, esc)}</td><td class="small text-secondary">${esc(a.address)}</td>
+      <td>${esc(a.state)}</td><td>${esc(a.district)}</td><td class="text-nowrap">${esc(a.date)}</td><td>${statusBadge(a.status)}</td></tr>`, TS, {
+    empty: '<tr><td colspan="9" class="text-center text-secondary py-4">Nothing matches.</td></tr>',
+    onProgress: (done, total) => { $('#appcount').textContent = (done < total ? `loading ${done} of ${total}…` : `${rows.length} shown`) + (nf ? ` · ${nf} column filter${nf > 1 ? 's' : ''}` : ''); },
+  });
+  TT.pager($('#apppager'), rows.length, TS, renderApps);
+  t.querySelectorAll('th[data-k] .th-sort').forEach((el) => el.onclick = () => { const k = el.closest('th').dataset.k; sortDir = sortKey === k ? -sortDir : 1; sortKey = k; renderApps(); });
+  t.querySelectorAll('.th-filter').forEach((b) => b.onclick = (e) => {
+    e.stopPropagation();
+    const k = b.dataset.fk, label = (cols.find(([c]) => c === k) || [])[1] || k;
+    TT.openMenu(b, { key: k, label, st: TS, values: TT.values(TT.filterRows(base, TS, valOf, k), k, valOf),
+      onApply: renderApps, onSort: (d) => { sortKey = k; sortDir = d; renderApps(); } });
+  });
 }
 
 // ---------- change log ----------

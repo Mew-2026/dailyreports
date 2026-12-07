@@ -67,3 +67,25 @@ dialog.pop::backdrop { background: rgba(15, 23, 42, .55); }
 .filter-card { cursor: pointer; transition: transform .12s ease, box-shadow .12s ease; }
 .filter-card:hover, .filter-card:focus-visible { transform: translateY(-2px); box-shadow: 0 .4rem 1rem rgba(0,0,0,.12); outline: none; }
 .filter-card.active { box-shadow: 0 0 0 2px var(--tblr-primary); }
+
+/* Excel-style column filters + pager (table-tools.js) */
+.th-wrap { display: inline-flex; align-items: center; gap: .25rem; white-space: nowrap; }
+.th-sort { cursor: pointer; }
+.th-filter { border: 1px solid transparent; background: none; padding: 0 .2rem; line-height: 1; border-radius: .25rem; color: var(--tblr-secondary); cursor: pointer; }
+.th-filter:hover { border-color: var(--tblr-border-color); color: var(--tblr-body-color); }
+.th-filter.on { color: var(--tblr-primary); background: var(--tblr-primary-lt, rgba(32,107,196,.1)); }
+.tt-menu { position: absolute; z-index: 1080; width: 290px; padding: .4rem; box-shadow: 0 .6rem 1.6rem rgba(0,0,0,.2); background: var(--tblr-bg-surface, #fff); }
+.tt-sorts { display: flex; flex-direction: column; border-bottom: 1px solid var(--tblr-border-color); padding-bottom: .3rem; margin-bottom: .4rem; }
+.tt-item { display: flex; align-items: center; gap: .5rem; border: 0; background: none; padding: .3rem .4rem; border-radius: .25rem; text-align: left; color: inherit; font-size: .85rem; }
+.tt-item:hover:not([disabled]) { background: var(--tblr-bg-surface-secondary, #f1f3f6); }
+.tt-item[disabled] { opacity: .45; }
+.tt-search { margin-bottom: .3rem; }
+.tt-list { max-height: 240px; overflow: auto; border: 1px solid var(--tblr-border-color); border-radius: .25rem; padding: .2rem 0; }
+.tt-row { display: flex; align-items: center; gap: .45rem; padding: .15rem .5rem; margin: 0; font-size: .82rem; cursor: pointer; }
+.tt-row:hover { background: var(--tblr-bg-surface-secondary, #f1f3f6); }
+.tt-row .form-check-input { margin: 0; flex: none; }
+.tt-v { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tt-n { color: var(--tblr-secondary); font-size: .75rem; }
+.tt-all { font-weight: 600; border-bottom: 1px solid var(--tblr-border-color); }
+.tt-foot { display: flex; align-items: center; gap: .4rem; margin-top: .4rem; }
+.tt-pager { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; padding: .5rem 1rem; border-top: 1px solid var(--tblr-border-color); }
