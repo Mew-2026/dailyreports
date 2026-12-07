@@ -1,8 +1,8 @@
-// Waste streams shown on the site. Used Oil has its own page (index.html); every other stream uses stream.html?s=<id>.
+// Waste streams shown on the site. Used Oil has its own page (usedoil.html); index.html is the home page; every other stream uses stream.html?s=<id>.
 // categories: list sections (as written by the tracker) with a label, icon and colour group (pro/re/ca/im/ca1).
 // summary: optional dashboard table whose rows are the categories -> big number + small numbers on the stat cards.
 window.STREAMS = {
-  usedOil: { label: 'Used Oil', icon: 'ti-droplet', href: './' },
+  usedOil: { label: 'Used Oil', icon: 'ti-droplet', href: 'usedoil.html' },
   battery: {
     label: 'Battery', icon: 'ti-battery-charging', href: 'stream.html?s=battery', dir: 'data/battery/',
     portal: 'https://eprbattery.cpcb.gov.in/user/nationaldashboard', portalName: 'CPCB Battery EPR national dashboard',

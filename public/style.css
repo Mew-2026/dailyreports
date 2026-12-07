@@ -38,6 +38,8 @@
 
 /* Used Oil | Battery switch */
 .portal-switch .btn { font-weight: 600; }
+.portal-switch { max-width: 100%; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
+.portal-switch .btn { white-space: nowrap; }
 .portal-switch .btn.active { background: var(--tblr-primary); color: #fff; border-color: var(--tblr-primary); }
 .brand-battery { background: var(--tblr-green); }
 .rep.num-right td:not(:first-child), .rep.num-right th:not(:first-child) { text-align: right; }
@@ -89,3 +91,12 @@ dialog.pop::backdrop { background: rgba(15, 23, 42, .55); }
 .tt-all { font-weight: 600; border-bottom: 1px solid var(--tblr-border-color); }
 .tt-foot { display: flex; align-items: center; gap: .4rem; margin-top: .4rem; }
 .tt-pager { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; padding: .5rem 1rem; border-top: 1px solid var(--tblr-border-color); }
+
+/* home page */
+.home-hero { max-width: 860px; }
+.home-title { font-size: 1.9rem; font-weight: 700; line-height: 1.2; margin: .25rem 0 .5rem; }
+.home-stream { transition: transform .12s ease, box-shadow .12s ease; }
+.home-stream:hover, .home-stream:focus-visible { transform: translateY(-2px); box-shadow: 0 .5rem 1.2rem rgba(0,0,0,.12); }
+.home-cats > div + div:not(.home-sub) { margin-top: .2rem; }
+.home-sub { margin-top: -.1rem; font-size: .72rem; }
+.home-hit { cursor: pointer; }

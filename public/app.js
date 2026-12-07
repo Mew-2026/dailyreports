@@ -297,6 +297,9 @@ $('#runbtn').addEventListener('click', async () => {
   $('#status').innerHTML = '<option value="">All statuses</option>' + statuses.map((s) => `<option>${esc(s)}</option>`).join('');
   for (const id of ['#cat', '#status']) $(id).onchange = renderApps;
   $('#q').oninput = renderApps;
+  const P = new URLSearchParams(location.search);            // link from the home page search: ?cat=…&q=…#apps
+  if (P.get('cat') && CATS.some((c) => c.section === P.get('cat'))) $('#cat').value = P.get('cat');
+  if (P.get('q')) $('#q').value = P.get('q');
   renderApps();
   GSTMatch.fill(LATEST.apps, (a) => a.unit).then((n) => { if (n) renderApps(); });   // GST by name where the portal gives none
 

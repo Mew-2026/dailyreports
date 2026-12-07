@@ -339,6 +339,9 @@ $('#runbtn').addEventListener('click', async () => {
   $('#cat').onchange = () => { fillStates(); renderApps(); };
   $('#state').onchange = renderApps;
   $('#q').oninput = renderApps;
+  const P = new URLSearchParams(location.search);            // link from the home page search: &cat=…&q=…#apps
+  if (P.get('cat') && CATS.some((c) => c.section === P.get('cat'))) $('#cat').value = P.get('cat');
+  if (P.get('q')) $('#q').value = P.get('q');
   fillStates(); renderApps();
   GSTMatch.fill(LATEST.regs).then((n) => { if (n) renderApps(); });   // GST by name for rows the portal gives none
 
