@@ -1,10 +1,10 @@
 // Excel-style column filters, optional pagination and progressive rendering for the big data tables.
-// state = TT.state()  ->  { filters: { key: Set(allowed values) }, size: 'all' | 25 | 50 | 100 | 200, page: 1 }
+// state = TT.state()  ->  { filters: { key: Set(allowed values) }, size: 25 (default) | 50 | 100 | 200 | 'all', page: 1 }
 (function () {
   const BLANK = '(Blanks)';
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const norm = (v) => { const s = String(v ?? '').trim(); return s || BLANK; };
-  const state = () => ({ filters: {}, size: 'all', page: 1, sig: '' });
+  const state = () => ({ filters: {}, size: 25, page: 1, sig: '' });
 
   // rows that pass every column filter (except `skip`, used to list a column's own choices like Excel does)
   function filterRows(rows, st, valOf, skip) {
