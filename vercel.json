@@ -31,5 +31,18 @@
     "api/run.mjs": {
       "maxDuration": 300
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "dailyreports-two.vercel.app"
+        }
+      ],
+      "destination": "https://mew-epr.vercel.app/:path*",
+      "permanent": true
+    }
+  ]
 }

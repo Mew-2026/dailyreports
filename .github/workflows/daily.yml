@@ -21,7 +21,7 @@ jobs:
     steps:
       - name: Press the website's check button
         env:
-          URL: https://dailyreports-two.vercel.app/api/run
+          URL: https://mew-epr.vercel.app/api/run
         run: |
           for attempt in 1 2 3; do
             code=$(curl -sS -o out.json -w '%{http_code}' -X POST --max-time 310 "$URL" || echo 000)
