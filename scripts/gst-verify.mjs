@@ -17,7 +17,7 @@ export const VERIFIED_PATH = 'public/data/gst-verified.json';
 const TYRE = 'https://eprtyres.cpcb.gov.in';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36';
 const PACE_MS = 1500;
-const ENTITIES = ['1', '2'];                       // registration numbers tried per state
+const ENTITIES = ['1'];                            // number 2 never existed where number 1 did not (0 of 375 tried)
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const readJson = async (f) => (existsSync(f) ? JSON.parse(await readFile(f, 'utf8')) : null);
 
