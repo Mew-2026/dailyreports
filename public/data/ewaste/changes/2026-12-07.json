@@ -10,7 +10,8 @@
   {"at":"2026-12-07T07:30:36.380Z","count":5,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-07T07:36:14.758Z","count":2,"baseline":false,"warnings":[],"source":"hourly"},
   {"at":"2026-12-07T07:39:45.635Z","count":2,"baseline":false,"warnings":[],"source":"manual"},
-  {"at":"2026-12-07T08:02:32.227Z","count":9,"baseline":false,"warnings":[],"source":"test"}
+  {"at":"2026-12-07T08:02:32.227Z","count":9,"baseline":false,"warnings":[],"source":"test"},
+  {"at":"2026-12-07T08:08:33.406Z","count":2,"baseline":false,"warnings":[],"source":"manual"}
  ],
  "changes": [
   {"at":"2026-12-07T06:09:01.939Z","section":"Dashboard","name":"Iron – Credits Transferred","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Transferred","type":"VALUE CHANGED","old":"2,26,988.72","new":"2,27,102.41"},
@@ -66,6 +67,8 @@
   {"at":"2026-12-07T08:02:32.227Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"2,98,883.96","new":"2,98,923.38"},
   {"at":"2026-12-07T08:02:32.227Z","section":"Dashboard","name":"Copper – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Available","type":"VALUE CHANGED","old":"32,091.76","new":"32,122.57"},
   {"at":"2026-12-07T08:02:32.227Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,850.46","new":"33,874.55"},
-  {"at":"2026-12-07T08:02:32.227Z","section":"Producer","name":"HANSA CINE EQUIPMENTS","state":"Tamil Nadu","city":"Chennai","key":"REG|Producer|97113","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB"}
+  {"at":"2026-12-07T08:02:32.227Z","section":"Producer","name":"HANSA CINE EQUIPMENTS","state":"Tamil Nadu","city":"Chennai","key":"REG|Producer|97113","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB"},
+  {"at":"2026-12-07T08:08:33.406Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,45,934.94","new":"2,45,944.59"},
+  {"at":"2026-12-07T08:08:33.406Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"2,98,923.38","new":"2,98,933.03"}
  ]
 }
