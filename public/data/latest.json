@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-05T11:35:08.091Z",
+ "updatedAt": "2026-12-07T05:12:56.791Z",
  "cards": [
   {
    "tab": "Producers",
@@ -52,20 +52,20 @@
   {
    "tab": "Recyclers",
    "card": "Under Process",
-   "display": "62",
-   "value": 62
+   "display": "54",
+   "value": 54
   },
   {
    "tab": "Recyclers",
    "card": "Incomplete",
-   "display": "86",
-   "value": 86
+   "display": "90",
+   "value": 90
   },
   {
    "tab": "Recyclers",
    "card": "Granted (Total)",
-   "display": "174",
-   "value": 174
+   "display": "178",
+   "value": 178
   },
   {
    "tab": "Recyclers",
@@ -100,14 +100,14 @@
   {
    "tab": "Collection Agents",
    "card": "Under Process",
-   "display": "4",
-   "value": 4
+   "display": "1",
+   "value": 1
   },
   {
    "tab": "Collection Agents",
    "card": "Incomplete",
-   "display": "26",
-   "value": 26
+   "display": "29",
+   "value": 29
   },
   {
    "tab": "Collection Agents",
@@ -3337,7 +3337,7 @@
    "district": "Jaipur",
    "date": "04-12-2026",
    "status": "Under Process",
-   "statusCode": 2
+   "statusCode": 5
   },
   {
    "key": "APP|Recycler|SHREE BHAGWATI PETROCHEM|PLOT NO. 3 SURVEY NO. 211 SIHOR-GHANGHLI ROAD, VILLAGE GHANGHLI, TA.SIHOR,|01-12-2026",
@@ -3816,8 +3816,8 @@
    "state": "Madhya Pradesh",
    "district": "Vidisha",
    "date": "25-06-2026",
-   "status": "Under Process",
-   "statusCode": 5
+   "status": "Incomplete",
+   "statusCode": 7
   },
   {
    "key": "APP|Recycler|REAL RECYCLING (OPC) PRIVATE LIMITED|KERKETA, KHATA NO- 83, PLOT NO- 285, KOWALI, DALBHUM, DIST. - EAST-SINGHBHUM-831002, JHARKHAND|25-06-2026",
@@ -3964,21 +3964,9 @@
    "statusCode": 3
   },
   {
-   "key": "APP|Recycler|S YUVARANI|PLOT NO: 101, 102, 103 104 SIDCO INDUSTRIAL ESTATE, VENMANIATHUR PATTANAM VILLAGE, TINDIVANAM TALUK VILLUPURAM DISTRICT|16-05-2026",
-   "category": "Recycler",
-   "sno": 55,
-   "unit": "S YUVARANI",
-   "address": "Plot No: 101, 102, 103 104 SIDCO Industrial Estate, Venmaniathur Pattanam Village, Tindivanam Taluk Villupuram District",
-   "state": "Tamil Nadu",
-   "district": "Viluppuram",
-   "date": "16-05-2026",
-   "status": "Granted",
-   "statusCode": 3
-  },
-  {
    "key": "APP|Recycler|SEBI JOSEPH|INDUSTRIAL DEVELOPMENT PLOT, ANANTHAPURAM, KUMBALA VIA, KANNUR (P.O), KASARAGOD, KERALA|16-05-2026",
    "category": "Recycler",
-   "sno": 56,
+   "sno": 55,
    "unit": "SEBI JOSEPH",
    "address": "Industrial Development Plot, Ananthapuram, Kumbala via, Kannur (p.o), Kasaragod, Kerala",
    "state": "Kerala",
@@ -3986,6 +3974,18 @@
    "date": "16-05-2026",
    "status": "Incomplete",
    "statusCode": 7
+  },
+  {
+   "key": "APP|Recycler|S YUVARANI|PLOT NO: 101, 102, 103 104 SIDCO INDUSTRIAL ESTATE, VENMANIATHUR PATTANAM VILLAGE, TINDIVANAM TALUK VILLUPURAM DISTRICT|16-05-2026",
+   "category": "Recycler",
+   "sno": 56,
+   "unit": "S YUVARANI",
+   "address": "Plot No: 101, 102, 103 104 SIDCO Industrial Estate, Venmaniathur Pattanam Village, Tindivanam Taluk Villupuram District",
+   "state": "Tamil Nadu",
+   "district": "Viluppuram",
+   "date": "16-05-2026",
+   "status": "Granted",
+   "statusCode": 3
   },
   {
    "key": "APP|Recycler|GTL REFINERY PRIVATE LIMITED|KISHANPUR FARM, KICHHA,|16-05-2026",
@@ -4168,9 +4168,21 @@
    "statusCode": 5
   },
   {
-   "key": "APP|Recycler|THIRUPATHY MUTHURAJA|PLOT NO -7 ,SIDCO INDUSTRIAL ESTATE , VENMANIATHUR VILLAGE , TINDIVANAM , VILUPPURAM|22-04-2026",
+   "key": "APP|Recycler|MOHMMAD AADIL|PLOT NO 82, MPIDC AREA, LAHGADUA, CHHINDWARA, MP|22-04-2026",
    "category": "Recycler",
    "sno": 72,
+   "unit": "MOHMMAD AADIL",
+   "address": "PLOT NO 82, MPIDC AREA, LAHGADUA, CHHINDWARA, MP",
+   "state": "Madhya Pradesh",
+   "district": "Chhindwara",
+   "date": "22-04-2026",
+   "status": "Incomplete",
+   "statusCode": 7
+  },
+  {
+   "key": "APP|Recycler|THIRUPATHY MUTHURAJA|PLOT NO -7 ,SIDCO INDUSTRIAL ESTATE , VENMANIATHUR VILLAGE , TINDIVANAM , VILUPPURAM|22-04-2026",
+   "category": "Recycler",
+   "sno": 73,
    "unit": "THIRUPATHY MUTHURAJA",
    "address": "PLOT NO -7 ,SIDCO INDUSTRIAL ESTATE , VENMANIATHUR VILLAGE , TINDIVANAM , VILUPPURAM",
    "state": "Tamil Nadu",
@@ -4178,18 +4190,6 @@
    "date": "22-04-2026",
    "status": "Granted",
    "statusCode": 3
-  },
-  {
-   "key": "APP|Recycler|MOHMMAD AADIL|PLOT NO 82, MPIDC AREA, LAHGADUA, CHHINDWARA, MP|22-04-2026",
-   "category": "Recycler",
-   "sno": 73,
-   "unit": "MOHMMAD AADIL",
-   "address": "PLOT NO 82, MPIDC AREA, LAHGADUA, CHHINDWARA, MP",
-   "state": "Madhya Pradesh",
-   "district": "Chhindwara",
-   "date": "22-04-2026",
-   "status": "Under Process",
-   "statusCode": 5
   },
   {
    "key": "APP|Recycler|BISLER TEST INTERNATIONAL PVT LTD|NOIDA ADDRESS-74589|22-04-2026",
@@ -4300,9 +4300,21 @@
    "statusCode": 5
   },
   {
-   "key": "APP|Recycler|POONAM AJAY KAPOOR|PLOT NO. E-30/31, GHUGGUS ROAD, MIDC,CHANDRAPUR|06-04-2026",
+   "key": "APP|Recycler|GOPALBHAI JITUBHAI CHAUHAN|PLOT NO 1 TO 6, PANJROLI, BIRLA ROAD, HANSOT, BHARUCH, GUJARAT|06-04-2026",
    "category": "Recycler",
    "sno": 83,
+   "unit": "GOPALBHAI JITUBHAI CHAUHAN",
+   "address": "Plot No 1 to 6, Panjroli, Birla Road, Hansot, Bharuch, Gujarat",
+   "state": "Gujarat",
+   "district": "Bharuch",
+   "date": "06-04-2026",
+   "status": "Granted",
+   "statusCode": 3
+  },
+  {
+   "key": "APP|Recycler|POONAM AJAY KAPOOR|PLOT NO. E-30/31, GHUGGUS ROAD, MIDC,CHANDRAPUR|06-04-2026",
+   "category": "Recycler",
+   "sno": 84,
    "unit": "POONAM AJAY KAPOOR",
    "address": "Plot no. E-30/31, ghuggus road, MIDC,CHANDRAPUR",
    "state": "Maharashtra",
@@ -4310,18 +4322,6 @@
    "date": "06-04-2026",
    "status": "Incomplete",
    "statusCode": 7
-  },
-  {
-   "key": "APP|Recycler|GOPALBHAI JITUBHAI CHAUHAN|PLOT NO 1 TO 6, PANJROLI, BIRLA ROAD, HANSOT, BHARUCH, GUJARAT|06-04-2026",
-   "category": "Recycler",
-   "sno": 84,
-   "unit": "GOPALBHAI JITUBHAI CHAUHAN",
-   "address": "Plot No 1 to 6, Panjroli, Birla Road, Hansot, Bharuch, Gujarat",
-   "state": "Gujarat",
-   "district": "Bharuch",
-   "date": "06-04-2026",
-   "status": "Under Process",
-   "statusCode": 5
   },
   {
    "key": "APP|Recycler|CAREWELL LABRICANTS INDUSTRIES|SANDHIR ROAD, NILOKHERI|05-04-2026",
@@ -4336,25 +4336,25 @@
    "statusCode": 5
   },
   {
-   "key": "APP|Recycler|RAKESH KUMAR YADAV|PLOT NO. G1-72, RIICO INDUSTRIAL AREA, MANDA PHAGE-I, CHOMU, JAIPUR, RAJASTHAN, 302029|01-04-2026",
+   "key": "APP|Recycler|SWARN LUBRICANTS PRIVATE LIMITED|699 AKVN INDUSTRIAL AREA SECTOR -3 PITHAMPUR DISTT DHAR|01-04-2026",
    "category": "Recycler",
    "sno": 86,
-   "unit": "RAKESH KUMAR YADAV",
-   "address": "PLOT NO. G1-72, RIICO INDUSTRIAL AREA, MANDA PHAGE-I, CHOMU, Jaipur, Rajasthan, 302029",
-   "state": "Rajasthan",
-   "district": "Jaipur",
+   "unit": "SWARN LUBRICANTS PRIVATE LIMITED",
+   "address": "699 AKVN INDUSTRIAL AREA SECTOR -3 Pithampur distt Dhar",
+   "state": "Madhya Pradesh",
+   "district": "Dhar",
    "date": "01-04-2026",
    "status": "Incomplete",
    "statusCode": 7
   },
   {
-   "key": "APP|Recycler|SWARN LUBRICANTS PRIVATE LIMITED|699 AKVN INDUSTRIAL AREA SECTOR -3 PITHAMPUR DISTT DHAR|01-04-2026",
+   "key": "APP|Recycler|RAKESH KUMAR YADAV|PLOT NO. G1-72, RIICO INDUSTRIAL AREA, MANDA PHAGE-I, CHOMU, JAIPUR, RAJASTHAN, 302029|01-04-2026",
    "category": "Recycler",
    "sno": 87,
-   "unit": "SWARN LUBRICANTS PRIVATE LIMITED",
-   "address": "699 AKVN INDUSTRIAL AREA SECTOR -3 Pithampur distt Dhar",
-   "state": "Madhya Pradesh",
-   "district": "Dhar",
+   "unit": "RAKESH KUMAR YADAV",
+   "address": "PLOT NO. G1-72, RIICO INDUSTRIAL AREA, MANDA PHAGE-I, CHOMU, Jaipur, Rajasthan, 302029",
+   "state": "Rajasthan",
+   "district": "Jaipur",
    "date": "01-04-2026",
    "status": "Incomplete",
    "statusCode": 7
@@ -4492,21 +4492,9 @@
    "statusCode": 7
   },
   {
-   "key": "APP|Recycler|MANISH KUMAR SINGH|AT- PLOT NO. 37,IDC, KALUNGA, PO-KALUNGA|10-03-2026",
-   "category": "Recycler",
-   "sno": 99,
-   "unit": "MANISH KUMAR SINGH",
-   "address": "At- Plot No. 37,IDC, Kalunga, PO-Kalunga",
-   "state": "Odisha",
-   "district": "Sundargarh",
-   "date": "10-03-2026",
-   "status": "Under Process",
-   "statusCode": 5
-  },
-  {
    "key": "APP|Recycler|SARVAVYAPI PETRO CHEM PRIVATE LIMITED|118 B INDUSTRIAL AREA|10-03-2026",
    "category": "Recycler",
-   "sno": 100,
+   "sno": 99,
    "unit": "SARVAVYAPI PETRO CHEM PRIVATE LIMITED",
    "address": "118 B INDUSTRIAL AREA",
    "state": "Madhya Pradesh",
@@ -4514,6 +4502,18 @@
    "date": "10-03-2026",
    "status": "Incomplete",
    "statusCode": 7
+  },
+  {
+   "key": "APP|Recycler|MANISH KUMAR SINGH|AT- PLOT NO. 37,IDC, KALUNGA, PO-KALUNGA|10-03-2026",
+   "category": "Recycler",
+   "sno": 100,
+   "unit": "MANISH KUMAR SINGH",
+   "address": "At- Plot No. 37,IDC, Kalunga, PO-Kalunga",
+   "state": "Odisha",
+   "district": "Sundargarh",
+   "date": "10-03-2026",
+   "status": "Under Process",
+   "statusCode": 5
   },
   {
    "key": "APP|Recycler|B.N.CONCAST PVT.LTD.|PLOT NO 18 HSIIDC ALIPUR BARWALA PANCHKULA|08-03-2026",
@@ -4588,21 +4588,9 @@
    "statusCode": 7
   },
   {
-   "key": "APP|Recycler|ABDULVAHID USMANBHAI MEMON|SURVEY NO.: 592/2/1, 592/2/2, VILLAGE – VASNA BUZARG, TALUKA – NADIAD, DIST. - KHEDA – 387560.|25-02-2026",
-   "category": "Recycler",
-   "sno": 107,
-   "unit": "ABDULVAHID USMANBHAI MEMON",
-   "address": "Survey No.: 592/2/1, 592/2/2, Village – Vasna Buzarg, Taluka – Nadiad, Dist. - Kheda – 387560.",
-   "state": "Gujarat",
-   "district": "Kheda",
-   "date": "25-02-2026",
-   "status": "Under Process",
-   "statusCode": 5
-  },
-  {
    "key": "APP|Recycler|JENSEN INTERNATIONAL CORP.|BLOCK NO 30P2 VILLAGE TAGDI, TALUKA GHOGHA DIST BHAVNAGAR|25-02-2026",
    "category": "Recycler",
-   "sno": 108,
+   "sno": 107,
    "unit": "JENSEN INTERNATIONAL CORP.",
    "address": "BLOCK NO 30P2 VILLAGE TAGDI, TALUKA GHOGHA DIST BHAVNAGAR",
    "state": "Gujarat",
@@ -4610,6 +4598,18 @@
    "date": "25-02-2026",
    "status": "Incomplete",
    "statusCode": 7
+  },
+  {
+   "key": "APP|Recycler|ABDULVAHID USMANBHAI MEMON|SURVEY NO.: 592/2/1, 592/2/2, VILLAGE – VASNA BUZARG, TALUKA – NADIAD, DIST. - KHEDA – 387560.|25-02-2026",
+   "category": "Recycler",
+   "sno": 108,
+   "unit": "ABDULVAHID USMANBHAI MEMON",
+   "address": "Survey No.: 592/2/1, 592/2/2, Village – Vasna Buzarg, Taluka – Nadiad, Dist. - Kheda – 387560.",
+   "state": "Gujarat",
+   "district": "Kheda",
+   "date": "25-02-2026",
+   "status": "Under Process",
+   "statusCode": 5
   },
   {
    "key": "APP|Recycler|CHANDRAN GURU SANKAR|SF NO.16/4, METTUPALAYAM VILLAGE, KINATHUKADAVU TALUK,COIMBATORE|24-02-2026",
@@ -4648,9 +4648,21 @@
    "statusCode": 5
   },
   {
-   "key": "APP|Recycler|OMG LUBRICANTS|PLOT NO.3A KHODA MATA INDUSTRIAL AREA UDAIPUR KALAN SILORA KISHANGARH|14-02-2026",
+   "key": "APP|Recycler|HAADI ALI ENTERPRIZE|PLOT NO: 78, AL-ASRA ESTATE, NEAR ILLABEN ESTATE, BEHIND RV DENIM, NAROL -SARKHEJ ROAD AHMEDABAD-382405|14-02-2026",
    "category": "Recycler",
    "sno": 112,
+   "unit": "HAADI ALI ENTERPRIZE",
+   "address": "Plot No: 78, Al-Asra Estate, Near ILLaben Estate, Behind RV Denim, Narol -Sarkhej road Ahmedabad-382405",
+   "state": "Gujarat",
+   "district": "Ahmedabad",
+   "date": "14-02-2026",
+   "status": "Incomplete",
+   "statusCode": 7
+  },
+  {
+   "key": "APP|Recycler|OMG LUBRICANTS|PLOT NO.3A KHODA MATA INDUSTRIAL AREA UDAIPUR KALAN SILORA KISHANGARH|14-02-2026",
+   "category": "Recycler",
+   "sno": 113,
    "unit": "OMG LUBRICANTS",
    "address": "Plot No.3A Khoda Mata Industrial Area Udaipur Kalan Silora Kishangarh",
    "state": "Rajasthan",
@@ -4658,18 +4670,6 @@
    "date": "14-02-2026",
    "status": "Incomplete",
    "statusCode": 7
-  },
-  {
-   "key": "APP|Recycler|HAADI ALI ENTERPRIZE|PLOT NO: 78, AL-ASRA ESTATE, NEAR ILLABEN ESTATE, BEHIND RV DENIM, NAROL -SARKHEJ ROAD AHMEDABAD-382405|14-02-2026",
-   "category": "Recycler",
-   "sno": 113,
-   "unit": "HAADI ALI ENTERPRIZE",
-   "address": "Plot No: 78, Al-Asra Estate, Near ILLaben Estate, Behind RV Denim, Narol -Sarkhej road Ahmedabad-382405",
-   "state": "Gujarat",
-   "district": "Ahmedabad",
-   "date": "14-02-2026",
-   "status": "Under Process",
-   "statusCode": 5
   },
   {
    "key": "APP|Recycler|RAVVABALI MOHAMMED MUSTAKIM KHAN|SURVEY NO-56,HISSA NO-05,VILLAGE-HONAD,TALUKA-KHALAPUR,DIST-RAIGAD|11-02-2026",
@@ -4852,25 +4852,25 @@
    "statusCode": 5
   },
   {
-   "key": "APP|Recycler|JPEE REFINERIES PRIVATE LIMITED|91/2 DEVARWADU ROAD|13-01-2026",
+   "key": "APP|Recycler|MIRZA ARIF BAIG MIRZA TASLIM BAIG|M/S SHRI CHATRAPATI SAMBHAJI MAHARAJ LUBRICANTS, PLOT NO. A-64, MIDC SHENDRA, TAL. DIST. CHHATRAPATI SAMBHAJI NAGAR, MAHARASHTRA 431001|13-01-2026",
    "category": "Recycler",
    "sno": 129,
-   "unit": "JPEE REFINERIES PRIVATE LIMITED",
-   "address": "91/2 devarwadu road",
+   "unit": "MIRZA ARIF BAIG MIRZA TASLIM BAIG",
+   "address": "M/s Shri Chatrapati Sambhaji Maharaj Lubricants, Plot No. A-64, MIDC Shendra, Tal. Dist. Chhatrapati Sambhaji Nagar, Maharashtra 431001",
    "state": "Maharashtra",
-   "district": "Kolhapur",
+   "district": "Chhatrapati Sambhajinagar",
    "date": "13-01-2026",
    "status": "Incomplete",
    "statusCode": 7
   },
   {
-   "key": "APP|Recycler|MIRZA ARIF BAIG MIRZA TASLIM BAIG|M/S SHRI CHATRAPATI SAMBHAJI MAHARAJ LUBRICANTS, PLOT NO. A-64, MIDC SHENDRA, TAL. DIST. CHHATRAPATI SAMBHAJI NAGAR, MAHARASHTRA 431001|13-01-2026",
+   "key": "APP|Recycler|JPEE REFINERIES PRIVATE LIMITED|91/2 DEVARWADU ROAD|13-01-2026",
    "category": "Recycler",
    "sno": 130,
-   "unit": "MIRZA ARIF BAIG MIRZA TASLIM BAIG",
-   "address": "M/s Shri Chatrapati Sambhaji Maharaj Lubricants, Plot No. A-64, MIDC Shendra, Tal. Dist. Chhatrapati Sambhaji Nagar, Maharashtra 431001",
+   "unit": "JPEE REFINERIES PRIVATE LIMITED",
+   "address": "91/2 devarwadu road",
    "state": "Maharashtra",
-   "district": "Chhatrapati Sambhajinagar",
+   "district": "Kolhapur",
    "date": "13-01-2026",
    "status": "Incomplete",
    "statusCode": 7
@@ -5080,25 +5080,25 @@
    "statusCode": 7
   },
   {
-   "key": "APP|Recycler|THIRUMAL LAKSHMANAN|LOT NO. 54, INDUSTRIAL ESTATE, RASATHAVALU VILLAGE, VELLAKOVIL, KANGEYAM TALUK, TIRUPUR.|27-11-2025",
+   "key": "APP|Recycler|VAS PETROCHEMICALS PRIVATE LIMITED|00, FALTA, JAMIRA, UTTAR SARGORIA, SOUTH TWENTY FOUR PARGANAS, WEST BENGAL, 743504|27-11-2025",
    "category": "Recycler",
    "sno": 148,
-   "unit": "THIRUMAL LAKSHMANAN",
-   "address": "lot No. 54, Industrial Estate, Rasathavalu Village, Vellakovil, Kangeyam Taluk, Tirupur.",
-   "state": "Tamil Nadu",
-   "district": "Tiruppur",
+   "unit": "VAS PETROCHEMICALS PRIVATE LIMITED",
+   "address": "00, FALTA, JAMIRA, UTTAR SARGORIA, South Twenty Four Parganas, West Bengal, 743504",
+   "state": "West Bengal",
+   "district": "South 24 Parganas",
    "date": "27-11-2025",
    "status": "Granted",
    "statusCode": 3
   },
   {
-   "key": "APP|Recycler|VAS PETROCHEMICALS PRIVATE LIMITED|00, FALTA, JAMIRA, UTTAR SARGORIA, SOUTH TWENTY FOUR PARGANAS, WEST BENGAL, 743504|27-11-2025",
+   "key": "APP|Recycler|THIRUMAL LAKSHMANAN|LOT NO. 54, INDUSTRIAL ESTATE, RASATHAVALU VILLAGE, VELLAKOVIL, KANGEYAM TALUK, TIRUPUR.|27-11-2025",
    "category": "Recycler",
    "sno": 149,
-   "unit": "VAS PETROCHEMICALS PRIVATE LIMITED",
-   "address": "00, FALTA, JAMIRA, UTTAR SARGORIA, South Twenty Four Parganas, West Bengal, 743504",
-   "state": "West Bengal",
-   "district": "South 24 Parganas",
+   "unit": "THIRUMAL LAKSHMANAN",
+   "address": "lot No. 54, Industrial Estate, Rasathavalu Village, Vellakovil, Kangeyam Taluk, Tirupur.",
+   "state": "Tamil Nadu",
+   "district": "Tiruppur",
    "date": "27-11-2025",
    "status": "Granted",
    "statusCode": 3
@@ -5256,8 +5256,8 @@
    "state": "Maharashtra",
    "district": "Palghar",
    "date": "20-09-2025",
-   "status": "Under Process",
-   "statusCode": 5
+   "status": "Granted",
+   "statusCode": 3
   },
   {
    "key": "APP|Recycler|RAKESHKUMAR LALLAI KHUSHVAHA|PLOT NO 21 GIDC BHARUCH PHASE-1, NARMADANAGAR|20-09-2025",
@@ -6600,8 +6600,8 @@
    "state": "Maharashtra",
    "district": "Nashik",
    "date": "03-03-2025",
-   "status": "Under Process",
-   "statusCode": 5
+   "status": "Incomplete",
+   "statusCode": 7
   },
   {
    "key": "APP|Recycler|DAGA PETRO CHEMICAL|426/1 JAWASIYA KUMAR, UJJAIN|02-03-2025",
@@ -6780,8 +6780,8 @@
    "state": "Gujarat",
    "district": "Surat",
    "date": "12-02-2025",
-   "status": "Under Process",
-   "statusCode": 5
+   "status": "Granted",
+   "statusCode": 3
   },
   {
    "key": "APP|Recycler|NOVA LUBES PRIVATE LIMITED|187/4,MAHURJHIRI VILLAGE ROAD, OPP.HINDUSTAN LEVER,FETRI,KALMESHWAR ROAD|07-02-2025",
@@ -7032,8 +7032,8 @@
    "state": "Gujarat",
    "district": "Ahmedabad",
    "date": "05-12-2024",
-   "status": "Under Process",
-   "statusCode": 5
+   "status": "Granted",
+   "statusCode": 3
   },
   {
    "key": "APP|Recycler|I F P PETRO PRODUCTS PRIVATE LIMITED|16/2C, I F P PETRO PRODUCTS PRIVATE LIMITED, SITE-IV, INDUSTRIAL AREA, SAHIBABAD, GHAZIABAD, UTTAR PRADESH|04-12-2024",
@@ -7200,8 +7200,8 @@
    "state": "Karnataka",
    "district": "Shivamogga",
    "date": "22-10-2026",
-   "status": "Under Process",
-   "statusCode": 5
+   "status": "Incomplete",
+   "statusCode": 7
   },
   {
    "key": "APP|Collection Agent|RAGHU MAHADEVAPPA|PLOT NO.B-121,KASABA HOBLI, NARAYANARAOPALYA, NELAMANGALA INDUSTRIAL AREA, BENGALURU|09-10-2026",
@@ -7224,8 +7224,8 @@
    "state": "Haryana",
    "district": "Jhajjar",
    "date": "28-09-2026",
-   "status": "Under Process",
-   "statusCode": 5
+   "status": "Incomplete",
+   "statusCode": 7
   },
   {
    "key": "APP|Collection Agent|MANOHAR LAL|VPO MANPURA, TEH. NALAGARH|21-09-2026",
@@ -7464,8 +7464,8 @@
    "state": "Gujarat",
    "district": "Ahmedabad",
    "date": "29-01-2026",
-   "status": "Under Process",
-   "statusCode": 5
+   "status": "Incomplete",
+   "statusCode": 7
   },
   {
    "key": "APP|Collection Agent|KSHITIZ|VILLAGE-JAMLOG(SYATHA), P.O.KALIHATTI, SUBTEHSIL-DHAMI, DISTT-SHIMLA(H.P)|29-01-2026",

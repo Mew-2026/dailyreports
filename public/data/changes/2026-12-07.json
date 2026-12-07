@@ -1,0 +1,190 @@
+{
+ "date": "2026-12-07",
+ "runs": [
+  {
+   "at": "2026-12-07T05:12:56.791Z",
+   "count": 16,
+   "baseline": false,
+   "warnings": [],
+   "source": "manual"
+  }
+ ],
+ "changes": [
+  {
+   "at": "2026-12-07T05:12:56.791Z",
+   "section": "Summary",
+   "type": "COUNT CHANGED",
+   "name": "Under Process",
+   "state": "Recyclers",
+   "city": "",
+   "old": "62",
+   "new": "54",
+   "key": "SUMMARY|Recyclers|Under Process"
+  },
+  {
+   "at": "2026-12-07T05:12:56.791Z",
+   "section": "Summary",
+   "type": "COUNT CHANGED",
+   "name": "Incomplete",
+   "state": "Recyclers",
+   "city": "",
+   "old": "86",
+   "new": "90",
+   "key": "SUMMARY|Recyclers|Incomplete"
+  },
+  {
+   "at": "2026-12-07T05:12:56.791Z",
+   "section": "Summary",
+   "type": "COUNT CHANGED",
+   "name": "Granted (Total)",
+   "state": "Recyclers",
+   "city": "",
+   "old": "174",
+   "new": "178",
+   "key": "SUMMARY|Recyclers|Granted (Total)"
+  },
+  {
+   "at": "2026-12-07T05:12:56.791Z",
+   "section": "Summary",
+   "type": "COUNT CHANGED",
+   "name": "Under Process",
+   "state": "Collection Agents",
+   "city": "",
+   "old": "4",
+   "new": "1",
+   "key": "SUMMARY|Collection Agents|Under Process"
+  },
+  {
+   "at": "2026-12-07T05:12:56.791Z",
+   "section": "Summary",
+   "type": "COUNT CHANGED",
+   "name": "Incomplete",
+   "state": "Collection Agents",
+   "city": "",
+   "old": "26",
+   "new": "29",
+   "key": "SUMMARY|Collection Agents|Incomplete"
+  },
+  {
+   "at": "2026-12-07T05:12:56.791Z",
+   "section": "Recycler",
+   "type": "STATUS CHANGED",
+   "name": "MAHENDRA KUMAR JAIN",
+   "state": "Madhya Pradesh",
+   "city": "Vidisha",
+   "old": "Under Process",
+   "new": "Incomplete",
+   "key": "APP|Recycler|MAHENDRA KUMAR JAIN|SAGAR ROAD, VIDISHA, MADHYA PRADESH|25-06-2026"
+  },
+  {
+   "at": "2026-12-07T05:12:56.791Z",
+   "section": "Recycler",
+   "type": "STATUS CHANGED",
+   "name": "MOHMMAD AADIL",
+   "state": "Madhya Pradesh",
+   "city": "Chhindwara",
+   "old": "Under Process",
+   "new": "Incomplete",
+   "key": "APP|Recycler|MOHMMAD AADIL|PLOT NO 82, MPIDC AREA, LAHGADUA, CHHINDWARA, MP|22-04-2026"
+  },
+  {
+   "at": "2026-12-07T05:12:56.791Z",
+   "section": "Recycler",
+   "type": "STATUS CHANGED",
+   "name": "GOPALBHAI JITUBHAI CHAUHAN",
+   "state": "Gujarat",
+   "city": "Bharuch",
+   "old": "Under Process",
+   "new": "Granted",
+   "key": "APP|Recycler|GOPALBHAI JITUBHAI CHAUHAN|PLOT NO 1 TO 6, PANJROLI, BIRLA ROAD, HANSOT, BHARUCH, GUJARAT|06-04-2026"
+  },
+  {
+   "at": "2026-12-07T05:12:56.791Z",
+   "section": "Recycler",
+   "type": "STATUS CHANGED",
+   "name": "HAADI ALI ENTERPRIZE",
+   "state": "Gujarat",
+   "city": "Ahmedabad",
+   "old": "Under Process",
+   "new": "Incomplete",
+   "key": "APP|Recycler|HAADI ALI ENTERPRIZE|PLOT NO: 78, AL-ASRA ESTATE, NEAR ILLABEN ESTATE, BEHIND RV DENIM, NAROL -SARKHEJ ROAD AHMEDABAD-382405|14-02-2026"
+  },
+  {
+   "at": "2026-12-07T05:12:56.791Z",
+   "section": "Recycler",
+   "type": "STATUS CHANGED",
+   "name": "STAR PETRO CHEM INDUSTRIES",
+   "state": "Maharashtra",
+   "city": "Palghar",
+   "old": "Under Process",
+   "new": "Granted",
+   "key": "APP|Recycler|STAR PETRO CHEM INDUSTRIES|GUT NO 421/422, VILLAGE USAR POST : UCHAT TALUKA [WADA] PALGHAR, MAHARASHTRA INDIA|20-09-2025"
+  },
+  {
+   "at": "2026-12-07T05:12:56.791Z",
+   "section": "Recycler",
+   "type": "STATUS CHANGED",
+   "name": "JAIN LUBE CORPORATION",
+   "state": "Maharashtra",
+   "city": "Nashik",
+   "old": "Under Process",
+   "new": "Incomplete",
+   "key": "APP|Recycler|JAIN LUBE CORPORATION|PLOT NO -50, STICE, MUSALGAON, TAL SINNAR, DIST. NASHIK|03-03-2025"
+  },
+  {
+   "at": "2026-12-07T05:12:56.791Z",
+   "section": "Recycler",
+   "type": "STATUS CHANGED",
+   "name": "FOREVER OIL REFINERY",
+   "state": "Gujarat",
+   "city": "Surat",
+   "old": "Under Process",
+   "new": "Granted",
+   "key": "APP|Recycler|FOREVER OIL REFINERY|PLOT NO. 51 TO 55, SAINATH INDUSTRIAL ESTATE, AT PALOD, SUB DIST. MANGROL, SURAT, GUJARAT, 394110|12-02-2025"
+  },
+  {
+   "at": "2026-12-07T05:12:56.791Z",
+   "section": "Recycler",
+   "type": "STATUS CHANGED",
+   "name": "TUSHARKUMAR PRAVINBHAI PATOLIYA",
+   "state": "Gujarat",
+   "city": "Ahmedabad",
+   "old": "Under Process",
+   "new": "Granted",
+   "key": "APP|Recycler|TUSHARKUMAR PRAVINBHAI PATOLIYA|SHED NO.1,BLOCK NO.329-330,MOJE-BAKROL BUJARANG,TAL-DASKROI,AHMEDABAD|05-12-2024"
+  },
+  {
+   "at": "2026-12-07T05:12:56.791Z",
+   "section": "Collection Agent",
+   "type": "STATUS CHANGED",
+   "name": "BALAKRISHNAMURTHY",
+   "state": "Karnataka",
+   "city": "Shivamogga",
+   "old": "Under Process",
+   "new": "Incomplete",
+   "key": "APP|Collection Agent|BALAKRISHNAMURTHY|ANTHARAGANGE POST, BALAJI INDUSTRIES, BASAVANAGUDI, DEVANARASIPURA, KUDLIGERE, HOBLI, BHADRAVATHI, SHIVAMOGGA (SHIMOGA), KARNATAKA, 577247|22-10-2026"
+  },
+  {
+   "at": "2026-12-07T05:12:56.791Z",
+   "section": "Collection Agent",
+   "type": "STATUS CHANGED",
+   "name": "PIONEER PETRO CHEM PRIVATE LIMITED",
+   "state": "Haryana",
+   "city": "Jhajjar",
+   "old": "Under Process",
+   "new": "Incomplete",
+   "key": "APP|Collection Agent|PIONEER PETRO CHEM PRIVATE LIMITED|KILLA NO-52, JONTI ROAD, VILLAGE KANONDA, BAHADURGARH, JHAJJAR, HARYANA, 124507|28-09-2026"
+  },
+  {
+   "at": "2026-12-07T05:12:56.791Z",
+   "section": "Collection Agent",
+   "type": "STATUS CHANGED",
+   "name": "GORA COLLECTION CENTER LLP",
+   "state": "Gujarat",
+   "city": "Ahmedabad",
+   "old": "Under Process",
+   "new": "Incomplete",
+   "key": "APP|Collection Agent|GORA COLLECTION CENTER LLP|208/7, JAWRAWALA COMPOUND, NAROL, B/H KASHIRAM MILL, AHMEDABAD, GUJARAT|29-01-2026"
+  }
+ ]
+}

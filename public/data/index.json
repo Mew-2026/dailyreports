@@ -1,17 +1,21 @@
 {
  "days": [
   {
+   "date": "2026-12-07",
+   "count": 16
+  },
+  {
    "date": "2026-12-05",
    "count": 3
   }
  ],
- "updatedAt": "2026-12-05T11:35:08.091Z",
+ "updatedAt": "2026-12-07T05:12:56.791Z",
  "lastRun": {
-  "at": "2026-12-05T11:35:08.091Z",
-  "date": "2026-12-05",
-  "count": 3,
+  "at": "2026-12-07T05:12:56.791Z",
+  "date": "2026-12-07",
+  "count": 16,
   "baseline": false,
   "warnings": [],
-  "source": "hourly"
+  "source": "manual"
  }
 }
