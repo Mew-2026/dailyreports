@@ -1,40 +1,35 @@
-name: Manual portal refresh (cloud)
+name: Hourly portal check (cloud)
 
-# The daily refresh runs on the office PC (Windows task "CPCB Used Oil - Daily Refresh"), which pushes
-# the new data here: the CPCB portal refuses connections from GitHub's cloud servers (first test run failed
-# at the fetch step). This workflow is kept as a manual button in case that changes.
+# Runs every hour even when the office PC is off or asleep, so weekend and overnight changes are dated
+# the day they happen. GitHub's servers can't reach the CPCB portals themselves, so this job only presses
+# the website's "Check portal now" button (POST /api/run). That function runs in Vercel's Mumbai region,
+# checks every portal and commits any changes, exactly like a click on the site.
+# The office PC's hourly task keeps running too; whichever runs first records a change, the other finds nothing new.
 on:
-  workflow_dispatch:
-
-permissions:
-  contents: write             # lets the job commit the new data files
+  schedule:
+    - cron: '35 * * * *'      # every hour at :35 UTC (:05 IST); GitHub may start it a few minutes late
+  workflow_dispatch:           # "Run workflow" button on the Actions tab
 
 concurrency:
-  group: daily-refresh
+  group: portal-check
   cancel-in-progress: false
 
 jobs:
-  refresh:
+  check:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-
-      - name: Fetch portal and record changes
-        run: node scripts/update.mjs
-
-      - name: Commit updated data
+      - name: Press the website's check button
+        env:
+          URL: https://dailyreports-two.vercel.app/api/run
         run: |
-          git config user.name  "daily-refresh-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data
-          if git diff --cached --quiet; then
-            echo "No data changes to commit."
-          else
-            git commit -m "Daily data refresh $(TZ=Asia/Kolkata date +'%Y-%m-%d %H:%M IST')"
-            git push
-          fi
+          for attempt in 1 2 3; do
+            code=$(curl -sS -o out.json -w '%{http_code}' -X POST --max-time 310 "$URL" || echo 000)
+            echo "Attempt $attempt: HTTP $code"
+            cat out.json 2>/dev/null; echo
+            if [ "$code" = "200" ]; then exit 0; fi
+            # 429 = a check just ran, 409 = another check committed at the same moment, 5xx = portal/GitHub hiccup
+            sleep 90
+          done
+          echo "::error::Portal check failed after 3 attempts"
+          exit 1
