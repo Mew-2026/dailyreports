@@ -21,7 +21,8 @@
   {"at":"2026-12-07T11:36:11.905Z","count":11,"baseline":false,"warnings":[],"source":"hourly"},
   {"at":"2026-12-07T12:23:15.206Z","count":4,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-07T13:26:39.015Z","count":8,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-07T14:38:46.941Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-07T14:38:46.941Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-07T16:29:20.000Z","count":9,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-07T06:09:01.939Z","section":"Dashboard","name":"Iron – Credits Transferred","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Transferred","type":"VALUE CHANGED","old":"2,26,988.72","new":"2,27,102.41"},
@@ -155,6 +156,15 @@
   {"at":"2026-12-07T13:26:39.015Z","section":"Producer","name":"PLAY FORM INDUSTRIES","state":"Tamil Nadu","city":"Chennai","key":"REG|Producer|98519","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
   {"at":"2026-12-07T14:38:46.941Z","section":"Dashboard","name":"Producer – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Applications Received","type":"VALUE CHANGED","old":"17,123","new":"17,125"},
   {"at":"2026-12-07T14:38:46.941Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"544","new":"545"},
-  {"at":"2026-12-07T14:38:46.941Z","section":"Producer","name":"BHATIYA TOOLS","state":"Gujarat","city":"Rajkot","key":"REG|Producer|98521","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
+  {"at":"2026-12-07T14:38:46.941Z","section":"Producer","name":"BHATIYA TOOLS","state":"Gujarat","city":"Rajkot","key":"REG|Producer|98521","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
+  {"at":"2026-12-07T16:29:20.000Z","section":"Dashboard","name":"Producer – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Applications Received","type":"VALUE CHANGED","old":"17,125","new":"17,126"},
+  {"at":"2026-12-07T16:29:20.000Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"545","new":"546"},
+  {"at":"2026-12-07T16:29:20.000Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,46,588.33","new":"2,46,699.44"},
+  {"at":"2026-12-07T16:29:20.000Z","section":"Dashboard","name":"Copper – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Generated","type":"VALUE CHANGED","old":"26,308.24","new":"26,320.64"},
+  {"at":"2026-12-07T16:29:20.000Z","section":"Dashboard","name":"Aluminium – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Generated","type":"VALUE CHANGED","old":"31,684.65","new":"31,696.97"},
+  {"at":"2026-12-07T16:29:20.000Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"2,98,952.67","new":"2,99,063.78"},
+  {"at":"2026-12-07T16:29:20.000Z","section":"Dashboard","name":"Copper – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Available","type":"VALUE CHANGED","old":"32,127.61","new":"32,140"},
+  {"at":"2026-12-07T16:29:20.000Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,902.48","new":"33,914.8"},
+  {"at":"2026-12-07T16:29:20.000Z","section":"Producer","name":"Ferronix Industrial Solutions LLP","state":"Maharashtra","city":"Pune","key":"REG|Producer|98512","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
  ]
 }

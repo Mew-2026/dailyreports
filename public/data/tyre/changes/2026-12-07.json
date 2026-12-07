@@ -24,7 +24,8 @@
   {"at":"2026-12-07T12:02:36.040Z","count":2,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-07T12:04:03.745Z","count":2,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-07T12:23:15.202Z","count":2,"baseline":false,"warnings":[],"source":"manual"},
-  {"at":"2026-12-07T13:26:39.012Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-07T13:26:39.012Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-07T16:29:19.997Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-07T05:57:49.999Z","section":"Dashboard","name":"FY 2026-2027 – Generated – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – domestic","type":"VALUE CHANGED","old":"1474290.892","new":"1474420.352"},
@@ -107,6 +108,8 @@
   {"at":"2026-12-07T13:26:39.012Z","section":"Dashboard","name":"Producer – imported (P6) – In Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer – imported (P6)|In Process","type":"VALUE CHANGED","old":"28","new":"27"},
   {"at":"2026-12-07T13:26:39.012Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"33","new":"34"},
   {"at":"2026-12-07T13:26:39.012Z","section":"Dashboard","name":"Producer – imported (P6) – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer – imported (P6)|Incomplete","type":"VALUE CHANGED","old":"18","new":"19"},
-  {"at":"2026-12-07T13:26:39.012Z","section":"Producer","name":"White Rock Industries LLP","state":"Gujarat","city":"","key":"REG|Producer|973","type":"STATUS CHANGED","old":"Status: In Process | Received 03-11-2026 | Imported (P6)","new":"Status: Incomplete | Received 07-12-2026 | Imported (P6)","oldStatus":"In Process","status":"Incomplete"}
+  {"at":"2026-12-07T13:26:39.012Z","section":"Producer","name":"White Rock Industries LLP","state":"Gujarat","city":"","key":"REG|Producer|973","type":"STATUS CHANGED","old":"Status: In Process | Received 03-11-2026 | Imported (P6)","new":"Status: Incomplete | Received 07-12-2026 | Imported (P6)","oldStatus":"In Process","status":"Incomplete"},
+  {"at":"2026-12-07T16:29:19.997Z","section":"Dashboard","name":"FY 2026-2027 – Generated – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – domestic","type":"VALUE CHANGED","old":"1525968.63","new":"1526522.732"},
+  {"at":"2026-12-07T16:29:19.997Z","section":"Dashboard","name":"FY 2026-2027 – Available – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – domestic","type":"VALUE CHANGED","old":"829520.625","new":"830074.727"}
  ]
 }
