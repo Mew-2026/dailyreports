@@ -52,8 +52,10 @@
     const pool = exact.length ? exact : list;
     const codes = stateCode(state);
     const inState = codes.length ? pool.filter(([g]) => codes.includes(g.slice(0, 2))) : pool;
-    const gsts = [...new Set(inState.map(([g]) => g))];
-    return gsts.length === 1 ? gsts[0] : '';
+    const gsts = [...new Set(inState.map(([g]) => g))].sort();
+    if (gsts.length === 1) return gsts[0];
+    // several registrations of one company (same PAN) in this state: take the lowest registration number
+    return gsts.length > 1 && new Set(gsts.map((g) => g.slice(2, 12))).size === 1 ? gsts.sort((a, b) => a[12].localeCompare(b[12]))[0] : '';
   }
   // GSTIN check digit (the 15th character)
   const CH = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -83,7 +85,13 @@
     return [rec.n, rec.t].some((x) => { const k = coreKey(x || ''); return k && (k === c || (Math.min(k.length, c.length) >= 6 && (k.startsWith(c) || c.startsWith(k)))); });
   }
   // PAN-built GSTIN that official GST records confirmed (active, same company name): number 1 or 2 in that state
-  function verifiedFromPan(idx, checked, name, state) {
+  function verifiedFromPan(idx, checked, name, state, vm = {}, address = '') {
+    const code = stateCode(state);
+    if (code.length === 1) {                            // confirmed by scripts/gst-verify.mjs (PAN or PIN code)
+      const pins = String(address || '').match(/\b[1-9]\d{5}\b/g) || [], k = `${coreKey(name)}|${code[0]}`;
+      const g = (pins && vm[`${k}|${pins[pins.length - 1]}`]) || vm[k];
+      if (g) return g;
+    }
     const base = fromPan(idx, name, state);
     if (!base) return '';
     for (const e of ['1', '2']) {
@@ -97,13 +105,13 @@
   async function fill(rows, nameOf = (r) => r.name, stateOf = (r) => r.state) {
     loading = loading || Promise.all([getJ('data/gst-index.json'), getJ('data/gst-verified.json'), getJ('data/gst-einvoice.json')]);
     const [ix, ver, einv] = await loading;
-    const idx = ix.names || {}, checked = ver.checked || {}, ev = einv.names || {};
+    const idx = ix.names || {}, checked = ver.checked || {}, vm = ver.match || {}, ev = einv.names || {};
     let n = 0;
     for (const r of rows) {
       if (r.gst) { if (!r.gstSrc) r.gstSrc = 'portal'; continue; }
       const g = match(idx, nameOf(r), stateOf(r));
       if (g) { r.gst = g; r.gstSrc = 'name'; n++; continue; }
-      const p = verifiedFromPan(idx, checked, nameOf(r), stateOf(r));
+      const p = verifiedFromPan(idx, checked, nameOf(r), stateOf(r), vm, r.address);
       if (p) { r.gst = p; r.gstSrc = 'pan'; n++; continue; }
       const e = match(ev, nameOf(r), stateOf(r));        // GST e-invoice list: same name, same state, one GSTIN
       if (e) { r.gst = e; r.gstSrc = 'einv'; n++; }
@@ -120,7 +128,7 @@
   function cell(r, esc) {
     if (!r.gst) return '';
     if (r.gstSrc === 'name') return `<span class="font-monospace small text-nowrap text-secondary" title="Matched by company name and state to a registration on another CPCB portal - not published on this portal, please verify">${esc(r.gst)}<sup class="ms-1">≈</sup></span>`;
-    if (r.gstSrc === 'pan') return `<span class="font-monospace small text-nowrap text-secondary" title="Built from the company's PAN (known from its GST in another state) and confirmed in official GST records: active, same company name">${esc(r.gst)}<i class="ti ti-circle-check text-green ms-1"></i></span>`;
+    if (r.gstSrc === 'pan') return `<span class="font-monospace small text-nowrap text-secondary" title="Confirmed in official GST records: built from the company's PAN (known from its GST in another state), or picked among same-name businesses by its PIN code">${esc(r.gst)}<i class="ti ti-circle-check text-green ms-1"></i></span>`;
     if (r.gstSrc === 'einv') return `<span class="font-monospace small text-nowrap text-secondary" title="Found in the GST e-invoice portal's list of GSTINs (GSTN): same company name, same state - please verify">${esc(r.gst)}<sup class="ms-1">e</sup></span>`;
     return `<span class="font-monospace small text-nowrap">${esc(r.gst)}</span>`;
   }

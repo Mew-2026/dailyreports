@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+import '../public/gst-match.js';
 // Shared core for every CPCB EPR waste-stream tracker except Used Oil (which has its own older format).
 // A stream module only fetches; it returns a snapshot in this shape:
 //   { at, cur: { updatedAt, metrics: [...], regs: [...] }, empty: [category...], errors: [message...] }
@@ -112,7 +114,8 @@ export function buildUpdate({ at, cur, empty = [], errors = [] }, state, { sourc
   const gstKeys = (snap) => new Set(snap.regs.filter((r) => r.gst).map((r) => `${r.key}|${r.gst}`));
   const prevGst = prev ? gstKeys(prev) : new Set();
   const gstNew = [...gstKeys(cur)].some((k) => !prevGst.has(k));
-  if (!baseline && changes.length === 0 && !warnings.length && !gstNew && state.dayData) return { day, changes, warnings, baseline, files: null };
+  const idsNew = assignIds(cur.regs, prev?.regs || []);
+  if (!baseline && changes.length === 0 && !warnings.length && !gstNew && !idsNew && state.dayData) return { day, changes, warnings, baseline, files: null };
 
   const dayData = state.dayData || { date: day, runs: [], changes: [] };
   dayData.runs.push({ at, count: changes.length, baseline, warnings, source });
@@ -146,3 +149,27 @@ export function toJson(v) {
 
 // GSTIN: 15 chars, upper case; anything that doesn't look like one is dropped
 export const cleanGst = (v) => { const g = String(v ?? '').replace(/\s+/g, '').toUpperCase(); return /^\d{2}[A-Z0-9]{10}[A-Z0-9]Z[A-Z0-9]$/.test(g) ? g : ''; };
+
+// ---------- company IDs ----------
+// Every company row gets a short ID (e.g. C4X9K2M7Q) that never changes once given: computed from the company's portal
+// GST number, else its name + state, so the same company has the same ID on every page and on every computer that
+// runs the checks; kept from the previous snapshot by row key, so a GST number found later does not change it.
+const B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+export function companyId(name, state, gst) {
+  const G = globalThis.GSTMatch;
+  const basis = gst ? `GST|${gst}` : `NAME|${G ? G.exactKey(name) : String(name).toUpperCase()}|${G ? G.stateCode(state).join('/') : state}`;
+  const h = createHash('sha1').update(basis).digest();
+  let n = 0n; for (let i = 0; i < 6; i++) n = (n << 8n) | BigInt(h[i]);
+  let out = ''; for (let i = 0; i < 8; i++) { out = B32[Number(n & 31n)] + out; n >>= 5n; }
+  return 'C' + out;
+}
+// rows: current rows; prevRows: previous snapshot's rows; nameOf: row -> company name. Returns true when an ID was new.
+export function assignIds(rows, prevRows = [], nameOf = (r) => r.name) {
+  const prev = new Map(prevRows.filter((r) => r.cid).map((r) => [r.key, r.cid]));
+  let fresh = false;
+  for (const r of rows) {
+    r.cid = prev.get(r.key) || companyId(nameOf(r), r.state, r.gstSrc && r.gstSrc !== 'portal' ? '' : r.gst);
+    if (!prev.has(r.key)) fresh = true;
+  }
+  return fresh;
+}

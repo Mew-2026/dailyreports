@@ -12,7 +12,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import '../public/gst-match.js';
-import { loadRows } from './gst-verify.mjs';
+import { loadRows } from './site-rows.mjs';
 import { cleanGst } from './stream-core.mjs';
 
 const G = globalThis.GSTMatch;
@@ -23,7 +23,7 @@ const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 const readJson = async (f) => (existsSync(f) ? JSON.parse(await readFile(f, 'utf8')) : null);
 
 // CSV texts inside a zip (stored or deflated entries), read from the central directory
-function unzipTexts(b) {
+export function unzipTexts(b) {
   const end = b.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]));
   if (end < 0) throw new Error('not a zip file');
   let p = b.readUInt32LE(end + 16);
@@ -40,7 +40,7 @@ function unzipTexts(b) {
   return out;
 }
 // "1,JAMMU AND KASHMIR,01AAAAG5588Q1ZA,GUJARAT CO OPERATIVE ..." (name may contain commas / quotes)
-function* rowsOf(text) {
+export function* rowsOf(text) {
   for (const line of text.split(/\r?\n/)) {
     const m = line.match(/^\s*\d+\s*,[^,]*,\s*([0-9A-Z]{15})\s*,(.*)$/i);
     if (!m) continue;

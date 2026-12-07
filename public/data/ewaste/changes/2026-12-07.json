@@ -13,7 +13,8 @@
   {"at":"2026-12-07T08:02:32.227Z","count":9,"baseline":false,"warnings":[],"source":"test"},
   {"at":"2026-12-07T08:08:33.406Z","count":2,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-07T08:36:09.722Z","count":11,"baseline":false,"warnings":[],"source":"hourly"},
-  {"at":"2026-12-07T09:36:21.300Z","count":17,"baseline":false,"warnings":[],"source":"hourly"}
+  {"at":"2026-12-07T09:36:21.300Z","count":17,"baseline":false,"warnings":[],"source":"hourly"},
+  {"at":"2026-12-07T09:46:11.199Z","count":2,"baseline":false,"warnings":[],"source":"ids"}
  ],
  "changes": [
   {"at":"2026-12-07T06:09:01.939Z","section":"Dashboard","name":"Iron – Credits Transferred","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Transferred","type":"VALUE CHANGED","old":"2,26,988.72","new":"2,27,102.41"},
@@ -99,6 +100,8 @@
   {"at":"2026-12-07T09:36:21.300Z","section":"Producer","name":"N Jewellery Techniques Pvt. Ltd.","state":"Maharashtra","city":"Mumbai","key":"REG|Producer|7262","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
   {"at":"2026-12-07T09:36:21.300Z","section":"Producer","name":"PRANAV GLOBAL TRADE","state":"Maharashtra","city":"Mumbai","key":"REG|Producer|98497","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
   {"at":"2026-12-07T09:36:21.300Z","section":"Producer","name":"RIVERSIDE SOLUTIONS PRIVATE LIMITED","state":"Andhra Pradesh","city":"Guntur","key":"REG|Producer|98417","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
-  {"at":"2026-12-07T09:36:21.300Z","section":"Producer","name":"SYSTEM UNITED MEDIQUIPS","state":"Uttar Pradesh","city":"Gautam Buddha Nagar","key":"REG|Producer|97177","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB"}
+  {"at":"2026-12-07T09:36:21.300Z","section":"Producer","name":"SYSTEM UNITED MEDIQUIPS","state":"Uttar Pradesh","city":"Gautam Buddha Nagar","key":"REG|Producer|97177","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB"},
+  {"at":"2026-12-07T09:46:11.199Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,46,170.31","new":"2,46,226.73"},
+  {"at":"2026-12-07T09:46:11.199Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"2,99,141.14","new":"2,99,197.57"}
  ]
 }

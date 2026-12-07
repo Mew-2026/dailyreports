@@ -2,7 +2,7 @@
 // Used by scripts/update.mjs (office PC, hourly) and api/run.mjs (the website's "Check portal now" button).
 // No dependencies; Node 20+.
 import '../public/gst-match.js';             // sets globalThis.GSTMatch (name keys)
-import { cleanGst } from './stream-core.mjs';
+import { cleanGst, assignIds } from './stream-core.mjs';
 const BASE = 'https://eprusedoil.cpcb.gov.in';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36';
 
@@ -213,7 +213,8 @@ export function buildUpdate({ at, cur, empty }, state, { source = 'hourly' } = {
   const gstKeys = (snap) => new Set(snap.apps.filter((a) => a.gst).map((a) => `${a.key}|${a.gst}`));
   const prevGst = prev ? gstKeys(prev) : new Set();
   const gstNew = [...gstKeys(cur)].some((k) => !prevGst.has(k));
-  if (!baseline && changes.length === 0 && !warnings.length && !gstNew && state.dayData) {
+  const idsNew = assignIds(cur.apps, prev?.apps || [], (a) => a.unit);
+  if (!baseline && changes.length === 0 && !warnings.length && !gstNew && !idsNew && state.dayData) {
     return { day, changes, warnings, baseline, files: null };
   }
 

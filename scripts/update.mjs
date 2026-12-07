@@ -45,7 +45,7 @@ for (const p of PORTALS) {
   catch (e) { failed++; console.log(`FAILED ${p.name}: ${e.message.replace(/\s+/g, ' ').slice(0, 300)}`); }
 }
 // name -> GST index for the streams whose portals publish no GST (rewritten only when it changes)
-try {
+if (!process.env.SKIP_GST) try {
   const latests = {};
   for (const id of GST_SOURCES) latests[id] = await readJson(path.join(ROOT, STREAMS.find((s) => s.id === id).dir, 'latest.json'));
   const out = `${JSON.stringify(buildGstIndex(latests))}
@@ -54,8 +54,8 @@ try {
   if (!existsSync(f) || (await readFile(f, 'utf8')) !== out) { await writeFile(f, out, 'utf8'); console.log('GST index updated'); }
 } catch (e) { console.log(`FAILED GST index: ${e.message}`); }
 // confirm a few new PAN-built GSTINs against official GST records each hour (paced; answers are cached)
-try { await verify({ maxCalls: 40 }); } catch (e) { console.log(`FAILED GST verify: ${e.message}`); }
+if (!process.env.SKIP_GST) try { await verify({ maxCalls: 40 }); } catch (e) { console.log(`FAILED GST verify: ${e.message}`); }
 // GST e-invoice list: re-downloaded only when NIC publishes a new one; re-matched once a day
-try { await refreshEinvoice(); } catch (e) { console.log(`FAILED e-invoice GST list: ${e.message}`); }
+if (!process.env.SKIP_GST) try { await refreshEinvoice(); } catch (e) { console.log(`FAILED e-invoice GST list: ${e.message}`); }
 console.log(`TOTAL ${total} change(s)`);
 if (failed === PORTALS.length) process.exit(1);

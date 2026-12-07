@@ -170,20 +170,24 @@ let sortKey = 'date', sortDir = -1;
 function filteredApps() {
   const cat = $('#cat').value, st = $('#state').value, q = $('#q').value.trim().toLowerCase();
   return LATEST.regs.filter((a) => a.category === cat && (!st || a.state === st) &&
-    (!q || `${a.name} ${a.address || ''} ${a.state} ${a.district || ''} ${a.status || ''} ${a.gst || ''}`.toLowerCase().includes(q)));
+    (!q || `${a.name} ${a.address || ''} ${a.state} ${a.district || ''} ${a.status || ''} ${a.gst || ''} ${a.cid || ''}`.toLowerCase().includes(q)));
 }
-function renderApps() {
+// filtered rows in the table's current order (# / S. No. is the position in this list)
+function sortedApps() {
   const rows = filteredApps();
   const val = (a) => (sortKey === 'date' ? ymd(a.date) : a[sortKey] ?? '');
-  rows.sort((a, b) => (val(a) > val(b) ? 1 : val(a) < val(b) ? -1 : 0) * sortDir);
+  return rows.sort((a, b) => (val(a) > val(b) ? 1 : val(a) < val(b) ? -1 : 0) * sortDir);
+}
+function renderApps() {
+  const rows = sortedApps();
   const has = (k) => rows.some((r) => r[k]);
-  const cols = [['name', 'Name'], ...(has('gst') ? [['gst', 'GST No']] : []), ...(has('address') ? [['address', 'Address']] : []), ['state', 'State'], ...(has('district') ? [['district', 'District']] : []),
+  const cols = [...(has('cid') ? [['cid', 'Company ID']] : []), ['name', 'Name'], ...(has('gst') ? [['gst', 'GST No']] : []), ...(has('address') ? [['address', 'Address']] : []), ['state', 'State'], ...(has('district') ? [['district', 'District']] : []),
     ...(has('date') ? [['date', 'Date']] : []), ...(has('status') ? [['status', 'Status']] : []), ...(has('info') ? [['info', 'Details']] : [])];
   const arrow = (k) => (k === sortKey ? `<i class="ti ${sortDir > 0 ? 'ti-chevron-up' : 'ti-chevron-down'} ms-1"></i>` : '');
   const cell = (a, k) => (k === 'status' ? statusBadge(a.status) : k === 'name' ? `<span class="fw-semibold">${esc(a.name)}</span>`
-    : k === 'gst' ? GSTMatch.cell(a, esc) : k === 'address' ? `<span class="small text-secondary">${esc(a.address)}</span>` : k === 'date' ? `<span class="text-nowrap">${esc(a.date)}</span>` : esc(a[k]));
+    : k === 'gst' ? GSTMatch.cell(a, esc) : k === 'cid' ? `<span class="font-monospace small text-nowrap">${esc(a.cid)}</span>` : k === 'address' ? `<span class="small text-secondary">${esc(a.address)}</span>` : k === 'date' ? `<span class="text-nowrap">${esc(a.date)}</span>` : esc(a[k]));
   const shown = rows.slice(0, 1000);
-  $('#apptable').innerHTML = `<thead><tr><th>#</th>${cols.map(([k, h]) => `<th data-k="${k}">${h}${arrow(k)}</th>`).join('')}</tr></thead><tbody>` +
+  $('#apptable').innerHTML = `<thead><tr><th>S. No.</th>${cols.map(([k, h]) => `<th data-k="${k}">${h}${arrow(k)}</th>`).join('')}</tr></thead><tbody>` +
     (shown.length ? shown.map((a, i) => `<tr><td class="text-secondary">${i + 1}</td>${cols.map(([k]) => `<td>${cell(a, k)}</td>`).join('')}</tr>`).join('')
       : `<tr><td colspan="${cols.length + 1}" class="text-center text-secondary py-4">Nothing matches.</td></tr>`) + '</tbody>';
   $('#apptable').querySelectorAll('th[data-k]').forEach((th) => th.onclick = () => { sortDir = sortKey === th.dataset.k ? -sortDir : 1; sortKey = th.dataset.k; renderApps(); });
@@ -191,13 +195,13 @@ function renderApps() {
 }
 // Excel download of everything the filters match (not just the first 1,000 shown)
 $('#appcsv')?.addEventListener('click', () => {
-  const rows = filteredApps();
-  const keys = [['name', 'Name'], ['gst', 'GST No'], ['address', 'Address'], ['state', 'State'], ['district', 'District'], ['date', 'Date'], ['status', 'Status'], ['info', 'Details']]
+  const rows = sortedApps();
+  const keys = [['cid', 'Company ID'], ['name', 'Name'], ['gst', 'GST No'], ['address', 'Address'], ['state', 'State'], ['district', 'District'], ['date', 'Date'], ['status', 'Status'], ['info', 'Details']]
     .filter(([k]) => rows.some((r) => r[k]));
   const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
   const src = keys.some(([k]) => k === 'gst');
-  const lines = [['Category', ...keys.map(([, h]) => h), ...(src ? ['GST source'] : [])].map(q).join(','),
-    ...rows.map((r) => [r.category, ...keys.map(([k]) => r[k]), ...(src ? [GSTMatch.srcLabel(r)] : [])].map(q).join(','))];
+  const lines = [['S. No.', 'Category', ...keys.map(([, h]) => h), ...(src ? ['GST source'] : [])].map(q).join(','),
+    ...rows.map((r, i) => [i + 1, r.category, ...keys.map(([k]) => r[k]), ...(src ? [GSTMatch.srcLabel(r)] : [])].map(q).join(','))];
   const url = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
   Object.assign(document.createElement('a'), { href: url, download: `${CFG.label}-${$('#cat').value}-registrations.csv`.replace(/\s+/g, '-') }).click();
   URL.revokeObjectURL(url);
