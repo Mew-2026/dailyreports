@@ -32,11 +32,22 @@ function aggregate(changes) {
   return [...m.values()].sort((a, b) => b.delta - a.delta);
 }
 
+// the chosen day, or every tracked day in "Last 30 days", merged into one { runs, changes, national }
+async function loadRange(R) {
+  const days = INDEX.days.map((d) => d.date).filter((d) => d >= R.from && d <= R.to);
+  const all = await Promise.all(days.map((d) => getJson(`${D}changes/${d}.json`).catch(() => ({ runs: [], changes: [] }))));
+  const national = {}; let hasNat = false;
+  for (const x of all) if (x.national) { hasNat = true; for (const [k, v] of Object.entries(x.national)) national[k] = Math.round(((national[k] || 0) + v) * 1000) / 1000; }
+  return { runs: all.flatMap((x) => x.runs || []), changes: all.flatMap((x) => x.changes || []).sort((a, b) => (a.at < b.at ? -1 : 1)), national: hasNat ? national : null };
+}
+let R;
 async function renderDay() {
-  const day = $('#day').value;
-  $('#daytitle').textContent = ddmmyyyy(day);
-  DAY = await getJson(`${D}changes/${day}.json`).catch(() => ({ runs: [], changes: [] }));
+  R = DayPick.range($('#day').value);
+  $('#daytitle').textContent = R.single ? R.label : R.label.replace(/^l/, 'L');
+  DAY = await loadRange(R);
   ROWS = aggregate(DAY.changes);
+  const first = INDEX.days.map((d) => d.date).sort()[0] || '';
+  const untracked = !DAY.runs.length && (!first || R.to < first);
   await GSTMatch.fill(ROWS);                                 // Used Oil recyclers: GST by name (marked)
   const baseline = DAY.runs.length && DAY.runs.every((r) => r.baseline);
   const NAT = DAY.national || {};
@@ -46,7 +57,7 @@ async function renderDay() {
   $('#stats').innerHTML = SECTIONS.map((s) => {
     const rows = ROWS.filter((r) => r.section === s.name);
     const total = rows.reduce((a, r) => a + r.delta, 0);
-    const cov = s.partial ? `<div class="small text-secondary">Bought nationally today: ${t3(natTotal)} t · found here ${pct(total, natTotal)}</div>` : '';
+    const cov = s.partial ? `<div class="small text-secondary">Bought nationally ${R.single ? (R.to === DayPick.today() ? 'today' : 'that day') : 'in period'}: ${t3(natTotal)} t · found here ${pct(total, natTotal)}</div>` : '';
     return `<div class="col-sm-6"><div class="card card-sm stat-${s.g}"><div class="card-body d-flex align-items-center gap-3">
       <span class="avatar stat-icon"><i class="ti ${s.icon}"></i></span>
       <div><div class="text-secondary">${esc(s.title)}${s.partial ? ' <span class="badge bg-orange-lt">Partial</span>' : ''}</div><div class="h2 mb-0">${t3(total)} t</div>
@@ -72,10 +83,10 @@ async function renderDay() {
     const total = rows.reduce((a, r) => a + r.delta, 0);
     const body = rows.length
       ? rows.map((r) => `<tr><td class="fw-semibold">${esc(r.name)}</td>${s.gst ? `<td>${GSTMatch.cell(r, esc)}</td>` : ''}<td>${esc(r.state)}</td><td>${esc(r.city)}</td><td>${esc(r.item)}</td>
-          <td class="text-end text-secondary">${t3(r.from)} → ${t3(r.to)}</td><td class="text-end fw-bold">${t3(r.delta)}</td><td class="text-secondary text-nowrap small">${istClock(r.at)}</td></tr>`).join('')
+          <td class="text-end text-secondary">${t3(r.from)} → ${t3(r.to)}</td><td class="text-end fw-bold">${t3(r.delta)}</td><td class="text-secondary text-nowrap small">${R.single ? istClock(r.at) : istTime(r.at)}</td></tr>`).join('')
         + `<tr class="total-row"><td colspan="${s.gst ? 6 : 5}" class="text-center fw-bold">Total</td><td class="text-end fw-bold">${t3(total)}</td><td></td></tr>`
-      : `<tr><td colspan="${s.gst ? 8 : 7}"><div class="empty py-4"><p class="empty-title">${baseline ? 'First day of tracking' : 'No transfers recorded'}</p>
-          <p class="empty-subtitle text-secondary">${baseline ? 'Transfers are reported from the next check onwards.' : 'Nothing changed on this day.'}</p></div></td></tr>`;
+      : `<tr><td colspan="${s.gst ? 8 : 7}"><div class="empty py-4"><p class="empty-title">${untracked ? 'Not tracked yet' : baseline ? 'First day of tracking' : 'No transfers recorded'}</p>
+          <p class="empty-subtitle text-secondary">${untracked ? `Credit tracking began on ${DayPick.dmy(first)}. The portal shows only running totals, with no transfer dates, so earlier days cannot be rebuilt.` : baseline ? 'Transfers are reported from the next check onwards.' : `Nothing changed ${R.single ? 'on this day' : 'in this period'}.`}</p></div></td></tr>`;
     return `<div class="card mb-3 cat-${s.g}"><div class="card-header"><h3 class="card-title"><i class="ti ${s.icon} me-2"></i>${esc(s.title)}
       ${s.partial ? '<span class="badge bg-orange-lt ms-2">Partial</span>' : ''}</h3>
       <span class="badge bg-secondary-lt ms-auto">${rows.length} entr${rows.length === 1 ? 'y' : 'ies'}</span></div>
@@ -88,12 +99,11 @@ async function renderDay() {
 
 // Excel-friendly CSV (UTF-8 with BOM)
 $('#csv').addEventListener('click', () => {
-  const day = $('#day').value;
   const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
   const lines = [['Section', 'Name', 'GST No', 'GST source', 'State', 'City', 'Item', 'Before (t)', 'After (t)', 'Credits (t)', 'Detected (IST)'].map(q).join(',')];
   for (const r of ROWS) lines.push([r.section, r.name, r.gst, GSTMatch.srcLabel(r), r.state, r.city, r.item, r.from, r.to, r.delta, istTime(r.at)].map(q).join(','));
   const url = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
-  const a = Object.assign(document.createElement('a'), { href: url, download: `credit-transfers-${ddmmyyyy(day)}.csv` });
+  const a = Object.assign(document.createElement('a'), { href: url, download: `credit-transfers-${R.single ? ddmmyyyy(R.to) : `${DayPick.dmy(R.from)}-to-${DayPick.dmy(R.to)}`}.csv` });
   a.click(); URL.revokeObjectURL(url);
 });
 
@@ -141,7 +151,8 @@ $('#runbtn').addEventListener('click', async () => {
   $('#updated').textContent = `Last change ${istTime(INDEX.updatedAt)} IST`;
   const w = INDEX.lastRun?.warnings;
   if (w?.length) { $('#warn').hidden = false; $('#warn').textContent = 'Last check warning: ' + w.join('; '); }
-  $('#day').innerHTML = INDEX.days.map((d) => `<option value="${d.date}">${ddmmyyyy(d.date)}${d.count ? ` (${d.count})` : ''}</option>`).join('');
+  $('#day').innerHTML = DayPick.options(INDEX.days, []);
+  $('#day').value = DayPick.today();
   $('#day').onchange = renderDay;
   renderDay();
 })();
