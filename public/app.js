@@ -76,19 +76,45 @@ function certTable(day) {
       <tbody>${rows}</tbody></table></div></div>`;
 }
 
-function renderStats(ch, tag = 'today') {
-  $('#stats').innerHTML = CATS.map((c) => {
+let STAT = {};
+function renderStats(ch, tag = 'today', day = '') {
+  STAT = { ch, tag, day };
+  $('#stats').innerHTML = CATS.map((c, i) => {
     const apps = LATEST.apps.filter((a) => a.category === c.section);
     const granted = apps.filter((a) => a.status === 'Granted').length;
     const n = ch.filter((x) => x.section === c.section).length;
     return `<div class="col-6 col-lg">
-      <div class="card card-sm g-${c.g} cat-card h-100"><div class="card-body">
+      <div class="card card-sm g-${c.g} cat-card h-100" data-i="${i}"><div class="card-body">
         <div class="d-flex align-items-center mb-1"><i class="ti ${c.icon} cat-icon fs-2 me-2"></i><span class="text-secondary small">${esc(c.label)}</span>
           <span class="ms-auto">${n ? badge(`${n} ${tag}`, 'bg-red text-white') : badge('no change', 'bg-secondary-lt')}</span></div>
         <div class="h1 mb-0">${apps.length}</div>
         <div class="small text-secondary">${granted} granted</div>
       </div></div></div>`;
   }).join('');
+  Popup.bind($('#stats'), '.cat-card', (el) => catPopup(CATS[+el.dataset.i]));
+}
+
+// pop-up for a category card: totals, the day's changes, stage and state breakdown
+function catPopup(c) {
+  const { ch, tag, day } = STAT;
+  const apps = LATEST.apps.filter((a) => a.category === c.section);
+  const mine = ch.filter((x) => x.section === c.section);
+  let html = `<div class="pop-kpis"><div class="pop-kpi"><div class="v">${apps.length.toLocaleString('en-IN')}</div><div class="l">applications listed</div></div>
+    <div class="pop-kpi"><div class="v">${apps.filter((a) => a.status === 'Granted').length.toLocaleString('en-IN')}</div><div class="l">granted</div></div>
+    <div class="pop-kpi"><div class="v">${apps.filter((a) => a.gst).length.toLocaleString('en-IN')}</div><div class="l">with GST number</div></div>
+    <div class="pop-kpi"><div class="v">${mine.length}</div><div class="l">change(s) ${esc(tag)}</div></div></div>`;
+  html += `<div class="pop-sec">Changes on ${day ? ddmmyyyy(day) : ''}</div>`;
+  html += mine.length
+    ? `<div class="table-responsive mb-3"><table class="table table-sm pop-table"><thead><tr><th>Time</th><th>${esc(c.who)} name</th><th>State</th><th>City</th><th>Stage</th></tr></thead><tbody>${mine.slice(0, 100).map((x) =>
+      `<tr><td class="text-nowrap small">${new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', timeStyle: 'short' }).format(new Date(x.at))}</td><td>${esc(x.name)}</td><td>${esc(x.state)}</td><td>${esc(x.city)}</td>
+        <td class="small">${x.type === 'STATUS CHANGED' ? `${statusBadge(x.old)} → ${statusBadge(x.new)}` : x.type === 'NEW ENTRY' ? `<span class="badge bg-green-lt">new</span> ${statusBadge(x.new)}` : esc(x.type)}</td></tr>`).join('')}</tbody></table></div>`
+    : '<div class="text-secondary small mb-3">No changes in this list on this day.</div>';
+  html += Popup.breakdown('By stage', Popup.countBy(apps, (a) => a.status).map(([k, n]) => [statusBadge(k), n]), apps.length);
+  html += Popup.breakdown('By state', Popup.countBy(apps, (a) => a.state).map(([k, n]) => [esc(k), n]), apps.length, 10);
+  return {
+    title: `<i class="ti ${c.icon} me-2"></i>Used Oil – ${esc(c.label)}`, html,
+    actions: [{ label: 'See all in Applications', icon: 'ti-list-search', onClick: () => { $('#cat').value = c.section; $('#status').value = ''; $('#q').value = ''; $('#cat').dispatchEvent(new Event('change')); location.hash = 'apps'; } }],
+  };
 }
 
 async function renderReport() {
@@ -102,7 +128,7 @@ async function renderReport() {
   $('#dayinfo').innerHTML = (R.single ? '' : `${esc(R.label)} · `)
     + (runs.length ? `${runs.length} update${runs.length > 1 ? 's' : ''} recorded · ${badge(`${ch.length} change(s)`, ch.length ? 'bg-red-lt' : 'bg-secondary-lt')}` : 'no tracked updates')
     + (base ? ' · first day of tracking' : '');
-  renderStats(ch, R.single ? (day === DayPick.today() ? 'today' : 'that day') : 'in period');
+  renderStats(ch, R.single ? (day === DayPick.today() ? 'today' : 'that day') : 'in period', day);
 
   let html = '';
   for (const c of CATS) {

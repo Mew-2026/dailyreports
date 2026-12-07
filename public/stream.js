@@ -103,10 +103,12 @@ function tableCard(t, day, i) {
     <div class="card-body pb-0">${subTable('ti-list-numbers', prevDay ? 'Current value (change vs previous day)' : 'Current value', ['', ...t.cols], rows, '', 'num-right', false)}</div></div>`;
 }
 
+let STAT = {};
 function renderStats(ch, day, tag = 'today') {
+  STAT = { ch, day, tag };
   const { curDay, v } = histDays(day);
   const sm = CFG.summary;
-  $('#stats').innerHTML = CATS.map((c) => {
+  $('#stats').innerHTML = CATS.map((c, i) => {
     const n = ch.filter((x) => x.section === c.section).length;
     const regs = LATEST.regs.filter((r) => r.category === c.section);
     let main, mainLabel, sub;
@@ -122,13 +124,49 @@ function renderStats(ch, day, tag = 'today') {
       } else sub = '';
     }
     return `<div class="col-12 col-sm-6 col-lg">
-      <div class="card card-sm g-${c.g} cat-card h-100"><div class="card-body">
+      <div class="card card-sm g-${c.g} cat-card h-100" data-i="${i}"><div class="card-body">
         <div class="d-flex align-items-center mb-1"><i class="ti ${c.icon} cat-icon fs-2 me-2"></i><span class="text-secondary small">${esc(c.label)} – ${esc(mainLabel)}</span>
           <span class="ms-auto">${n ? badge(`${n} ${tag}`, 'bg-red text-white') : badge('no change', 'bg-secondary-lt')}</span></div>
         <div class="h1 mb-0">${fmt(main, 0)}</div>
         <div class="small text-secondary">${sub}</div>
       </div></div></div>`;
   }).join('');
+  Popup.bind($('#stats'), '.cat-card', (el) => catPopup(CATS[+el.dataset.i]));
+}
+
+// pop-up for a category card: figures, the day's changes, status and state breakdown
+function catPopup(c) {
+  const { ch, day, tag } = STAT;
+  const { curDay, prevDay, v } = histDays(day);
+  const regs = LATEST.regs.filter((r) => r.category === c.section);
+  const mine = ch.filter((x) => x.section === c.section);
+  const sm = CFG.summary;
+  let html = '';
+  if (sm) {
+    const cols = (TABLES.find((t) => t.name === sm.table) || {}).cols || [sm.main, ...sm.sub];
+    const kp = cols.map((col) => {
+      const cur = v(curDay, `${sm.table}|${c.section}|${col}`), prev = v(prevDay, `${sm.table}|${c.section}|${col}`);
+      if (cur == null) return '';
+      const d = prev == null ? null : Math.round((cur - prev) * 1000) / 1000;
+      return `<div class="pop-kpi"><div class="v">${fmt(cur, 0)}${d ? ` <span class="small ${d > 0 ? 'text-green' : 'text-red'}">${d > 0 ? '+' : ''}${fmt(d, 0)}</span>` : ''}</div><div class="l">${esc(col)}</div></div>`;
+    }).join('');
+    if (kp) html += `<div class="pop-sec">Portal figures ${curDay ? `on ${ddmmyyyy(curDay)}` : ''}${prevDay ? ` (change vs ${ddmmyyyy(prevDay)})` : ''}</div><div class="pop-kpis">${kp}</div>`;
+  }
+  html += `<div class="pop-kpis"><div class="pop-kpi"><div class="v">${fmt(regs.length, 0)}</div><div class="l">companies listed</div></div>
+    <div class="pop-kpi"><div class="v">${fmt(regs.filter((r) => r.gst).length, 0)}</div><div class="l">with GST number</div></div>
+    <div class="pop-kpi"><div class="v">${fmt(mine.length, 0)}</div><div class="l">change(s) ${esc(tag)}</div></div></div>`;
+  html += `<div class="pop-sec">Changes on ${ddmmyyyy(day)}</div>`;
+  html += mine.length
+    ? `<div class="table-responsive mb-3"><table class="table table-sm pop-table"><thead><tr><th>Change</th><th>Name</th><th>State</th><th>Details</th></tr></thead><tbody>${mine.slice(0, 100).map((x) =>
+      `<tr><td>${badge(x.type, TYPE_BADGE(x.type))}</td><td>${esc(x.name)}</td><td>${esc(x.state)}</td><td class="small">${x.type === 'STATUS CHANGED' ? `${statusBadge(x.oldStatus)} → ${statusBadge(x.status)}` : x.status ? statusBadge(x.status) : esc(x.new || x.old || '')}</td></tr>`).join('')}</tbody></table></div>`
+      + (mine.length > 100 ? `<div class="small text-secondary mb-3">First 100 of ${mine.length}; the full list is in the daily report below.</div>` : '')
+    : '<div class="text-secondary small mb-3">No changes in this list on this day.</div>';
+  if (HAS.status) html += Popup.breakdown('By status', Popup.countBy(regs, (r) => r.status).map(([k, n]) => [statusBadge(k), n]), regs.length);
+  html += Popup.breakdown('By state', Popup.countBy(regs, (r) => r.state).map(([k, n]) => [esc(k), n]), regs.length, 10);
+  return {
+    title: `<i class="ti ${c.icon} me-2"></i>${esc(CFG.label)} – ${esc(c.label)}`, html,
+    actions: [{ label: 'See all in Registrations', icon: 'ti-list-search', onClick: () => { $('#cat').value = c.section; fillStates(); $('#state').value = ''; $('#q').value = ''; renderApps(); location.hash = 'apps'; } }],
+  };
 }
 
 async function renderReport() {

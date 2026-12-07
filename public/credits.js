@@ -54,15 +54,17 @@ async function renderDay() {
   const natTotal = Object.values(NAT).reduce((a, v) => a + v, 0);
   const pct = (found, all) => (all > 0 ? `${Math.min(100, Math.round((found / all) * 100))}%` : '–');
 
-  $('#stats').innerHTML = SECTIONS.map((s) => {
+  $('#stats').innerHTML = SECTIONS.map((s, i) => {
     const rows = ROWS.filter((r) => r.section === s.name);
     const total = rows.reduce((a, r) => a + r.delta, 0);
     const cov = s.partial ? `<div class="small text-secondary">Bought nationally ${R.single ? (R.to === DayPick.today() ? 'today' : 'that day') : 'in period'}: ${t3(natTotal)} t · found here ${pct(total, natTotal)}</div>` : '';
-    return `<div class="col-sm-6"><div class="card card-sm stat-${s.g}"><div class="card-body d-flex align-items-center gap-3">
+    return `<div class="col-sm-6"><div class="card card-sm stat-${s.g}" data-i="${i}"><div class="card-body d-flex align-items-center gap-3">
       <span class="avatar stat-icon"><i class="ti ${s.icon}"></i></span>
       <div><div class="text-secondary">${esc(s.title)}${s.partial ? ' <span class="badge bg-orange-lt">Partial</span>' : ''}</div><div class="h2 mb-0">${t3(total)} t</div>
       <div class="small text-secondary">${rows.length} ${s.who.toLowerCase()}${rows.length === 1 ? '' : 's'}</div>${cov}</div></div></div></div>`;
   }).join('');
+
+  Popup.bind($('#stats'), '.card', (el) => secPopup(SECTIONS[+el.dataset.i]));
 
   // Battery coverage per metal: what the producer list showed vs what CPCB's national total moved
   const coverage = () => {
@@ -95,6 +97,26 @@ async function renderDay() {
       <thead><tr><th>${s.who} name</th>${s.gst ? '<th>GST No</th>' : ''}<th>State</th><th>City</th><th>${s.item}</th><th class="text-end">Before → after</th><th class="text-end">Credits (t)</th><th>Detected</th></tr></thead>
       <tbody>${body}</tbody></table></div></div>`;
   }).join('');
+}
+
+// pop-up for a section card: totals, per item / state, biggest movers
+function secPopup(s) {
+  const rows = ROWS.filter((r) => r.section === s.name);
+  const total = rows.reduce((a, r) => a + r.delta, 0);
+  const sumBy = (f) => { const m = new Map(); for (const r of rows) m.set(f(r) || '–', (m.get(f(r) || '–') || 0) + r.delta); return [...m.entries()].sort((a, b) => b[1] - a[1]); };
+  const tbl = (title, list) => (list.length ? `<div class="pop-sec">${esc(title)}</div><table class="table table-sm pop-table mb-3"><tbody>${list.map(([k, n]) =>
+    `<tr><td>${esc(k)}</td><td class="text-end fw-semibold">${t3(n)} t</td><td class="pop-barcell"><div class="pop-bar"><span style="width:${total ? Math.round((n / total) * 100) : 0}%"></span></div></td></tr>`).join('')}</tbody></table>` : '');
+  let html = `<div class="pop-kpis"><div class="pop-kpi"><div class="v">${t3(total)} t</div><div class="l">credits ${R.single ? 'on ' + R.label : 'in period'}</div></div>
+    <div class="pop-kpi"><div class="v">${rows.length}</div><div class="l">${esc(s.who.toLowerCase())}${rows.length === 1 ? '' : 's'}</div></div>`
+    + (s.partial && DAY.national ? `<div class="pop-kpi"><div class="v">${t3(Object.values(DAY.national).reduce((a, v) => a + v, 0))} t</div><div class="l">bought nationally</div></div>` : '') + '</div>';
+  if (!rows.length) html += '<div class="text-secondary small mb-3">No transfers recorded on this day.</div>';
+  html += tbl(`By ${s.item.toLowerCase()}`, sumBy((r) => r.item)) + tbl('By state', sumBy((r) => r.state).slice(0, 10));
+  if (rows.length) html += `<div class="pop-sec">Largest</div><table class="table table-sm pop-table mb-0"><thead><tr><th>Name</th><th>${esc(s.item)}</th><th class="text-end">Credits (t)</th></tr></thead><tbody>${rows.slice(0, 15).map((r) =>
+    `<tr><td>${esc(r.name)}</td><td>${esc(r.item)}</td><td class="text-end fw-semibold">${t3(r.delta)}</td></tr>`).join('')}</tbody></table>`;
+  return {
+    title: `<i class="ti ${s.icon} me-2"></i>${esc(s.title)}`, html,
+    actions: [{ label: 'Go to full list', icon: 'ti-arrow-down', onClick: () => document.querySelectorAll('#report .card')[SECTIONS.indexOf(s)]?.scrollIntoView({ behavior: 'smooth' }) }],
+  };
 }
 
 // Excel-friendly CSV (UTF-8 with BOM)
