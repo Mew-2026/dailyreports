@@ -38,20 +38,22 @@ async function gh(pathPart, { method = 'GET', body, raw = false } = {}) {
 }
 const repoFile = (p, sha) => gh(`contents/${p}?ref=${sha}`, { raw: true });
 
-async function checkPortal(p, head) {
+async function checkPortal(p, head, source = 'manual') {
   const fetched = await p.mod.fetchCurrent();
   const day = istDay(new Date(fetched.at));
   const [latest, dayData, hist, idx] = await Promise.all([
     repoFile(`${p.dir}/latest.json`, head), repoFile(`${p.dir}/changes/${day}.json`, head),
     repoFile(`${p.dir}/cards-history.json`, head), repoFile(`${p.dir}/index.json`, head),
   ]);
-  const r = p.mod.buildUpdate(fetched, { latest, dayData, hist, idx }, { source: 'manual' });
+  const r = p.mod.buildUpdate(fetched, { latest, dayData, hist, idx }, { source });
   return { at: fetched.at, r };
 }
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
-  if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'Use POST' });
+  // Vercel's scheduled run (vercel.json crons) calls with GET and a vercel-cron user agent; people use POST
+  const cron = req.method === 'GET' && /vercel-cron/i.test(req.headers['user-agent'] || '');
+  if (req.method !== 'POST' && !cron) return res.status(405).json({ ok: false, error: 'Use POST' });
   const origin = req.headers.origin;
   if (origin && new URL(origin).host !== req.headers.host) return res.status(403).json({ ok: false, error: 'Not allowed' });
   if (!TOKEN) return res.status(500).json({ ok: false, error: 'GITHUB_TOKEN is not set in Vercel' });
@@ -60,7 +62,7 @@ export default async function handler(req, res) {
 
   try {
     const head = (await gh(`git/ref/heads/${BRANCH}`)).object.sha;
-    const results = await Promise.all(PORTALS.map((p) => checkPortal(p, head).then((x) => ({ p, ...x }), (e) => ({ p, error: e.message }))));
+    const results = await Promise.all(PORTALS.map((p) => checkPortal(p, head, cron ? 'scheduled' : 'manual').then((x) => ({ p, ...x }), (e) => ({ p, error: e.message }))));
     if (results.every((x) => x.error)) throw new Error(results.map((x) => `${x.p.name}: ${x.error}`).join('; '));
 
     const portals = {};
@@ -102,7 +104,7 @@ export default async function handler(req, res) {
     const stamp = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', dateStyle: 'short', timeStyle: 'short', hourCycle: 'h23' }).format(new Date(checkedAt));
     const commit = await gh('git/commits', {
       method: 'POST',
-      body: { message: `Portal data refresh ${stamp} IST (manual, from website)`, tree: newTree.sha, parents: [head] },
+      body: { message: `Portal data refresh ${stamp} IST (${cron ? 'scheduled, Vercel' : 'manual, from website'})`, tree: newTree.sha, parents: [head] },
     });
     try {
       await gh(`git/refs/heads/${BRANCH}`, { method: 'PATCH', body: { sha: commit.sha, force: false } });
