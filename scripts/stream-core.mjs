@@ -108,7 +108,11 @@ export function buildUpdate({ at, cur, empty = [], errors = [] }, state, { sourc
   }
 
   const changes = baseline ? [] : compare(prev, cur, at);
-  if (!baseline && changes.length === 0 && !warnings.length && state.dayData) return { day, changes, warnings, baseline, files: null };
+  // a GST number appearing for the first time is worth saving even when nothing else changed
+  const gstKeys = (snap) => new Set(snap.regs.filter((r) => r.gst).map((r) => `${r.key}|${r.gst}`));
+  const prevGst = prev ? gstKeys(prev) : new Set();
+  const gstNew = [...gstKeys(cur)].some((k) => !prevGst.has(k));
+  if (!baseline && changes.length === 0 && !warnings.length && !gstNew && state.dayData) return { day, changes, warnings, baseline, files: null };
 
   const dayData = state.dayData || { date: day, runs: [], changes: [] };
   dayData.runs.push({ at, count: changes.length, baseline, warnings, source });

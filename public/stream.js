@@ -181,7 +181,7 @@ function renderApps() {
     ...(has('date') ? [['date', 'Date']] : []), ...(has('status') ? [['status', 'Status']] : []), ...(has('info') ? [['info', 'Details']] : [])];
   const arrow = (k) => (k === sortKey ? `<i class="ti ${sortDir > 0 ? 'ti-chevron-up' : 'ti-chevron-down'} ms-1"></i>` : '');
   const cell = (a, k) => (k === 'status' ? statusBadge(a.status) : k === 'name' ? `<span class="fw-semibold">${esc(a.name)}</span>`
-    : k === 'gst' ? `<span class="font-monospace small text-nowrap">${esc(a.gst || '')}</span>` : k === 'address' ? `<span class="small text-secondary">${esc(a.address)}</span>` : k === 'date' ? `<span class="text-nowrap">${esc(a.date)}</span>` : esc(a[k]));
+    : k === 'gst' ? GSTMatch.cell(a, esc) : k === 'address' ? `<span class="small text-secondary">${esc(a.address)}</span>` : k === 'date' ? `<span class="text-nowrap">${esc(a.date)}</span>` : esc(a[k]));
   const shown = rows.slice(0, 1000);
   $('#apptable').innerHTML = `<thead><tr><th>#</th>${cols.map(([k, h]) => `<th data-k="${k}">${h}${arrow(k)}</th>`).join('')}</tr></thead><tbody>` +
     (shown.length ? shown.map((a, i) => `<tr><td class="text-secondary">${i + 1}</td>${cols.map(([k]) => `<td>${cell(a, k)}</td>`).join('')}</tr>`).join('')
@@ -195,7 +195,9 @@ $('#appcsv')?.addEventListener('click', () => {
   const keys = [['name', 'Name'], ['gst', 'GST No'], ['address', 'Address'], ['state', 'State'], ['district', 'District'], ['date', 'Date'], ['status', 'Status'], ['info', 'Details']]
     .filter(([k]) => rows.some((r) => r[k]));
   const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-  const lines = [['Category', ...keys.map(([, h]) => h)].map(q).join(','), ...rows.map((r) => [r.category, ...keys.map(([k]) => r[k])].map(q).join(','))];
+  const src = keys.some(([k]) => k === 'gst');
+  const lines = [['Category', ...keys.map(([, h]) => h), ...(src ? ['GST source'] : [])].map(q).join(','),
+    ...rows.map((r) => [r.category, ...keys.map(([k]) => r[k]), ...(src ? [GSTMatch.srcLabel(r)] : [])].map(q).join(','))];
   const url = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
   Object.assign(document.createElement('a'), { href: url, download: `${CFG.label}-${$('#cat').value}-registrations.csv`.replace(/\s+/g, '-') }).click();
   URL.revokeObjectURL(url);
@@ -280,6 +282,7 @@ $('#runbtn').addEventListener('click', async () => {
   $('#state').onchange = renderApps;
   $('#q').oninput = renderApps;
   fillStates(); renderApps();
+  GSTMatch.fill(LATEST.regs).then((n) => { if (n) renderApps(); });   // GST by name for rows the portal gives none
 
   $('#logsec').innerHTML = '<option value="">All sections</option>' + ['Dashboard', ...CATS.map((c) => c.section)].map((s) => `<option>${esc(s)}</option>`).join('');
   $('#logdays').onchange = renderLog; $('#logsec').onchange = renderLog;

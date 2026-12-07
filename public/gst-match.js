@@ -1,0 +1,80 @@
+// GST matching by company name, shared by the browser pages and scripts/gst-index.mjs (same file, both places).
+// Only Battery and E-Waste publish GST numbers. For the other streams a company gets a GST number when its name
+// matches one of those companies AND the GST number's state code agrees with the company's state. If the
+// company's state is unknown, only an unambiguous name (one GST number) is accepted. Matches are labelled.
+(function (root) {
+  const STATE_CODES = {
+    'jammu and kashmir': '01', 'himachal pradesh': '02', 'punjab': '03', 'chandigarh': '04', 'uttarakhand': '05', 'haryana': '06',
+    'delhi': '07', 'rajasthan': '08', 'uttar pradesh': '09', 'bihar': '10', 'sikkim': '11', 'arunachal pradesh': '12', 'nagaland': '13',
+    'manipur': '14', 'mizoram': '15', 'tripura': '16', 'meghalaya': '17', 'assam': '18', 'west bengal': '19', 'jharkhand': '20',
+    'odisha': '21', 'chhattisgarh': '22', 'madhya pradesh': '23', 'gujarat': '24', 'daman and diu': '25', 'dadra and nagar haveli': '26',
+    'maharashtra': '27', 'karnataka': '29', 'goa': '30', 'lakshadweep': '31', 'kerala': '32', 'tamil nadu': '33', 'puducherry': '34',
+    'andaman and nicobar': '35', 'telangana': '36', 'andhra pradesh': '37', 'ladakh': '38',
+  };
+  const ALIAS = { orissa: 'odisha', pondicherry: 'puducherry', uttaranchal: 'uttarakhand', 'new delhi': 'delhi', gujrat: 'gujarat', 'tamilnadu': 'tamil nadu',
+    'nct of delhi': 'delhi', 'andaman and nicobar islands': 'andaman and nicobar', 'dadra and nagar haveli and daman and diu': 'dadra and nagar haveli', 'chattisgarh': 'chhattisgarh' };
+  function stateCode(state) {
+    let s = String(state || '').toLowerCase().replace(/&/g, ' and ').replace(/^ut of /, '').replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim();
+    s = ALIAS[s] || s;
+    if (s === 'dadra and nagar haveli' || s === 'daman and diu') return ['25', '26'];   // merged UT: either code
+    return STATE_CODES[s] ? [STATE_CODES[s]] : [];
+  }
+  // exact key: punctuation-free upper case with common abbreviations spelled out
+  function exactKey(name) {
+    return String(name || '').toUpperCase().replace(/&/g, ' AND ').replace(/\bM\/S\.?|\bMESSRS\.?/g, ' ')
+      .replace(/\bPVT\b\.?/g, 'PRIVATE').replace(/\bLTD\b\.?/g, 'LIMITED').replace(/\bCO\b\.?/g, 'COMPANY').replace(/\bCORP\b\.?/g, 'CORPORATION')
+      .replace(/\(.*?\)/g, ' ').replace(/[^A-Z0-9]/g, '');
+  }
+  // core key: also without legal-form words, so "ABC INDIA PRIVATE LIMITED" ~ "ABC INDIA PVT LTD" ~ "ABC INDIA LIMITED"
+  function coreKey(name) {
+    return exactKey(name).replace(/(PRIVATELIMITED|LIMITED|PRIVATE|LLP|OPC|THE)/g, '');
+  }
+  // index: { core: [[gst, exactKey], ...] } built from records that have a portal GST number
+  function buildIndex(records) {
+    const idx = {};
+    for (const r of records) {
+      if (!r.gst || !r.name) continue;
+      const c = coreKey(r.name);
+      if (c.length < 5) continue;                       // too short to trust
+      const list = idx[c] || (idx[c] = []);
+      if (!list.some(([g]) => g === r.gst)) list.push([r.gst, exactKey(r.name)]);
+    }
+    return idx;
+  }
+  // -> GST number or '' ; exact-name candidates win over core-name ones; state must agree when known
+  function match(idx, name, state) {
+    const list = idx && idx[coreKey(name)];
+    if (!list) return '';
+    const ex = exactKey(name);
+    const exact = list.filter(([, n]) => n === ex);
+    const pool = exact.length ? exact : list;
+    const codes = stateCode(state);
+    const inState = codes.length ? pool.filter(([g]) => codes.includes(g.slice(0, 2))) : pool;
+    const gsts = [...new Set(inState.map(([g]) => g))];
+    return gsts.length === 1 ? gsts[0] : '';
+  }
+  // browser: fill in GST numbers for rows without one; matched rows get gstSrc = 'name'. Resolves to how many were filled.
+  let loading = null;
+  async function fill(rows, nameOf = (r) => r.name, stateOf = (r) => r.state) {
+    loading = loading || fetch('data/gst-index.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : { names: {} })).catch(() => ({ names: {} }));
+    const idx = (await loading).names || {};
+    let n = 0;
+    for (const r of rows) {
+      if (r.gst) { if (!r.gstSrc) r.gstSrc = 'portal'; continue; }
+      const g = match(idx, nameOf(r), stateOf(r));
+      if (g) { r.gst = g; r.gstSrc = 'name'; n++; }
+    }
+    return n;
+  }
+  // table cell: portal GST plain, name-matched GST lighter with a marker and an explanation on hover
+  function cell(r, esc) {
+    if (!r.gst) return '';
+    return r.gstSrc === 'name'
+      ? `<span class="font-monospace small text-nowrap text-secondary" title="Matched by company name and state to a Battery / E-Waste registration - not published on this portal, please verify">${esc(r.gst)}<sup class="ms-1">≈</sup></span>`
+      : `<span class="font-monospace small text-nowrap">${esc(r.gst)}</span>`;
+  }
+  const srcLabel = (r) => (!r.gst ? '' : r.gstSrc === 'name' ? 'Matched by name (verify)' : 'Portal');
+  const api = { stateCode, exactKey, coreKey, buildIndex, match, fill, cell, srcLabel };
+  root.GSTMatch = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);

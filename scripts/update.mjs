@@ -16,6 +16,7 @@ const PORTALS = STREAMS.map((s) => ({ name: s.name, mod: s.mod, dir: path.join(R
 const readJson = async (f) => (existsSync(f) ? JSON.parse(await readFile(f, 'utf8')) : null);
 const istDay = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(d);
 import { toJson } from './stream-core.mjs';
+import { buildGstIndex, GST_SOURCES, INDEX_PATH } from './gst-index.mjs';
 
 async function runPortal({ name, mod, dir }, source) {
   await mkdir(path.join(dir, 'changes'), { recursive: true });
@@ -41,5 +42,14 @@ for (const p of PORTALS) {
   try { total += await runPortal(p, source); }
   catch (e) { failed++; console.log(`FAILED ${p.name}: ${e.message.replace(/\s+/g, ' ').slice(0, 300)}`); }
 }
+// name -> GST index for the streams whose portals publish no GST (rewritten only when it changes)
+try {
+  const latests = {};
+  for (const id of GST_SOURCES) latests[id] = await readJson(path.join(ROOT, STREAMS.find((s) => s.id === id).dir, 'latest.json'));
+  const out = `${JSON.stringify(buildGstIndex(latests))}
+`;
+  const f = path.join(ROOT, INDEX_PATH);
+  if (!existsSync(f) || (await readFile(f, 'utf8')) !== out) { await writeFile(f, out, 'utf8'); console.log('GST index updated'); }
+} catch (e) { console.log(`FAILED GST index: ${e.message}`); }
 console.log(`TOTAL ${total} change(s)`);
 if (failed === PORTALS.length) process.exit(1);

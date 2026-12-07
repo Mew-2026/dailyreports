@@ -3,6 +3,8 @@
 //   - national dashboard: application-status cards per role (Producer / RVSF / Bulk Consumer)
 //   - list fragments /national-dashboard/applications/?type=<status>&role=<role> (all rows in the HTML)
 // The portal exposes no ids, so an entity's key is its name + address.
+import '../public/gst-match.js';
+import { ELV_PRODUCER_GST } from './elv-gst.mjs';
 import { clean, num, title, fmtDate, retry, getPage, htmlTables, buildUpdate } from './stream-core.mjs';
 export { buildUpdate };
 
@@ -66,6 +68,8 @@ export async function fetchCurrent() {
     const expected = metrics.find((m) => m.row === r.category && m.col === 'Applications Received')?.value;
     if (failed || (!rows.length && expected)) empty.push(r.category); else regs.push(...rows);
   }
+  const gstByName = new Map(Object.entries(ELV_PRODUCER_GST).map(([n, g]) => [globalThis.GSTMatch.exactKey(n), g]));
+  for (const r of regs) if (r.category === 'Producer') { const g = gstByName.get(globalThis.GSTMatch.exactKey(r.name)); if (g) r.gst = g; }
   if (!metrics.length && !regs.length) throw new Error(`ELV portal returned no data (${errors.join('; ')})`);
   return { at, cur: { updatedAt: at, metrics, regs }, empty, errors };
 }

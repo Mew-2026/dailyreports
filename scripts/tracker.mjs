@@ -1,6 +1,8 @@
 // Shared tracker logic for the CPCB Used Oil EPR national dashboard.
 // Used by scripts/update.mjs (office PC, hourly) and api/run.mjs (the website's "Check portal now" button).
 // No dependencies; Node 20+.
+import '../public/gst-match.js';             // sets globalThis.GSTMatch (name keys)
+import { cleanGst } from './stream-core.mjs';
 const BASE = 'https://eprusedoil.cpcb.gov.in';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36';
 
@@ -106,6 +108,30 @@ function toApps(rows, category, states, districts) {
   });
 }
 
+// GST numbers of producers: the dashboard's "EPR Target" year popups (POST /eprdashboardtab) list each
+// registered producer with its GSTIN. Year ids come from the page's buttons; the next id is tried too.
+async function producerGst(sess) {
+  const ids = [...sess.html.matchAll(/showpopup3"\s+data-id="(\d+)"/g)].map((m) => +m[1]);
+  if (!ids.length) return new Map();
+  ids.push(Math.max(...ids) + 1);
+  const byName = new Map();
+  const lists = await Promise.all([...new Set(ids)].sort((a, b) => a - b).map(async (year) => {
+    try {
+      const res = await fetch(`${BASE}/eprdashboardtab`, {
+        method: 'POST',
+        headers: { 'User-Agent': UA, Cookie: sess.cookie, 'X-Requested-With': 'XMLHttpRequest', 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+        body: new URLSearchParams({ _token: sess.token, year: String(year) }), signal: AbortSignal.timeout(90_000),
+      });
+      return res.ok ? (await res.json())?.total_application || [] : [];
+    } catch { return []; }
+  }));
+  for (const rows of lists) for (const r of rows) {                // later years win
+    const g = cleanGst(r.gst_number);
+    if (g) byName.set(globalThis.GSTMatch.exactKey(clean(r.company_name)), g);
+  }
+  return byName;
+}
+
 // ---------- compare ----------
 // flatten everything into {section, key, name, state, city, watched}
 function flatten(snap) {
@@ -145,11 +171,14 @@ export async function fetchCurrent() {
   const page = parsePage(sess.html);
   const apps = [];
   const empty = [];
+  const gstP = producerGst(sess).catch(() => new Map());           // runs alongside the lists (~10 s)
   for (const l of LISTS) {
     const rows = await retry(() => getList(sess, l.reqtype), `list ${l.reqtype}`);
     if (!rows.length) empty.push(l.category);
     apps.push(...toApps(rows, l.category, page.states, page.districts));
   }
+  const gst = await gstP;
+  for (const a of apps) if (a.category === 'Producer') { const g = gst.get(globalThis.GSTMatch.exactKey(a.unit)); if (g) a.gst = g; }
   const cur = { updatedAt: at, cards: page.cards, apps, certs: page.certs };
   if (!cur.cards.length && !apps.length) throw new Error('portal returned no data at all');
   return { at, cur, empty };
@@ -177,7 +206,11 @@ export function buildUpdate({ at, cur, empty }, state, { source = 'hourly' } = {
   const changes = baseline ? [] : compare(prev, cur, at);
 
   // only publish when something changed, or on the first check of a new day
-  if (!baseline && changes.length === 0 && !warnings.length && state.dayData) {
+  // a GST number appearing for the first time is worth saving even when nothing else changed
+  const gstKeys = (snap) => new Set(snap.apps.filter((a) => a.gst).map((a) => `${a.key}|${a.gst}`));
+  const prevGst = prev ? gstKeys(prev) : new Set();
+  const gstNew = [...gstKeys(cur)].some((k) => !prevGst.has(k));
+  if (!baseline && changes.length === 0 && !warnings.length && !gstNew && state.dayData) {
     return { day, changes, warnings, baseline, files: null };
   }
 

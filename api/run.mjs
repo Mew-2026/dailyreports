@@ -14,6 +14,7 @@ let lastStart = 0;                                   // per instance; enough to 
 
 const istDay = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(d);
 import { toJson } from '../scripts/stream-core.mjs';
+import { buildGstIndex, GST_SOURCES, INDEX_PATH } from '../scripts/gst-index.mjs';
 
 async function gh(pathPart, { method = 'GET', body, raw = false } = {}) {
   const res = await fetch(`https://api.github.com/repos/${REPO}/${pathPart}`, {
@@ -72,6 +73,19 @@ export default async function handler(req, res) {
       if (x.at > checkedAt) checkedAt = x.at;
       if (x.r.files && x.at > publishedAt) publishedAt = x.at;
       if (x.r.files) for (const [rel, obj] of Object.entries(x.r.files)) tree.push({ path: `${x.p.dir}/${rel}`, mode: '100644', type: 'blob', content: toJson(obj) });
+    }
+    // GST sources changed -> rebuild the name -> GST index used by the other streams' pages
+    const gstChanged = results.filter((x) => !x.error && GST_SOURCES.includes(x.p.id) && x.r.files?.['latest.json']);
+    if (gstChanged.length) {
+      try {
+        const latests = {};
+        await Promise.all(GST_SOURCES.map(async (id) => {
+          const x = gstChanged.find((y) => y.p.id === id);
+          latests[id] = x ? x.r.files['latest.json'] : await repoFile(`${PORTALS.find((p) => p.id === id).dir}/latest.json`, head);
+        }));
+        tree.push({ path: INDEX_PATH, mode: '100644', type: 'blob', content: `${JSON.stringify(buildGstIndex(latests))}
+` });
+      } catch (e) { portals.gstIndex = { ok: false, error: e.message }; }
     }
     const summary = { ok: true, checkedAt, changes, portals };
     if (!tree.length) return res.status(200).json({ ...summary, published: false });

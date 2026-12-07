@@ -125,22 +125,35 @@ async function renderReport() {
 
 // ---------- applications ----------
 let sortKey = 'sno', sortDir = 1;
-function renderApps() {
+function filteredApps() {
   const cat = $('#cat').value, status = $('#status').value, q = $('#q').value.trim().toLowerCase();
+  return LATEST.apps.filter((a) => a.category === cat && (!status || a.status === status) &&
+    (!q || `${a.unit} ${a.address} ${a.state} ${a.district} ${a.gst || ''}`.toLowerCase().includes(q)));
+}
+// Excel download of everything the filters match
+$('#appcsv')?.addEventListener('click', () => {
+  const head = ['Category', 'S. No.', 'Unit name', 'GST No', 'GST source', 'Address', 'State', 'City / District', 'Submitted', 'Status'];
+  const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const lines = [head.map(q).join(','), ...filteredApps().map((a) => [a.category, a.sno, a.unit, a.gst, GSTMatch.srcLabel(a), a.address, a.state, a.district, a.date, a.status].map(q).join(','))];
+  const url = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+  Object.assign(document.createElement('a'), { href: url, download: `Used-Oil-${$('#cat').value}-applications.csv`.replace(/\s+/g, '-') }).click();
+  URL.revokeObjectURL(url);
+});
+function renderApps() {
+  const cat = $('#cat').value;
   const meta = CATS.find((c) => c.section === cat);
   $('#cards').innerHTML = LATEST.cards.filter((c) => c.tab === meta.tab).map((c) => `<div class="col-6 col-md-4 col-xl-2">
       <div class="card card-sm cat-card g-${meta.g} h-100"><div class="card-body">
         <div class="text-secondary small">${esc(c.card)}</div><div class="h2 mb-0">${esc(c.display)}</div></div></div></div>`).join('');
-  const rows = LATEST.apps.filter((a) => a.category === cat && (!status || a.status === status) &&
-    (!q || `${a.unit} ${a.address} ${a.state} ${a.district}`.toLowerCase().includes(q)));
+  const rows = filteredApps();
   const val = (a) => (sortKey === 'date' ? a.date.split('-').reverse().join('') : a[sortKey] ?? '');
   rows.sort((a, b) => (val(a) > val(b) ? 1 : val(a) < val(b) ? -1 : 0) * sortDir);
-  const cols = [['sno', 'S. No.'], ['unit', 'Unit name'], ['address', 'Address'], ['state', 'State'], ['district', 'City / District'], ['date', 'Submitted'], ['status', 'Status']];
+  const cols = [['sno', 'S. No.'], ['unit', 'Unit name'], ['gst', 'GST No'], ['address', 'Address'], ['state', 'State'], ['district', 'City / District'], ['date', 'Submitted'], ['status', 'Status']];
   const arrow = (k) => (k === sortKey ? `<i class="ti ${sortDir > 0 ? 'ti-chevron-up' : 'ti-chevron-down'} ms-1"></i>` : '');
   $('#apptable').innerHTML = `<thead><tr>${cols.map(([k, h]) => `<th data-k="${k}">${h}${arrow(k)}</th>`).join('')}</tr></thead><tbody>` +
-    (rows.length ? rows.map((a) => `<tr><td class="text-secondary">${a.sno ?? ''}</td><td class="fw-semibold">${esc(a.unit)}</td><td class="small text-secondary">${esc(a.address)}</td>
+    (rows.length ? rows.map((a) => `<tr><td class="text-secondary">${a.sno ?? ''}</td><td class="fw-semibold">${esc(a.unit)}</td><td>${GSTMatch.cell(a, esc)}</td><td class="small text-secondary">${esc(a.address)}</td>
       <td>${esc(a.state)}</td><td>${esc(a.district)}</td><td class="text-nowrap">${esc(a.date)}</td><td>${statusBadge(a.status)}</td></tr>`).join('')
-      : '<tr><td colspan="7" class="text-center text-secondary py-4">Nothing matches.</td></tr>') + '</tbody>';
+      : '<tr><td colspan="8" class="text-center text-secondary py-4">Nothing matches.</td></tr>') + '</tbody>';
   $('#apptable').querySelectorAll('th').forEach((th) => th.onclick = () => { sortDir = sortKey === th.dataset.k ? -sortDir : 1; sortKey = th.dataset.k; renderApps(); });
   $('#appcount').textContent = `${rows.length} shown`;
 }
@@ -217,6 +230,7 @@ $('#runbtn').addEventListener('click', async () => {
   for (const id of ['#cat', '#status']) $(id).onchange = renderApps;
   $('#q').oninput = renderApps;
   renderApps();
+  GSTMatch.fill(LATEST.apps, (a) => a.unit).then((n) => { if (n) renderApps(); });   // GST by name where the portal gives none
 
   $('#logsec').innerHTML = '<option value="">All sections</option>' + ['Summary', ...CATS.map((c) => c.section), 'Recycler Certificates'].map((s) => `<option>${s}</option>`).join('');
   $('#logdays').onchange = renderLog; $('#logsec').onchange = renderLog;

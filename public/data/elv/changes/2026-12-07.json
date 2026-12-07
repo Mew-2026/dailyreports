@@ -2,7 +2,8 @@
  "date": "2026-12-07",
  "runs": [
   {"at":"2026-12-07T05:53:31.813Z","count":0,"baseline":true,"warnings":[],"source":"manual"},
-  {"at":"2026-12-07T07:22:49.371Z","count":3,"baseline":false,"warnings":[],"source":"manual"}
+  {"at":"2026-12-07T07:22:49.371Z","count":3,"baseline":false,"warnings":[],"source":"manual"},
+  {"at":"2026-12-07T08:02:23.668Z","count":0,"baseline":false,"warnings":[],"source":"test"}
  ],
  "changes": [
   {"at":"2026-12-07T07:22:49.371Z","section":"Dashboard","name":"RVSF – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|RVSF|Applications Received","type":"VALUE CHANGED","old":"68","new":"69"},

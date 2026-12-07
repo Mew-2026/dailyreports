@@ -2,7 +2,7 @@
 const D = 'data/credits/';
 const SECTIONS = [
   { name: 'Battery – credits bought (producers)', title: 'Battery – Credits bought', who: 'Producer', item: 'Metal', icon: 'ti-battery-charging', g: 'pro', partial: true, gst: true },
-  { name: 'Used Oil – certificates transferred (recyclers)', title: 'Used Oil – Certificates transferred', who: 'Recycler', item: 'Type', icon: 'ti-droplet', g: 're' },
+  { name: 'Used Oil – certificates transferred (recyclers)', title: 'Used Oil – Certificates transferred', who: 'Recycler', item: 'Type', icon: 'ti-droplet', g: 're', gst: true },
 ];
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -37,6 +37,7 @@ async function renderDay() {
   $('#daytitle').textContent = ddmmyyyy(day);
   DAY = await getJson(`${D}changes/${day}.json`).catch(() => ({ runs: [], changes: [] }));
   ROWS = aggregate(DAY.changes);
+  await GSTMatch.fill(ROWS);                                 // Used Oil recyclers: GST by name (marked)
   const baseline = DAY.runs.length && DAY.runs.every((r) => r.baseline);
   const NAT = DAY.national || {};
   const natTotal = Object.values(NAT).reduce((a, v) => a + v, 0);
@@ -70,7 +71,7 @@ async function renderDay() {
     const rows = ROWS.filter((r) => r.section === s.name);
     const total = rows.reduce((a, r) => a + r.delta, 0);
     const body = rows.length
-      ? rows.map((r) => `<tr><td class="fw-semibold">${esc(r.name)}</td>${s.gst ? `<td class="font-monospace small text-nowrap">${esc(r.gst)}</td>` : ''}<td>${esc(r.state)}</td><td>${esc(r.city)}</td><td>${esc(r.item)}</td>
+      ? rows.map((r) => `<tr><td class="fw-semibold">${esc(r.name)}</td>${s.gst ? `<td>${GSTMatch.cell(r, esc)}</td>` : ''}<td>${esc(r.state)}</td><td>${esc(r.city)}</td><td>${esc(r.item)}</td>
           <td class="text-end text-secondary">${t3(r.from)} → ${t3(r.to)}</td><td class="text-end fw-bold">${t3(r.delta)}</td><td class="text-secondary text-nowrap small">${istClock(r.at)}</td></tr>`).join('')
         + `<tr class="total-row"><td colspan="${s.gst ? 6 : 5}" class="text-center fw-bold">Total</td><td class="text-end fw-bold">${t3(total)}</td><td></td></tr>`
       : `<tr><td colspan="${s.gst ? 8 : 7}"><div class="empty py-4"><p class="empty-title">${baseline ? 'First day of tracking' : 'No transfers recorded'}</p>
@@ -89,8 +90,8 @@ async function renderDay() {
 $('#csv').addEventListener('click', () => {
   const day = $('#day').value;
   const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-  const lines = [['Section', 'Name', 'GST No', 'State', 'City', 'Item', 'Before (t)', 'After (t)', 'Credits (t)', 'Detected (IST)'].map(q).join(',')];
-  for (const r of ROWS) lines.push([r.section, r.name, r.gst, r.state, r.city, r.item, r.from, r.to, r.delta, istTime(r.at)].map(q).join(','));
+  const lines = [['Section', 'Name', 'GST No', 'GST source', 'State', 'City', 'Item', 'Before (t)', 'After (t)', 'Credits (t)', 'Detected (IST)'].map(q).join(',')];
+  for (const r of ROWS) lines.push([r.section, r.name, r.gst, GSTMatch.srcLabel(r), r.state, r.city, r.item, r.from, r.to, r.delta, istTime(r.at)].map(q).join(','));
   const url = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
   const a = Object.assign(document.createElement('a'), { href: url, download: `credit-transfers-${ddmmyyyy(day)}.csv` });
   a.click(); URL.revokeObjectURL(url);
