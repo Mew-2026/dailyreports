@@ -193,5 +193,6 @@ async function render() {
   $('#metal').innerHTML = [...[...metals].sort().map((m) => `<option value="${esc(m)}"${m === 'Lead' ? ' selected' : ''}>${esc(m)}</option>`), '<option value="all">All metals</option>'].join('');
   $('#day').onchange = render; $('#metal').onchange = render;
   document.querySelectorAll('#tabs .nav-link').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); TAB = a.dataset.r; history.replaceState(null, '', '#' + TAB); render(); }));
+  window.addEventListener('hashchange', () => { TAB = location.hash.slice(1) || 'ewaste'; render(); });
   render();
 })();
