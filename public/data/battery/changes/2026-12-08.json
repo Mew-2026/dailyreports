@@ -8,7 +8,8 @@
   {"at":"2026-12-08T06:50:10.751Z","count":2,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-08T06:51:38.242Z","count":2,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-08T07:10:01.086Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-08T08:12:32.045Z","count":3,"baseline":false,"warnings":[],"source":"manual"}
+  {"at":"2026-12-08T08:12:32.045Z","count":3,"baseline":false,"warnings":[],"source":"manual"},
+  {"at":"2026-12-08T08:56:52.006Z","count":18,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-08T04:40:11.820Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"257","new":"256"},
@@ -42,6 +43,24 @@
   {"at":"2026-12-08T07:10:01.086Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1290","new":"1291"},
   {"at":"2026-12-08T08:12:32.045Z","section":"Dashboard","name":"Lead – Credits Procured (t)","state":"EPR Targets","city":"","key":"METRIC|EPR Targets|Lead|Credits Procured (t)","type":"VALUE CHANGED","old":"1625440.939","new":"1626440.939"},
   {"at":"2026-12-08T08:12:32.045Z","section":"Dashboard","name":"Lead – Credits Generated (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lead|Credits Generated (t)","type":"VALUE CHANGED","old":"2473146.995","new":"2474146.995"},
-  {"at":"2026-12-08T08:12:32.045Z","section":"Dashboard","name":"Lead – Credits Transferred (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lead|Credits Transferred (t)","type":"VALUE CHANGED","old":"1625440.939","new":"1626440.939"}
+  {"at":"2026-12-08T08:12:32.045Z","section":"Dashboard","name":"Lead – Credits Transferred (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lead|Credits Transferred (t)","type":"VALUE CHANGED","old":"1625440.939","new":"1626440.939"},
+  {"at":"2026-12-08T08:56:52.006Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"234","new":"220"},
+  {"at":"2026-12-08T08:56:52.006Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1291","new":"1290"},
+  {"at":"2026-12-08T08:56:52.006Z","section":"Dashboard","name":"Producer – Registration Issued","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Registration Issued","type":"VALUE CHANGED","old":"5430","new":"5445"},
+  {"at":"2026-12-08T08:56:52.006Z","section":"Producer","name":"WATTLABS POWER PRIVATE LIMITED","state":"Gujrat","city":"","key":"REG|Producer|5035","type":"NEW REGISTRATION","old":"","new":"Issued 08-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-08T08:56:52.006Z","section":"Producer","name":"VITAL ELECTRONICS PRIVATE LIMITED","state":"Maharashtra","city":"","key":"REG|Producer|7685","type":"NEW REGISTRATION","old":"","new":"Issued 08-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-08T08:56:52.006Z","section":"Producer","name":"SKANRAY TECHNOLOGIES LIMITED","state":"Karnataka","city":"","key":"REG|Producer|6663","type":"NEW REGISTRATION","old":"","new":"Issued 08-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-08T08:56:52.006Z","section":"Producer","name":"SIGMA ALDRICH CHEMICALS PRIVATE LIMITED","state":"Karnataka","city":"","key":"REG|Producer|7871","type":"NEW REGISTRATION","old":"","new":"Issued 08-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-08T08:56:52.006Z","section":"Producer","name":"SEKO DOSING INDIA PRIVATE LIMITED","state":"Maharashtra","city":"","key":"REG|Producer|8044","type":"NEW REGISTRATION","old":"","new":"Issued 08-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-08T08:56:52.006Z","section":"Producer","name":"SANJEEV KUMAR GUPTA","state":"Maharashtra","city":"","key":"REG|Producer|7833","type":"NEW REGISTRATION","old":"","new":"Issued 08-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-08T08:56:52.006Z","section":"Producer","name":"SAADHCO TEXPERTS LLP","state":"Delhi","city":"","key":"REG|Producer|7767","type":"NEW REGISTRATION","old":"","new":"Issued 08-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-08T08:56:52.006Z","section":"Producer","name":"PATEL HARSH PANKAJBHAI","state":"Gujrat","city":"","key":"REG|Producer|7944","type":"NEW REGISTRATION","old":"","new":"Issued 08-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-08T08:56:52.006Z","section":"Producer","name":"NORTHERN LIGHTS SOLUTIONS LLP","state":"Uttar Pradesh","city":"","key":"REG|Producer|8210","type":"NEW REGISTRATION","old":"","new":"Issued 08-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-08T08:56:52.006Z","section":"Producer","name":"MSQUARE SOLAR PRIVATE LIMITED","state":"Karnataka","city":"","key":"REG|Producer|6934","type":"NEW REGISTRATION","old":"","new":"Issued 08-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-08T08:56:52.006Z","section":"Producer","name":"Manomay Gupta","state":"Delhi","city":"","key":"REG|Producer|8605","type":"NEW REGISTRATION","old":"","new":"Issued 08-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-08T08:56:52.006Z","section":"Producer","name":"IVALUE INFOSOLUTIONS LIMITED","state":"Karnataka","city":"","key":"REG|Producer|8634","type":"NEW REGISTRATION","old":"","new":"Issued 08-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-08T08:56:52.006Z","section":"Producer","name":"HUEZONE SOLUTIONS PRIVATE LIMITED","state":"Karnataka","city":"","key":"REG|Producer|8628","type":"NEW REGISTRATION","old":"","new":"Issued 08-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-08T08:56:52.006Z","section":"Producer","name":"ENERVIBR DEVELOPMENT PRIVATE LIMITED","state":"Uttar Pradesh","city":"","key":"REG|Producer|6697","type":"NEW REGISTRATION","old":"","new":"Issued 08-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-08T08:56:52.006Z","section":"Producer","name":"ANTONGABRIELLA CONSULTANCY PRIVATE LIMITED","state":"Tamil Nadu","city":"","key":"REG|Producer|8616","type":"NEW REGISTRATION","old":"","new":"Issued 08-12-2026 | Labelling: No","status":""}
  ]
 }

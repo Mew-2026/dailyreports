@@ -5,7 +5,8 @@
   {"at":"2026-12-08T05:47:14.926Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-08T06:15:39.873Z","count":1,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-08T06:50:10.760Z","count":0,"baseline":false,"warnings":[],"source":"manual"},
-  {"at":"2026-12-08T08:12:32.054Z","count":3,"baseline":false,"warnings":[],"source":"manual"}
+  {"at":"2026-12-08T08:12:32.054Z","count":3,"baseline":false,"warnings":[],"source":"manual"},
+  {"at":"2026-12-08T08:56:52.013Z","count":7,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-08T05:47:14.926Z","section":"Battery – credits bought (producers)","type":"CREDITS","key":"BAT|lead|648","name":"AMARA RAJA ENERGY & MOBILITY LIMITED","gst":"37AABCA9264E1ZO","state":"Andhra Pradesh","city":"","item":"Lead","old":9413.1,"new":10179.18,"delta":766.08},
@@ -14,7 +15,14 @@
   {"at":"2026-12-08T06:15:39.873Z","section":"Battery – credits bought (producers)","type":"CREDITS","key":"BAT|lead|386","name":"HYUNDAI CONSTRUCTION EQUIPMENT INDIA PRIVATE LIMITED","gst":"27AABCH8756Q1ZQ","state":"Maharashtra","city":"Pune","item":"Lead","old":5,"new":5.498,"delta":0.498},
   {"at":"2026-12-08T08:12:32.054Z","section":"Battery – credits bought (producers)","type":"CREDITS","key":"BAT|lead|96","name":"LUMINOUS POWER TECHNOLOGIES PRIVATE LIMITED","gst":"06AAACS3561K1ZB","state":"Delhi","city":"New Delhi Dl","item":"Lead","old":29595.16,"new":30595.16,"delta":1000,"target":141850.11,"from":{"key":"BATR|lead|7148","name":"OPTERRO METALS & ALLOYS PRIVATE LIMITED","state":"Kerala","city":"Palakkad","gst":"","avail":0}},
   {"at":"2026-12-08T08:12:32.054Z","section":"Battery – credits transferred (recyclers)","type":"CREDITS","key":"BATR|lead|7148","name":"OPTERRO METALS & ALLOYS PRIVATE LIMITED","gst":"","state":"Kerala","city":"Palakkad","item":"Lead","old":409.403,"new":1409.403,"delta":1000,"avail":0,"to":{"key":"BAT|lead|96","name":"LUMINOUS POWER TECHNOLOGIES PRIVATE LIMITED","state":"Delhi","city":"New Delhi Dl","gst":"06AAACS3561K1ZB","target":141850.11}},
-  {"at":"2026-12-08T08:12:32.054Z","section":"Battery – credits generated (recyclers)","type":"CREDITS","key":"BATG|lead|7148","name":"OPTERRO METALS & ALLOYS PRIVATE LIMITED","gst":"","state":"Kerala","city":"Palakkad","item":"Lead","old":409.403,"new":1409.403,"delta":1000,"avail":0}
+  {"at":"2026-12-08T08:12:32.054Z","section":"Battery – credits generated (recyclers)","type":"CREDITS","key":"BATG|lead|7148","name":"OPTERRO METALS & ALLOYS PRIVATE LIMITED","gst":"","state":"Kerala","city":"Palakkad","item":"Lead","old":409.403,"new":1409.403,"delta":1000,"avail":0},
+  {"at":"2026-12-08T08:56:52.013Z","section":"Battery – EPR targets generated (producers)","type":"CREDITS","key":"BATT|lead|8159","name":"SKANRAY TECHNOLOGIES LIMITED","gst":"29AALCS1086Q1ZG","state":"Karnataka","city":"Mysore","item":"Lead","old":0,"new":0.031,"delta":0.031},
+  {"at":"2026-12-08T08:56:52.013Z","section":"Battery – EPR targets generated (producers)","type":"CREDITS","key":"BATT|lithium|8159","name":"SKANRAY TECHNOLOGIES LIMITED","gst":"29AALCS1086Q1ZG","state":"Karnataka","city":"Mysore","item":"Lithium","old":0,"new":0.003,"delta":0.003},
+  {"at":"2026-12-08T08:56:52.013Z","section":"Battery – EPR targets generated (producers)","type":"CREDITS","key":"BATT|nickel|8159","name":"SKANRAY TECHNOLOGIES LIMITED","gst":"29AALCS1086Q1ZG","state":"Karnataka","city":"Mysore","item":"Nickel","old":0,"new":0.013,"delta":0.013},
+  {"at":"2026-12-08T08:56:52.013Z","section":"Battery – EPR targets generated (producers)","type":"CREDITS","key":"BATT|cobalt|8159","name":"SKANRAY TECHNOLOGIES LIMITED","gst":"29AALCS1086Q1ZG","state":"Karnataka","city":"Mysore","item":"Cobalt","old":0,"new":0.027,"delta":0.027},
+  {"at":"2026-12-08T08:56:52.013Z","section":"Battery – EPR targets generated (producers)","type":"CREDITS","key":"BATT|manganese|8159","name":"SKANRAY TECHNOLOGIES LIMITED","gst":"29AALCS1086Q1ZG","state":"Karnataka","city":"Mysore","item":"Manganese","old":0,"new":0.011,"delta":0.011},
+  {"at":"2026-12-08T08:56:52.013Z","section":"Battery – EPR targets generated (producers)","type":"CREDITS","key":"BATT|iron|8159","name":"SKANRAY TECHNOLOGIES LIMITED","gst":"29AALCS1086Q1ZG","state":"Karnataka","city":"Mysore","item":"Iron","old":0,"new":0.035,"delta":0.035},
+  {"at":"2026-12-08T08:56:52.013Z","section":"Battery – EPR targets generated (producers)","type":"CREDITS","key":"BATT|zinc|8159","name":"SKANRAY TECHNOLOGIES LIMITED","gst":"29AALCS1086Q1ZG","state":"Karnataka","city":"Mysore","item":"Zinc","old":0,"new":0.01,"delta":0.01}
  ],
  "national": {"Lead":1766.578,"Iron":129,"Aluminium":212}
 }
