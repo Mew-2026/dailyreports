@@ -1,4 +1,6 @@
-// Lead report: credit transfers per day (data/credits/*, written by scripts/credits.mjs).
+// Daily Reports → Credit log tab: every credit / certificate / target movement per day or date range
+// (data/credits/*, written by scripts/credits.mjs). Wrapped so its names do not clash with reports.js.
+(function () {
 const D = 'data/credits/';
 const SECTIONS = [
   { name: 'Battery – credits bought (producers)', title: 'Battery – Credits bought', who: 'Producer', item: 'Metal', icon: 'ti-battery-charging', g: 'pro', partial: true, gst: true, pair: 'Bought from' },
@@ -18,13 +20,6 @@ const t3 = (n) => (n == null || isNaN(n) ? '–' : n.toLocaleString('en-IN', { m
 const getJson = async (p) => { const r = await fetch(p, { cache: 'no-store' }); if (!r.ok) throw new Error(`${p}: HTTP ${r.status}`); return r.json(); };
 
 let INDEX, DAY, ROWS = [];
-
-function setThemeIcon() { $('#theme').innerHTML = `<i class="ti ${document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'ti-sun' : 'ti-moon'}"></i>`; }
-$('#theme').addEventListener('click', () => {
-  const t = document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-bs-theme', t); localStorage.setItem('theme', t); setThemeIcon();
-});
-setThemeIcon();
 
 // one row per entity + item for the day: total increase, first/last value, last time seen
 function aggregate(changes) {
@@ -48,8 +43,8 @@ async function loadRange(R) {
 }
 let R;
 async function renderDay() {
-  R = DayPick.range($('#day').value);
-  $('#daytitle').textContent = R.single ? R.label : R.label.replace(/^l/, 'L');
+  R = DayPick.range($('#cday').value);
+  $('#cdaytitle').textContent = R.single ? R.label : R.label.replace(/^l/, 'L');
   DAY = await loadRange(R);
   ROWS = aggregate(DAY.changes);
   const first = INDEX.days.map((d) => d.date).sort()[0] || '';
@@ -60,7 +55,7 @@ async function renderDay() {
   const natTotal = Object.values(NAT).reduce((a, v) => a + v, 0);
   const pct = (found, all) => (all > 0 ? `${Math.min(100, Math.round((found / all) * 100))}%` : '–');
 
-  $('#stats').innerHTML = SECTIONS.map((s, i) => {
+  $('#cstats').innerHTML = SECTIONS.map((s, i) => {
     const rows = ROWS.filter((r) => r.section === s.name);
     const total = rows.reduce((a, r) => a + r.delta, 0);
     const cov = s.partial ? `<div class="small text-secondary">Bought nationally ${R.single ? (R.to === DayPick.today() ? 'today' : 'that day') : 'in period'}: ${t3(natTotal)} t · found here ${pct(total, natTotal)}</div>` : '';
@@ -70,7 +65,7 @@ async function renderDay() {
       <div class="small text-secondary">${rows.length} ${s.who.toLowerCase()}${rows.length === 1 ? '' : 's'}</div>${cov}</div></div></div></div>`;
   }).join('');
 
-  Popup.bind($('#stats'), '.card', (el) => secPopup(SECTIONS[+el.dataset.i]));
+  Popup.bind($('#cstats'), '.card', (el) => secPopup(SECTIONS[+el.dataset.i]));
 
   // Battery coverage per metal: what the producer list showed vs what CPCB's national total moved
   const coverage = () => {
@@ -86,7 +81,7 @@ async function renderDay() {
       </tbody></table></div></div>`;
   };
 
-  $('#report').innerHTML = transfersCard(baseline, untracked) + SECTIONS.map((s) => {
+  $('#creport').innerHTML = transfersCard(baseline, untracked) + SECTIONS.map((s) => {
     const rows = ROWS.filter((r) => r.section === s.name);
     const total = rows.reduce((a, r) => a + r.delta, 0);
     const body = rows.length
@@ -144,12 +139,12 @@ function secPopup(s) {
     `<tr><td>${esc(r.name)}</td><td>${esc(r.item)}</td><td class="text-end fw-semibold">${t3(r.delta)}</td></tr>`).join('')}</tbody></table>`;
   return {
     title: `<i class="ti ${s.icon} me-2"></i>${esc(s.title)}`, html,
-    actions: [{ label: 'Go to full list', icon: 'ti-arrow-down', onClick: () => document.querySelectorAll('#report .card')[SECTIONS.indexOf(s) + 1]?.scrollIntoView({ behavior: 'smooth' }) }],
+    actions: [{ label: 'Go to full list', icon: 'ti-arrow-down', onClick: () => document.querySelectorAll('#creport .card')[SECTIONS.indexOf(s) + 1]?.scrollIntoView({ behavior: 'smooth' }) }],
   };
 }
 
 // Excel-friendly CSV (UTF-8 with BOM)
-$('#csv').addEventListener('click', () => {
+$('#ccsv').addEventListener('click', () => {
   const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
   const lines = [['Section', 'Name', 'GST No', 'GST source', 'State', 'City', 'Item', 'Before', 'After', 'Credits', 'Transferred from / to', 'Detected (IST)'].map(q).join(',')];
   for (const r of ROWS) lines.push([r.section, r.name, r.gst, GSTMatch.srcLabel(r), r.state, r.city, r.item, r.from, r.to, r.delta, (r.pairs || []).join('; '), istTime(r.at)].map(q).join(','));
@@ -158,51 +153,18 @@ $('#csv').addEventListener('click', () => {
   a.click(); URL.revokeObjectURL(url);
 });
 
-// ---------- "Check portal now" button (same as the other pages) ----------
-const nameOf = (k) => (window.STREAMS[k] || {}).label || k;
-const portalSummary = (r) => Object.entries(r.portals || {}).filter(([, v]) => v.changes).map(([k, v]) => `${nameOf(k)} ${v.changes}`).join(', ');
-const portalErrors = (r) => Object.entries(r.portals || {}).filter(([, v]) => !v.ok).map(([k, v]) => ` ${nameOf(k)} failed: ${v.error}`).join('');
-function runMsg(text, cls = '') {
-  for (const id of ['#runmsg', '#runmsg-sm']) { $(id).textContent = text; $(id).classList.remove('ok', 'err'); if (cls) $(id).classList.add(cls); }
-}
-async function waitForDeploy(publishedAt) {
-  const idxFiles = Object.values(window.STREAMS).map((s) => (s.dir || 'data/') + 'index.json');
-  for (let i = 0; i < 40; i++) {
-    await new Promise((r) => setTimeout(r, 5000));
-    for (const p of idxFiles) {
-      try { const idx = await getJson(`${p}?t=${Date.now()}`); if (idx.updatedAt >= publishedAt) return true; } catch { }
-    }
-  }
-  return false;
-}
-$('#runbtn').addEventListener('click', async () => {
-  const btn = $('#runbtn');
-  btn.disabled = true; btn.classList.add('btn-loading');
-  runMsg('Checking every CPCB EPR portal… (up to two minutes)');
-  try {
-    const res = await fetch('api/run', { method: 'POST' });
-    const r = await res.json().catch(() => ({ ok: false, error: `HTTP ${res.status}` }));
-    if (!r.ok) throw new Error(r.error || `HTTP ${res.status}`);
-    if (!r.published) { runMsg(`Checked all portals ${istClock(r.checkedAt)} – no changes.${portalErrors(r)}`, 'ok'); return; }
-    runMsg(`${r.changes} change(s) found (${portalSummary(r)}) – publishing, page reloads in ~1 min…${portalErrors(r)}`, 'ok');
-    if (await waitForDeploy(r.publishedAt || r.checkedAt)) location.reload();
-    else runMsg(`${r.changes} change(s) saved – reload in a minute.`, 'ok');
-  } catch (e) {
-    runMsg(`Check failed: ${e.message}`, 'err');
-  } finally {
-    btn.disabled = false; btn.classList.remove('btn-loading');
-  }
-});
-
-(async function init() {
+let started = false;
+window.CreditLog = { show() { if (started) return; started = true; init(); } };
+async function init() {
   try { INDEX = await getJson(`${D}index.json`); } catch (e) {
-    $('#report').innerHTML = `<div class="empty"><p class="empty-title">No data yet</p><p class="empty-subtitle text-secondary">${esc(e.message)}</p></div>`;
+    $('#creport').innerHTML = `<div class="empty"><p class="empty-title">No data yet</p><p class="empty-subtitle text-secondary">${esc(e.message)}</p></div>`;
     return;
   }
-  $('#updated').textContent = `Last change ${istTime(INDEX.updatedAt)} IST`;
+  $('#cupdated').textContent = `Last change ${istTime(INDEX.updatedAt)} IST`;
   const w = INDEX.lastRun?.warnings;
-  if (w?.length) { $('#warn').hidden = false; $('#warn').textContent = 'Last check warning: ' + w.join('; '); }
-  $('#day').innerHTML = DayPick.options(INDEX.days);
-  $('#day').onchange = renderDay;
+  if (w?.length) { $('#cwarn').hidden = false; $('#cwarn').textContent = 'Last check warning: ' + w.join('; '); }
+  $('#cday').innerHTML = DayPick.options(INDEX.days);
+  $('#cday').onchange = renderDay;
   renderDay();
+}
 })();

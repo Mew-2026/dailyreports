@@ -2,6 +2,7 @@
 //   E-Waste producer report  – data/ewaste/cards-history.json (last figures of each day)
 //   Lead report (Battery)    – data/credits/changes/<day>.json (every rise seen during the day)
 //   Used Oil recyclers       – data/cards-history.json + data/changes/<day>.json
+//   Credit log               – credit-log.js (every credit movement, day or date range)
 // A day's report compares the last figures of the previous tracked day with the latest figures of the chosen day.
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -172,6 +173,9 @@ async function render() {
   $('#daytitle').textContent = dmy(day);
   document.querySelectorAll('#tabs .nav-link').forEach((a) => a.classList.toggle('active', a.dataset.r === TAB));
   $('#metal').hidden = TAB !== 'lead';
+  const log = TAB === 'credits';
+  $('#credlog').hidden = !log; $('#dailyhead').hidden = log; $('#report').hidden = log;
+  if (log) { window.CreditLog.show(); return; }
   $('#report').innerHTML = '<div class="text-secondary py-4">Loading…</div>';
   try {
     $('#report').innerHTML = TAB === 'lead' ? await lead(day) : TAB === 'usedoil' ? await usedoil(day) : ewaste(day);

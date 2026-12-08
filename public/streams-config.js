@@ -55,6 +55,6 @@ window.STREAMS = {
     ],
     summary: { table: 'Application Status', main: 'Registration Granted', mainLabel: 'registration granted', sub: ['Pending at Applicant', 'Under Process'] },
   },
-  // not a waste stream: the credit-transfer lead report (credits.html)
-  credits: { label: 'Credit Transfers', icon: 'ti-arrows-exchange', href: 'credits.html', dir: 'data/credits/' },
+  // not a waste stream: the credit log (Daily Reports → Credit log tab; credits.html redirects there)
+  credits: { label: 'Credit Transfers', icon: 'ti-arrows-exchange', href: 'reports.html#credits', dir: 'data/credits/' },
 };

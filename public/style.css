@@ -160,3 +160,6 @@ dialog.pop::backdrop { background: rgba(15, 23, 42, .55); }
   body.sb-open { overflow: hidden; }
 }
 @media print { body.has-sidebar .page { padding-left: 0 !important; } }
+
+/* the hidden attribute wins over Tabler display utilities (d-flex etc.) */
+[hidden] { display: none !important; }

@@ -7,7 +7,7 @@
   const page = location.pathname.split('/').pop() || 'index.html';
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  const REPORTS = [['ewaste', 'E-Waste producers', 'ti-device-desktop'], ['lead', 'Lead report (Battery)', 'ti-battery-charging'], ['usedoil', 'Used Oil recyclers', 'ti-droplet']];
+  const REPORTS = [['ewaste', 'E-Waste producers', 'ti-device-desktop'], ['lead', 'Lead report (Battery)', 'ti-battery-charging'], ['usedoil', 'Used Oil recyclers', 'ti-droplet'], ['credits', 'Credit log (all movements)', 'ti-arrows-exchange']];
   const COMPANIES = [['new', 'New companies', 'ti-sparkles'], ['status', 'Status changes', 'ti-arrows-shuffle'], ['stuck', 'Stuck applications', 'ti-hourglass'],
     ['c360', 'Company 360', 'ti-search'], ['states', 'State-wise', 'ti-map-2'], ['capacity', 'Recycler capacity', 'ti-gauge'],
     ['shortfall', 'Producer shortfall', 'ti-chart-arrows-vertical'], ['stock', 'Recycler credit stock', 'ti-packages'],
@@ -33,7 +33,6 @@
       ${group('Waste streams', streams)}
       ${group('Reports', [
         item('reports', 'Daily Reports', 'ti-report', 'reports.html', REPORTS),
-        item('credits', S.credits?.label || 'Credit Transfers', 'ti-arrows-exchange', 'credits.html'),
         item('companies', 'Companies', 'ti-building', 'companies.html', COMPANIES),
       ])}
       ${group('News', [item('news', 'EPR Updates', 'ti-news', 'blog.html')])}

@@ -33,7 +33,7 @@
     <div class="page-body">
       <div class="container-xl">
 
-        <div class="d-flex flex-wrap align-items-end gap-3 mb-3 d-print-none">
+        <div class="d-flex flex-wrap align-items-end gap-3 mb-3 d-print-none" id="dailyhead">
           <div>
             <div class="page-pretitle">Daily reports</div>
             <h2 class="page-title">EPR daily reports – <span id="daytitle"></span></h2>
@@ -48,8 +48,35 @@
           <li class="nav-item"><a class="nav-link active" href="#ewaste" data-r="ewaste"><i class="ti ti-device-desktop me-1"></i>E-Waste producers</a></li>
           <li class="nav-item"><a class="nav-link" href="#lead" data-r="lead"><i class="ti ti-battery-charging me-1"></i>Lead report (Battery)</a></li>
           <li class="nav-item"><a class="nav-link" href="#usedoil" data-r="usedoil"><i class="ti ti-droplet me-1"></i>Used Oil recyclers</a></li>
+          <li class="nav-item"><a class="nav-link" href="#credits" data-r="credits"><i class="ti ti-arrows-exchange me-1"></i>Credit log (all movements)</a></li>
         </ul>
         <div id="report" class="rep"></div>
+
+        <!-- Credit log: every credit / certificate / target movement (was the separate Credit Transfers page) -->
+        <section id="credlog" hidden>
+          <div class="d-flex flex-wrap align-items-end gap-3 mb-3">
+            <div>
+              <div class="page-pretitle">Credit log · Battery and Used Oil</div>
+              <h2 class="page-title">All credit movements – <span id="cdaytitle"></span></h2>
+            </div>
+            <div class="ms-auto d-flex flex-wrap align-items-center gap-2">
+              <span id="cupdated" class="text-secondary small"></span>
+              <select id="cday" class="form-select w-auto" aria-label="Date or date range"></select>
+              <button id="ccsv" class="btn d-print-none"><i class="ti ti-file-spreadsheet me-1"></i>Excel</button>
+              <button class="btn d-print-none" onclick="window.print()"><i class="ti ti-printer me-1"></i>Print / PDF</button>
+            </div>
+          </div>
+          <div id="cwarn" class="alert alert-warning" hidden></div>
+          <div class="alert alert-info d-print-none">
+            <i class="ti ti-info-circle me-1"></i>
+            Every increase since the previous hourly check in a Battery producer's <b>credits bought</b>, a Battery recycler's
+            <b>credits transferred</b> and <b>generated</b>, a producer's <b>EPR target</b>, and a Used Oil recycler's <b>certificates</b> –
+            for one day or a date range. A <b>Credit Transfer</b> pair is shown when a recycler and a producer moved exactly the same
+            amount of the same metal on the same day (CPCB does not publish who sold to whom). The same pairs appear in the Lead report. Amounts in tonnes.
+          </div>
+          <div class="row row-cards mb-3" id="cstats"></div>
+          <div id="creport"></div>
+        </section>
       </div>
     </div>
 
@@ -63,7 +90,10 @@
 </div>
 <script src="streams-config.js"></script>
 <script src="nav.js"></script>
+<script src="gst-match.js"></script>
 <script src="days.js"></script>
+<script src="popup.js"></script>
+<script src="credit-log.js"></script>
 <script src="reports.js"></script>
 </body>
 </html>
