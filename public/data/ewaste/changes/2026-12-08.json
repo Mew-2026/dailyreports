@@ -7,7 +7,8 @@
   {"at":"2026-12-08T05:47:14.924Z","count":7,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-08T06:15:39.869Z","count":14,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-08T06:50:10.756Z","count":20,"baseline":false,"warnings":[],"source":"manual"},
-  {"at":"2026-12-08T07:10:01.091Z","count":14,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-08T07:10:01.091Z","count":14,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-08T08:12:32.050Z","count":9,"baseline":false,"warnings":[],"source":"manual"}
  ],
  "changes": [
   {"at":"2026-12-07T21:42:21.932Z","section":"Dashboard","name":"Iron – EPR Target","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|EPR Target","type":"VALUE CHANGED","old":"4,29,152.17","new":"4,29,218.2"},
@@ -85,6 +86,15 @@
   {"at":"2026-12-08T07:10:01.091Z","section":"Producer","name":"ELECTRO","state":"Maharashtra","city":"Mumbai","key":"REG|Producer|97628","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB"},
   {"at":"2026-12-08T07:10:01.091Z","section":"Recycler","name":"SK Enterprises","state":"Maharashtra","city":"Ahmed Nagar","key":"REG|Recycler|7540","type":"STATUS CHANGED","old":"Status: Rejected | Authorization | Capacity 11,500 MTA","new":"Status: Authorized | Authorization | Capacity 11,500 MTA","oldStatus":"Rejected","status":"Authorized"},
   {"at":"2026-12-08T07:10:01.091Z","section":"Recycler","name":"SK Enterprises","state":"Maharashtra","city":"Ahmed Nagar","key":"REG|Recycler|7540#2","type":"STATUS CHANGED","old":"Status: Authorized | Authorization | Capacity 11,500 MTA","new":"Status: Rejected | Authorization | Capacity 11,500 MTA","oldStatus":"Authorized","status":"Rejected"},
-  {"at":"2026-12-08T07:10:01.091Z","section":"Recycler","name":"TRIOFLY JUNK YARD PRIVATE LIMITED","state":"Uttar Pradesh","city":"Meerut","key":"REG|Recycler|5039034","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
+  {"at":"2026-12-08T07:10:01.091Z","section":"Recycler","name":"TRIOFLY JUNK YARD PRIVATE LIMITED","state":"Uttar Pradesh","city":"Meerut","key":"REG|Recycler|5039034","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
+  {"at":"2026-12-08T08:12:32.050Z","section":"Dashboard","name":"Producer – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Applications Received","type":"VALUE CHANGED","old":"17,128","new":"17,129"},
+  {"at":"2026-12-08T08:12:32.050Z","section":"Dashboard","name":"Producer – Pending at Applicant","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Pending at Applicant","type":"VALUE CHANGED","old":"1,131","new":"1,130"},
+  {"at":"2026-12-08T08:12:32.050Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"533","new":"535"},
+  {"at":"2026-12-08T08:12:32.050Z","section":"Dashboard","name":"Copper – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Generated","type":"VALUE CHANGED","old":"26,337.361953","new":"26,354.124393"},
+  {"at":"2026-12-08T08:12:32.050Z","section":"Dashboard","name":"Aluminium – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Generated","type":"VALUE CHANGED","old":"31,739.401965","new":"31,751.526965"},
+  {"at":"2026-12-08T08:12:32.050Z","section":"Dashboard","name":"Copper – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Available","type":"VALUE CHANGED","old":"32,153.80248","new":"32,170.56492"},
+  {"at":"2026-12-08T08:12:32.050Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,949.634228","new":"33,961.759228"},
+  {"at":"2026-12-08T08:12:32.050Z","section":"Producer","name":"ACKERMANN MEDICAL PRIVATE LIMITED","state":"Delhi","city":"South West Delhi","key":"REG|Producer|95042","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB"},
+  {"at":"2026-12-08T08:12:32.050Z","section":"Producer","name":"SRE CORPORATION","state":"Tamil Nadu","city":"Coimbatore","key":"REG|Producer|98492","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
  ]
 }

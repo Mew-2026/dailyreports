@@ -7,7 +7,8 @@
   {"at":"2026-12-08T06:15:39.865Z","count":7,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-08T06:50:10.751Z","count":2,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-08T06:51:38.242Z","count":2,"baseline":false,"warnings":[],"source":"manual"},
-  {"at":"2026-12-08T07:10:01.086Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-08T07:10:01.086Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-08T08:12:32.045Z","count":3,"baseline":false,"warnings":[],"source":"manual"}
  ],
  "changes": [
   {"at":"2026-12-08T04:40:11.820Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"257","new":"256"},
@@ -38,6 +39,9 @@
   {"at":"2026-12-08T06:51:38.242Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"236","new":"235"},
   {"at":"2026-12-08T06:51:38.242Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1289","new":"1290"},
   {"at":"2026-12-08T07:10:01.086Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"235","new":"234"},
-  {"at":"2026-12-08T07:10:01.086Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1290","new":"1291"}
+  {"at":"2026-12-08T07:10:01.086Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1290","new":"1291"},
+  {"at":"2026-12-08T08:12:32.045Z","section":"Dashboard","name":"Lead – Credits Procured (t)","state":"EPR Targets","city":"","key":"METRIC|EPR Targets|Lead|Credits Procured (t)","type":"VALUE CHANGED","old":"1625440.939","new":"1626440.939"},
+  {"at":"2026-12-08T08:12:32.045Z","section":"Dashboard","name":"Lead – Credits Generated (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lead|Credits Generated (t)","type":"VALUE CHANGED","old":"2473146.995","new":"2474146.995"},
+  {"at":"2026-12-08T08:12:32.045Z","section":"Dashboard","name":"Lead – Credits Transferred (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lead|Credits Transferred (t)","type":"VALUE CHANGED","old":"1625440.939","new":"1626440.939"}
  ]
 }
