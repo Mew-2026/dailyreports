@@ -18,7 +18,8 @@
   {"at":"2026-12-08T11:21:43.805Z","count":5,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-08T12:31:49.157Z","count":46,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-08T13:26:39.113Z","count":10,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-08T14:38:46.906Z","count":7,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-08T14:38:46.906Z","count":7,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-08T17:56:20.873Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-07T21:42:21.932Z","section":"Dashboard","name":"Iron – EPR Target","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|EPR Target","type":"VALUE CHANGED","old":"4,29,152.17","new":"4,29,218.2"},
@@ -228,6 +229,9 @@
   {"at":"2026-12-08T14:38:46.906Z","section":"Dashboard","name":"Copper – Credits Transferred","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Transferred","type":"VALUE CHANGED","old":"24,116.599711","new":"24,760.675598"},
   {"at":"2026-12-08T14:38:46.906Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"2,98,795.119445","new":"2,94,639.018445"},
   {"at":"2026-12-08T14:38:46.906Z","section":"Dashboard","name":"Copper – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Available","type":"VALUE CHANGED","old":"32,116.888122","new":"31,472.812235"},
-  {"at":"2026-12-08T14:38:46.906Z","section":"Producer","name":"SCOPNIX INDIA TECHNOLOGY PRIVATE LIMITED","state":"Bihar","city":"Banka","key":"REG|Producer|98531","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
+  {"at":"2026-12-08T14:38:46.906Z","section":"Producer","name":"SCOPNIX INDIA TECHNOLOGY PRIVATE LIMITED","state":"Bihar","city":"Banka","key":"REG|Producer|98531","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
+  {"at":"2026-12-08T17:56:20.873Z","section":"Dashboard","name":"Producer – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Applications Received","type":"VALUE CHANGED","old":"17,145","new":"17,146"},
+  {"at":"2026-12-08T17:56:20.873Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"521","new":"522"},
+  {"at":"2026-12-08T17:56:20.873Z","section":"Producer","name":"MRS SOLAR PRIVATE LIMITED","state":"Uttar Pradesh","city":"Gautam Buddha Nagar","key":"REG|Producer|98344","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
  ]
 }
