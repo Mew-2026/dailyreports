@@ -9,6 +9,24 @@
     const s = Object.assign(document.createElement('script'), { src: LIB, onload: () => ok(window.htmlToImage), onerror: () => bad(new Error('could not load the image library')) });
     document.head.appendChild(s);
   }));
+  // only the icon font is embedded (fetched once); scanning every stylesheet is slow and trips over Tabler's inline SVGs
+  const ICON_FONT = 'https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.34.0/dist/fonts/tabler-icons.woff2?v3.34.0';
+  let fontP = null;
+  const fontCSS = () => (fontP ||= fetch(ICON_FONT).then((r) => r.blob()).then((b) => new Promise((ok) => { const fr = new FileReader(); fr.onload = () => ok(`@font-face{font-family:"tabler-icons";src:url(${fr.result}) format("woff2");}`); fr.readAsDataURL(b); })).catch(() => ''));
+
+  // copying refused (some browsers / embedded views): show the picture with Download, and right-click -> Copy image
+  function preview(blob) {
+    const url = URL.createObjectURL(blob);
+    const ov = document.createElement('div');
+    ov.className = 'cap-preview d-print-none';
+    ov.innerHTML = `<div class="cap-preview-box"><div class="d-flex align-items-center gap-2 mb-2"><b>Table image</b><span class="small text-secondary">This browser did not allow copying: right-click the picture → Copy image, or download it.</span>
+      <a class="btn btn-sm btn-primary ms-auto" download="table.png" href="${url}"><i class="ti ti-download me-1"></i>Download</a><button type="button" class="btn btn-sm">Close</button></div><img alt="Table image" src="${url}"></div>`;
+    const close = () => { ov.remove(); URL.revokeObjectURL(url); document.removeEventListener('keydown', esc); };
+    const esc = (e) => { if (e.key === 'Escape') close(); };
+    ov.addEventListener('click', (e) => { if (e.target === ov || e.target.closest('button')) close(); });
+    document.addEventListener('keydown', esc);
+    document.body.appendChild(ov);
+  }
   const SKIP = '.pop-table, .tt-list table, .modal table, .cap-wrap table';
 
   // what goes into the picture for this table, and where its button sits
@@ -79,12 +97,17 @@
     document.body.appendChild(box);
     const bg = getComputedStyle(document.body).backgroundColor;
     try {
-      const h2i = await lib();
-      const blobP = h2i.toBlob(box, { pixelRatio: 2, backgroundColor: bg, cacheBust: false, width: box.offsetWidth, height: box.offsetHeight, style: { position: 'static', left: '0', top: '0' } });
+      const [h2i, fontEmbedCSS] = await Promise.all([lib(), fontCSS()]);
+      const blobP = h2i.toBlob(box, { pixelRatio: 2, backgroundColor: bg, cacheBust: false, fontEmbedCSS, width: box.offsetWidth, height: box.offsetHeight, style: { position: 'static', left: '0', top: '0' } });
       if (navigator.clipboard?.write && window.ClipboardItem) {
         // pass the promise straight in: keeps the click "fresh" for Safari and Chrome
-        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blobP.then((b) => b || Promise.reject(new Error('empty image'))) })]);
-        say('<i class="ti ti-check me-1"></i>Copied', 1800);
+        try {
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blobP.then((b) => b || Promise.reject(new Error('empty image'))) })]);
+          say('<i class="ti ti-check me-1"></i>Copied', 1800);
+        } catch (e) {
+          if (e.name !== 'NotAllowedError' && e.name !== 'SecurityError') throw e;
+          preview(await blobP); say(label, 1);
+        }
       } else {
         const blob = await blobP;
         const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: 'table.png' });

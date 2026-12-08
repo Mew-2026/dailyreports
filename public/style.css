@@ -187,3 +187,6 @@ dialog.pop::backdrop { background: rgba(15, 23, 42, .55); }
 .cap-foot { margin-top: .5rem; font-size: .7rem; color: var(--tblr-secondary); text-align: right; }
 .cap-spin { display: inline-block; animation: cap-spin 1s linear infinite; }
 @keyframes cap-spin { to { transform: rotate(360deg); } }
+.cap-preview { position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; padding: 1.5rem; }
+.cap-preview-box { background: var(--tblr-bg-surface); color: var(--tblr-body-color); border-radius: 8px; padding: 1rem; max-width: min(1200px, 100%); max-height: 100%; overflow: auto; box-shadow: 0 10px 40px rgba(0,0,0,.4); }
+.cap-preview-box img { max-width: 100%; height: auto; display: block; border: 1px solid var(--tblr-border-color); }
