@@ -11,7 +11,8 @@
   {"at":"2026-12-08T08:12:32.050Z","count":9,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-08T08:18:55.874Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-08T08:56:52.010Z","count":15,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-08T10:07:32.895Z","count":19,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-08T10:07:32.895Z","count":19,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-08T10:24:39.127Z","count":4,"baseline":false,"warnings":[],"source":"manual"}
  ],
  "changes": [
   {"at":"2026-12-07T21:42:21.932Z","section":"Dashboard","name":"Iron – EPR Target","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|EPR Target","type":"VALUE CHANGED","old":"4,29,152.17","new":"4,29,218.2"},
@@ -137,6 +138,10 @@
   {"at":"2026-12-08T10:07:32.895Z","section":"Producer","name":"LIMO-TEC","state":"Tamil Nadu","city":"Chennai","key":"REG|Producer|98451","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
   {"at":"2026-12-08T10:07:32.895Z","section":"Producer","name":"MARUYAMA MFG INDIA PRIVATE LIMITED","state":"Haryana","city":"Gurgaon","key":"REG|Producer|98302","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
   {"at":"2026-12-08T10:07:32.895Z","section":"Producer","name":"OTTO BOCK HEALTHCARE INDIA PRIVATE LIMITED","state":"Maharashtra","city":"Mumbai","key":"REG|Producer|98525","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
-  {"at":"2026-12-08T10:07:32.895Z","section":"Producer","name":"WELCOME IMPORTS AND EXPORTS","state":"Maharashtra","city":"Mumbai","key":"REG|Producer|96953","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB"}
+  {"at":"2026-12-08T10:07:32.895Z","section":"Producer","name":"WELCOME IMPORTS AND EXPORTS","state":"Maharashtra","city":"Mumbai","key":"REG|Producer|96953","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB"},
+  {"at":"2026-12-08T10:24:39.127Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,47,514.124322","new":"2,47,577.110022"},
+  {"at":"2026-12-08T10:24:39.127Z","section":"Dashboard","name":"Aluminium – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Generated","type":"VALUE CHANGED","old":"31,778.116965","new":"31,792.116965"},
+  {"at":"2026-12-08T10:24:39.127Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"2,99,090.624512","new":"2,99,153.610212"},
+  {"at":"2026-12-08T10:24:39.127Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,888.094478","new":"33,902.094478"}
  ]
 }

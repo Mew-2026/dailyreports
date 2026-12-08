@@ -10,7 +10,8 @@
   {"at":"2026-12-08T07:10:01.086Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-08T08:12:32.045Z","count":3,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-08T08:56:52.006Z","count":18,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-08T10:07:32.886Z","count":10,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-08T10:07:32.886Z","count":10,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-08T10:24:39.124Z","count":2,"baseline":false,"warnings":[],"source":"manual"}
  ],
  "changes": [
   {"at":"2026-12-08T04:40:11.820Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"257","new":"256"},
@@ -72,6 +73,8 @@
   {"at":"2026-12-08T10:07:32.886Z","section":"Dashboard","name":"Lithium – Credits Transferred (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lithium|Credits Transferred (t)","type":"VALUE CHANGED","old":"719.322","new":"719.372"},
   {"at":"2026-12-08T10:07:32.886Z","section":"Producer","name":"BSAFAL RENEWABLE ENERGIES PRIVATE LIMITED","state":"Gujrat","city":"","key":"REG|Producer|7746","type":"NEW REGISTRATION","old":"","new":"Issued 08-12-2026 | Labelling: No","status":""},
   {"at":"2026-12-08T10:07:32.886Z","section":"Producer","name":"BRODERSEN SYSTEMS PRIVATE LIMITED","state":"Maharashtra","city":"","key":"REG|Producer|7841","type":"NEW REGISTRATION","old":"","new":"Issued 08-12-2026 | Labelling: No","status":""},
-  {"at":"2026-12-08T10:07:32.886Z","section":"Producer","name":"AMPIN ENERGY GREEN SIXTEEN PRIVATE LIMITED","state":"Delhi","city":"","key":"REG|Producer|7826","type":"NEW REGISTRATION","old":"","new":"Issued 08-12-2026 | Labelling: No","status":""}
+  {"at":"2026-12-08T10:07:32.886Z","section":"Producer","name":"AMPIN ENERGY GREEN SIXTEEN PRIVATE LIMITED","state":"Delhi","city":"","key":"REG|Producer|7826","type":"NEW REGISTRATION","old":"","new":"Issued 08-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-08T10:24:39.124Z","section":"Dashboard","name":"Producer – Total Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Total Received","type":"VALUE CHANGED","old":"6956","new":"6957"},
+  {"at":"2026-12-08T10:24:39.124Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"216","new":"217"}
  ]
 }
