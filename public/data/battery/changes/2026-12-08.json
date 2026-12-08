@@ -9,7 +9,8 @@
   {"at":"2026-12-08T06:51:38.242Z","count":2,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-08T07:10:01.086Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-08T08:12:32.045Z","count":3,"baseline":false,"warnings":[],"source":"manual"},
-  {"at":"2026-12-08T08:56:52.006Z","count":18,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-08T08:56:52.006Z","count":18,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-08T10:07:32.886Z","count":10,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-08T04:40:11.820Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"257","new":"256"},
@@ -61,6 +62,16 @@
   {"at":"2026-12-08T08:56:52.006Z","section":"Producer","name":"IVALUE INFOSOLUTIONS LIMITED","state":"Karnataka","city":"","key":"REG|Producer|8634","type":"NEW REGISTRATION","old":"","new":"Issued 08-12-2026 | Labelling: No","status":""},
   {"at":"2026-12-08T08:56:52.006Z","section":"Producer","name":"HUEZONE SOLUTIONS PRIVATE LIMITED","state":"Karnataka","city":"","key":"REG|Producer|8628","type":"NEW REGISTRATION","old":"","new":"Issued 08-12-2026 | Labelling: No","status":""},
   {"at":"2026-12-08T08:56:52.006Z","section":"Producer","name":"ENERVIBR DEVELOPMENT PRIVATE LIMITED","state":"Uttar Pradesh","city":"","key":"REG|Producer|6697","type":"NEW REGISTRATION","old":"","new":"Issued 08-12-2026 | Labelling: No","status":""},
-  {"at":"2026-12-08T08:56:52.006Z","section":"Producer","name":"ANTONGABRIELLA CONSULTANCY PRIVATE LIMITED","state":"Tamil Nadu","city":"","key":"REG|Producer|8616","type":"NEW REGISTRATION","old":"","new":"Issued 08-12-2026 | Labelling: No","status":""}
+  {"at":"2026-12-08T08:56:52.006Z","section":"Producer","name":"ANTONGABRIELLA CONSULTANCY PRIVATE LIMITED","state":"Tamil Nadu","city":"","key":"REG|Producer|8616","type":"NEW REGISTRATION","old":"","new":"Issued 08-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-08T10:07:32.886Z","section":"Dashboard","name":"Lithium – Credits Procured (t)","state":"EPR Targets","city":"","key":"METRIC|EPR Targets|Lithium|Credits Procured (t)","type":"VALUE CHANGED","old":"719.322","new":"719.372"},
+  {"at":"2026-12-08T10:07:32.886Z","section":"Dashboard","name":"Producer – Total Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Total Received","type":"VALUE CHANGED","old":"6955","new":"6956"},
+  {"at":"2026-12-08T10:07:32.886Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"220","new":"216"},
+  {"at":"2026-12-08T10:07:32.886Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1290","new":"1292"},
+  {"at":"2026-12-08T10:07:32.886Z","section":"Dashboard","name":"Producer – Registration Issued","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Registration Issued","type":"VALUE CHANGED","old":"5445","new":"5448"},
+  {"at":"2026-12-08T10:07:32.886Z","section":"Dashboard","name":"Lithium – Credits Generated (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lithium|Credits Generated (t)","type":"VALUE CHANGED","old":"892.554","new":"892.604"},
+  {"at":"2026-12-08T10:07:32.886Z","section":"Dashboard","name":"Lithium – Credits Transferred (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lithium|Credits Transferred (t)","type":"VALUE CHANGED","old":"719.322","new":"719.372"},
+  {"at":"2026-12-08T10:07:32.886Z","section":"Producer","name":"BSAFAL RENEWABLE ENERGIES PRIVATE LIMITED","state":"Gujrat","city":"","key":"REG|Producer|7746","type":"NEW REGISTRATION","old":"","new":"Issued 08-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-08T10:07:32.886Z","section":"Producer","name":"BRODERSEN SYSTEMS PRIVATE LIMITED","state":"Maharashtra","city":"","key":"REG|Producer|7841","type":"NEW REGISTRATION","old":"","new":"Issued 08-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-08T10:07:32.886Z","section":"Producer","name":"AMPIN ENERGY GREEN SIXTEEN PRIVATE LIMITED","state":"Delhi","city":"","key":"REG|Producer|7826","type":"NEW REGISTRATION","old":"","new":"Issued 08-12-2026 | Labelling: No","status":""}
  ]
 }
