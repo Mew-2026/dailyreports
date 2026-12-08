@@ -44,10 +44,14 @@
             <button class="btn" onclick="window.print()"><i class="ti ti-printer me-1"></i>Print / PDF</button>
           </div>
         </div>
-        <ul class="nav nav-tabs mb-3 d-print-none" id="tabs">
-          <li class="nav-item"><a class="nav-link active" href="#ewaste" data-r="ewaste"><i class="ti ti-device-desktop me-1"></i>E-Waste producers</a></li>
-          <li class="nav-item"><a class="nav-link" href="#lead" data-r="lead"><i class="ti ti-battery-charging me-1"></i>Lead report (Battery)</a></li>
-          <li class="nav-item"><a class="nav-link" href="#usedoil" data-r="usedoil"><i class="ti ti-droplet me-1"></i>Used Oil recyclers</a></li>
+        <ul class="nav nav-tabs mb-3 d-print-none flex-nowrap overflow-auto" id="tabs">
+          <li class="nav-item"><a class="nav-link active" href="#ewaste" data-r="ewaste"><i class="ti ti-device-desktop me-1"></i>E-Waste</a></li>
+          <li class="nav-item"><a class="nav-link" href="#battery" data-r="battery"><i class="ti ti-battery-charging me-1"></i>Battery</a></li>
+          <li class="nav-item"><a class="nav-link" href="#lead" data-r="lead"><i class="ti ti-coins me-1"></i>Lead report (Battery credits)</a></li>
+          <li class="nav-item"><a class="nav-link" href="#usedoil" data-r="usedoil"><i class="ti ti-droplet me-1"></i>Used Oil</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tyre" data-r="tyre"><i class="ti ti-wheel me-1"></i>Tyre</a></li>
+          <li class="nav-item"><a class="nav-link" href="#elv" data-r="elv"><i class="ti ti-car-crash me-1"></i>ELV</a></li>
+          <li class="nav-item"><a class="nav-link" href="#plastic" data-r="plastic"><i class="ti ti-bottle me-1"></i>Plastic</a></li>
           <li class="nav-item"><a class="nav-link" href="#credits" data-r="credits"><i class="ti ti-arrows-exchange me-1"></i>Credit log (all movements)</a></li>
         </ul>
         <div id="report" class="rep"></div>

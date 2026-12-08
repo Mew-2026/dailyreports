@@ -2,6 +2,7 @@
 //   E-Waste producer report  – data/ewaste/cards-history.json (last figures of each day)
 //   Lead report (Battery)    – data/credits/changes/<day>.json (every rise seen during the day)
 //   Used Oil recyclers       – data/cards-history.json + data/changes/<day>.json
+//   Battery / Tyre / ELV / Plastic – streamReport(): registrations per category + dashboard figures
 //   Credit log               – credit-log.js (every credit movement, day or date range)
 // A day's report compares the last figures of the previous tracked day with the latest figures of the chosen day.
 const $ = (s) => document.querySelector(s);
@@ -167,6 +168,78 @@ async function usedoil(day) {
     + (removed.length ? table('Oil Recyclers - Removed from the portal list', ['Date', 'Recycler Names', 'State', 'City', 'Last Stage'], removed.map((c) => row(c, `<td>${esc(stage(c.old))}</td>`)).join('')) : '');
 }
 
+// ---------- registrations report: one per waste stream (same layout for all) ----------
+// Dashboard figures: data/<stream>/cards-history.json (last figures of each day), shown as latest value and change vs the previous tracked day.
+// Registrations: data/<stream>/changes/<day>.json – new applications, newly granted, status changes and removals, per category.
+const HIST = {}, IDX = {};
+const dirOf = (sid) => (sid === 'usedOil' ? 'data/' : window.STREAMS[sid].dir);
+async function streamData(sid) {
+  if (!HIST[sid]) [HIST[sid], IDX[sid]] = await Promise.all([getJson(dirOf(sid) + 'cards-history.json').catch(() => ({})), getJson(dirOf(sid) + 'index.json').catch(() => ({ days: [] }))]);
+  return { hist: HIST[sid], idx: IDX[sid] };
+}
+const statusOf = (c, side) => {
+  const s = side === 'old' ? (c.oldStatus || c.old) : (c.status || c.new);
+  return String(s || '').replace(/^Status:\s*/, '').split(' | ')[0].trim();
+};
+const isGranted = (st) => /^(registration\s+)?(granted|issued)|^approved|^registered/i.test(st);
+const num = (n) => (Number.isInteger(n) ? fmt(n, 0) : fmt(n, 3));
+
+// one table per dashboard section: rows = 2nd part of the key, columns = 3rd part, cell = latest value and the change under it
+function dashTables(hist, day, label) {
+  const prev = prevDay(hist, day), cur = hist[day], old = prev ? hist[prev] : null;
+  if (!cur) return table(`${label} – dashboard figures`, ['Figures'], empty(1, 'No figures saved for this day'));
+  const groups = new Map();
+  for (const k of Object.keys(cur)) {
+    const [g, r, c] = k.split('|'); if (c == null) continue;
+    if (!groups.has(g)) groups.set(g, { rows: [], cols: [] });
+    const G = groups.get(g); if (!G.rows.includes(r)) G.rows.push(r); if (!G.cols.includes(c)) G.cols.push(c);
+  }
+  let html = '';
+  for (const [g, G] of groups) {
+    const rows = G.rows.map((r) => `<tr><td>${esc(r)}</td>${G.cols.map((c) => {
+      const k = `${g}|${r}|${c}`, b = cur[k], a = old?.[k], d = a != null && b != null ? Math.round((b - a) * 1e6) / 1e6 : null;
+      return `<td class="text-end mono">${b == null ? '–' : num(b)}${d ? `<div class="small ${diffCls(d)}">${signed(d, Number.isInteger(d) ? 0 : 3)}</div>` : ''}</td>`;
+    }).join('')}</tr>`).join('');
+    html += table(g, ['', ...G.cols], rows, { numCols: G.cols.map((_, i) => i + 1) });
+  }
+  return html + `<div class="small text-secondary mb-3">Latest figures on ${dmy(day)}; the small number under a figure is the change since ${prev ? dmy(prev) : 'the previous tracked day'} (none shown when unchanged).</div>`;
+}
+
+async function streamReport(sid, day, { dash = true, title = true, cats: fixed, skip = [] } = {}) {
+  const S = window.STREAMS[sid], label = S.label;
+  const { hist, idx } = await streamData(sid);
+  let data = { changes: [] };
+  if (idx.days.some((d) => d.date === day)) data = await getJson(`${dirOf(sid)}changes/${day}.json`).catch(() => data);
+  const changes = (data.changes || data).filter((c) => c.section && !['Dashboard', 'Summary'].includes(c.section));
+  // categories from the stream's settings, plus any other section that appears in the day's changes
+  const cats = (fixed || (S.categories || []).map((c) => [c.section, c.label])).filter(([s]) => !skip.includes(s));
+  for (const c of changes) if (!skip.includes(c.section) && !cats.some(([s]) => s === c.section)) cats.push([c.section, c.section + 's']);
+  const d = (c) => dmy(new Date(c.at).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }));
+  const row = (c, extra) => `<tr><td class="mono">${d(c)}</td><td>${esc(UP(c.name))}</td><td>${esc(UP(c.state))}</td><td>${esc(UP(c.city || ''))}</td>${extra}</tr>`;
+  const counts = [];
+  let body = '';
+  for (const [sec, plural] of cats) {
+    const list = changes.filter((c) => c.section === sec);
+    const news = list.filter((c) => c.type === 'NEW ENTRY');   // Battery's list holds issued registrations only: those count as granted
+    const granted = list.filter((c) => c.type === 'NEW REGISTRATION' || ((c.type === 'STATUS CHANGED' || c.type === 'NEW ENTRY') && isGranted(statusOf(c, 'new'))));
+    const moved = list.filter((c) => c.type === 'STATUS CHANGED' && !isGranted(statusOf(c, 'new')));
+    const removed = list.filter((c) => c.type === 'REMOVED');
+    counts.push(`<tr><td>${esc(plural)}</td><td class="text-end mono">${news.length}</td><td class="text-end mono">${granted.length}</td><td class="text-end mono">${moved.length}</td><td class="text-end mono">${removed.length}</td></tr>`);
+    const P = `${label} ${plural}`;
+    body += `<h3 class="rep-h mt-4">${esc(P)}</h3><div class="row g-3"><div class="col-xl-6">`
+      + table(`${P} – New Registration`, ['Date', 'Name', 'State', 'City', 'Status'], news.length ? news.map((c) => row(c, `<td>${esc(statusOf(c, 'new') || 'Registered')}</td>`)).join('') : empty(5, 'No New Registration'))
+      + `</div><div class="col-xl-6">`
+      + table(`${P} – New Granted`, ['Date', 'Name', 'State', 'City', 'Status'], granted.length ? granted.map((c) => row(c, `<td>${esc(statusOf(c, 'new') || 'Registration issued')}</td>`)).join('') : empty(5, 'No New Granted'))
+      + `</div></div>`
+      + table(`${P} – Status Changes`, ['Date', 'Name', 'State', 'City', 'Previous Status', 'Current Status'], moved.length ? moved.map((c) => row(c, `<td>${esc(statusOf(c, 'old'))}</td><td>${esc(statusOf(c, 'new'))}</td>`)).join('') : empty(6, 'No Status Changes'))
+      + (removed.length ? table(`${P} – Removed from the portal list`, ['Date', 'Name', 'State', 'City', 'Last Status'], removed.map((c) => row(c, `<td>${esc(statusOf(c, 'old'))}</td>`)).join('')) : '');
+  }
+  return (title ? head(`${label.toUpperCase()} – DAILY REPORT – ${dmy(day)}`, `Registrations and dashboard figures · changes seen by the hourly checks on ${dmy(day)} · Source: ${esc(S.portalName || `CPCB ${label} EPR portal`)}`) : '')
+    + table(title ? 'Summary of the day' : `${label} registrations – summary of the day`, ['Category', 'New Registration', 'New Granted', 'Status Changes', 'Removed'], counts.join('') || empty(5, 'No categories'), { numCols: [1, 2, 3, 4] })
+    + body
+    + (dash ? `<h3 class="rep-h mt-4">${esc(label)} – Dashboard figures</h3>` + dashTables(hist, day, label) : '');
+}
+
 // ---------- page ----------
 async function render() {
   const day = $('#day').value;
@@ -178,7 +251,11 @@ async function render() {
   if (log) { window.CreditLog.show(); return; }
   $('#report').innerHTML = '<div class="text-secondary py-4">Loading…</div>';
   try {
-    $('#report').innerHTML = TAB === 'lead' ? await lead(day) : TAB === 'usedoil' ? await usedoil(day) : ewaste(day);
+    const UO_CATS = [['Producer', 'Producers'], ['Collection Agent', 'Collection Agents'], ['Collection Agent1', 'Collection Agent1'], ['Used Oil Importer', 'Used Oil Importers']];
+    $('#report').innerHTML = TAB === 'lead' ? await lead(day)
+      : TAB === 'usedoil' ? (await usedoil(day)) + (await streamReport('usedOil', day, { title: false, dash: false, cats: UO_CATS, skip: ['Recycler'] }))
+      : ['battery', 'tyre', 'elv', 'plastic'].includes(TAB) ? await streamReport(TAB, day)
+      : ewaste(day) + (await streamReport('ewaste', day, { title: false, dash: false }));
   } catch (e) {
     $('#report').innerHTML = `<div class="alert alert-danger">Could not build the report: ${esc(e.message)}</div>`;
   }
@@ -190,7 +267,8 @@ async function render() {
     getJson('data/credits/index.json').catch(() => ({ days: [] })), getJson('data/index.json').catch(() => ({ days: [] })),
   ]);
   EW_HIST = ew; UO_HIST = uo; CR_IDX = cr; UO_IDX = ui;
-  const days = [...new Set([...Object.keys(ew), ...Object.keys(uo), ...cr.days.map((d) => d.date)])].sort().reverse();
+  const more = await Promise.all(['battery', 'tyre', 'elv', 'plastic'].map((s) => streamData(s)));
+  const days = [...new Set([...Object.keys(ew), ...Object.keys(uo), ...cr.days.map((d) => d.date), ...more.flatMap((m) => [...Object.keys(m.hist), ...m.idx.days.map((d) => d.date)])])].sort().reverse();
   $('#day').innerHTML = days.map((d) => `<option value="${d}">${dmy(d)}</option>`).join('');
   const metals = new Set();
   try { const l = await getJson('data/credits/latest.json'); for (const r of l.rows) if (/^Battery/.test(r.section) || r.key.startsWith('BAT')) metals.add(r.item); } catch { }
