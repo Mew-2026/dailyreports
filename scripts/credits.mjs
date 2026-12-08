@@ -10,8 +10,23 @@ import { producerGstByUser } from './battery.mjs';
 
 export const SECTIONS = {
   battery: 'Battery – credits bought (producers)',
+  batteryRecycler: 'Battery – credits transferred (recyclers)',
+  batteryTarget: 'Battery – EPR targets generated (producers)',
   usedOil: 'Used Oil – certificates transferred (recyclers)',
 };
+
+// City from a registered address: the last part that is not a PIN code / state / "India"
+function cityOf(addr, state) {
+  const parts = clean(addr).split(/[,\n]/).map((p) => p.replace(/\b\d{6}\b/g, '').replace(/[-.\s]+$/, '').trim()).filter(Boolean);
+  const st = clean(state).toLowerCase();
+  for (let i = parts.length - 1; i >= 0; i--) {
+    const p = parts[i];
+    if (/^india$/i.test(p) || p.toLowerCase() === st || /^\d+$/.test(p) || p.length < 3) continue;
+    const w = p.replace(/^(dist(rict)?|taluk|tal)\.?\s*[:-]?\s*/i, '').split(/\s+/);
+    return title((w.length > 4 ? w.slice(-3) : w).join(' '));      // an address without commas: its last words
+  }
+  return '';
+}
 
 // ---------- Battery: producers' credits procured, per metal ----------
 const BAT = 'https://eprbattery.cpcb.gov.in';
@@ -29,20 +44,47 @@ async function batteryMetal(url, metal) {
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const j = await res.json();
   if (!Array.isArray(j.data) || !j.data.length) throw new Error('empty list');
-  return j.data.map((r) => ({ id: r.user_id, name: clean(r.users?.legal_name), state: fixState(r.users?.state_name), value: num(r.credits_received) }))
-    .filter((r) => r.value > 0)
-    .map((r) => ({ key: `BAT|${metal}|${r.id}`, section: 'battery', name: r.name, state: r.state, item: title(metal), value: Math.round(r.value * 1000) / 1000 }));
+  const out = [];
+  for (const r of j.data) {
+    const name = clean(r.users?.legal_name), state = fixState(r.users?.state_name), city = cityOf(r.reg_address || r.users?.reg_address, r.users?.state_name);
+    const credits = num(r.credits_received) || 0, target = num(r.epr_targets) || 0;
+    const base = { name, state, city, item: title(metal) };
+    if (credits > 0) out.push({ key: `BAT|${metal}|${r.user_id}`, section: 'battery', ...base, value: Math.round(credits * 1000) / 1000 });
+    if (target > 0) out.push({ key: `BATT|${metal}|${r.user_id}`, section: 'batteryTarget', ...base, value: Math.round(target * 1000) / 1000 });
+  }
+  return out;
+}
+
+// Recyclers' credits used (= transferred to producers) so far, per metal. Emails are never kept.
+async function batteryRecMetal(url, metal) {
+  const { cookie } = await getPage(url, { timeout: 120_000 });
+  const q = new URLSearchParams({ draw: '1', start: '0', length: '-1', 'search[value]': '' });
+  const res = await fetch(`${url}?${q}`, {
+    headers: { 'User-Agent': UA, Cookie: cookie, 'X-Requested-With': 'XMLHttpRequest', Accept: 'application/json' },
+    signal: AbortSignal.timeout(180_000),
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const j = await res.json();
+  if (!Array.isArray(j.data)) throw new Error('no recycler list');
+  return j.data.map((r) => {
+    const u = r.user || r.user_info || {};
+    return { key: `BATR|${metal}|${r.user_id ?? r.gen_user_id}`, section: 'batteryRecycler', name: clean(u.legal_name), state: fixState(u.state_name),
+      city: cityOf(r.reg_address || u.reg_address, u.state_name), item: title(metal), value: Math.round((num(r.used_credits) || 0) * 1000) / 1000 };
+  }).filter((r) => r.value > 0 && r.name);
 }
 
 async function battery() {
   const { html } = await getPage(`${BAT}/user/nationaldashboard`);
   const metals = [];
   const national = {};                // national "EPR credits procured so far" per metal, same table row as the link
+  const recMetals = [];
   for (const chunk of html.split(/<tr\b/)) {
-    const link = (chunk.match(/href="(https:\/\/eprbattery\.cpcb\.gov\.in\/producerTargetCredit\/[^"]+)"/) || [])[1];
-    if (!link) continue;
     const cells = [...chunk.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => clean(m[1]));
     const metal = cells.find((t) => /^[a-z ]+$/i.test(t));
+    const recLink = (chunk.match(/href="(https:\/\/eprbattery\.cpcb\.gov\.in\/viewrecmetals\/[^"]+)"/) || [])[1];
+    if (recLink && metal) recMetals.push({ link: recLink, metal: metal.toLowerCase() });
+    const link = (chunk.match(/href="(https:\/\/eprbattery\.cpcb\.gov\.in\/producerTargetCredit\/[^"]+)"/) || [])[1];
+    if (!link) continue;
     if (!metal) continue;
     metals.push({ link, metal: metal.toLowerCase() });
     const nums = cells.slice(cells.indexOf(metal) + 1).map(num).filter((v) => v != null);   // [target, procured]
@@ -51,6 +93,16 @@ async function battery() {
   if (!metals.length) throw new Error('no metal links on the Battery dashboard (layout changed?)');
   // the portal is slow (~30 s per metal): five at a time. GST numbers come from the producer list (optional)
   const gstP = producerGstByUser().catch(() => new Map());
+  // recycler lists run alongside the producer lists; if any of them fails, the previous recycler figures are kept
+  const recP = (async () => {
+    const out = [], bad = [];
+    for (let i = 0; i < recMetals.length; i += 5) {
+      const res = await Promise.allSettled(recMetals.slice(i, i + 5).map((m) => retry(() => batteryRecMetal(m.link, m.metal), `Battery recyclers ${m.metal}`, 2)));
+      res.forEach((r) => (r.status === 'fulfilled' ? out.push(...r.value) : bad.push(r.reason.message)));
+    }
+    if (!recMetals.length) bad.push('no recycler links on the dashboard');
+    return { out, bad };
+  })();
   const rows = [], failed = [];
   for (let i = 0; i < metals.length; i += 5) {
     const res = await Promise.allSettled(metals.slice(i, i + 5).map((m) => retry(() => batteryMetal(m.link, m.metal), `Battery ${m.metal}`, 2)));
@@ -59,7 +111,11 @@ async function battery() {
   if (failed.length) throw new Error(failed.join('; '));        // partial data would look like a drop: keep the previous run
   const gst = await gstP;
   for (const r of rows) { const g = gst.get(+r.key.split('|')[2]) || gst.get(r.key.split('|')[2]); if (g) r.gst = g; }
-  return { rows, national };
+  const rec = await recP;
+  const empty = [], errors = [];
+  if (rec.bad.length) { empty.push('batteryRecycler'); errors.push(`${SECTIONS.batteryRecycler}: ${rec.bad.join('; ')}`); }
+  else rows.push(...rec.out);
+  return { rows, national, empty, errors };
 }
 
 // ---------- Used Oil: recyclers' certificates transferred ----------
@@ -87,10 +143,13 @@ export async function fetchCurrent() {
   const errors = [], empty = [], rows = [];
   let national = null;
   const res = await Promise.allSettled(Object.values(SOURCES).map((f) => f()));
+  const OWN = { battery: ['battery', 'batteryRecycler', 'batteryTarget'], usedOil: ['usedOil'] };   // sections each source fills
   Object.keys(SOURCES).forEach((id, i) => {
-    if (res[i].status !== 'fulfilled') { errors.push(`${SECTIONS[id]}: ${res[i].reason.message}`); empty.push(id); return; }
+    if (res[i].status !== 'fulfilled') { errors.push(`${SECTIONS[id]}: ${res[i].reason.message}`); empty.push(...OWN[id]); return; }
     const v = res[i].value;
     rows.push(...(Array.isArray(v) ? v : v.rows));
+    if (v.empty) empty.push(...v.empty);
+    if (v.errors) errors.push(...v.errors);
     if (v.national && Object.keys(v.national).length) national = v.national;
   });
   if (!rows.length) throw new Error(`no credit data (${errors.join('; ')})`);
@@ -108,6 +167,23 @@ function nationalRise(prevN, curN) {
     if (d > 0) out[m] = d;
   }
   return out;
+}
+
+// Battery: match a recycler's "credits used" rise with a producer's "credits received" rise of the same metal and
+// the same amount on the same day - that is one credit transfer (recycler -> producer). The portal does not
+// publish the pairs, so a match is only made when exactly the same quantity moved on both sides.
+const party = (c) => ({ key: c.key, name: c.name, state: c.state, city: c.city, gst: c.gst || '' });
+export function pairTransfers(changes) {
+  const recs = changes.filter((c) => c.section === SECTIONS.batteryRecycler && !c.to);
+  const prods = changes.filter((c) => c.section === SECTIONS.battery && !c.from);
+  for (const r of recs) {
+    const cands = prods.filter((p) => !p.from && p.item === r.item && Math.abs(p.delta - r.delta) < 0.0015);
+    if (!cands.length) continue;
+    const t = Date.parse(r.at);
+    const p = cands.sort((a, b) => Math.abs(Date.parse(a.at) - t) - Math.abs(Date.parse(b.at) - t))[0];
+    r.to = party(p); p.from = party(r);
+  }
+  return changes;
 }
 
 // ---------- compare + which files change ----------
@@ -140,6 +216,7 @@ export function buildUpdate({ at, cur, empty = [], errors = [] }, state, { sourc
   const dayData = state.dayData || { date: day, runs: [], changes: [] };
   dayData.runs.push({ at, count: changes.length, baseline, warnings, source });
   dayData.changes.push(...changes);
+  pairTransfers(dayData.changes);
   dayData.national = dayData.national || {};                                  // Battery credits procured nationally today, per metal
   for (const [m, d] of Object.entries(rise)) dayData.national[m] = Math.round(((dayData.national[m] || 0) + d) * 1000) / 1000;
   const idx = state.idx || { days: [] };

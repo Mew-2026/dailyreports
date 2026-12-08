@@ -75,7 +75,7 @@ function renderStreams() {
     const h = headline(id, d.hist);
     const total = h.rows.reduce((a, r) => a + (r.main || 0), 0);
     const body = id === 'credits'
-      ? `<div class="text-secondary small mb-2">Battery credits bought by producers and Used Oil certificates transferred by recyclers, worked out from the portals' running totals each hour.</div>`
+      ? `<div class="text-secondary small mb-2">Battery credit transfers (recycler → producer), credits bought, targets generated and Used Oil certificates transferred, worked out from the portals' running totals each hour.</div>`
       : `<div class="d-flex align-items-baseline gap-2 mb-2"><span class="h1 mb-0">${fmt(total)}</span><span class="text-secondary small">${esc(h.word)}</span></div>
          <div class="home-cats">${h.rows.map((r) => `<div class="d-flex gap-2 small"><span class="text-secondary text-truncate">${esc(r.label)}</span><span class="ms-auto fw-semibold">${fmt(r.main)}</span></div>
            ${r.sub ? `<div class="small text-secondary home-sub">${esc(r.sub)}</div>` : ''}`).join('')}</div>`;

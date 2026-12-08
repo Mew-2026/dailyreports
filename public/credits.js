@@ -1,7 +1,9 @@
 // Lead report: credit transfers per day (data/credits/*, written by scripts/credits.mjs).
 const D = 'data/credits/';
 const SECTIONS = [
-  { name: 'Battery – credits bought (producers)', title: 'Battery – Credits bought', who: 'Producer', item: 'Metal', icon: 'ti-battery-charging', g: 'pro', partial: true, gst: true },
+  { name: 'Battery – credits bought (producers)', title: 'Battery – Credits bought', who: 'Producer', item: 'Metal', icon: 'ti-battery-charging', g: 'pro', partial: true, gst: true, pair: 'Bought from' },
+  { name: 'Battery – credits transferred (recyclers)', title: 'Battery – Credits transferred', who: 'Recycler', item: 'Metal', icon: 'ti-recycle', g: 're', pair: 'Sold to' },
+  { name: 'Battery – EPR targets generated (producers)', title: 'Battery – Target generated', who: 'Producer', item: 'Metal', icon: 'ti-target-arrow', g: 'ca', gst: true, unit: 'MT' },
   { name: 'Used Oil – certificates transferred (recyclers)', title: 'Used Oil – Certificates transferred', who: 'Recycler', item: 'Type', icon: 'ti-droplet', g: 're', gst: true },
 ];
 const $ = (s) => document.querySelector(s);
@@ -25,7 +27,8 @@ setThemeIcon();
 function aggregate(changes) {
   const m = new Map();
   for (const c of changes) {
-    const r = m.get(c.key) || { section: c.section, name: c.name, gst: c.gst || '', state: c.state, city: c.city, item: c.item, from: c.old, to: c.new, delta: 0, at: c.at };
+    const r = m.get(c.key) || { section: c.section, name: c.name, gst: c.gst || '', state: c.state, city: c.city, item: c.item, from: c.old, to: c.new, delta: 0, at: c.at, pairs: [] };
+    const p = c.to || c.from; if (p && !r.pairs.includes(p.name)) r.pairs.push(p.name);
     r.delta = Math.round((r.delta + c.delta) * 1000) / 1000; r.to = c.new; r.at = c.at;
     m.set(c.key, r);
   }
@@ -58,7 +61,7 @@ async function renderDay() {
     const rows = ROWS.filter((r) => r.section === s.name);
     const total = rows.reduce((a, r) => a + r.delta, 0);
     const cov = s.partial ? `<div class="small text-secondary">Bought nationally ${R.single ? (R.to === DayPick.today() ? 'today' : 'that day') : 'in period'}: ${t3(natTotal)} t · found here ${pct(total, natTotal)}</div>` : '';
-    return `<div class="col-sm-6"><div class="card card-sm stat-${s.g}" data-i="${i}"><div class="card-body d-flex align-items-center gap-3">
+    return `<div class="col-sm-6 col-xl-3"><div class="card card-sm stat-${s.g}" data-i="${i}"><div class="card-body d-flex align-items-center gap-3">
       <span class="avatar stat-icon"><i class="ti ${s.icon}"></i></span>
       <div><div class="text-secondary">${esc(s.title)}${s.partial ? ' <span class="badge bg-orange-lt">Partial</span>' : ''}</div><div class="h2 mb-0">${t3(total)} t</div>
       <div class="small text-secondary">${rows.length} ${s.who.toLowerCase()}${rows.length === 1 ? '' : 's'}</div>${cov}</div></div></div></div>`;
@@ -80,11 +83,11 @@ async function renderDay() {
       </tbody></table></div></div>`;
   };
 
-  $('#report').innerHTML = SECTIONS.map((s) => {
+  $('#report').innerHTML = transfersCard(baseline, untracked) + SECTIONS.map((s) => {
     const rows = ROWS.filter((r) => r.section === s.name);
     const total = rows.reduce((a, r) => a + r.delta, 0);
     const body = rows.length
-      ? rows.map((r) => `<tr><td class="fw-semibold">${esc(r.name)}</td>${s.gst ? `<td>${GSTMatch.cell(r, esc)}</td>` : ''}<td>${esc(r.state)}</td><td>${esc(r.city)}</td><td>${esc(r.item)}</td>
+      ? rows.map((r) => `<tr><td class="fw-semibold">${esc(r.name)}${s.pair && r.pairs.length ? `<div class="small text-secondary fw-normal">${s.pair}: ${r.pairs.map(esc).join(', ')}</div>` : ''}</td>${s.gst ? `<td>${GSTMatch.cell(r, esc)}</td>` : ''}<td>${esc(r.state)}</td><td>${esc(r.city)}</td><td>${esc(r.item)}</td>
           <td class="text-end text-secondary">${t3(r.from)} → ${t3(r.to)}</td><td class="text-end fw-bold">${t3(r.delta)}</td><td class="text-secondary text-nowrap small">${R.single ? istClock(r.at) : istTime(r.at)}</td></tr>`).join('')
         + `<tr class="total-row"><td colspan="${s.gst ? 6 : 5}" class="text-center fw-bold">Total</td><td class="text-end fw-bold">${t3(total)}</td><td></td></tr>`
       : `<tr><td colspan="${s.gst ? 8 : 7}"><div class="empty py-4"><p class="empty-title">${untracked ? 'Not tracked yet' : baseline ? 'First day of tracking' : 'No transfers recorded'}</p>
@@ -94,9 +97,32 @@ async function renderDay() {
       <span class="badge bg-secondary-lt ms-auto">${rows.length} entr${rows.length === 1 ? 'y' : 'ies'}</span></div>
       ${s.partial ? coverage() : ''}
       <div class="table-responsive"><table class="table table-vcenter card-table">
-      <thead><tr><th>${s.who} name</th>${s.gst ? '<th>GST No</th>' : ''}<th>State</th><th>City</th><th>${s.item}</th><th class="text-end">Before → after</th><th class="text-end">Credits (t)</th><th>Detected</th></tr></thead>
+      <thead><tr><th>${s.who} name</th>${s.gst ? '<th>GST No</th>' : ''}<th>State</th><th>City</th><th>${s.item}</th><th class="text-end">Before → after</th><th class="text-end">${s.unit ? 'Credit in ' + s.unit : 'Credits (t)'}</th><th>Detected</th></tr></thead>
       <tbody>${body}</tbody></table></div></div>`;
   }).join('');
+}
+
+// Battery credit transfers: a recycler's rise matched to a producer's rise of the same metal and amount
+function transfersCard(baseline, untracked) {
+  const recSec = SECTIONS[1].name;
+  const list = DAY.changes.filter((c) => c.section === recSec);
+  const paired = list.filter((c) => c.to), open = list.filter((c) => !c.to);
+  const total = paired.reduce((a, c) => a + c.delta, 0);
+  const row = (c) => `<tr><td class="fw-semibold">${esc(c.name)}</td><td>${esc(c.state)}</td><td>${esc(c.city)}</td>
+      <td class="text-center text-secondary"><i class="ti ti-arrow-right"></i></td>
+      ${c.to ? `<td class="fw-semibold">${esc(c.to.name)}</td><td>${esc(c.to.state)}</td><td>${esc(c.to.city)}</td>` : '<td colspan="3" class="text-secondary small">Producer not identified (no producer rise of the same amount)</td>'}
+      <td>${esc(c.item)}</td><td class="text-end fw-bold">${t3(c.delta)}</td><td class="text-secondary text-nowrap small">${R.single ? istClock(c.at) : istTime(c.at)}</td></tr>`;
+  const body = list.length
+    ? paired.map(row).join('') + (paired.length ? `<tr class="total-row"><td colspan="8" class="text-center fw-bold">Total</td><td class="text-end fw-bold">${t3(total)}</td><td></td></tr>` : '') + open.map(row).join('')
+    : `<tr><td colspan="10"><div class="empty py-4"><p class="empty-title">${untracked ? 'Not tracked yet' : 'No transfers recorded'}</p>
+        <p class="empty-subtitle text-secondary">${untracked ? 'The portal shows only running totals, so earlier days cannot be rebuilt.' : DAY.runs.some((r) => r.at >= '2026-12-08T07:00') || !R.single ? `Nothing matched ${R.single ? 'on this day' : 'in this period'}.` : 'Recycler transfers are tracked from 8 Dec 2026, midday onwards.'}</p></div></td></tr>`;
+  return `<div class="card mb-3"><div class="card-header"><h3 class="card-title"><i class="ti ti-arrows-exchange me-2"></i>Battery – Credit Transfer (recycler → producer)</h3>
+    <span class="badge bg-secondary-lt ms-auto">${paired.length} matched${open.length ? ` · ${open.length} unmatched` : ''}</span></div>
+    <div class="card-body py-2 small text-secondary"><i class="ti ti-info-circle me-1"></i>CPCB does not publish who sold to whom. A transfer is shown when a recycler's
+      "credits used" and a producer's "credits received" rose by exactly the same amount of the same metal on the same day.</div>
+    <div class="table-responsive"><table class="table table-vcenter card-table">
+    <thead><tr><th>Recycler name</th><th>State</th><th>City</th><th></th><th>Producer name</th><th>State</th><th>City</th><th>Metal</th><th class="text-end">Credits transferred (t)</th><th>Detected</th></tr></thead>
+    <tbody>${body}</tbody></table></div></div>`;
 }
 
 // pop-up for a section card: totals, per item / state, biggest movers
@@ -115,15 +141,15 @@ function secPopup(s) {
     `<tr><td>${esc(r.name)}</td><td>${esc(r.item)}</td><td class="text-end fw-semibold">${t3(r.delta)}</td></tr>`).join('')}</tbody></table>`;
   return {
     title: `<i class="ti ${s.icon} me-2"></i>${esc(s.title)}`, html,
-    actions: [{ label: 'Go to full list', icon: 'ti-arrow-down', onClick: () => document.querySelectorAll('#report .card')[SECTIONS.indexOf(s)]?.scrollIntoView({ behavior: 'smooth' }) }],
+    actions: [{ label: 'Go to full list', icon: 'ti-arrow-down', onClick: () => document.querySelectorAll('#report .card')[SECTIONS.indexOf(s) + 1]?.scrollIntoView({ behavior: 'smooth' }) }],
   };
 }
 
 // Excel-friendly CSV (UTF-8 with BOM)
 $('#csv').addEventListener('click', () => {
   const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-  const lines = [['Section', 'Name', 'GST No', 'GST source', 'State', 'City', 'Item', 'Before (t)', 'After (t)', 'Credits (t)', 'Detected (IST)'].map(q).join(',')];
-  for (const r of ROWS) lines.push([r.section, r.name, r.gst, GSTMatch.srcLabel(r), r.state, r.city, r.item, r.from, r.to, r.delta, istTime(r.at)].map(q).join(','));
+  const lines = [['Section', 'Name', 'GST No', 'GST source', 'State', 'City', 'Item', 'Before', 'After', 'Credits', 'Transferred from / to', 'Detected (IST)'].map(q).join(',')];
+  for (const r of ROWS) lines.push([r.section, r.name, r.gst, GSTMatch.srcLabel(r), r.state, r.city, r.item, r.from, r.to, r.delta, (r.pairs || []).join('; '), istTime(r.at)].map(q).join(','));
   const url = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
   const a = Object.assign(document.createElement('a'), { href: url, download: `credit-transfers-${R.single ? ddmmyyyy(R.to) : `${DayPick.dmy(R.from)}-to-${DayPick.dmy(R.to)}`}.csv` });
   a.click(); URL.revokeObjectURL(url);
