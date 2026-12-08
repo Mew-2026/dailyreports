@@ -1,7 +1,18 @@
 {
  "date": "2026-12-09",
  "runs": [
-  {"at":"2026-12-08T19:22:53.147Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-08T19:22:53.147Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-08T21:42:22.250Z","count":9,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
- "changes": []
+ "changes": [
+  {"at":"2026-12-08T21:42:22.250Z","section":"Dashboard","name":"Producer – Registration Granted","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Registration Granted","type":"VALUE CHANGED","old":"14,471","new":"14,514"},
+  {"at":"2026-12-08T21:42:22.250Z","section":"Dashboard","name":"Iron – EPR Target","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|EPR Target","type":"VALUE CHANGED","old":"4,29,218.204137","new":"4,29,220.738665"},
+  {"at":"2026-12-08T21:42:22.250Z","section":"Dashboard","name":"Gold – EPR Target","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Gold|EPR Target","type":"VALUE CHANGED","old":"0.457237","new":"0.456962"},
+  {"at":"2026-12-08T21:42:22.250Z","section":"Dashboard","name":"Copper – EPR Target","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|EPR Target","type":"VALUE CHANGED","old":"42,895.214899","new":"42,896.621835"},
+  {"at":"2026-12-08T21:42:22.250Z","section":"Dashboard","name":"Aluminium – EPR Target","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|EPR Target","type":"VALUE CHANGED","old":"59,482.647363","new":"59,487.706402"},
+  {"at":"2026-12-08T21:42:22.250Z","section":"Dashboard","name":"Iron – Target Achieved","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Target Achieved","type":"VALUE CHANGED","old":"2,27,456.286099","new":"2,32,919.864421"},
+  {"at":"2026-12-08T21:42:22.250Z","section":"Dashboard","name":"Gold – Target Achieved","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Gold|Target Achieved","type":"VALUE CHANGED","old":"0.102294","new":"0.102537"},
+  {"at":"2026-12-08T21:42:22.250Z","section":"Dashboard","name":"Copper – Target Achieved","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Target Achieved","type":"VALUE CHANGED","old":"23,902.016448","new":"24,623.123733"},
+  {"at":"2026-12-08T21:42:22.250Z","section":"Dashboard","name":"Aluminium – Target Achieved","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Target Achieved","type":"VALUE CHANGED","old":"30,484.98987","new":"30,658.53102"}
+ ]
 }
