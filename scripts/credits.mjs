@@ -255,7 +255,7 @@ export function buildUpdate({ at, cur, empty = [], errors = [] }, state, { sourc
     // a section that is new in this file (added later) starts as a baseline, not as a flood of "transfers"
     const known = new Set(prev.rows.map((r) => r.section));
     for (const r of cur.rows) {
-      if (!known.has(r.section)) continue;
+      if (!known.has(r.section)) { moved = true; continue; }   // saved now, compared from the next check on
       const old = pm.get(r.key)?.value ?? 0;
       const delta = Math.round((r.value - old) * 1000) / 1000;
       if (delta !== 0 || !pm.has(r.key)) moved = true;
