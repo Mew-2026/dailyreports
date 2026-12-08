@@ -7,7 +7,8 @@
   {"at":"2026-12-08T06:50:10.760Z","count":0,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-08T08:12:32.054Z","count":3,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-08T08:56:52.013Z","count":7,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-08T10:07:32.898Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-08T10:07:32.898Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-08T10:28:11.196Z","count":0,"baseline":false,"warnings":[],"source":"manual"}
  ],
  "changes": [
   {"at":"2026-12-08T05:47:14.926Z","section":"Battery – credits bought (producers)","type":"CREDITS","key":"BAT|lead|648","name":"AMARA RAJA ENERGY & MOBILITY LIMITED","gst":"37AABCA9264E1ZO","state":"Andhra Pradesh","city":"","item":"Lead","old":9413.1,"new":10179.18,"delta":766.08},
