@@ -17,7 +17,8 @@
   {"at":"2026-12-08T11:17:11.824Z","count":12,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-08T11:21:43.805Z","count":5,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-08T12:31:49.157Z","count":46,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-08T13:26:39.113Z","count":10,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-08T13:26:39.113Z","count":10,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-08T14:38:46.906Z","count":7,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-07T21:42:21.932Z","section":"Dashboard","name":"Iron – EPR Target","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|EPR Target","type":"VALUE CHANGED","old":"4,29,152.17","new":"4,29,218.2"},
@@ -220,6 +221,13 @@
   {"at":"2026-12-08T13:26:39.113Z","section":"Producer","name":"FACETS VIRTUE","state":"Gujarat","city":"Surat","key":"REG|Producer|98486","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
   {"at":"2026-12-08T13:26:39.113Z","section":"Producer","name":"SAMBANDAM SPINNING MILLS LIMITED","state":"Tamil Nadu","city":"Salem","key":"REG|Producer|98448","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
   {"at":"2026-12-08T13:26:39.113Z","section":"Producer","name":"TESCO METALS PRIVATE LIMITED","state":"Gujarat","city":"Surat","key":"REG|Producer|98536","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
-  {"at":"2026-12-08T13:26:39.113Z","section":"Refurbisher","name":"M/S. SUBASH CHANDER GUPTA AND SONS","state":"Delhi","city":"South West Delhi","key":"REG|Refurbisher|5033446","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Received 26-09-2026 | Authorization","new":"Status: Pending at CPCB | Received 08-12-2026 | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB"}
+  {"at":"2026-12-08T13:26:39.113Z","section":"Refurbisher","name":"M/S. SUBASH CHANDER GUPTA AND SONS","state":"Delhi","city":"South West Delhi","key":"REG|Refurbisher|5033446","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Received 26-09-2026 | Authorization","new":"Status: Pending at CPCB | Received 08-12-2026 | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB"},
+  {"at":"2026-12-08T14:38:46.906Z","section":"Dashboard","name":"Producer – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Applications Received","type":"VALUE CHANGED","old":"17,144","new":"17,145"},
+  {"at":"2026-12-08T14:38:46.906Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"520","new":"521"},
+  {"at":"2026-12-08T14:38:46.906Z","section":"Dashboard","name":"Iron – Credits Transferred","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Transferred","type":"VALUE CHANGED","old":"2,29,156.095143","new":"2,33,312.196143"},
+  {"at":"2026-12-08T14:38:46.906Z","section":"Dashboard","name":"Copper – Credits Transferred","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Transferred","type":"VALUE CHANGED","old":"24,116.599711","new":"24,760.675598"},
+  {"at":"2026-12-08T14:38:46.906Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"2,98,795.119445","new":"2,94,639.018445"},
+  {"at":"2026-12-08T14:38:46.906Z","section":"Dashboard","name":"Copper – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Available","type":"VALUE CHANGED","old":"32,116.888122","new":"31,472.812235"},
+  {"at":"2026-12-08T14:38:46.906Z","section":"Producer","name":"SCOPNIX INDIA TECHNOLOGY PRIVATE LIMITED","state":"Bihar","city":"Banka","key":"REG|Producer|98531","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
  ]
 }
