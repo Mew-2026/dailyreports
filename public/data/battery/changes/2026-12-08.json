@@ -1,7 +1,13 @@
 {
  "date": "2026-12-08",
  "runs": [
-  {"at":"2026-12-07T19:22:53.007Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-07T19:22:53.007Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-08T04:40:11.820Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
- "changes": []
+ "changes": [
+  {"at":"2026-12-08T04:40:11.820Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"257","new":"256"},
+  {"at":"2026-12-08T04:40:11.820Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1267","new":"1268"},
+  {"at":"2026-12-08T04:40:11.820Z","section":"Dashboard","name":"Lead – Credits Generated (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lead|Credits Generated (t)","type":"VALUE CHANGED","old":"2472380.912","new":"2472396.992"},
+  {"at":"2026-12-08T04:40:11.820Z","section":"Dashboard","name":"Lead – Credits Available (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lead|Credits Available (t)","type":"VALUE CHANGED","old":"847706.551","new":"847722.631"}
+ ]
 }
