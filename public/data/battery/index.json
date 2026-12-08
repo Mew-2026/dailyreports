@@ -1,8 +1,8 @@
 {
  "days": [
-  {"date":"2026-12-08","count":23},
+  {"date":"2026-12-08","count":25},
   {"date":"2026-12-07","count":44}
  ],
- "updatedAt": "2026-12-08T06:15:39.865Z",
- "lastRun": {"at":"2026-12-08T06:15:39.865Z","date":"2026-12-08","count":7,"baseline":false,"warnings":[],"source":"manual"}
+ "updatedAt": "2026-12-08T06:50:10.751Z",
+ "lastRun": {"at":"2026-12-08T06:50:10.751Z","date":"2026-12-08","count":2,"baseline":false,"warnings":[],"source":"manual"}
 }

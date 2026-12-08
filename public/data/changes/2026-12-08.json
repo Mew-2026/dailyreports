@@ -1,7 +1,14 @@
 {
  "date": "2026-12-08",
  "runs": [
-  {"at":"2026-12-07T19:22:53.007Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-07T19:22:53.007Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-08T06:50:10.751Z","count":5,"baseline":false,"warnings":[],"source":"manual"}
  ],
- "changes": []
+ "changes": [
+  {"at":"2026-12-08T06:50:10.751Z","section":"Summary","type":"COUNT CHANGED","name":"Applications Received (Total)","state":"Producers","city":"","old":"260","new":"259","key":"SUMMARY|Producers|Applications Received (Total)"},
+  {"at":"2026-12-08T06:50:10.751Z","section":"Summary","type":"COUNT CHANGED","name":"Under Process","state":"Producers","city":"","old":"27","new":"28","key":"SUMMARY|Producers|Under Process"},
+  {"at":"2026-12-08T06:50:10.751Z","section":"Summary","type":"COUNT CHANGED","name":"Incomplete","state":"Producers","city":"","old":"109","new":"107","key":"SUMMARY|Producers|Incomplete"},
+  {"at":"2026-12-08T06:50:10.751Z","section":"Producer","type":"STATUS CHANGED","name":"SUREKHA SHRIKANT PASALKAR","state":"Maharashtra","city":"Pune","old":"Incomplete","new":"Under Process","key":"APP|Producer|SUREKHA SHRIKANT PASALKAR|S.NO.44/13, NARHE, PUNE|16-01-2025"},
+  {"at":"2026-12-08T06:50:10.751Z","section":"Producer","type":"REMOVED","name":"SHIVAJI RATAN KALYANKAR","state":"Maharashtra","city":"Chhatrapati Sambhajinagar","old":"Incomplete","new":"","key":"APP|Producer|SHIVAJI RATAN KALYANKAR|GUT NO.294, TURKABAD KHARADI|27-03-2026"}
+ ]
 }
