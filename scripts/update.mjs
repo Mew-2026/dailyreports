@@ -32,7 +32,7 @@ async function runPortal({ name, mod, dir }, source) {
   };
   const r = mod.buildUpdate(fetched, state, { source });
   if (!r.files) { console.log(`${name}: no changes on ${day} - nothing to publish`); return 0; }
-  for (const [rel, obj] of Object.entries(r.files)) await writeFile(path.join(dir, rel), toJson(obj), 'utf8');
+  for (const [rel, obj] of Object.entries(r.files)) { await mkdir(path.dirname(path.join(dir, rel)), { recursive: true }); await writeFile(path.join(dir, rel), toJson(obj), 'utf8'); }
   console.log(`${name}: ${r.baseline ? 'baseline saved' : `${r.changes.length} change(s) on ${day}`}`);
   if (r.warnings.length) console.log(`${name}: WARNING ${r.warnings.join('; ')}`);
   return r.changes.length;

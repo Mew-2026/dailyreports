@@ -112,3 +112,16 @@ dialog.pop::backdrop { background: rgba(15, 23, 42, .55); }
 .blog-sum-head { font-weight: 600; margin-bottom: .25rem; }
 .blog-sum ul li { margin-bottom: .15rem; }
 .blog-sum-note { font-size: .72rem; margin-top: .25rem; }
+
+/* daily reports (team report layout) */
+.rep-title { margin: .25rem 0 1rem; } .rep-title h2 { font-size: 1.6rem; font-weight: 700; margin: 0 0 .15rem; }
+.rep-block { margin-bottom: 1.5rem; } .rep-h { font-size: 1.05rem; font-weight: 700; margin-bottom: .5rem; }
+.rep-table { border: 1px solid var(--tblr-border-color); background: var(--tblr-bg-surface); }
+.rep-table th { background: var(--tblr-bg-surface-secondary); font-size: .8rem; text-transform: none; letter-spacing: 0; font-weight: 700; color: var(--tblr-body-color); }
+.rep-table th, .rep-table td { border: 1px solid var(--tblr-border-color); padding: .45rem .7rem; vertical-align: middle; }
+.rep-table .mono { font-family: var(--tblr-font-monospace); white-space: nowrap; }
+.rep-total td { background: #fff3bf !important; font-weight: 700; color: #1d273b; }
+[data-bs-theme=dark] .rep-total td { background: #5c4a0b !important; color: #fff; }
+.rep-none { color: var(--tblr-secondary); }
+.rep-up { color: #2b8a3e; } .rep-down { color: #c92a2a; }
+@media print { .rep-table { font-size: 11px; } .rep-block { break-inside: avoid; } }

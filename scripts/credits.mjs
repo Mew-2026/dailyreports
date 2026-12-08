@@ -12,6 +12,7 @@ export const SECTIONS = {
   battery: 'Battery – credits bought (producers)',
   batteryRecycler: 'Battery – credits transferred (recyclers)',
   batteryTarget: 'Battery – EPR targets generated (producers)',
+  batteryGenerated: 'Battery – credits generated (recyclers)',
   usedOil: 'Used Oil – certificates transferred (recyclers)',
 };
 
@@ -49,8 +50,9 @@ async function batteryMetal(url, metal) {
     const name = clean(r.users?.legal_name), state = fixState(r.users?.state_name), city = cityOf(r.reg_address || r.users?.reg_address, r.users?.state_name);
     const credits = num(r.credits_received) || 0, target = num(r.epr_targets) || 0;
     const base = { name, state, city, item: title(metal) };
-    if (credits > 0) out.push({ key: `BAT|${metal}|${r.user_id}`, section: 'battery', ...base, value: Math.round(credits * 1000) / 1000 });
-    if (target > 0) out.push({ key: `BATT|${metal}|${r.user_id}`, section: 'batteryTarget', ...base, value: Math.round(target * 1000) / 1000 });
+    const r3 = (v) => Math.round(v * 1000) / 1000;
+    if (credits > 0) out.push({ key: `BAT|${metal}|${r.user_id}`, section: 'battery', ...base, value: r3(credits), target: r3(target) });
+    if (target > 0) out.push({ key: `BATT|${metal}|${r.user_id}`, section: 'batteryTarget', ...base, value: r3(target), credits: r3(credits) });
   }
   return out;
 }
@@ -66,11 +68,19 @@ async function batteryRecMetal(url, metal) {
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const j = await res.json();
   if (!Array.isArray(j.data)) throw new Error('no recycler list');
-  return j.data.map((r) => {
+  // two rows per recycler: credits used so far (rises = transferred to producers) and credits generated so far
+  // (used + net available; rises = new credits generated). Each carries the recycler's net available credits.
+  const r3 = (v) => Math.round(v * 1000) / 1000;
+  const out = [];
+  for (const r of j.data) {
     const u = r.user || r.user_info || {};
-    return { key: `BATR|${metal}|${r.user_id ?? r.gen_user_id}`, section: 'batteryRecycler', name: clean(u.legal_name), state: fixState(u.state_name),
-      city: cityOf(r.reg_address || u.reg_address, u.state_name), item: title(metal), value: Math.round((num(r.used_credits) || 0) * 1000) / 1000 };
-  }).filter((r) => r.value > 0 && r.name);
+    const id = r.user_id ?? r.gen_user_id, used = num(r.used_credits) || 0, avail = num(r.net_available_credits) || 0;
+    const base = { name: clean(u.legal_name), state: fixState(u.state_name), city: cityOf(r.reg_address || u.reg_address, u.state_name), item: title(metal), avail: r3(avail) };
+    if (!base.name) continue;
+    if (used > 0) out.push({ key: `BATR|${metal}|${id}`, section: 'batteryRecycler', ...base, value: r3(used) });
+    if (used + avail > 0) out.push({ key: `BATG|${metal}|${id}`, section: 'batteryGenerated', ...base, value: r3(used + avail) });
+  }
+  return out;
 }
 
 async function battery() {
@@ -113,7 +123,7 @@ async function battery() {
   for (const r of rows) { const g = gst.get(+r.key.split('|')[2]) || gst.get(r.key.split('|')[2]); if (g) r.gst = g; }
   const rec = await recP;
   const empty = [], errors = [];
-  if (rec.bad.length) { empty.push('batteryRecycler'); errors.push(`${SECTIONS.batteryRecycler}: ${rec.bad.join('; ')}`); }
+  if (rec.bad.length) { empty.push('batteryRecycler', 'batteryGenerated'); errors.push(`${SECTIONS.batteryRecycler}: ${rec.bad.join('; ')}`); }
   else rows.push(...rec.out);
   return { rows, national, empty, errors };
 }
@@ -143,7 +153,7 @@ export async function fetchCurrent() {
   const errors = [], empty = [], rows = [];
   let national = null;
   const res = await Promise.allSettled(Object.values(SOURCES).map((f) => f()));
-  const OWN = { battery: ['battery', 'batteryRecycler', 'batteryTarget'], usedOil: ['usedOil'] };   // sections each source fills
+  const OWN = { battery: ['battery', 'batteryRecycler', 'batteryTarget', 'batteryGenerated'], usedOil: ['usedOil'] };   // sections each source fills
   Object.keys(SOURCES).forEach((id, i) => {
     if (res[i].status !== 'fulfilled') { errors.push(`${SECTIONS[id]}: ${res[i].reason.message}`); empty.push(...OWN[id]); return; }
     const v = res[i].value;
@@ -172,7 +182,7 @@ function nationalRise(prevN, curN) {
 // Battery: match a recycler's "credits used" rise with a producer's "credits received" rise of the same metal and
 // the same amount on the same day - that is one credit transfer (recycler -> producer). The portal does not
 // publish the pairs, so a match is only made when exactly the same quantity moved on both sides.
-const party = (c) => ({ key: c.key, name: c.name, state: c.state, city: c.city, gst: c.gst || '' });
+const party = (c) => ({ key: c.key, name: c.name, state: c.state, city: c.city, gst: c.gst || '', ...(c.avail != null ? { avail: c.avail } : {}), ...(c.target != null ? { target: c.target } : {}) });
 export function pairTransfers(changes) {
   const recs = changes.filter((c) => c.section === SECTIONS.batteryRecycler && !c.to);
   const prods = changes.filter((c) => c.section === SECTIONS.battery && !c.from);
@@ -196,7 +206,8 @@ export function buildUpdate({ at, cur, empty = [], errors = [] }, state, { sourc
     const old = prev.rows.filter((r) => r.section === sec);
     if (old.length) { cur.rows.push(...old); warnings.push(`${SECTIONS[sec]}: kept previous figures`); }
   }
-  const changes = [];
+  const changes = [], drops = [];
+  let moved = false;                                   // any figure changed at all (rises, falls, rows added / gone)
   if (prev) {
     const pm = new Map(prev.rows.map((r) => [r.key, r]));
     // a section that is new in this file (added later) starts as a baseline, not as a flood of "transfers"
@@ -205,17 +216,25 @@ export function buildUpdate({ at, cur, empty = [], errors = [] }, state, { sourc
       if (!known.has(r.section)) continue;
       const old = pm.get(r.key)?.value ?? 0;
       const delta = Math.round((r.value - old) * 1000) / 1000;
-      if (delta > 0) changes.push({ at, section: SECTIONS[r.section], type: 'CREDITS', key: r.key, name: r.name, gst: r.gst || '', state: r.state || '', city: r.city || '', item: r.item, old, new: r.value, delta });
+      if (delta !== 0 || !pm.has(r.key)) moved = true;
+      if (delta < 0) drops.push({ at, section: SECTIONS[r.section], key: r.key, name: r.name, item: r.item, old, new: r.value, delta });
+      if (delta > 0) changes.push({ at, section: SECTIONS[r.section], type: 'CREDITS', key: r.key, name: r.name, gst: r.gst || '', state: r.state || '', city: r.city || '', item: r.item, old, new: r.value, delta,
+        ...(r.avail != null ? { avail: r.avail } : {}), ...(r.target != null ? { target: r.target } : {}) });
+      else if (r.avail != null && pm.get(r.key)?.avail !== r.avail) moved = true;      // net available changed
     }
+    const curKeys = new Set(cur.rows.map((r) => r.key));
+    for (const p of prev.rows) if (!curKeys.has(p.key)) { moved = true; drops.push({ at, section: SECTIONS[p.section], key: p.key, name: p.name, item: p.item, old: p.value, new: null, delta: -p.value, gone: true }); }
   }
   if (!cur.national && prev?.national) cur.national = prev.national;          // Battery failed this time: keep the totals
   const rise = nationalRise(prev?.national, cur.national);
   const firstTotals = cur.national && !prev?.national;                         // start recording national totals
-  if (!baseline && !changes.length && !warnings.length && !Object.keys(rise).length && !firstTotals && state.dayData) return { day, changes, warnings, baseline, files: null };
+  // every movement is saved (not only rises): otherwise a fall would make the next rise look smaller than it was
+  if (!baseline && !moved && !changes.length && !warnings.length && !Object.keys(rise).length && !firstTotals && state.dayData) return { day, changes, warnings, baseline, files: null };
 
   const dayData = state.dayData || { date: day, runs: [], changes: [] };
   dayData.runs.push({ at, count: changes.length, baseline, warnings, source });
   dayData.changes.push(...changes);
+  if (drops.length) dayData.decreases = [...(dayData.decreases || []), ...drops];   // falls / rows gone: kept for the record, not reported as leads
   pairTransfers(dayData.changes);
   dayData.national = dayData.national || {};                                  // Battery credits procured nationally today, per metal
   for (const [m, d] of Object.entries(rise)) dayData.national[m] = Math.round(((dayData.national[m] || 0) + d) * 1000) / 1000;
@@ -223,5 +242,7 @@ export function buildUpdate({ at, cur, empty = [], errors = [] }, state, { sourc
   idx.days = [...idx.days.filter((d) => d.date !== day), { date: day, count: dayData.changes.length }].sort((a, b) => b.date.localeCompare(a.date));
   idx.updatedAt = at;
   idx.lastRun = { at, date: day, count: changes.length, baseline, warnings, source };
-  return { day, changes, warnings, baseline, files: { [`changes/${day}.json`]: dayData, 'index.json': idx, 'latest.json': cur } };
+  // end-of-day snapshot of every figure (latest check of the day): lets any day's report be rebuilt or checked later
+  const snap = { date: day, at, national: cur.national || null, rows: Object.fromEntries(cur.rows.map((r) => [r.key, r.avail != null ? [r.value, r.avail] : r.value])) };
+  return { day, changes, warnings, baseline, files: { [`changes/${day}.json`]: dayData, 'index.json': idx, 'latest.json': cur, [`snapshots/${day}.json`]: snap } };
 }

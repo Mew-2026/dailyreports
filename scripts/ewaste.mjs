@@ -58,7 +58,8 @@ async function dashboard() {
   return metrics;
 }
 
-// EPR targets and credits by end product, current financial year (tonnes; the portal reports kg)
+// EPR targets and credits by end product, current financial year (tonnes; the portal reports kg). Kept exact
+// (to the milligram) so day-to-day differences are right; shown with up to 6 decimals.
 async function credits() {
   const years = await get('getAllFinanicalYear');
   const fy = (years || []).find((y) => y.isCurrentYear)?.financialYear;
@@ -76,8 +77,8 @@ async function credits() {
     const rows = await get(path);
     return (rows || []).map((r) => {
       const kg = num(r[valKey]);
-      const t = kg == null ? null : Math.round(kg / 10) / 100;   // kg -> tonnes, 2 dp
-      return { table, row: clean(r[nameKey]), col, display: fmt(t), value: t };
+      const t = kg == null ? null : Math.round(kg * 1e6) / 1e9;   // kg -> tonnes, exact to the milligram
+      return { table, row: clean(r[nameKey]), col, display: fmt(t, 6), value: t };
     });
   }));
   return out.flat();
