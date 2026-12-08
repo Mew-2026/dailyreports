@@ -68,7 +68,9 @@ function flatten(snap) {
   for (const m of snap.metrics) items.push({ section: 'Dashboard', key: `METRIC|${m.table}|${m.row}|${m.col}`, name: `${m.row} – ${m.col}`, state: m.table, city: '', watched: m.display, status: '' });
   for (const r of snap.regs) items.push({ section: r.category, key: r.key, name: r.name, state: r.state || '', city: r.district || '', watched: regWatched(r), status: r.status || '' });
   const seen = new Map();
-  for (const it of items) { const n = (seen.get(it.key) || 0) + 1; seen.set(it.key, n); if (n > 1) it.key += `#${n}`; }
+  // duplicates are numbered in a fixed order (by their details), so the portal listing them in a different order is not a change
+  for (const it of items) (seen.get(it.key) || seen.set(it.key, []).get(it.key)).push(it);
+  for (const g of seen.values()) if (g.length > 1) g.sort((a, b) => (a.watched < b.watched ? -1 : a.watched > b.watched ? 1 : 0)).forEach((it, i) => { if (i) it.key += `#${i + 1}`; });
   return items;
 }
 

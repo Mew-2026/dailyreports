@@ -146,7 +146,9 @@ function flatten(snap) {
     watched: `Generated: ${c.generated ?? ''} | Transferred: ${c.transferred ?? ''} | Available: ${c.available ?? ''}`,
   });
   const seen = new Map();                                       // same unit+address+date twice -> key#2
-  for (const it of items) { const n = (seen.get(it.key) || 0) + 1; seen.set(it.key, n); if (n > 1) it.key += `#${n}`; }
+  // duplicates are numbered in a fixed order (by their details), so the portal listing them in a different order is not a change
+  for (const it of items) (seen.get(it.key) || seen.set(it.key, []).get(it.key)).push(it);
+  for (const g of seen.values()) if (g.length > 1) g.sort((a, b) => (a.watched < b.watched ? -1 : a.watched > b.watched ? 1 : 0)).forEach((it, i) => { if (i) it.key += `#${i + 1}`; });
   return items;
 }
 
