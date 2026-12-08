@@ -8,7 +8,8 @@
   {"at":"2026-12-08T06:15:39.869Z","count":14,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-08T06:50:10.756Z","count":20,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-08T07:10:01.091Z","count":14,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-08T08:12:32.050Z","count":9,"baseline":false,"warnings":[],"source":"manual"}
+  {"at":"2026-12-08T08:12:32.050Z","count":9,"baseline":false,"warnings":[],"source":"manual"},
+  {"at":"2026-12-08T08:18:55.874Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-07T21:42:21.932Z","section":"Dashboard","name":"Iron – EPR Target","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|EPR Target","type":"VALUE CHANGED","old":"4,29,152.17","new":"4,29,218.2"},
@@ -95,6 +96,11 @@
   {"at":"2026-12-08T08:12:32.050Z","section":"Dashboard","name":"Copper – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Available","type":"VALUE CHANGED","old":"32,153.80248","new":"32,170.56492"},
   {"at":"2026-12-08T08:12:32.050Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,949.634228","new":"33,961.759228"},
   {"at":"2026-12-08T08:12:32.050Z","section":"Producer","name":"ACKERMANN MEDICAL PRIVATE LIMITED","state":"Delhi","city":"South West Delhi","key":"REG|Producer|95042","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB"},
-  {"at":"2026-12-08T08:12:32.050Z","section":"Producer","name":"SRE CORPORATION","state":"Tamil Nadu","city":"Coimbatore","key":"REG|Producer|98492","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
+  {"at":"2026-12-08T08:12:32.050Z","section":"Producer","name":"SRE CORPORATION","state":"Tamil Nadu","city":"Coimbatore","key":"REG|Producer|98492","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
+  {"at":"2026-12-08T08:18:55.874Z","section":"Dashboard","name":"Producer – Pending at Applicant","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Pending at Applicant","type":"VALUE CHANGED","old":"1,130","new":"1,129"},
+  {"at":"2026-12-08T08:18:55.874Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"535","new":"536"},
+  {"at":"2026-12-08T08:18:55.874Z","section":"Dashboard","name":"Aluminium – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Generated","type":"VALUE CHANGED","old":"31,751.526965","new":"31,752.660965"},
+  {"at":"2026-12-08T08:18:55.874Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,961.759228","new":"33,962.893228"},
+  {"at":"2026-12-08T08:18:55.874Z","section":"Producer","name":"INTERTECH TECHNOLOGIES PRIVATE LIMITED","state":"Maharashtra","city":"Palghar","key":"REG|Producer|98089","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB"}
  ]
 }
