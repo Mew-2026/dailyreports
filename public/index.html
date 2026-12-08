@@ -63,6 +63,15 @@
           </div>
         </div>
 
+        <!-- watchlist: changes for the companies this browser follows (companies.html#watch) -->
+        <div class="card mb-4" id="watchcard" hidden>
+          <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-star-filled text-yellow me-2"></i>Your watchlist – last 7 days</h3>
+            <a class="btn btn-sm btn-outline-primary ms-auto" href="companies.html#watch">Watchlist <i class="ti ti-arrow-right ms-1"></i></a>
+          </div>
+          <div class="list-group list-group-flush" id="watchlist"></div>
+        </div>
+
         <!-- latest EPR news and official notices (blog.html) -->
         <div class="card mb-4 home-news" id="newscard" hidden>
           <div class="card-header">
@@ -96,6 +105,8 @@
 </div>
 <script src="streams-config.js"></script>
 <script src="nav.js"></script>
+<script src="gst-match.js"></script>
+<script src="company-data.js"></script>
 <script src="home.js"></script>
 </body>
 </html>

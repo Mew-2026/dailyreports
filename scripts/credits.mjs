@@ -18,7 +18,7 @@ export const SECTIONS = {
 
 // City from a registered address: the last part that is not a PIN code / state / "India"
 function cityOf(addr, state) {
-  const parts = clean(addr).split(/[,\n]/).map((p) => p.replace(/\b\d{6}\b/g, '').replace(/[-.\s]+$/, '').trim()).filter(Boolean);
+  const parts = clean(addr).split(/[,\n]/).map((p) => p.replace(/\d{6}/g, '').replace(/[-.\s]+$/, '').trim()).filter(Boolean);
   const st = clean(state).toLowerCase();
   for (let i = parts.length - 1; i >= 0; i--) {
     const p = parts[i];

@@ -214,8 +214,26 @@ async function renderNews() {
   $('#newscard').hidden = false;
 }
 
+// changes in the last 7 days for the companies on this browser's watchlist
+async function renderWatch() {
+  const CD = window.CompanyData, wl = CD?.watch.list() || [];
+  if (!wl.length) return;
+  const day = (n) => CD.istDay(Date.now() - n * 86400000);
+  const [ents, ch] = await Promise.all([CD.allLatest(), CD.allChanges(day(6), day(0))]);
+  const keys = new Set(wl.map((w) => w.k));
+  const names = new Set(ents.filter((e) => keys.has(CD.companyKey(e)) || keys.has('NAME:' + CD.nameKey(e.name))).map((e) => CD.nameKey(e.name)));
+  const recent = ch.filter((c) => names.has(CD.nameKey(c.name))).sort((a, b) => (a.at < b.at ? 1 : -1)).slice(0, 10);
+  const t = (ts) => new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' }).format(new Date(ts));
+  const e = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  document.getElementById('watchlist').innerHTML = recent.length
+    ? recent.map((c) => `<div class="list-group-item small"><span class="text-secondary">${t(c.at)}</span> · <b>${e(c.name)}</b> · ${e(c.stream)} ${e(c.role)}: ${c.type === 'STATUS CHANGED' ? `${e(c.from)} → ${e(c.to)}` : e(c.type.toLowerCase())}</div>`).join('')
+    : `<div class="list-group-item small text-secondary">No changes in the last 7 days for the ${wl.length} compan${wl.length === 1 ? 'y' : 'ies'} you follow.</div>`;
+  document.getElementById('watchcard').hidden = false;
+}
+
 (async function init() {
   renderNews();
+  renderWatch().catch(() => {});
   await load();
   renderKpis(); renderStreams(); renderFeed();
 })();

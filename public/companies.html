@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPCB EPR Tracker – Company Reports</title>
+<!-- UI: Tabler (https://github.com/tabler/tabler, MIT) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.8.1/dist/css/tabler.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.34.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%227%22 fill=%22%232fb344%22/%3E%3C/svg%3E">
+<script>document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('theme') || 'light');</script>
+</head>
+<body data-stream="companies">
+<div class="page">
+  <header class="navbar navbar-expand-md d-print-none">
+    <div class="container-xl">
+      <a class="navbar-brand d-flex align-items-center gap-2 pe-3" href="./">
+        <span class="brand-mark brand-battery"><i class="ti ti-building"></i></span>
+        <span>
+          <span class="d-block lh-1">CPCB EPR Tracker</span>
+          <small class="text-secondary fw-normal">Company reports · all waste streams</small>
+        </span>
+      </a>
+      <div id="streams-nav" class="btn-group portal-switch me-auto" role="group" aria-label="Waste stream"></div>
+      <div class="navbar-nav flex-row order-md-last align-items-center gap-2">
+        <button id="theme" class="btn btn-ghost-secondary btn-icon" title="Light / dark"><i class="ti ti-moon"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-wrapper">
+    <div class="page-body">
+      <div class="container-xl">
+
+        <div class="d-flex flex-wrap align-items-end gap-3 mb-3">
+          <div>
+            <div class="page-pretitle">Company reports · Used Oil, Battery, Tyre, ELV, Plastic, E-Waste</div>
+            <h2 class="page-title" id="ctitle">Company reports</h2>
+          </div>
+          <div class="ms-auto d-flex flex-wrap align-items-center gap-2 d-print-none" id="controls"></div>
+        </div>
+        <ul class="nav nav-tabs mb-3 d-print-none flex-nowrap overflow-auto" id="tabs">
+          <li class="nav-item"><a class="nav-link" href="#new" data-r="new"><i class="ti ti-sparkles me-1"></i>New companies</a></li>
+          <li class="nav-item"><a class="nav-link" href="#status" data-r="status"><i class="ti ti-arrows-shuffle me-1"></i>Status changes</a></li>
+          <li class="nav-item"><a class="nav-link" href="#stuck" data-r="stuck"><i class="ti ti-hourglass me-1"></i>Stuck applications</a></li>
+          <li class="nav-item"><a class="nav-link" href="#c360" data-r="c360"><i class="ti ti-search me-1"></i>Company 360</a></li>
+          <li class="nav-item"><a class="nav-link" href="#states" data-r="states"><i class="ti ti-map-2 me-1"></i>State-wise</a></li>
+          <li class="nav-item"><a class="nav-link" href="#capacity" data-r="capacity"><i class="ti ti-gauge me-1"></i>Recycler capacity</a></li>
+          <li class="nav-item"><a class="nav-link" href="#shortfall" data-r="shortfall"><i class="ti ti-chart-arrows-vertical me-1"></i>Producer shortfall</a></li>
+          <li class="nav-item"><a class="nav-link" href="#stock" data-r="stock"><i class="ti ti-packages me-1"></i>Recycler credit stock</a></li>
+          <li class="nav-item"><a class="nav-link" href="#top" data-r="top"><i class="ti ti-trophy me-1"></i>Top buyers &amp; sellers</a></li>
+          <li class="nav-item"><a class="nav-link" href="#history" data-r="history"><i class="ti ti-timeline me-1"></i>Company history</a></li>
+          <li class="nav-item"><a class="nav-link" href="#watch" data-r="watch"><i class="ti ti-star me-1"></i>Watchlist</a></li>
+        </ul>
+        <div id="note" class="small text-secondary mb-2"></div>
+        <div id="report"></div>
+      </div>
+    </div>
+
+    <footer class="footer footer-transparent d-print-none">
+      <div class="container-xl small text-secondary">
+        Data: CPCB E-Waste, Battery and Used Oil EPR national dashboards (public; contact details are not stored), checked every hour.
+        UI: <a href="https://github.com/tabler/tabler" target="_blank" rel="noopener">Tabler</a>.
+      </div>
+    </footer>
+  </div>
+</div>
+<script src="streams-config.js"></script>
+<script src="nav.js"></script>
+<script src="gst-match.js"></script>
+<script src="table-tools.js"></script>
+<script src="company-data.js"></script>
+<script src="companies.js"></script>
+</body>
+</html>
