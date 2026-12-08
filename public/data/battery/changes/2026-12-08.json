@@ -11,7 +11,8 @@
   {"at":"2026-12-08T08:12:32.045Z","count":3,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-08T08:56:52.006Z","count":18,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-08T10:07:32.886Z","count":10,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-08T10:24:39.124Z","count":2,"baseline":false,"warnings":[],"source":"manual"}
+  {"at":"2026-12-08T10:24:39.124Z","count":2,"baseline":false,"warnings":[],"source":"manual"},
+  {"at":"2026-12-08T11:17:11.821Z","count":10,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-08T04:40:11.820Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"257","new":"256"},
@@ -75,6 +76,16 @@
   {"at":"2026-12-08T10:07:32.886Z","section":"Producer","name":"BRODERSEN SYSTEMS PRIVATE LIMITED","state":"Maharashtra","city":"","key":"REG|Producer|7841","type":"NEW REGISTRATION","old":"","new":"Issued 08-12-2026 | Labelling: No","status":""},
   {"at":"2026-12-08T10:07:32.886Z","section":"Producer","name":"AMPIN ENERGY GREEN SIXTEEN PRIVATE LIMITED","state":"Delhi","city":"","key":"REG|Producer|7826","type":"NEW REGISTRATION","old":"","new":"Issued 08-12-2026 | Labelling: No","status":""},
   {"at":"2026-12-08T10:24:39.124Z","section":"Dashboard","name":"Producer – Total Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Total Received","type":"VALUE CHANGED","old":"6956","new":"6957"},
-  {"at":"2026-12-08T10:24:39.124Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"216","new":"217"}
+  {"at":"2026-12-08T10:24:39.124Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"216","new":"217"},
+  {"at":"2026-12-08T11:17:11.821Z","section":"Dashboard","name":"Lithium – EPR Target (t)","state":"EPR Targets","city":"","key":"METRIC|EPR Targets|Lithium|EPR Target (t)","type":"VALUE CHANGED","old":"86106.023","new":"86106.129"},
+  {"at":"2026-12-08T11:17:11.821Z","section":"Dashboard","name":"Nickel – EPR Target (t)","state":"EPR Targets","city":"","key":"METRIC|EPR Targets|Nickel|EPR Target (t)","type":"VALUE CHANGED","old":"2269.623","new":"2270.639"},
+  {"at":"2026-12-08T11:17:11.821Z","section":"Dashboard","name":"Cobalt – EPR Target (t)","state":"EPR Targets","city":"","key":"METRIC|EPR Targets|Cobalt|EPR Target (t)","type":"VALUE CHANGED","old":"6692.446","new":"6692.574"},
+  {"at":"2026-12-08T11:17:11.821Z","section":"Dashboard","name":"Manganese – EPR Target (t)","state":"EPR Targets","city":"","key":"METRIC|EPR Targets|Manganese|EPR Target (t)","type":"VALUE CHANGED","old":"6889.42","new":"6889.484"},
+  {"at":"2026-12-08T11:17:11.821Z","section":"Dashboard","name":"Iron – EPR Target (t)","state":"EPR Targets","city":"","key":"METRIC|EPR Targets|Iron|EPR Target (t)","type":"VALUE CHANGED","old":"8872.505","new":"8873.458"},
+  {"at":"2026-12-08T11:17:11.821Z","section":"Dashboard","name":"Producer – Total Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Total Received","type":"VALUE CHANGED","old":"6957","new":"6958"},
+  {"at":"2026-12-08T11:17:11.821Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"217","new":"214"},
+  {"at":"2026-12-08T11:17:11.821Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1292","new":"1296"},
+  {"at":"2026-12-08T11:17:11.821Z","section":"Producer","name":"ROYAL ELECTRICALS","state":"Punjab","city":"","key":"REG|Producer|3020","type":"DETAILS CHANGED","old":"Issued 14-10-2025 | Labelling: No","new":"Issued 14-10-2025 | Labelling: Yes"},
+  {"at":"2026-12-08T11:17:11.821Z","section":"Producer","name":"MG MOTOR INDIA PRIVATE LIMITED","state":"Gujrat","city":"","key":"REG|Producer|178","type":"DETAILS CHANGED","old":"Issued 05-09-2023 | Labelling: No","new":"Issued 05-09-2023 | Labelling: Yes"}
  ]
 }

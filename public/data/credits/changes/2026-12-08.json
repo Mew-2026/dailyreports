@@ -8,7 +8,8 @@
   {"at":"2026-12-08T08:12:32.054Z","count":3,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-08T08:56:52.013Z","count":7,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-08T10:07:32.898Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-08T10:28:11.196Z","count":0,"baseline":false,"warnings":[],"source":"manual"}
+  {"at":"2026-12-08T10:28:11.196Z","count":0,"baseline":false,"warnings":[],"source":"manual"},
+  {"at":"2026-12-08T11:17:11.826Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-08T05:47:14.926Z","section":"Battery – credits bought (producers)","type":"CREDITS","key":"BAT|lead|648","name":"AMARA RAJA ENERGY & MOBILITY LIMITED","gst":"37AABCA9264E1ZO","state":"Andhra Pradesh","city":"","item":"Lead","old":9413.1,"new":10179.18,"delta":766.08},
@@ -27,7 +28,12 @@
   {"at":"2026-12-08T08:56:52.013Z","section":"Battery – EPR targets generated (producers)","type":"CREDITS","key":"BATT|zinc|8159","name":"SKANRAY TECHNOLOGIES LIMITED","gst":"29AALCS1086Q1ZG","state":"Karnataka","city":"Mysore","item":"Zinc","old":0,"new":0.01,"delta":0.01},
   {"at":"2026-12-08T10:07:32.898Z","section":"Battery – credits bought (producers)","type":"CREDITS","key":"BAT|lithium|1012","name":"Havells India Limited","gst":"09AAACH0351E1Z3","state":"Delhi","city":"– . (India)","item":"Lithium","old":0.19,"new":0.24,"delta":0.05,"target":2.869,"from":{"key":"BATR|lithium|6096","name":"SAGE GREEN INDUSTRIES PRIVATE LIMITED","state":"Madhya Pradesh","city":"Raisen","gst":"","avail":0.13}},
   {"at":"2026-12-08T10:07:32.898Z","section":"Battery – credits transferred (recyclers)","type":"CREDITS","key":"BATR|lithium|6096","name":"SAGE GREEN INDUSTRIES PRIVATE LIMITED","gst":"","state":"Madhya Pradesh","city":"Raisen","item":"Lithium","old":0.1,"new":0.15,"delta":0.05,"avail":0.13,"to":{"key":"BAT|lithium|1012","name":"Havells India Limited","state":"Delhi","city":"– . (India)","gst":"09AAACH0351E1Z3","target":2.869}},
-  {"at":"2026-12-08T10:07:32.898Z","section":"Battery – credits generated (recyclers)","type":"CREDITS","key":"BATG|lithium|6096","name":"SAGE GREEN INDUSTRIES PRIVATE LIMITED","gst":"","state":"Madhya Pradesh","city":"Raisen","item":"Lithium","old":0.23,"new":0.28,"delta":0.05,"avail":0.13}
+  {"at":"2026-12-08T10:07:32.898Z","section":"Battery – credits generated (recyclers)","type":"CREDITS","key":"BATG|lithium|6096","name":"SAGE GREEN INDUSTRIES PRIVATE LIMITED","gst":"","state":"Madhya Pradesh","city":"Raisen","item":"Lithium","old":0.23,"new":0.28,"delta":0.05,"avail":0.13},
+  {"at":"2026-12-08T11:17:11.826Z","section":"Battery – EPR targets generated (producers)","type":"CREDITS","key":"BATT|lithium|1575","name":"M/s STAUNCH ELECTRONICS INDIA LLP","gst":"09AEGFS0035M1ZU","state":"Uttar Pradesh","city":"Gautam Buddha Nagar","item":"Lithium","old":0.005,"new":0.11,"delta":0.105},
+  {"at":"2026-12-08T11:17:11.826Z","section":"Battery – EPR targets generated (producers)","type":"CREDITS","key":"BATT|nickel|1575","name":"M/s STAUNCH ELECTRONICS INDIA LLP","gst":"09AEGFS0035M1ZU","state":"Uttar Pradesh","city":"Gautam Buddha Nagar","item":"Nickel","old":0.044,"new":1.061,"delta":1.017},
+  {"at":"2026-12-08T11:17:11.826Z","section":"Battery – EPR targets generated (producers)","type":"CREDITS","key":"BATT|cobalt|1575","name":"M/s STAUNCH ELECTRONICS INDIA LLP","gst":"09AEGFS0035M1ZU","state":"Uttar Pradesh","city":"Gautam Buddha Nagar","item":"Cobalt","old":0.006,"new":0.133,"delta":0.127},
+  {"at":"2026-12-08T11:17:11.826Z","section":"Battery – EPR targets generated (producers)","type":"CREDITS","key":"BATT|manganese|1575","name":"M/s STAUNCH ELECTRONICS INDIA LLP","gst":"09AEGFS0035M1ZU","state":"Uttar Pradesh","city":"Gautam Buddha Nagar","item":"Manganese","old":0.003,"new":0.066,"delta":0.063},
+  {"at":"2026-12-08T11:17:11.826Z","section":"Battery – EPR targets generated (producers)","type":"CREDITS","key":"BATT|iron|1575","name":"M/s STAUNCH ELECTRONICS INDIA LLP","gst":"09AEGFS0035M1ZU","state":"Uttar Pradesh","city":"Gautam Buddha Nagar","item":"Iron","old":0.041,"new":0.994,"delta":0.953}
  ],
  "national": {"Lead":1766.578,"Iron":129,"Aluminium":212,"Lithium":0.05}
 }

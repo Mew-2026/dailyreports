@@ -3,13 +3,17 @@
  "runs": [
   {"at":"2026-12-07T19:22:53.008Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-08T10:07:32.887Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-08T10:24:39.125Z","count":2,"baseline":false,"warnings":[],"source":"manual"}
+  {"at":"2026-12-08T10:24:39.125Z","count":2,"baseline":false,"warnings":[],"source":"manual"},
+  {"at":"2026-12-08T11:17:11.822Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-08T10:07:32.887Z","section":"Dashboard","name":"RVSF – In Process","state":"Application Status","city":"","key":"METRIC|Application Status|RVSF|In Process","type":"VALUE CHANGED","old":"47","new":"46"},
   {"at":"2026-12-08T10:07:32.887Z","section":"Dashboard","name":"RVSF – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|RVSF|Incomplete","type":"VALUE CHANGED","old":"6","new":"7"},
   {"at":"2026-12-08T10:07:32.887Z","section":"RVSF","name":"RAIPUR GREEN ENERGY PRIVATE LIMITED","state":"Chhattisgarh","city":"","key":"REG|RVSF|RAIPUR GREEN ENERGY PRIVATE LIMITED|RAIPUR GREEN ENERGY , RING ROAD NO3 VIDHAN SABHA ROAD , NEAR SANGWARI DHABHA , GIRAUD, DHANELI , KHASARA NO 661 3, 660 2, 660 3","type":"STATUS CHANGED","old":"Status: In Process | Submitted 15-04-2026","new":"Status: Incomplete | Submitted 15-04-2026","oldStatus":"In Process","status":"Incomplete"},
   {"at":"2026-12-08T10:24:39.125Z","section":"RVSF","name":"VARDHMAN AUTO RECYCLING LLP","state":"Haryana","city":"","key":"REG|RVSF|VARDHMAN AUTO RECYCLING LLP|K. NO 18, MUSTTIL NO 6, MS 54, MATHURA RD, PALWAL, HARYANA 121002","type":"STATUS CHANGED","old":"Status: Incomplete | Submitted 16-05-2026","new":"Status: In Process | Submitted 16-05-2026","oldStatus":"Incomplete","status":"In Process"},
-  {"at":"2026-12-08T10:24:39.125Z","section":"RVSF","name":"SERVE UTTAM VENTURES PRIVATE LIMITED","state":"Haryana","city":"","key":"REG|RVSF|SERVE UTTAM VENTURES PRIVATE LIMITED|KHASRA NO. 25,14,22 3,19, 15,2 2,11, VILLAGE LOHAT TEHSIL BADLIDISTRICT JHAJJAR 124105","type":"STATUS CHANGED","old":"Status: In Process | Submitted 09-04-2026","new":"Status: Incomplete | Submitted 09-04-2026","oldStatus":"In Process","status":"Incomplete"}
+  {"at":"2026-12-08T10:24:39.125Z","section":"RVSF","name":"SERVE UTTAM VENTURES PRIVATE LIMITED","state":"Haryana","city":"","key":"REG|RVSF|SERVE UTTAM VENTURES PRIVATE LIMITED|KHASRA NO. 25,14,22 3,19, 15,2 2,11, VILLAGE LOHAT TEHSIL BADLIDISTRICT JHAJJAR 124105","type":"STATUS CHANGED","old":"Status: In Process | Submitted 09-04-2026","new":"Status: Incomplete | Submitted 09-04-2026","oldStatus":"In Process","status":"Incomplete"},
+  {"at":"2026-12-08T11:17:11.822Z","section":"Dashboard","name":"RVSF – In Process","state":"Application Status","city":"","key":"METRIC|Application Status|RVSF|In Process","type":"VALUE CHANGED","old":"46","new":"45"},
+  {"at":"2026-12-08T11:17:11.822Z","section":"Dashboard","name":"RVSF – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|RVSF|Incomplete","type":"VALUE CHANGED","old":"7","new":"8"},
+  {"at":"2026-12-08T11:17:11.822Z","section":"RVSF","name":"VARDHMAN AUTO RECYCLING LLP","state":"Haryana","city":"","key":"REG|RVSF|VARDHMAN AUTO RECYCLING LLP|K. NO 18, MUSTTIL NO 6, MS 54, MATHURA RD, PALWAL, HARYANA 121002","type":"STATUS CHANGED","old":"Status: In Process | Submitted 16-05-2026","new":"Status: Incomplete | Submitted 16-05-2026","oldStatus":"In Process","status":"Incomplete"}
  ]
 }
