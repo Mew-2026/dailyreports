@@ -3,7 +3,8 @@
  "runs": [
   {"at":"2026-12-07T19:22:53.007Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-08T04:40:11.820Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-08T05:47:14.921Z","count":12,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-08T05:47:14.921Z","count":12,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-08T06:15:39.865Z","count":7,"baseline":false,"warnings":[],"source":"manual"}
  ],
  "changes": [
   {"at":"2026-12-08T04:40:11.820Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"257","new":"256"},
@@ -21,6 +22,13 @@
   {"at":"2026-12-08T05:47:14.921Z","section":"Dashboard","name":"Aluminium – Credits Generated (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Aluminium|Credits Generated (t)","type":"VALUE CHANGED","old":"3073.907","new":"3285.907"},
   {"at":"2026-12-08T05:47:14.921Z","section":"Dashboard","name":"Aluminium – Credits Transferred (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Aluminium|Credits Transferred (t)","type":"VALUE CHANGED","old":"1958.319","new":"2170.319"},
   {"at":"2026-12-08T05:47:14.921Z","section":"Dashboard","name":"Iron – Credits Generated (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Iron|Credits Generated (t)","type":"VALUE CHANGED","old":"5161.463","new":"5290.463"},
-  {"at":"2026-12-08T05:47:14.921Z","section":"Dashboard","name":"Iron – Credits Transferred (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Iron|Credits Transferred (t)","type":"VALUE CHANGED","old":"2350.584","new":"2479.584"}
+  {"at":"2026-12-08T05:47:14.921Z","section":"Dashboard","name":"Iron – Credits Transferred (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Iron|Credits Transferred (t)","type":"VALUE CHANGED","old":"2350.584","new":"2479.584"},
+  {"at":"2026-12-08T06:15:39.865Z","section":"Dashboard","name":"Lead – Credits Procured (t)","state":"EPR Targets","city":"","key":"METRIC|EPR Targets|Lead|Credits Procured (t)","type":"VALUE CHANGED","old":"1625440.441","new":"1625440.939"},
+  {"at":"2026-12-08T06:15:39.865Z","section":"Dashboard","name":"Producer – Total Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Total Received","type":"VALUE CHANGED","old":"6954","new":"6955"},
+  {"at":"2026-12-08T06:15:39.865Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"249","new":"244"},
+  {"at":"2026-12-08T06:15:39.865Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1275","new":"1281"},
+  {"at":"2026-12-08T06:15:39.865Z","section":"Dashboard","name":"Lead – Credits Generated (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lead|Credits Generated (t)","type":"VALUE CHANGED","old":"2473146.992","new":"2473146.995"},
+  {"at":"2026-12-08T06:15:39.865Z","section":"Dashboard","name":"Lead – Credits Transferred (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lead|Credits Transferred (t)","type":"VALUE CHANGED","old":"1625440.441","new":"1625440.939"},
+  {"at":"2026-12-08T06:15:39.865Z","section":"Dashboard","name":"Lead – Credits Available (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lead|Credits Available (t)","type":"VALUE CHANGED","old":"847706.551","new":"847706.056"}
  ]
 }
