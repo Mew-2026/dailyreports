@@ -120,6 +120,18 @@ export default async function handler(req, res) {
         if (r.done) tree.push({ path: SUMMARIES_PATH, mode: '100644', type: 'blob', content: `${JSON.stringify(sums)}\n` });
       }
     } catch (e) { portals.summaries = { ok: false, error: e.message }; }
+    // Plastic processors' capacity (one request per processor): scheduled runs refresh the ones checked longest ago
+    try {
+      const left = 250_000 - (Date.now() - lastStart);
+      if (cron && left > 70_000) {
+        const pc = await import('../scripts/plastic-capacity.mjs');
+        const px = results.find((x) => x.p.id === 'plastic' && !x.error);
+        const regs = (px?.r.files?.['latest.json'] || (await repoFile('public/data/plastic/latest.json', head)))?.regs || [];
+        const r = await pc.refreshCapacity(regs, await repoFile(pc.CAPACITY_PATH, head), { budgetMs: Math.min(45_000, left - 60_000) });
+        portals.plasticCapacity = { ok: true, done: r.done, failed: r.failed, left: r.left };
+        if (r.done) tree.push({ path: pc.CAPACITY_PATH, mode: '100644', type: 'blob', content: `${JSON.stringify(r.cap)}\n` });
+      }
+    } catch (e) { portals.plasticCapacity = { ok: false, error: e.message }; }
     const summary ={ ok: true, checkedAt, changes, newsAdded, portals };
     if (!tree.length) return res.status(200).json({ ...summary, published: false });
 

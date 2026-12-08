@@ -5,6 +5,8 @@ const SECTIONS = [
   { name: 'Battery – credits transferred (recyclers)', title: 'Battery – Credits transferred', who: 'Recycler', item: 'Metal', icon: 'ti-recycle', g: 're', pair: 'Sold to' },
   { name: 'Battery – EPR targets generated (producers)', title: 'Battery – Target generated', who: 'Producer', item: 'Metal', icon: 'ti-target-arrow', g: 'ca', gst: true, unit: 'MT' },
   { name: 'Battery – credits generated (recyclers)', title: 'Battery – Credits generated', who: 'Recycler', item: 'Metal', icon: 'ti-plus', g: 're' },
+  { name: 'Used Oil – certificates generated (recyclers)', title: 'Used Oil – Certificates generated', who: 'Recycler', item: 'Type', icon: 'ti-plus', g: 're' },
+  { name: 'Used Oil – EPR targets generated (producers)', title: 'Used Oil – Target generated', who: 'Producer', item: 'Year', icon: 'ti-target-arrow', g: 'ca', gst: true, unit: 'MT' },
   { name: 'Used Oil – certificates transferred (recyclers)', title: 'Used Oil – Certificates transferred', who: 'Recycler', item: 'Type', icon: 'ti-droplet', g: 're', gst: true },
 ];
 const $ = (s) => document.querySelector(s);

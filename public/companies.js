@@ -200,7 +200,9 @@ async function tab360() {
       const m = bat.get(r.item) || {};
       if (r.section === 'battery') m.bought = r.value; if (r.section === 'batteryTarget') { m.target = r.value; m.bought ??= r.credits; }
       if (r.section === 'batteryRecycler') m.used = r.value; if (r.section === 'batteryGenerated') { m.gen = r.value; m.avail = r.avail; }
-      if (r.section === 'usedOil') m.uo = r.value;
+      if (r.section === 'usedOil') { m.uo = r.value; m.avail = r.avail; }
+      if (r.section === 'usedOilGenerated') m.gen = r.value;
+      if (r.section === 'usedOilTarget') m.target = r.value;
       bat.set(r.item, m);
     }
     const recent = ch.filter((c) => keys.has(CD.nameKey(c.name))).sort((a, b) => (a.at < b.at ? 1 : -1)).slice(0, 15);
@@ -252,14 +254,24 @@ async function tabStates() {
 async function tabCapacity() {
   controls(streamSel());
   loading();
-  const ents = await CD.allLatest(sids());
+  const [ents, pcap] = await Promise.all([CD.allLatest(sids()), sids().includes('plastic') ? CD.getJson('data/plastic/capacity.json').catch(() => null) : null]);
+  if (pcap) for (const e of ents) if (e.sid === 'plastic' && e.role === 'PWP') { const c = pcap.rows[String(e.key).split('|')[1]]; if (c && c.items.length) {
+    // the same plant capacity is often listed once per plastic category (CAT-I…IV): count each process / product / capacity once
+    const seen = new Map();
+    for (const [cat, proc, prod, q] of c.items) { const k = `${proc}|${prod}|${q}`; const x = seen.get(k) || { proc, prod, q, cats: [] }; x.cats.push(cat); seen.set(k, x); }
+    const u = [...seen.values()];
+    e.capacity = Math.round(u.reduce((t, x) => t + x.q, 0) * 1000) / 1000;
+    e.capDetail = u.map((x) => `${x.proc}${x.prod ? ' – ' + x.prod : ''} (${x.cats.join(', ')}): ${n0(x.q)}`).join('; ');
+    if (!(e.capacity > 0)) delete e.capacity;
+  } }
   const recyclers = ents.filter((e) => /recycl|rvsf|pwp|processor|retread|refurb/i.test(e.role));
   const rows = recyclers.filter((e) => e.capacity != null);
   const by = {}; for (const e of recyclers) { by[e.stream] ||= [0, 0]; by[e.stream][0]++; if (e.capacity != null) by[e.stream][1]++; }
-  $('#note').innerHTML = `Recyclers / processors with the registered capacity the portal publishes (tonnes per year). Coverage: ${Object.entries(by).map(([s, [a, b]]) => `${esc(s)} ${b} of ${a}`).join(' · ')}. Portals that publish no capacity show none.`;
+  $('#note').innerHTML = `Recyclers / processors with the registered capacity the portal publishes (tonnes per year). Coverage: ${Object.entries(by).map(([s, [a, b]]) => `${esc(s)} ${b} of ${a}`).join(' · ')}. Plastic = processing capacity of registered processors (PWP), refreshed daily; E-Waste = CTO capacity. Battery, Tyre, ELV and Used Oil publish no capacity.`;
   grid($('#report'), {
     file: 'recycler-capacity', rows, sortKey: 'capacity', empty: 'No capacity published for the chosen stream.',
-    cols: [C.star, C.stream, C.role, C.name, C.state, C.city, C.gst, C.status, { k: 'capacity', label: 'Capacity (MTA)', num: true, v: (r) => r.capacity, h: (r) => `<b>${n0(r.capacity)}</b>` }],
+    cols: [C.star, C.stream, C.role, C.name, C.state, C.city, C.gst, C.status, { k: 'capacity', label: 'Capacity (tonnes / year)', num: true, v: (r) => r.capacity, h: (r) => `<b>${n0(r.capacity)}</b>` },
+      { k: 'capDetail', label: 'Process / product', v: (r) => r.capDetail || r.info || '', h: (r) => `<span class="small text-secondary">${esc(r.capDetail || r.info || '')}</span>` }],
   });
 }
 
@@ -302,8 +314,10 @@ const SECTION = {
   'Battery – EPR targets generated (producers)': ['Battery', 'Producer', 'EPR target raised'],
   'Battery – credits generated (recyclers)': ['Battery', 'Recycler', 'Credits generated'],
   'Used Oil – certificates transferred (recyclers)': ['Used Oil', 'Recycler', 'Certificates transferred (sold)'],
+  'Used Oil – certificates generated (recyclers)': ['Used Oil', 'Recycler', 'Certificates generated'],
+  'Used Oil – EPR targets generated (producers)': ['Used Oil', 'Producer', 'EPR target raised'],
 };
-const COVER = 'Company credit figures are published by the Battery and Used Oil portals only. Tyre and ELV publish none; Plastic and E-Waste are being checked.';
+const COVER = "Company credit figures are published by the Battery and Used Oil portals only. Tyre, ELV and E-Waste publish none publicly; the Plastic portal's per-company certificate list does not add up to its own totals, so it is not used.";
 
 // ---------- 8. Producer shortfall ----------
 async function tabShortfall() {
@@ -314,7 +328,9 @@ async function tabShortfall() {
     const bought = r.credits || 0, needed = Math.max(0, Math.round((r.value - bought) * 1000) / 1000);
     return { stream: 'Battery', role: 'Producer', name: r.name, state: r.state, city: r.city, gst: r.gst || '', item: r.item, target: r.value, bought, needed, pct: r.value > 0 ? Math.min(100, (bought / r.value) * 100) : null };
   });
-  $('#note').innerHTML = `Every producer's current EPR target and the credits bought against it, per material (tonnes, current financial year as shown by the portal). ${esc(COVER)}
+  // Used Oil publishes each producer's target per year, but not the certificates it bought
+  rows.push(...l.rows.filter((r) => r.section === 'usedOilTarget').map((r) => ({ stream: 'Used Oil', role: 'Producer', name: r.name, state: r.state, city: r.city, gst: r.gst || '', item: r.item, target: r.value, bought: null, needed: null, pct: null })));
+  $('#note').innerHTML = `Every producer's EPR target and the credits bought against it, per material (tonnes). Battery: current target and credits received. Used Oil: target per financial year (the portal does not publish certificates bought per producer, so those columns are empty). ${esc(COVER)}
     <br><b>Note:</b> CPCB's per-producer “credits received” covers only part of what is bought nationally, so “still needed” can be overstated for some producers.`;
   grid($('#report'), {
     file: 'producer-shortfall', rows, sortKey: 'needed',
@@ -383,7 +399,7 @@ async function tabHistory() {
   const keys = l.rows.filter((r) => hit(r.name, r.gst)).map((r) => r);
   const days = idx.days.map((d) => d.date).sort();
   const snaps = await Promise.all(days.map((d) => (CR['s' + d] ||= CD.getJson(`data/credits/snapshots/${d}.json`).catch(() => null))));
-  const LBL = { battery: 'Credits bought', batteryTarget: 'EPR target', batteryRecycler: 'Credits used (sold)', batteryGenerated: 'Credits generated', usedOil: 'Certificates transferred' };
+  const LBL = { battery: 'Credits bought', batteryTarget: 'EPR target', batteryRecycler: 'Credits used (sold)', batteryGenerated: 'Credits generated', usedOil: 'Certificates transferred', usedOilGenerated: 'Certificates generated', usedOilTarget: 'EPR target' };
   const daily = [];
   snaps.forEach((s, i) => { if (!s) return; for (const r of keys) { const v = s.rows[r.key]; if (v == null) continue; const [val, avail] = Array.isArray(v) ? v : [v, null]; daily.push({ day: days[i], name: r.name, item: r.item, what: LBL[r.section] || r.section, val, avail }); } });
   $('#report').innerHTML = `<div class="card mb-3"><div class="card-header"><h3 class="card-title">Events</h3><span class="badge bg-secondary-lt ms-auto">${events.length}</span></div>

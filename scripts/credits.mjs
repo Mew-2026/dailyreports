@@ -14,6 +14,8 @@ export const SECTIONS = {
   batteryTarget: 'Battery – EPR targets generated (producers)',
   batteryGenerated: 'Battery – credits generated (recyclers)',
   usedOil: 'Used Oil – certificates transferred (recyclers)',
+  usedOilGenerated: 'Used Oil – certificates generated (recyclers)',
+  usedOilTarget: 'Used Oil – EPR targets generated (producers)',
 };
 
 // City from a registered address: the last part that is not a PIN code / state / "India"
@@ -130,19 +132,46 @@ async function battery() {
 
 // ---------- Used Oil: recyclers' certificates transferred ----------
 async function usedOil() {
-  const { html } = await getPage('https://eprusedoil.cpcb.gov.in/national-dashboard', { timeout: 120_000 });
+  const URL0 = 'https://eprusedoil.cpcb.gov.in';
+  const { html, cookie } = await getPage(`${URL0}/national-dashboard`, { timeout: 120_000 });
   const at = html.indexOf('id="recyclerDetailsTable"');
   if (at < 0) throw new Error('recycler certificate table not found');
-  const rows = [];
+  const rows = [], empty = [], errors = [];
+  // recyclers: certificates generated / transferred / available so far (the person's "User Name" column is not kept)
   for (const tr of html.slice(at, html.indexOf('</table>', at)).matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)) {
     const td = [...tr[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => clean(m[1]));
     if (td.length < 9 || !td[1]) continue;
-    const [, company, , address, state, district, , transferred] = td;
-    rows.push({ key: `UO|${company.toUpperCase()}|${address.toUpperCase()}`, section: 'usedOil', name: company, state, city: district, item: 'Used oil', value: num(transferred) ?? 0 });
+    const [, company, , address, state, district, generated, transferred, available] = td;
+    const base = { name: company, state, city: district, item: 'Used oil', avail: num(available) ?? 0 };
+    const k = `${company.toUpperCase()}|${address.toUpperCase()}`;
+    rows.push({ key: `UO|${k}`, section: 'usedOil', ...base, value: num(transferred) ?? 0 });
+    rows.push({ key: `UOG|${k}`, section: 'usedOilGenerated', ...base, value: num(generated) ?? 0 });
   }
   if (!rows.length) throw new Error('recycler certificate table is empty');
-  return rows;
+  // producers: EPR target per financial year (the "Total EPR Target" tiles; adds up exactly to the portal's totals)
+  try {
+    const token = (html.match(/_token:\s*["']([^"']+)/) || [])[1];
+    const years = [...html.matchAll(/data-id="(\d+)"\s+data-year="(\d{4}-\d{4})"/g)].map((m) => ({ id: m[1], fy: m[2] }));
+    if (!token || !years.length) throw new Error('target tiles not found');
+    for (const y of years) {
+      const res = await fetch(`${URL0}/eprdashboardtab`, {
+        method: 'POST', body: new URLSearchParams({ _token: token, year: y.id }), signal: AbortSignal.timeout(120_000),
+        headers: { 'User-Agent': UA, Cookie: cookie, 'X-Requested-With': 'XMLHttpRequest', 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8', Referer: `${URL0}/national-dashboard`, Origin: URL0, Accept: 'application/json' },
+      });
+      if (!res.ok) throw new Error(`targets ${y.fy}: HTTP ${res.status}`);
+      const j = await res.json();
+      for (const p of j.total_application || []) {
+        const t = num(p.metrics?.eprTargetSum) || 0;
+        if (t <= 0) continue;
+        const gst = cleanGstLocal(p.gst_number);
+        rows.push({ key: `UOT|${y.fy}|${gst || clean(p.company_name).toUpperCase()}`, section: 'usedOilTarget', name: clean(p.company_name), gst, state: title(clean(p.state_name)),
+          city: cityOf(p.registered_address, p.state_name), item: `Used oil FY ${y.fy}`, value: Math.round(t * 1000) / 1000 });
+      }
+    }
+  } catch (e) { empty.push('usedOilTarget'); errors.push(`${SECTIONS.usedOilTarget}: ${e.message}`); }
+  return { rows, empty, errors };
 }
+const cleanGstLocal = (v) => { const g = String(v ?? '').replace(/\s+/g, '').toUpperCase(); return /^\d{2}[A-Z0-9]{10}[A-Z0-9]Z[A-Z0-9]$/.test(g) ? g : ''; };
 
 // Plastic is not included: its per-processor certificate list (catwise_certificates) returns repeated rows and
 // copies of other categories, and does not add up to the portal's own totals - not reliable enough for leads.
@@ -153,7 +182,7 @@ export async function fetchCurrent() {
   const errors = [], empty = [], rows = [];
   let national = null;
   const res = await Promise.allSettled(Object.values(SOURCES).map((f) => f()));
-  const OWN = { battery: ['battery', 'batteryRecycler', 'batteryTarget', 'batteryGenerated'], usedOil: ['usedOil'] };   // sections each source fills
+  const OWN = { battery: ['battery', 'batteryRecycler', 'batteryTarget', 'batteryGenerated'], usedOil: ['usedOil', 'usedOilGenerated', 'usedOilTarget'] };   // sections each source fills
   Object.keys(SOURCES).forEach((id, i) => {
     if (res[i].status !== 'fulfilled') { errors.push(`${SECTIONS[id]}: ${res[i].reason.message}`); empty.push(...OWN[id]); return; }
     const v = res[i].value;
