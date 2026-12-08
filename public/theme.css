@@ -159,3 +159,12 @@ dialog.pop, .tt-menu, .cap-preview-box { border-radius: 16px; border: 1px solid 
 /* report tables (Lead, Used Oil, E-Waste): normal-case headers keep narrow columns readable */
 .table.rep-table thead th, .rep-table th { text-transform: none; letter-spacing: 0; font-size: .78rem; }
 @media (max-width: 575.98px) { .page-title { font-size: 1.2rem; } .rep-title h2 { font-size: 1.3rem; } .home-title { font-size: 1.6rem; } }
+
+/* app-style page changes (router.js): quick fade, sidebar and top bar stay still, thin loading bar while fetching */
+.app-sidebar { view-transition-name: sidebar; }
+.page > header.navbar { view-transition-name: topbar; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .16s; }
+::view-transition-group(sidebar), ::view-transition-group(topbar) { animation-duration: 0s; }
+html.is-routing body::after { content: ''; position: fixed; top: 0; left: 0; height: 3px; z-index: 3000; background: var(--g-accent);
+  animation: route-bar 1.2s ease-out forwards; box-shadow: 0 0 8px rgba(13, 148, 136, .6); }
+@keyframes route-bar { from { width: 0; } 60% { width: 70%; } to { width: 90%; } }

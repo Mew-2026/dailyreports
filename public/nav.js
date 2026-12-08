@@ -1,8 +1,17 @@
 // Left sidebar shown on every page: home, the six waste streams, the reports (with their sub-reports) and EPR Updates.
 // On small screens it slides in from the left via the menu button added to the top bar.
+// window.NavBuild() rebuilds it for the current page (router.js calls it after swapping pages in place).
 (function () {
   if (!window.STREAMS) return;
   const S = window.STREAMS;
+  let setOpen = () => {}, mark = () => {};
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+  window.addEventListener("hashchange", () => mark());
+
+  function build() {
+  const oldAside = document.getElementById("app-sidebar");
+  const keepScroll = oldAside?.querySelector(".sb-nav")?.scrollTop || 0;
+  oldAside?.remove(); document.querySelector(".sb-backdrop")?.remove();
   const cur = new URLSearchParams(location.search).get('s') || document.body.dataset.stream || 'usedOil';
   const page = location.pathname.split('/').pop() || 'index.html';
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -44,6 +53,7 @@
   backdrop.className = 'sb-backdrop d-print-none';
   document.body.prepend(aside);
   document.body.prepend(backdrop);
+  aside.querySelector(".sb-nav").scrollTop = keepScroll;
   document.body.classList.add('has-sidebar');
 
   // the old stream buttons in the top bar are replaced by the sidebar
@@ -52,21 +62,20 @@
 
   // menu button for small screens
   const bar = document.querySelector('.page > header.navbar .container-xl');
-  if (bar) {
+  setOpen = (open) => { document.body.classList.toggle('sb-open', open); document.querySelector('.sb-toggle')?.setAttribute('aria-expanded', String(open)); };
+  if (bar && !bar.querySelector('.sb-toggle')) {
     const b = document.createElement('button');
     b.className = 'btn btn-ghost-secondary btn-icon sb-toggle me-2';
     b.title = 'Menu'; b.setAttribute('aria-controls', 'app-sidebar'); b.setAttribute('aria-expanded', 'false');
     b.innerHTML = '<i class="ti ti-menu-2"></i>';
     bar.prepend(b);
-    const set = (open) => { document.body.classList.toggle('sb-open', open); b.setAttribute('aria-expanded', String(open)); };
-    b.addEventListener('click', () => set(!document.body.classList.contains('sb-open')));
-    backdrop.addEventListener('click', () => set(false));
-    aside.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+    b.addEventListener('click', () => setOpen(!document.body.classList.contains('sb-open')));
   }
+  backdrop.addEventListener('click', () => setOpen(false));
+  aside.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
 
   // sub-report links on the same page switch the tab without reloading; keep the highlight in step with the page's own tabs
-  const mark = () => {
+  mark = () => {
     const h = location.hash.slice(1);
     const subs = [...aside.querySelectorAll('.sb-sublink')];
     const hit = subs.find((a) => a.dataset.h === h) || subs[0];
@@ -80,6 +89,8 @@
     });
   });
   document.getElementById('tabs')?.addEventListener('click', () => setTimeout(mark, 0));
-  window.addEventListener('hashchange', mark);
   mark();
+  }
+  window.NavBuild = build;
+  build();
 })();

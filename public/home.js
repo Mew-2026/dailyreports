@@ -152,7 +152,7 @@ function search() {
           <td class="font-monospace small">${esc(r.gst)}</td><td class="font-monospace small">${esc(r.cid)}</td></tr>`).join('')}</tbody></table></div>
         ${hits.length > MAX ? `<div class="small text-secondary mt-2">First ${MAX} of ${fmt(hits.length)} matches; type more to narrow.</div>` : ''}`
       : '<div class="text-secondary small">No company matches.</div>';
-    box.querySelectorAll('.home-hit').forEach((tr) => tr.onclick = () => { location.href = tr.dataset.href; });
+    box.querySelectorAll('.home-hit').forEach((tr) => tr.onclick = () => { (window.Router ? window.Router.go : (u) => { location.href = u; })(tr.dataset.href); });
   }, 200);
 }
 $('#hq').addEventListener('input', search);
