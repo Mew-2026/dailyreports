@@ -3,7 +3,8 @@
  "runs": [
   {"at":"2026-12-07T19:22:53.011Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-07T21:42:21.932Z","count":6,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-08T04:40:11.823Z","count":15,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-08T04:40:11.823Z","count":15,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-08T05:47:14.924Z","count":7,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-07T21:42:21.932Z","section":"Dashboard","name":"Iron – EPR Target","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|EPR Target","type":"VALUE CHANGED","old":"4,29,152.17","new":"4,29,218.2"},
@@ -26,6 +27,13 @@
   {"at":"2026-12-08T04:40:11.823Z","section":"Producer","name":"SMART INFO SOLUTION","state":"Gujarat","city":"Surat","key":"REG|Producer|97952","type":"STATUS CHANGED","old":"Status: Pending at CPCB | Authorization","new":"Status: Pending for approval at CPCB Authority | Authorization","oldStatus":"Pending at CPCB","status":"Pending for approval at CPCB Authority"},
   {"at":"2026-12-08T04:40:11.823Z","section":"Producer","name":"SUPERCOMP ELECTRONICS PRIVATE LIMITED","state":"West Bengal","city":"Kolkata","key":"REG|Producer|97833","type":"STATUS CHANGED","old":"Status: Pending at CPCB | Authorization","new":"Status: Pending for approval at CPCB Authority | Authorization","oldStatus":"Pending at CPCB","status":"Pending for approval at CPCB Authority"},
   {"at":"2026-12-08T04:40:11.823Z","section":"Producer","name":"Trantronix Private Limited","state":"Haryana","city":"Gurgaon","key":"REG|Producer|98051","type":"STATUS CHANGED","old":"Status: Pending at CPCB | Authorization","new":"Status: Pending for approval at CPCB Authority | Authorization","oldStatus":"Pending at CPCB","status":"Pending for approval at CPCB Authority"},
-  {"at":"2026-12-08T04:40:11.823Z","section":"Producer","name":"Wizpro Consultech Private Limited","state":"Maharashtra","city":"Pune","key":"REG|Producer|97734","type":"STATUS CHANGED","old":"Status: Pending at CPCB | Authorization","new":"Status: Pending for approval at CPCB Authority | Authorization","oldStatus":"Pending at CPCB","status":"Pending for approval at CPCB Authority"}
+  {"at":"2026-12-08T04:40:11.823Z","section":"Producer","name":"Wizpro Consultech Private Limited","state":"Maharashtra","city":"Pune","key":"REG|Producer|97734","type":"STATUS CHANGED","old":"Status: Pending at CPCB | Authorization","new":"Status: Pending for approval at CPCB Authority | Authorization","oldStatus":"Pending at CPCB","status":"Pending for approval at CPCB Authority"},
+  {"at":"2026-12-08T05:47:14.924Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"532","new":"529"},
+  {"at":"2026-12-08T05:47:14.924Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,46,699.44","new":"2,46,703.6"},
+  {"at":"2026-12-08T05:47:14.924Z","section":"Dashboard","name":"Copper – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Generated","type":"VALUE CHANGED","old":"26,320.64","new":"26,322.64"},
+  {"at":"2026-12-08T05:47:14.924Z","section":"Dashboard","name":"Aluminium – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Generated","type":"VALUE CHANGED","old":"31,696.97","new":"31,712.8"},
+  {"at":"2026-12-08T05:47:14.924Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"2,99,063.78","new":"2,99,067.94"},
+  {"at":"2026-12-08T05:47:14.924Z","section":"Dashboard","name":"Copper – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Available","type":"VALUE CHANGED","old":"32,140","new":"32,142"},
+  {"at":"2026-12-08T05:47:14.924Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,914.8","new":"33,930.63"}
  ]
 }
