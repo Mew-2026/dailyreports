@@ -14,7 +14,8 @@
   {"at":"2026-12-08T10:07:32.895Z","count":19,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-08T10:24:39.127Z","count":4,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-08T10:28:11.193Z","count":2,"baseline":false,"warnings":[],"source":"manual"},
-  {"at":"2026-12-08T11:17:11.824Z","count":12,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-08T11:17:11.824Z","count":12,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-08T11:21:43.805Z","count":5,"baseline":false,"warnings":[],"source":"manual"}
  ],
  "changes": [
   {"at":"2026-12-07T21:42:21.932Z","section":"Dashboard","name":"Iron – EPR Target","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|EPR Target","type":"VALUE CHANGED","old":"4,29,152.17","new":"4,29,218.2"},
@@ -156,6 +157,11 @@
   {"at":"2026-12-08T11:17:11.824Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"2,99,153.610212","new":"2,98,649.069445"},
   {"at":"2026-12-08T11:17:11.824Z","section":"Dashboard","name":"Gold – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Gold|Credits Available","type":"VALUE CHANGED","old":"0.178139","new":"0.182006"},
   {"at":"2026-12-08T11:17:11.824Z","section":"Dashboard","name":"Copper – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Available","type":"VALUE CHANGED","old":"32,155.722568","new":"32,134.826122"},
-  {"at":"2026-12-08T11:17:11.824Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,910.424478","new":"33,853.063078"}
+  {"at":"2026-12-08T11:17:11.824Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,910.424478","new":"33,853.063078"},
+  {"at":"2026-12-08T11:21:43.805Z","section":"Dashboard","name":"Producer – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Applications Received","type":"VALUE CHANGED","old":"17,135","new":"17,136"},
+  {"at":"2026-12-08T11:21:43.805Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"544","new":"545"},
+  {"at":"2026-12-08T11:21:43.805Z","section":"Dashboard","name":"Copper – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Generated","type":"VALUE CHANGED","old":"26,373.658993","new":"26,374.558993"},
+  {"at":"2026-12-08T11:21:43.805Z","section":"Dashboard","name":"Copper – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Available","type":"VALUE CHANGED","old":"32,134.826122","new":"32,135.726122"},
+  {"at":"2026-12-08T11:21:43.805Z","section":"Producer","name":"SHIVAM ENTERPRISES","state":"Maharashtra","city":"Mumbai","key":"REG|Producer|97911","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
  ]
 }
