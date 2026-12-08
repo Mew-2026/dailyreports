@@ -175,3 +175,15 @@ dialog.pop::backdrop { background: rgba(15, 23, 42, .55); }
 
 /* report tabs: one line each, scroll sideways on narrow screens */
 #tabs .nav-link { white-space: nowrap; }
+
+/* "Copy image" button on tables (copy-image.js) */
+.cap-btn { --tblr-btn-padding-y: .15rem; --tblr-btn-padding-x: .45rem; font-size: .75rem; font-weight: 500; text-transform: none; letter-spacing: 0; white-space: nowrap; }
+.cap-bar { display: flex; justify-content: flex-end; margin-bottom: .25rem; }
+.rep-h.cap-host, .rep-sub.cap-host { display: flex; align-items: center; gap: .5rem; }
+.rep-h.cap-host .cap-btn, .rep-sub.cap-host .cap-btn { margin-left: auto; }
+.cap-wrap { position: fixed; left: -100000px; top: 0; padding: 16px; background: var(--tblr-body-bg); color: var(--tblr-body-color); }
+.cap-wrap .card { margin: 0 !important; }
+.cap-title { font-size: 1.05rem; font-weight: 700; margin-bottom: .5rem; }
+.cap-foot { margin-top: .5rem; font-size: .7rem; color: var(--tblr-secondary); text-align: right; }
+.cap-spin { display: inline-block; animation: cap-spin 1s linear infinite; }
+@keyframes cap-spin { to { transform: rotate(360deg); } }
