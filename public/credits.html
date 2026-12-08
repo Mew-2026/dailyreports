@@ -1,5 +1,98 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>CPCB EPR Tracker – Credit log</title>
-<meta http-equiv="refresh" content="0; url=reports.html#credits">
-<script>location.replace('reports.html#credits');</script></head>
-<body><a href="reports.html#credits">The credit log is now in Daily Reports</a></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPCB EPR Tracker – Credit Transfers</title>
+<!-- UI: Tabler (https://github.com/tabler/tabler, MIT) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.8.1/dist/css/tabler.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.34.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%227%22 fill=%22%232fb344%22/%3E%3C/svg%3E">
+<script>document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('theme') || 'light');</script>
+</head>
+<body data-stream="credits">
+<div class="page">
+  <header class="navbar navbar-expand-md d-print-none">
+    <div class="container-xl">
+      <a class="navbar-brand d-flex align-items-center gap-2 pe-3" href="./">
+        <span class="brand-mark brand-battery"><i class="ti ti-arrows-exchange"></i></span>
+        <span>
+          <span class="d-block lh-1">CPCB EPR Tracker</span>
+          <small class="text-secondary fw-normal">Credit transfers</small>
+        </span>
+      </a>
+      <div id="streams-nav" class="btn-group portal-switch me-auto" role="group" aria-label="Waste stream"></div>
+      <div class="navbar-nav flex-row order-md-last align-items-center gap-2">
+        <button id="theme" class="btn btn-ghost-secondary btn-icon" title="Light / dark"><i class="ti ti-moon"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-wrapper">
+    <div class="page-body">
+      <div class="container-xl">
+
+        <div class="d-flex flex-wrap align-items-end gap-3 mb-3 d-print-none" id="dailyhead">
+          <div>
+            <div class="page-pretitle">Credit transfers · Battery and Used Oil</div>
+            <h2 class="page-title">Credit transfer reports – <span id="daytitle"></span></h2>
+          </div>
+          <div class="ms-auto d-flex flex-wrap align-items-center gap-2">
+            <select id="day" class="form-select w-auto" aria-label="Report date"></select>
+            <select id="metal" class="form-select w-auto" aria-label="Battery metal for the lead report"></select>
+            <button class="btn" onclick="window.print()"><i class="ti ti-printer me-1"></i>Print / PDF</button>
+          </div>
+        </div>
+        <ul class="nav nav-tabs mb-3 d-print-none flex-nowrap overflow-auto" id="tabs">
+          <li class="nav-item"><a class="nav-link active" href="#lead" data-r="lead"><i class="ti ti-coins me-1"></i>Battery – Lead report</a></li>
+          <li class="nav-item"><a class="nav-link" href="#uocredit" data-r="uocredit"><i class="ti ti-coins me-1"></i>Used Oil – credit report</a></li>
+          <li class="nav-item"><a class="nav-link" href="#credits" data-r="credits"><i class="ti ti-arrows-exchange me-1"></i>Credit log (all movements)</a></li>
+        </ul>
+        <div id="report" class="rep"></div>
+
+        <!-- Credit log: every credit / certificate / target movement (was the separate Credit Transfers page) -->
+        <section id="credlog" hidden>
+          <div class="d-flex flex-wrap align-items-end gap-3 mb-3">
+            <div>
+              <div class="page-pretitle">Credit log · Battery and Used Oil</div>
+              <h2 class="page-title">All credit movements – <span id="cdaytitle"></span></h2>
+            </div>
+            <div class="ms-auto d-flex flex-wrap align-items-center gap-2">
+              <span id="cupdated" class="text-secondary small"></span>
+              <select id="cday" class="form-select w-auto" aria-label="Date or date range"></select>
+              <button id="ccsv" class="btn d-print-none"><i class="ti ti-file-spreadsheet me-1"></i>Excel</button>
+              <button class="btn d-print-none" onclick="window.print()"><i class="ti ti-printer me-1"></i>Print / PDF</button>
+            </div>
+          </div>
+          <div id="cwarn" class="alert alert-warning" hidden></div>
+          <div class="alert alert-info d-print-none">
+            <i class="ti ti-info-circle me-1"></i>
+            Every increase since the previous hourly check in a Battery producer's <b>credits bought</b>, a Battery recycler's
+            <b>credits transferred</b> and <b>generated</b>, a producer's <b>EPR target</b>, and a Used Oil recycler's <b>certificates</b> –
+            for one day or a date range. A <b>Credit Transfer</b> pair is shown when a recycler and a producer moved exactly the same
+            amount of the same metal on the same day (CPCB does not publish who sold to whom). The same pairs appear in the Lead report. Amounts in tonnes.
+          </div>
+          <div class="row row-cards mb-3" id="cstats"></div>
+          <div id="creport"></div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="footer footer-transparent d-print-none">
+      <div class="container-xl small text-secondary">
+        Data: CPCB E-Waste, Battery and Used Oil EPR national dashboards (public; contact details are not stored), checked every hour.
+        UI: <a href="https://github.com/tabler/tabler" target="_blank" rel="noopener">Tabler</a>.
+      </div>
+    </footer>
+  </div>
+</div>
+<script src="streams-config.js"></script>
+<script src="nav.js"></script>
+<script src="gst-match.js"></script>
+<script src="days.js"></script>
+<script src="popup.js"></script>
+<script src="credit-log.js"></script>
+<script src="reports.js"></script>
+</body>
+</html>

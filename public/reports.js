@@ -23,7 +23,13 @@ $('#theme').addEventListener('click', () => {
 setThemeIcon();
 
 let EW_HIST = {}, UO_HIST = {}, CR_IDX = { days: [] }, UO_IDX = { days: [] };
-let TAB = (location.hash || '#ewaste').slice(1);
+// the same script runs Daily Reports (waste streams) and Credit Transfers (credit reports); each page has its own tabs
+const CREDIT_TABS = ['lead', 'uocredit', 'credits'];
+const ON_CREDITS = document.body.dataset.stream === 'credits';
+const TAB0 = ON_CREDITS ? 'lead' : 'ewaste';
+let TAB = location.hash.slice(1) || TAB0;
+if (!ON_CREDITS && CREDIT_TABS.includes(TAB)) location.replace('credits.html#' + TAB);   // old links to the credit tabs
+if (ON_CREDITS && !CREDIT_TABS.includes(TAB)) TAB = TAB0;
 
 // ---------- small table builders ----------
 const empty = (cols, text) => `<tr><td class="rep-none">${esc(text)}</td>${'<td class="rep-none">#N/A</td>'.repeat(cols - 1)}</tr>`;
@@ -221,29 +227,43 @@ async function streamReport(sid, day, { dash = true, title = true, cats: fixed, 
   // categories from the stream's settings, plus any other section that appears in the day's changes
   const cats = (fixed || (S.categories || []).map((c) => [c.section, c.label])).filter(([s]) => !skip.includes(s));
   for (const c of changes) if (!skip.includes(c.section) && !cats.some(([s]) => s === c.section)) cats.push([c.section, c.section + 's']);
-  const d = (c) => dmy(new Date(c.at).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }));
-  const row = (c, extra) => `<tr><td class="mono">${d(c)}</td><td>${esc(UP(c.name))}</td><td>${esc(UP(c.state))}</td><td>${esc(UP(c.city || ''))}</td>${extra}</tr>`;
-  const counts = [];
+  // one card per category that had changes; categories with none are listed in one line
+  const short = (s) => String(s || '').replace(/\s+\d{2}-\d{2}-\d{4}$/, '');            // "Issued 08-12-2026" -> "Issued" (the report is for that day)
+  const badge = (s) => `<span class="badge ${isGranted(s) ? 'bg-green-lt' : /reject|not approved/i.test(s) ? 'bg-red-lt' : 'bg-secondary-lt'} rep-status">${esc(short(s) || '–')}</span>`;
+  const list = (title, rows, cols, cells) => {
+    const city = rows.some((c) => c.city);
+    const th = ['Name', 'State', ...(city ? ['City'] : []), ...cols].map((h) => `<th>${esc(h)}</th>`).join('');
+    const tr = rows.map((c) => `<tr><td class="fw-semibold">${esc(UP(c.name))}</td><td>${esc(c.state || '')}</td>${city ? `<td>${esc(c.city || '')}</td>` : ''}${cells(c)}</tr>`).join('');
+    return `<div class="rep-sub">${esc(title)} <span class="badge bg-secondary-lt ms-1">${rows.length}</span></div>
+      <div class="table-responsive"><table class="table rep-table rep-list mb-3"><thead><tr>${th}</tr></thead><tbody>${tr}</tbody></table></div>`;
+  };
+  const counts = [], quiet = [];
   let body = '';
   for (const [sec, plural] of cats) {
-    const list = changes.filter((c) => c.section === sec);
-    const news = list.filter((c) => c.type === 'NEW ENTRY');   // Battery's list holds issued registrations only: those count as granted
-    const granted = list.filter((c) => c.type === 'NEW REGISTRATION' || ((c.type === 'STATUS CHANGED' || c.type === 'NEW ENTRY') && isGranted(statusOf(c, 'new'))));
-    const moved = list.filter((c) => c.type === 'STATUS CHANGED' && !isGranted(statusOf(c, 'new')));
-    const removed = list.filter((c) => c.type === 'REMOVED');
-    counts.push(`<tr><td>${esc(plural)}</td><td class="text-end mono">${news.length}</td><td class="text-end mono">${granted.length}</td><td class="text-end mono">${moved.length}</td><td class="text-end mono">${removed.length}</td></tr>`);
-    const P = `${label} ${plural}`;
-    body += `<h3 class="rep-h mt-4">${esc(P)}</h3><div class="row g-3"><div class="col-xl-6">`
-      + table(`${P} – New Registration`, ['Date', 'Name', 'State', 'City', 'Status'], news.length ? news.map((c) => row(c, `<td>${esc(statusOf(c, 'new') || 'Registered')}</td>`)).join('') : empty(5, 'No New Registration'))
-      + `</div><div class="col-xl-6">`
-      + table(`${P} – New Granted`, ['Date', 'Name', 'State', 'City', 'Status'], granted.length ? granted.map((c) => row(c, `<td>${esc(statusOf(c, 'new') || 'Registration issued')}</td>`)).join('') : empty(5, 'No New Granted'))
-      + `</div></div>`
-      + table(`${P} – Status Changes`, ['Date', 'Name', 'State', 'City', 'Previous Status', 'Current Status'], moved.length ? moved.map((c) => row(c, `<td>${esc(statusOf(c, 'old'))}</td><td>${esc(statusOf(c, 'new'))}</td>`)).join('') : empty(6, 'No Status Changes'))
-      + (removed.length ? table(`${P} – Removed from the portal list`, ['Date', 'Name', 'State', 'City', 'Last Status'], removed.map((c) => row(c, `<td>${esc(statusOf(c, 'old'))}</td>`)).join('')) : '');
+    const all = changes.filter((c) => c.section === sec);
+    const news = all.filter((c) => c.type === 'NEW ENTRY');   // Battery's list holds issued registrations only: those count as granted
+    const granted = all.filter((c) => c.type === 'NEW REGISTRATION' || ((c.type === 'STATUS CHANGED' || c.type === 'NEW ENTRY') && isGranted(statusOf(c, 'new'))));
+    const moved = all.filter((c) => c.type === 'STATUS CHANGED' && !isGranted(statusOf(c, 'new')));
+    const removed = all.filter((c) => c.type === 'REMOVED');
+    const z = (n) => `<td class="text-end mono${n ? ' fw-bold' : ' text-secondary'}">${n}</td>`;
+    counts.push(`<tr><td>${esc(plural)}</td>${z(news.length)}${z(granted.length)}${z(moved.length)}${z(removed.length)}</tr>`);
+    if (!all.length) { quiet.push(plural); continue; }
+    const none = [[news, 'new registrations'], [granted, 'new grants'], [moved, 'status changes']].filter(([a]) => !a.length).map(([, t]) => 'no ' + t).join(' · ');
+    const pill = (n, cls, txt) => (n ? `<span class="badge ${cls}">${n} ${txt}</span>` : '');
+    body += `<div class="card rep-cat mb-3"><div class="card-header"><h3 class="card-title">${esc(label + ' ' + plural)}</h3>
+      <div class="ms-auto d-flex gap-1 flex-wrap">${pill(granted.length, 'bg-green-lt', 'granted')}${pill(news.length, 'bg-blue-lt', 'new')}${pill(moved.length, 'bg-yellow-lt', moved.length > 1 ? 'status changes' : 'status change')}${pill(removed.length, 'bg-red-lt', 'removed')}</div></div>
+      <div class="card-body">`
+      + (granted.length ? list('New Granted', granted, ['Status'], (c) => `<td>${badge(statusOf(c, 'new') || 'Registration issued')}</td>`) : '')
+      + (news.length ? list('New Registration', news, ['Status'], (c) => `<td>${badge(statusOf(c, 'new') || 'Registered')}</td>`) : '')
+      + (moved.length ? list('Status Changes', moved, ['Previous → Current'], (c) => `<td class="text-nowrap">${badge(statusOf(c, 'old'))}<i class="ti ti-arrow-right text-secondary mx-2"></i>${badge(statusOf(c, 'new'))}</td>`) : '')
+      + (removed.length ? list('Removed from the portal list', removed, ['Last Status'], (c) => `<td>${badge(statusOf(c, 'old'))}</td>`) : '')
+      + (none ? `<div class="small text-secondary">${esc(none[0].toUpperCase() + none.slice(1))}.</div>` : '')
+      + '</div></div>';
   }
+  if (quiet.length) body += `<div class="rep-quiet mb-4"><i class="ti ti-circle-check me-1"></i>No registration changes on ${dmy(day)} for ${esc(label)} ${esc(quiet.join(', ').toLowerCase())}.</div>`;
   return (title ? head(`${label.toUpperCase()} – DAILY REPORT – ${dmy(day)}`, `Registrations and dashboard figures · changes seen by the hourly checks on ${dmy(day)} · Source: ${esc(S.portalName || `CPCB ${label} EPR portal`)}`) : '')
     + table(title ? 'Summary of the day' : `${label} registrations – summary of the day`, ['Category', 'New Registration', 'New Granted', 'Status Changes', 'Removed'], counts.join('') || empty(5, 'No categories'), { numCols: [1, 2, 3, 4] })
-    + body
+    + (body ? '<h3 class="rep-h mt-4">Registrations</h3>' + body : '')
     + (dash ? `<h3 class="rep-h mt-4">${esc(label)} – Dashboard figures</h3>` + dashTables(hist, day, label) : '');
 }
 
@@ -252,9 +272,10 @@ async function render() {
   const day = $('#day').value;
   $('#daytitle').textContent = dmy(day);
   document.querySelectorAll('#tabs .nav-link').forEach((a) => a.classList.toggle('active', a.dataset.r === TAB));
-  $('#metal').hidden = TAB !== 'lead';
+  if ($('#metal')) $('#metal').hidden = TAB !== 'lead';
   const log = TAB === 'credits';
-  $('#credlog').hidden = !log; $('#dailyhead').hidden = log; $('#report').hidden = log;
+  if ($('#credlog')) $('#credlog').hidden = !log;
+  $('#dailyhead').hidden = log; $('#report').hidden = log;
   if (log) { window.CreditLog.show(); return; }
   $('#report').innerHTML = '<div class="text-secondary py-4">Loading…</div>';
   try {
@@ -279,9 +300,9 @@ async function render() {
   $('#day').innerHTML = days.map((d) => `<option value="${d}">${dmy(d)}</option>`).join('');
   const metals = new Set();
   try { const l = await getJson('data/credits/latest.json'); for (const r of l.rows) if (/^Battery/.test(r.section) || r.key.startsWith('BAT')) metals.add(r.item); } catch { }
-  $('#metal').innerHTML = [...[...metals].sort().map((m) => `<option value="${esc(m)}"${m === 'Lead' ? ' selected' : ''}>${esc(m)}</option>`), '<option value="all">All metals</option>'].join('');
-  $('#day').onchange = render; $('#metal').onchange = render;
+  if ($('#metal')) $('#metal').innerHTML = [...[...metals].sort().map((m) => `<option value="${esc(m)}"${m === 'Lead' ? ' selected' : ''}>${esc(m)}</option>`), '<option value="all">All metals</option>'].join('');
+  $('#day').onchange = render; if ($('#metal')) $('#metal').onchange = render;
   document.querySelectorAll('#tabs .nav-link').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); TAB = a.dataset.r; history.replaceState(null, '', '#' + TAB); render(); }));
-  window.addEventListener('hashchange', () => { TAB = location.hash.slice(1) || 'ewaste'; render(); });
+  window.addEventListener('hashchange', () => { TAB = location.hash.slice(1) || TAB0; if (ON_CREDITS !== CREDIT_TABS.includes(TAB)) TAB = TAB0; render(); });
   render();
 })();
