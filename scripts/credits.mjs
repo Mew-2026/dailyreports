@@ -16,6 +16,7 @@ export const SECTIONS = {
   usedOil: 'Used Oil – certificates transferred (recyclers)',
   usedOilGenerated: 'Used Oil – certificates generated (recyclers)',
   usedOilTarget: 'Used Oil – EPR targets generated (producers)',
+  usedOilBought: 'Used Oil – certificates bought (producers)',
 };
 
 // City from a registered address: the last part that is not a PIN code / state / "India"
@@ -153,6 +154,7 @@ async function usedOil() {
     const token = (html.match(/_token:\s*["']([^"']+)/) || [])[1];
     const years = [...html.matchAll(/data-id="(\d+)"\s+data-year="(\d{4}-\d{4})"/g)].map((m) => ({ id: m[1], fy: m[2] }));
     if (!token || !years.length) throw new Error('target tiles not found');
+    const bought = new Map();   // producer -> certificates received so far (total_denomination, kg; the same lifetime figure appears in every year's list)
     for (const y of years) {
       const res = await fetch(`${URL0}/eprdashboardtab`, {
         method: 'POST', body: new URLSearchParams({ _token: token, year: y.id }), signal: AbortSignal.timeout(120_000),
@@ -162,13 +164,21 @@ async function usedOil() {
       const j = await res.json();
       for (const p of j.total_application || []) {
         const t = num(p.metrics?.eprTargetSum) || 0;
-        if (t <= 0) continue;
         const gst = cleanGstLocal(p.gst_number);
+        const kg = num(p.total_denomination) || 0;
+        if (kg > 0) {
+          const bk = gst || clean(p.company_name).toUpperCase(), b = bought.get(bk);
+          const v = Math.round(kg) / 1000;
+          if (!b || v > b.value || (v === b.value && t > 0)) bought.set(bk, { key: `UOB|${bk}`, section: 'usedOilBought', name: clean(p.company_name), gst, state: title(clean(p.state_name)),
+            city: cityOf(p.registered_address, p.state_name), item: 'Used oil', value: v, ...(t > 0 ? { target: Math.round(t * 1000) / 1000 } : b?.target != null ? { target: b.target } : {}) });
+        }
+        if (t <= 0) continue;
         rows.push({ key: `UOT|${y.fy}|${gst || clean(p.company_name).toUpperCase()}`, section: 'usedOilTarget', name: clean(p.company_name), gst, state: title(clean(p.state_name)),
           city: cityOf(p.registered_address, p.state_name), item: `Used oil FY ${y.fy}`, value: Math.round(t * 1000) / 1000 });
       }
     }
-  } catch (e) { empty.push('usedOilTarget'); errors.push(`${SECTIONS.usedOilTarget}: ${e.message}`); }
+    rows.push(...bought.values());
+  } catch (e) { empty.push('usedOilTarget', 'usedOilBought'); errors.push(`${SECTIONS.usedOilTarget}: ${e.message}`); }
   return { rows, empty, errors };
 }
 const cleanGstLocal = (v) => { const g = String(v ?? '').replace(/\s+/g, '').toUpperCase(); return /^\d{2}[A-Z0-9]{10}[A-Z0-9]Z[A-Z0-9]$/.test(g) ? g : ''; };
@@ -182,7 +192,7 @@ export async function fetchCurrent() {
   const errors = [], empty = [], rows = [];
   let national = null;
   const res = await Promise.allSettled(Object.values(SOURCES).map((f) => f()));
-  const OWN = { battery: ['battery', 'batteryRecycler', 'batteryTarget', 'batteryGenerated'], usedOil: ['usedOil', 'usedOilGenerated', 'usedOilTarget'] };   // sections each source fills
+  const OWN = { battery: ['battery', 'batteryRecycler', 'batteryTarget', 'batteryGenerated'], usedOil: ['usedOil', 'usedOilGenerated', 'usedOilTarget', 'usedOilBought'] };   // sections each source fills
   Object.keys(SOURCES).forEach((id, i) => {
     if (res[i].status !== 'fulfilled') { errors.push(`${SECTIONS[id]}: ${res[i].reason.message}`); empty.push(...OWN[id]); return; }
     const v = res[i].value;
@@ -212,9 +222,13 @@ function nationalRise(prevN, curN) {
 // the same amount on the same day - that is one credit transfer (recycler -> producer). The portal does not
 // publish the pairs, so a match is only made when exactly the same quantity moved on both sides.
 const party = (c) => ({ key: c.key, name: c.name, state: c.state, city: c.city, gst: c.gst || '', ...(c.avail != null ? { avail: c.avail } : {}), ...(c.target != null ? { target: c.target } : {}) });
+// Used Oil works the same way: a recycler's certificates transferred vs a producer's certificates received (total_denomination).
+const PAIRS = [[SECTIONS.batteryRecycler, SECTIONS.battery], [SECTIONS.usedOil, SECTIONS.usedOilBought]];
 export function pairTransfers(changes) {
-  const recs = changes.filter((c) => c.section === SECTIONS.batteryRecycler && !c.to);
-  const prods = changes.filter((c) => c.section === SECTIONS.battery && !c.from);
+  for (const [rs, ps] of PAIRS) pairOne(changes.filter((c) => c.section === rs && !c.to), changes.filter((c) => c.section === ps && !c.from));
+  return changes;
+}
+function pairOne(recs, prods) {
   for (const r of recs) {
     const cands = prods.filter((p) => !p.from && p.item === r.item && Math.abs(p.delta - r.delta) < 0.0015);
     if (!cands.length) continue;
@@ -222,7 +236,6 @@ export function pairTransfers(changes) {
     const p = cands.sort((a, b) => Math.abs(Date.parse(a.at) - t) - Math.abs(Date.parse(b.at) - t))[0];
     r.to = party(p); p.from = party(r);
   }
-  return changes;
 }
 
 // ---------- compare + which files change ----------

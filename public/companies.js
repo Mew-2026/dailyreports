@@ -316,8 +316,9 @@ const SECTION = {
   'Used Oil – certificates transferred (recyclers)': ['Used Oil', 'Recycler', 'Certificates transferred (sold)'],
   'Used Oil – certificates generated (recyclers)': ['Used Oil', 'Recycler', 'Certificates generated'],
   'Used Oil – EPR targets generated (producers)': ['Used Oil', 'Producer', 'EPR target raised'],
+  'Used Oil – certificates bought (producers)': ['Used Oil', 'Producer', 'Certificates bought'],
 };
-const COVER = "Company credit figures are published by the Battery and Used Oil portals only. Tyre, ELV and E-Waste publish none publicly; the Plastic portal's per-company certificate list does not add up to its own totals, so it is not used.";
+const COVER = "Company credit figures are published by the Battery and Used Oil portals only (Used Oil: recyclers’ certificates and producers’ certificates received). Tyre, ELV and E-Waste publish none publicly; the Plastic portal's per-company certificate list does not add up to its own totals, so it is not used.";
 
 // ---------- 8. Producer shortfall ----------
 async function tabShortfall() {
@@ -328,9 +329,19 @@ async function tabShortfall() {
     const bought = r.credits || 0, needed = Math.max(0, Math.round((r.value - bought) * 1000) / 1000);
     return { stream: 'Battery', role: 'Producer', name: r.name, state: r.state, city: r.city, gst: r.gst || '', item: r.item, target: r.value, bought, needed, pct: r.value > 0 ? Math.min(100, (bought / r.value) * 100) : null };
   });
-  // Used Oil publishes each producer's target per year, but not the certificates it bought
-  rows.push(...l.rows.filter((r) => r.section === 'usedOilTarget').map((r) => ({ stream: 'Used Oil', role: 'Producer', name: r.name, state: r.state, city: r.city, gst: r.gst || '', item: r.item, target: r.value, bought: null, needed: null, pct: null })));
-  $('#note').innerHTML = `Every producer's EPR target and the credits bought against it, per material (tonnes). Battery: current target and credits received. Used Oil: target per financial year (the portal does not publish certificates bought per producer, so those columns are empty). ${esc(COVER)}
+  // Used Oil: targets of every financial year the portal lists, added up, against the certificates received so far (a lifetime figure)
+  const uo = new Map();
+  for (const r of l.rows.filter((x) => x.section === 'usedOilTarget')) {
+    const k = r.key.split('|').slice(2).join('|'), u = uo.get(k) || { stream: 'Used Oil', role: 'Producer', name: r.name, state: r.state, city: r.city, gst: r.gst || '', fys: [], target: 0, bought: 0 };
+    u.target = Math.round((u.target + r.value) * 1000) / 1000; u.fys.push(r.item.replace(/^Used oil FY /, '')); uo.set(k, u);
+  }
+  const anyBought = l.rows.some((x) => x.section === 'usedOilBought');
+  for (const r of l.rows.filter((x) => x.section === 'usedOilBought')) { const k = r.key.slice(4), u = uo.get(k); if (u) u.bought = r.value; }
+  for (const u of uo.values()) {
+    const bought = anyBought ? u.bought : null;
+    rows.push({ ...u, item: `Used oil (FY ${u.fys.sort().join(' + ')})`, bought, needed: bought == null ? null : Math.max(0, Math.round((u.target - bought) * 1000) / 1000), pct: bought == null || !(u.target > 0) ? null : Math.min(100, (bought / u.target) * 100) });
+  }
+  $('#note').innerHTML = `Every producer's EPR target and the credits bought against it, per material (tonnes). Battery: current target and credits received. Used Oil: targets of every financial year on the portal added up, against the certificates the producer has received so far. ${esc(COVER)}
     <br><b>Note:</b> CPCB's per-producer “credits received” covers only part of what is bought nationally, so “still needed” can be overstated for some producers.`;
   grid($('#report'), {
     file: 'producer-shortfall', rows, sortKey: 'needed',

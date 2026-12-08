@@ -9,7 +9,8 @@ const SECTIONS = [
   { name: 'Battery – credits generated (recyclers)', title: 'Battery – Credits generated', who: 'Recycler', item: 'Metal', icon: 'ti-plus', g: 're' },
   { name: 'Used Oil – certificates generated (recyclers)', title: 'Used Oil – Certificates generated', who: 'Recycler', item: 'Type', icon: 'ti-plus', g: 're' },
   { name: 'Used Oil – EPR targets generated (producers)', title: 'Used Oil – Target generated', who: 'Producer', item: 'Year', icon: 'ti-target-arrow', g: 'ca', gst: true, unit: 'MT' },
-  { name: 'Used Oil – certificates transferred (recyclers)', title: 'Used Oil – Certificates transferred', who: 'Recycler', item: 'Type', icon: 'ti-droplet', g: 're', gst: true },
+  { name: 'Used Oil – certificates transferred (recyclers)', title: 'Used Oil – Certificates transferred', who: 'Recycler', item: 'Type', icon: 'ti-droplet', g: 're', gst: true, pair: 'Sold to' },
+  { name: 'Used Oil – certificates bought (producers)', title: 'Used Oil – Certificates bought', who: 'Producer', item: 'Type', icon: 'ti-shopping-cart', g: 'pro', gst: true, pair: 'Bought from' },
 ];
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -102,8 +103,8 @@ async function renderDay() {
 
 // Battery credit transfers: a recycler's rise matched to a producer's rise of the same metal and amount
 function transfersCard(baseline, untracked) {
-  const recSec = SECTIONS[1].name;
-  const list = DAY.changes.filter((c) => c.section === recSec);
+  const recSecs = [SECTIONS[1].name, 'Used Oil – certificates transferred (recyclers)'];   // Battery and Used Oil recyclers
+  const list = DAY.changes.filter((c) => recSecs.includes(c.section));
   const paired = list.filter((c) => c.to), open = list.filter((c) => !c.to);
   const total = paired.reduce((a, c) => a + c.delta, 0);
   const row = (c) => `<tr><td class="fw-semibold">${esc(c.name)}</td><td>${esc(c.state)}</td><td>${esc(c.city)}</td>
@@ -114,12 +115,12 @@ function transfersCard(baseline, untracked) {
     ? paired.map(row).join('') + (paired.length ? `<tr class="total-row"><td colspan="8" class="text-center fw-bold">Total</td><td class="text-end fw-bold">${t3(total)}</td><td></td></tr>` : '') + open.map(row).join('')
     : `<tr><td colspan="10"><div class="empty py-4"><p class="empty-title">${untracked ? 'Not tracked yet' : 'No transfers recorded'}</p>
         <p class="empty-subtitle text-secondary">${untracked ? 'The portal shows only running totals, so earlier days cannot be rebuilt.' : DAY.runs.some((r) => r.at >= '2026-12-08T07:00') || !R.single ? `Nothing matched ${R.single ? 'on this day' : 'in this period'}.` : 'Recycler transfers are tracked from 8 Dec 2026, midday onwards.'}</p></div></td></tr>`;
-  return `<div class="card mb-3"><div class="card-header"><h3 class="card-title"><i class="ti ti-arrows-exchange me-2"></i>Battery – Credit Transfer (recycler → producer)</h3>
+  return `<div class="card mb-3"><div class="card-header"><h3 class="card-title"><i class="ti ti-arrows-exchange me-2"></i>Credit Transfer (recycler → producer) · Battery and Used Oil</h3>
     <span class="badge bg-secondary-lt ms-auto">${paired.length} matched${open.length ? ` · ${open.length} unmatched` : ''}</span></div>
     <div class="card-body py-2 small text-secondary"><i class="ti ti-info-circle me-1"></i>CPCB does not publish who sold to whom. A transfer is shown when a recycler's
-      "credits used" and a producer's "credits received" rose by exactly the same amount of the same metal on the same day.</div>
+      credits used (Used Oil: certificates transferred) and a producer's credits received rose by exactly the same amount of the same metal on the same day.</div>
     <div class="table-responsive"><table class="table table-vcenter card-table">
-    <thead><tr><th>Recycler name</th><th>State</th><th>City</th><th></th><th>Producer name</th><th>State</th><th>City</th><th>Metal</th><th class="text-end">Credits transferred (t)</th><th>Detected</th></tr></thead>
+    <thead><tr><th>Recycler name</th><th>State</th><th>City</th><th></th><th>Producer name</th><th>State</th><th>City</th><th>Metal / type</th><th class="text-end">Credits transferred (t)</th><th>Detected</th></tr></thead>
     <tbody>${body}</tbody></table></div></div>`;
 }
 

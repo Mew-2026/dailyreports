@@ -3,6 +3,7 @@
 //   Lead report (Battery)    – data/credits/changes/<day>.json (every rise seen during the day)
 //   Used Oil recyclers       – data/cards-history.json + data/changes/<day>.json
 //   Battery / Tyre / ELV / Plastic – streamReport(): registrations per category + dashboard figures
+//   Used Oil credit report   – the Lead report layout for Used Oil certificates (recycler -> producer pairs)
 //   Credit log               – credit-log.js (every credit movement, day or date range)
 // A day's report compares the last figures of the previous tracked day with the latest figures of the chosen day.
 const $ = (s) => document.querySelector(s);
@@ -88,21 +89,26 @@ const SEC = {
   target: 'Battery – EPR targets generated (producers)', gen: 'Battery – credits generated (recyclers)',
 };
 const REC_FROM = '2026-12-08T06:16:00Z';   // recycler figures saved from this check on (the first one was the starting point)
-async function lead(day) {
-  const metal = $('#metal').value;
+// Used Oil credit report: the same layout; producers' certificates received are read from 8 Dec 2026 (afternoon) on
+const UO_SEC = { bought: 'Used Oil – certificates bought (producers)', used: 'Used Oil – certificates transferred (recyclers)', target: 'Used Oil – EPR targets generated (producers)', gen: 'Used Oil – certificates generated (recyclers)' };
+const UO_FROM = '2026-12-08T10:30:00Z';
+const lead = (day) => creditReport(day, { SEC, metal: $('#metal').value, from: REC_FROM, unit: 'metal', src: 'Battery EPR credits', portal: 'CPCB Battery EPR national dashboard', recSide: 'recycler', fromNote: 'Recycler figures are saved from 8 Dec 2026 (after 11:45 am IST) onwards, so recycler-side rows start from then.', upNote: 'Bought before recycler figures were saved (up to 11:45 am IST on 8 Dec 2026), so the seller cannot be identified.', title: (m) => (m === 'all' ? 'LEAD REPORT (all metals)' : `LEAD REPORT – ${m.toUpperCase()}`) });
+const uoCredit = (day) => creditReport(day, { SEC: UO_SEC, metal: 'all', noItem: true, from: UO_FROM, unit: 'type', src: 'Used Oil EPR certificates', portal: 'CPCB Used Oil EPR national dashboard', fromNote: 'Producers’ certificates received are read from 8 Dec 2026 (about 4 pm IST) onwards; recycler sales before that cannot be matched to a buyer.', upNote: '', title: () => 'USED OIL CREDIT REPORT' });
+async function creditReport(day, K) {
+  const { SEC } = K, metal = K.metal, REC_FROM = K.from;
   let data = { runs: [], changes: [] };
   if (CR_IDX.days.some((d) => d.date === day)) data = await getJson(`data/credits/changes/${day}.json`).catch(() => data);
   const all = data.changes.filter((c) => metal === 'all' || c.item === metal);
   const of = (sec) => all.filter((c) => c.section === sec);
   const t3 = (n) => fmt(n, 3);
-  const name = metal === 'all' ? 'LEAD REPORT (all metals)' : `LEAD REPORT – ${metal.toUpperCase()}`;
-  const metalCol = metal === 'all';
+  const name = K.title(metal);
+  const metalCol = metal === 'all' && !K.noItem;
   const mc = (c) => (metalCol ? `<td>${esc(c.item)}</td>` : '');
   const mh = metalCol ? ['Metal'] : [];
   const sum = (list) => list.reduce((a, c) => a + c.delta, 0);
   const lastRun = data.runs.length ? data.runs[data.runs.length - 1].at : null;
   const recTracked = lastRun && lastRun > REC_FROM;
-  const recNote = recTracked ? '' : 'Recycler figures are saved from 8 Dec 2026 (after 11:45 am IST) onwards, so recycler-side rows start from then.';
+  const recNote = recTracked ? '' : K.fromNote;
 
   // 1. credit transfer: recycler rise matched with a producer rise of the same metal and amount
   const pairs = of(SEC.used).filter((c) => c.to);
@@ -116,8 +122,9 @@ async function lead(day) {
     : empty(5 + mh.length, 'No Credit Generated');
   // 3. EPR targets generated (a producer's target went up)
   const tg = of(SEC.target);
-  const tgr = tg.length ? tg.map((c) => `<tr><td>${esc(UP(c.name))}</td><td>${esc(UP(c.state))}</td><td>${esc(UP(c.city))}</td>${mc(c)}<td class="mono">${t3(c.new)}</td><td class="text-end mono">${t3(c.delta)}</td></tr>`).join('')
-    : empty(5 + mh.length, 'No Target Generated');
+  const tyc = (c) => (K.noItem ? `<td>${esc(String(c.item).replace(/^Used oil /, ''))}</td>` : mc(c)), th = K.noItem ? ['Year'] : mh;
+  const tgr = tg.length ? tg.map((c) => `<tr><td>${esc(UP(c.name))}</td><td>${esc(UP(c.state))}</td><td>${esc(UP(c.city))}</td>${tyc(c)}<td class="mono">${t3(c.new)}</td><td class="text-end mono">${t3(c.delta)}</td></tr>`).join('')
+    : empty(5 + th.length, 'No Target Generated');
   // 4/5. untraceable: a rise on one side with no rise of the same amount on the other
   const ur = of(SEC.used).filter((c) => !c.to);
   const urr = ur.length ? ur.map((c) => `<tr><td>${esc(UP(c.name))}</td><td>${esc(UP(c.state))}</td><td>${esc(UP(c.city))}</td>${mc(c)}<td class="mono">${c.avail != null ? t3(c.avail) : '–'}</td><td class="text-end mono">${t3(c.delta)}</td></tr>`).join('')
@@ -125,16 +132,16 @@ async function lead(day) {
   const up = of(SEC.bought).filter((c) => !c.from);
   const upr = up.length ? up.map((c) => `<tr><td>${esc(UP(c.name))}</td><td>${esc(UP(c.state))}</td><td>${esc(UP(c.city))}</td>${mc(c)}<td class="mono">${c.target != null ? t3(c.target) : '–'}</td><td class="text-end mono">${t3(c.delta)}</td></tr>`).join('')
     : empty(5 + mh.length, 'No Untraceable Transfer');
-  const upNote = up.some((c) => c.at < REC_FROM) ? 'Bought before recycler figures were saved (up to 11:45 am IST on 8 Dec 2026), so the seller cannot be identified.' : '';
+  const upNote = K.upNote && up.some((c) => c.at < REC_FROM) ? K.upNote : '';
 
-  return head(`${name} – ${dmy(day)}`, `Battery EPR credits · rises seen by the hourly checks on ${dmy(day)} · Source: CPCB Battery EPR national dashboard`)
+  return head(`${name} – ${dmy(day)}`, `${K.src} · rises seen by the hourly checks on ${dmy(day)} · Source: ${K.portal}`)
     + table('Credit Transfer', ['Recycler Name', 'State', 'City', 'Producer Name', 'State', 'City', ...mh, 'Recycler Net Available', 'Producer Target', 'Credits Transferred'], tr,
       { total: totalRow('Total Credit Transfer', 8 + mh.length, t3(sum(pairs))), numCols: [6 + mh.length, 7 + mh.length, 8 + mh.length],
-        note: (recNote ? recNote + ' ' : '') + 'CPCB does not publish who sold to whom: a pair is shown when a recycler’s credits used and a producer’s credits received rose by exactly the same amount of the same metal on the same day.' })
+        note: (recNote ? recNote + ' ' : '') + `CPCB does not publish who sold to whom: a pair is shown when a recycler’s ${K.noItem ? 'certificates transferred' : 'credits used'} and a producer’s ${K.noItem ? 'certificates' : 'credits'} received rose by exactly the same amount${K.noItem ? '' : ' of the same metal'} on the same day.` })
     + `<div class="row g-3"><div class="col-lg-6">`
     + table('Credit Generated', ['Recycler Name', 'State', 'City', ...mh, 'Net Available Credits', 'Changes'], gr, { total: totalRow('Total Credit Generated', 4 + mh.length, t3(sum(gen))), numCols: [3 + mh.length, 4 + mh.length], note: recNote })
     + `</div><div class="col-lg-6">`
-    + table('Target Generated', ['Producers Name', 'State', 'City', ...mh, 'Target', 'Credit (in MT)'], tgr, { total: totalRow('Total Target Generated', 4 + mh.length, t3(sum(tg))), numCols: [4 + mh.length] })
+    + table('Target Generated', ['Producers Name', 'State', 'City', ...th, 'Target', 'Credit (in MT)'], tgr, { total: totalRow('Total Target Generated', 4 + th.length, t3(sum(tg))), numCols: [4 + th.length] })
     + `</div><div class="col-lg-6">`
     + table('Untraceable – Transfer (Recyclers)', ['Recycler Name', 'State', 'City', ...mh, 'Net Available Credits', 'Credit (in MT)'], urr, { total: totalRow('Total', 4 + mh.length, t3(sum(ur))), numCols: [4 + mh.length], note: recNote })
     + `</div><div class="col-lg-6">`
@@ -252,7 +259,7 @@ async function render() {
   $('#report').innerHTML = '<div class="text-secondary py-4">Loading…</div>';
   try {
     const UO_CATS = [['Producer', 'Producers'], ['Collection Agent', 'Collection Agents'], ['Collection Agent1', 'Collection Agent1'], ['Used Oil Importer', 'Used Oil Importers']];
-    $('#report').innerHTML = TAB === 'lead' ? await lead(day)
+    $('#report').innerHTML = TAB === 'lead' ? await lead(day) : TAB === 'uocredit' ? await uoCredit(day)
       : TAB === 'usedoil' ? (await usedoil(day)) + (await streamReport('usedOil', day, { title: false, dash: false, cats: UO_CATS, skip: ['Recycler'] }))
       : ['battery', 'tyre', 'elv', 'plastic'].includes(TAB) ? await streamReport(TAB, day)
       : ewaste(day) + (await streamReport('ewaste', day, { title: false, dash: false }));

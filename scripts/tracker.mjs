@@ -85,9 +85,10 @@ function parsePage(htmlRaw) {
     for (const tr of table.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)) {
       const td = [...tr[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => clean(m[1]));
       if (td.length < 9 || !td[1]) continue;
+      // td[2] is the portal's "User Name" (a person): not kept
       certs.push({
-        key: `CERT|${td[1].toUpperCase()}|${td[2].toUpperCase()}`,
-        company: td[1], user: td[2], address: td[3], state: td[4], district: td[5],
+        key: certKey(td[1], td[3]),
+        company: td[1], address: td[3], state: td[4], district: td[5],
         generated: num(td[6]), transferred: num(td[7]), available: num(td[8]),
       });
     }
@@ -133,6 +134,8 @@ async function producerGst(sess) {
 }
 
 // ---------- compare ----------
+const certKey = (company, address) => `CERT|${String(company).toUpperCase()}|${String(address).toUpperCase()}`;
+
 // flatten everything into {section, key, name, state, city, watched}
 function flatten(snap) {
   const items = [];
@@ -194,6 +197,8 @@ export function buildUpdate({ at, cur, empty }, state, { source = 'hourly' } = {
   const warnings = [];
 
   // guard: a section that came back empty but had data before = fetch problem -> keep its previous rows
+  // older files keyed recycler certificates by the person's user name: re-key them by address and drop the name
+  if (prev?.certs) prev.certs = prev.certs.map(({ user, ...c }) => (user !== undefined ? { ...c, key: certKey(c.company, c.address) } : c));
   if (prev) {
     for (const cat of empty) {
       const old = prev.apps.filter((a) => a.category === cat);

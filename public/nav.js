@@ -7,7 +7,7 @@
   const page = location.pathname.split('/').pop() || 'index.html';
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  const REPORTS = [['ewaste', 'E-Waste', 'ti-device-desktop'], ['battery', 'Battery', 'ti-battery-charging'], ['lead', 'Lead report (Battery credits)', 'ti-coins'], ['usedoil', 'Used Oil', 'ti-droplet'], ['tyre', 'Tyre', 'ti-wheel'], ['elv', 'ELV', 'ti-car-crash'], ['plastic', 'Plastic', 'ti-bottle'], ['credits', 'Credit log (all movements)', 'ti-arrows-exchange']];
+  const REPORTS = [['ewaste', 'E-Waste', 'ti-device-desktop'], ['battery', 'Battery', 'ti-battery-charging'], ['lead', 'Lead report (Battery credits)', 'ti-coins'], ['usedoil', 'Used Oil', 'ti-droplet'], ['uocredit', 'Used Oil credit report', 'ti-coins'], ['tyre', 'Tyre', 'ti-wheel'], ['elv', 'ELV', 'ti-car-crash'], ['plastic', 'Plastic', 'ti-bottle'], ['credits', 'Credit log (all movements)', 'ti-arrows-exchange']];
   const COMPANIES = [['new', 'New companies', 'ti-sparkles'], ['status', 'Status changes', 'ti-arrows-shuffle'], ['stuck', 'Stuck applications', 'ti-hourglass'],
     ['c360', 'Company 360', 'ti-search'], ['states', 'State-wise', 'ti-map-2'], ['capacity', 'Recycler capacity', 'ti-gauge'],
     ['shortfall', 'Producer shortfall', 'ti-chart-arrows-vertical'], ['stock', 'Recycler credit stock', 'ti-packages'],
