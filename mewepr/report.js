@@ -89,7 +89,9 @@
   let metal = 'All';
 
   async function loadDays() {
-    const idx = await Promise.all(['/data/credits/index.json', '/data/index.json', '/data/ewaste/index.json'].map(get));
+    const urls = ['/data/credits/index.json', '/data/index.json', '/data/ewaste/index.json', '/data/battery/index.json'];
+    const idx = await Promise.all(urls.map(get));
+    const hists = await Promise.all(['/data/cards-history.json', '/data/ewaste/cards-history.json', '/data/battery/cards-history.json'].map(get));
     const set = new Set();
     let last = null;
     for (const i of idx) {
@@ -97,76 +99,166 @@
       const at = i?.lastRun?.at;
       if (at && (!last || at > last)) last = at;
     }
+    for (const h of hists) for (const d of Object.keys(h || {})) set.add(d);
     days = [...set].sort().reverse();
     return last;
   }
 
+  const blk = (inner) => `<div class="blk">${inner}</div>`;
+  const t3 = (v) => (v == null ? '–' : num(v));
+  const credit = (h) => ({ h, num: true, v: (r) => num(r.delta) });
+  const co = (h, f = (r) => r) => [
+    { h, v: (r) => f(r).name, cls: 'co' },
+    { h: 'State', v: (r) => f(r).state || '–' },
+    { h: 'City', v: (r) => place(f(r).city) },
+  ];
+  // side-by-side tables: state and city share one column so the table fits half the width
+  const coS = (h) => [
+    { h, v: (r) => r.name, cls: 'co' },
+    { h: 'Location', html: true, v: (r) => { const c = place(r.city); return esc(r.state || '–') + (c !== '–' ? `<div class="muted">${esc(c)}</div>` : ''); } },
+  ];
+  const hint = (t) => (t ? `<p class="hint">${t}</p>` : '');
+  function prevDay(hist, d) {
+    return Object.keys(hist || {}).filter((k) => k < d).sort().pop() || null;
+  }
+
+  // ---- credit report (same rules as the main site's Credit Transfers page) ----
+  // K: sec {bought, used, target, gen}, from (first check with both sides read), itemCol (column for c.item), notes
+  function creditReport(changes, runs, K) {
+    const of = (sec) => changes.filter((c) => c.section === sec);
+    const lastRun = runs.length ? runs[runs.length - 1].at : null;
+    const recNote = lastRun && lastRun > K.from ? '' : K.fromNote;
+    const ic = K.itemCol ? [K.itemCol] : [];
+    const pairs = of(K.sec.used).filter((c) => c.to);           // recycler rise matched with a producer rise
+    const gen = of(K.sec.gen);
+    const tg = of(K.sec.target);
+    const lostRec = of(K.sec.used).filter((c) => !c.to);
+    const lostProd = of(K.sec.bought).filter((c) => !c.from);
+    const u = K.unit;
+    let h = '';
+    h += blk(h3(1, `${K.word} transfer`, 'between companies') +
+      table([...co('Recycler'), ...co('Producer', (r) => r.to), ...ic,
+        { h: 'Recycler net available', num: true, v: (r) => t3(r.avail) },
+        { h: 'Producer target', num: true, v: (r) => t3(r.to?.target) },
+        credit(`${K.word}s transferred`)], pairs,
+      { total: { label: `Total ${K.word.toLowerCase()} transfer`, value: creditTotal(pairs) }, empty: `No ${K.word.toLowerCase()} transfers` }) +
+      hint((recNote ? recNote + ' ' : '') + K.pairNote));
+    h += '<div class="pair">';
+    h += blk(h3(2, 'Target generated', 'producer companies') +
+      table([...coS('Producer'), ...(K.yearCol ? [K.yearCol] : ic), { h: 'Target now', num: true, v: (r) => t3(r.new) }, credit('New target')], tg,
+        { total: { label: 'Total target generated', value: creditTotal(tg) }, empty: 'No new targets' }));
+    h += blk(h3(3, `${K.word} generated`, 'recycler companies') +
+      table([...coS('Recycler'), ...ic, { h: 'Net available', num: true, v: (r) => t3(r.avail) }, credit(`New ${K.word.toLowerCase()}s`)], gen,
+        { total: { label: `Total ${K.word.toLowerCase()} generated`, value: creditTotal(gen) }, empty: `No ${K.word.toLowerCase()}s generated` }) + hint(recNote));
+    h += '</div><div class="pair">';
+    h += blk(h3(4, 'Untraceable transfer – recyclers', `${u} used, buyer not matched`) +
+      table([...coS('Recycler'), ...ic, { h: 'Net available', num: true, v: (r) => t3(r.avail) }, credit('Transferred')], lostRec,
+        { total: { label: 'Total', value: creditTotal(lostRec) }, empty: 'No untraceable transfers' }) + hint(recNote));
+    h += blk(h3(4, 'Untraceable transfer – producers', `${u} received, seller not matched`) +
+      table([...coS('Producer'), ...ic, { h: 'Target', num: true, v: (r) => t3(r.target) }, credit('Received')], lostProd,
+        { total: { label: 'Total', value: creditTotal(lostProd) }, empty: 'No untraceable purchases' }) +
+      hint(K.upNote && lostProd.some((c) => c.at < K.from) ? K.upNote : ''));
+    h += '</div>';
+    return h;
+  }
+
+  // ---- registration changes (same rules as the main site's Daily Reports) ----
+  const statusOf = (c, side) => String((side === 'old' ? (c.oldStatus || c.old) : (c.status || c.new)) || '').replace(/^Status:\s*/, '').split(' | ')[0].trim();
+  const isGranted = (st) => /^(registration\s+)?(granted|issued)|^approved|^registered/i.test(st);
+  const short = (st) => String(st || '').replace(/\s+\d{2}-\d{2}-\d{4}$/, '');
+  const stagePill = (st) => {
+    const t = short(st) || '–';
+    const cls = isGranted(t) ? 'g' : /reject|not approved|removed/i.test(t) ? 'r' : '';
+    return `<span class="pill ${cls}">${esc(t)}</span>`;
+  };
+  const dateCol = { h: 'Date', v: (r) => `${atDate(r.at)} <span class="muted">${atTime(r.at)}</span>`, html: true, cls: 'sm' };
+  const regParts = (changes, sec) => {
+    const all = changes.filter((c) => c.section === sec);
+    return {
+      all,
+      fresh: all.filter((c) => c.type === 'NEW ENTRY'),
+      granted: all.filter((c) => c.type === 'NEW REGISTRATION' || ((c.type === 'STATUS CHANGED' || c.type === 'NEW ENTRY') && isGranted(statusOf(c, 'new')))),
+      moved: all.filter((c) => c.type === 'STATUS CHANGED' && !isGranted(statusOf(c, 'new'))),
+      removed: all.filter((c) => c.type === 'REMOVED'),
+    };
+  };
+  // the three tables (plus removals when there are any) for one category, always shown
+  function regTables(p, label, n) {
+    let s = '';
+    s += h3(n++, 'New registration');
+    s += table([dateCol, ...co(label), { h: 'Stage', v: (r) => stagePill(statusOf(r, 'new')), html: true }], p.fresh, { empty: 'No new registration' });
+    s += h3(n++, 'New granted');
+    s += table([dateCol, ...co(label), { h: 'Previous stage', v: (r) => (r.type === 'STATUS CHANGED' ? stagePill(statusOf(r, 'old')) : '<span class="muted">new</span>'), html: true }, { h: 'Stage', v: (r) => stagePill(statusOf(r, 'new') || 'Registration issued'), html: true }], p.granted, { empty: 'No new granted' });
+    s += h3(n++, 'Stage change');
+    s += table([dateCol, ...co(label), { h: 'Previous stage', v: (r) => stagePill(statusOf(r, 'old')), html: true }, { h: 'Current stage', v: (r) => stagePill(statusOf(r, 'new')), html: true }], p.moved, { empty: 'No stage changes' });
+    if (p.removed.length) {
+      s += h3(n++, 'Removed from the portal list');
+      s += table([dateCol, ...co(label), { h: 'Last stage', v: (r) => stagePill(statusOf(r, 'old')), html: true }], p.removed);
+    }
+    return s;
+  }
+  // a summary of every category, then the lists for categories that changed
+  function regReport(changes, cats) {
+    const rows = cats.map(([sec, label]) => ({ label, ...regParts(changes, sec) }));
+    const cnt = (k) => ({ h: k[0], num: true, html: true, v: (r) => (r[k[1]].length ? `<b>${r[k[1]].length}</b>` : '<span class="muted">0</span>') });
+    let s = h3('Σ', 'Registrations – summary of the day');
+    s += table([{ h: 'Category', v: (r) => r.label, cls: 'co' }, cnt(['New registration', 'fresh']), cnt(['New granted', 'granted']), cnt(['Stage changes', 'moved']), cnt(['Removed', 'removed'])], rows);
+    for (const r of rows) {
+      if (!r.all.length) continue;
+      s += `<div class="group">${esc(r.label)}</div>`;
+      s += regTables(r, r.label.replace(/s$/, ''), 1);
+    }
+    return s;
+  }
+
+  // dashboard figures: one table per dashboard section, latest value and the change since the previous tracked day
+  function dashTables(hist, d) {
+    const pd = prevDay(hist, d), cur = hist?.[d], old = pd ? hist[pd] : null;
+    if (!cur) return '<div class="na">No dashboard figures saved for this day.</div>';
+    const groups = new Map();
+    for (const k of Object.keys(cur)) {
+      const [g, r, c] = k.split('|'); if (c == null) continue;
+      if (!groups.has(g)) groups.set(g, { rows: [], cols: [] });
+      const G = groups.get(g); if (!G.rows.includes(r)) G.rows.push(r); if (!G.cols.includes(c)) G.cols.push(c);
+    }
+    const fmtv = (n) => (Number.isInteger(n) ? num(n, 0) : num(n, 3));
+    let s = '';
+    for (const [g, G] of groups) {
+      s += `<h4 class="sub">${esc(g)}</h4>` + table([{ h: '', v: (r) => r, cls: 'co' }, ...G.cols.map((c) => ({ h: c, num: true, html: true, v: (r) => {
+        const k = `${g}|${r}|${c}`, b = cur[k], a = old?.[k], dd = a != null && b != null ? Math.round((b - a) * 1e6) / 1e6 : null;
+        return `${b == null ? '–' : fmtv(b)}${dd ? `<div class="small ${dd > 0 ? 'up' : 'down'}">${dd > 0 ? '+' : ''}${Number.isInteger(dd) ? num(dd, 0) : num(dd, 3)}</div>` : ''}`;
+      } }))], G.rows);
+    }
+    return s + hint(`Latest figures on ${dmy(d)}; the small number under a figure is the change since ${pd ? dmy(pd) : 'the previous tracked day'} (none shown when unchanged).`);
+  }
+
   // ---- Battery ----
   const REC_FROM = '2026-12-08T06:16:00Z'; // recycler figures are saved from this check on: earlier purchases cannot be matched to a seller
+  const BAT_SEC = { bought: 'Battery – credits bought (producers)', used: 'Battery – credits transferred (recyclers)', target: 'Battery – EPR targets generated (producers)', gen: 'Battery – credits generated (recyclers)' };
   async function battery(d) {
-    const data = await get(`/data/credits/changes/${d}.json`);
+    const [data, regs, hist] = await Promise.all([get(`/data/credits/changes/${d}.json`), get(`/data/battery/changes/${d}.json`), get('/data/battery/cards-history.json')]);
     const all = (data?.changes || []).filter((c) => c.section.startsWith('Battery'));
     const metals = [...new Set(all.map((c) => c.item))];
     const order = ['Lead', 'Lithium', 'Nickel', 'Cobalt', 'Manganese', 'Cadmium', 'Iron', 'Aluminium', 'Copper', 'Zinc'];
     metals.sort((a, b) => order.indexOf(a) - order.indexOf(b));
     if (metal !== 'All' && !metals.includes(metal)) metal = 'All';
     $('metals').innerHTML = ['All', ...metals].map((m) => `<button type="button" data-m="${esc(m)}" aria-pressed="${m === metal}">${m === 'All' ? 'All metals' : esc(m)}</button>`).join('');
-
     const rows = all.filter((c) => metal === 'All' || c.item === metal);
-    const bought = rows.filter((c) => /credits bought/.test(c.section));
-    const transferred = rows.filter((c) => /credits transferred/.test(c.section));
-    const transfers = bought.filter((c) => c.from);
-    const targets = rows.filter((c) => /EPR targets generated/.test(c.section));
-    const generated = rows.filter((c) => /credits generated/.test(c.section));
-    const lostRec = transferred.filter((c) => !c.to);
-    const lostProd = bought.filter((c) => !c.from);
 
-    const one = metal !== 'All';
-    const metalCol = one ? [] : [{ h: 'Metal', v: (r) => r.item, cls: 'sm' }];
-    const t3 = (v) => (v == null ? '–' : num(v));
-    const credit = (h = 'Credits (t)') => ({ h, num: true, v: (r) => num(r.delta) });
-    const co = (h, f = (r) => r) => [
-      { h, v: (r) => f(r).name, cls: 'co' },
-      { h: 'State', v: (r) => f(r).state || '–' },
-      { h: 'City', v: (r) => place(f(r).city) },
-    ];
-    // side-by-side tables: state and city share one column so the table fits half the width
-    const coS = (h) => [
-      { h, v: (r) => r.name, cls: 'co' },
-      { h: 'Location', html: true, v: (r) => { const c = place(r.city); return esc(r.state || '–') + (c !== '–' ? `<div class="muted">${esc(c)}</div>` : ''); } },
-    ];
-    const blk = (inner) => `<div class="blk">${inner}</div>`;
-
-    let h = '';
-    h += blk(h3(1, 'Credit transfer', 'between companies') +
-      table([...co('Recycler', (r) => r.from), ...co('Producer'), ...metalCol,
-        { h: 'Recycler net available', num: true, v: (r) => t3(r.from?.avail) },
-        { h: 'Producer target', num: true, v: (r) => t3(r.target) },
-        credit('Credits transferred')], transfers,
-      { total: { label: 'Total credit transfer', value: creditTotal(transfers) }, empty: 'No credit transfers' }) +
-      '<p class="hint">CPCB does not publish who sold to whom: a pair is shown when a recycler’s credits used and a producer’s credits received rose by exactly the same amount of the same metal in the same hourly check.</p>');
-
-    h += '<div class="pair">';
-    h += blk(h3(2, 'Target generated', 'producer companies') +
-      table([...coS('Producer'), ...metalCol, { h: 'Target now', num: true, v: (r) => t3(r.new) }, credit('New target')], targets,
-        { total: { label: 'Total target generated', value: creditTotal(targets) }, empty: 'No new targets' }));
-    h += blk(h3(3, 'Credit generated', 'recycler companies') +
-      table([...coS('Recycler'), ...metalCol, { h: 'Net available', num: true, v: (r) => t3(r.avail) }, credit('New credits')], generated,
-        { total: { label: 'Total credit generated', value: creditTotal(generated) }, empty: 'No credits generated' }));
-    h += '</div><div class="pair">';
-    h += blk(h3(4, 'Untraceable transfer – recyclers', 'credits used, buyer not matched') +
-      table([...coS('Recycler'), ...metalCol, { h: 'Net available', num: true, v: (r) => t3(r.avail) }, credit('Transferred')], lostRec,
-        { total: { label: 'Total', value: creditTotal(lostRec) }, empty: 'No untraceable transfers' }));
-    h += blk(h3(4, 'Untraceable transfer – producers', 'credits received, seller not matched') +
-      table([...coS('Producer'), ...metalCol, { h: 'Target', num: true, v: (r) => t3(r.target) }, credit('Received')], lostProd,
-        { total: { label: 'Total', value: creditTotal(lostProd) }, empty: 'No untraceable purchases' }) +
-      (lostProd.some((c) => c.at < REC_FROM) ? '<p class="hint">Bought before recycler figures were saved (up to 11:45 am IST on 8 Dec 2026), so the seller cannot be identified.</p>' : ''));
-    h += '</div>';
-
+    let h = '<div class="group">Credits</div>';
+    h += creditReport(rows, data?.runs || [], {
+      sec: BAT_SEC, from: REC_FROM, word: 'Credit', unit: 'credits',
+      itemCol: metal === 'All' ? { h: 'Metal', v: (r) => r.item, cls: 'sm' } : null,
+      fromNote: 'Recycler figures are saved from 8 Dec 2026 (after 11:45 am IST) onwards, so recycler-side rows start from then.',
+      pairNote: 'CPCB does not publish who sold to whom: a pair is shown when a recycler’s credits used and a producer’s credits received rose by exactly the same amount of the same metal on the same day.',
+      upNote: 'Bought before recycler figures were saved (up to 11:45 am IST on 8 Dec 2026), so the seller cannot be identified.',
+    });
     h += blk(h3(5, 'Return filing', 'deadline notices from the Battery portal') + await returnNotices(d));
+    h += '<div class="group">Registrations</div>';
+    h += regReport((regs?.changes || []).filter((c) => c.section && !['Dashboard', 'Summary'].includes(c.section)), [['Producer', 'Producers'], ['Recycler', 'Recyclers'], ['Refurbisher', 'Refurbishers']]);
+    h += '<div class="group">Dashboard figures</div>' + dashTables(hist, d);
     $('battery-body').innerHTML = h;
   }
-
 
   // Battery annual-return (AR) notices: the portal does not publish who has filed, only deadlines and extensions
   async function returnNotices(d) {
@@ -187,55 +279,21 @@
   }
 
   // ---- Used Oil ----
-  const stagePill = (s) => {
-    const t = String(s || '–');
-    const cls = /granted/i.test(t) ? 'g' : /reject|removed/i.test(t) ? 'r' : '';
-    return `<span class="pill ${cls}">${esc(t)}</span>`;
-  };
-
-  function prevDay(hist, d) {
-    return Object.keys(hist || {}).filter((k) => k < d).sort().pop() || null;
-  }
-
+  const UO_SEC = { bought: 'Used Oil – certificates bought (producers)', used: 'Used Oil – certificates transferred (recyclers)', target: 'Used Oil – EPR targets generated (producers)', gen: 'Used Oil – certificates generated (recyclers)' };
+  const UO_FROM = '2026-12-08T10:30:00Z';
   async function oil(d) {
-    const [data, hist] = await Promise.all([get(`/data/changes/${d}.json`), get('/data/cards-history.json')]);
+    const [data, hist, cr] = await Promise.all([get(`/data/changes/${d}.json`), get('/data/cards-history.json'), get(`/data/credits/changes/${d}.json`)]);
     const ch = data?.changes || [];
-    const parts = (role) => {
-      const c = ch.filter((x) => x.section === role);
-      return {
-        fresh: c.filter((x) => x.type === 'NEW ENTRY'),
-        granted: c.filter((x) => x.type === 'STATUS CHANGED' && /granted/i.test(x.new)),
-        stage: c.filter((x) => (x.type === 'STATUS CHANGED' && !/granted/i.test(x.new)) || x.type === 'REMOVED'),
-      };
-    };
-    const dateCol = { h: 'Date', v: (r) => `${atDate(r.at)} <span class="muted">${atTime(r.at)}</span>`, html: true, cls: 'sm' };
-    const who = (h) => [{ h, v: (r) => r.name, cls: 'co' }, { h: 'State', v: (r) => r.state || '–' }, { h: 'City', v: (r) => place(r.city) }];
-    const stageCol = { h: 'Stage', v: (r) => stagePill(r.new), html: true };
-    const prevCol = { h: 'Previous stage', v: (r) => stagePill(r.old), html: true };
-    const curCol = { h: 'Current stage', v: (r) => stagePill(r.type === 'REMOVED' ? 'Removed from list' : r.new), html: true };
-
-    const block = (role, label, p, start) => {
-      let n = start;
-      let s = '';
-      s += h3(n++, 'New registration');
-      s += table([dateCol, ...who(label), stageCol], p.fresh, { empty: 'No new registration' });
-      s += h3(n++, 'New granted');
-      s += table([dateCol, ...who(label), prevCol, curCol], p.granted, { empty: 'No new granted' });
-      s += h3(n++, 'Stage change');
-      s += table([dateCol, ...who(label), prevCol, curCol], p.stage, { empty: 'No stage changes' });
-      return s;
-    };
 
     let h = '<div class="group">Producers</div>';
-    h += block('Producer', 'Producer', parts('Producer'), 1);
+    h += regTables(regParts(ch, 'Producer'), 'Producer', 1);
 
     h += '<div class="group">Recyclers</div>';
     // 1. change in certificate: end of previous tracked day vs end of this day
     const pd = prevDay(hist, d);
     const cur = hist?.[d];
     const old = pd ? hist[pd] : null;
-    const metrics = ['Certificate Generated', 'Certificate Transferred', 'Certificate Available'];
-    const certRows = metrics.map((m) => {
+    const certRows = ['Certificate Generated', 'Certificate Transferred', 'Certificate Available'].map((m) => {
       const a = toNum(old?.[`Recyclers|${m}`]);
       const b = toNum(cur?.[`Recyclers|${m}`]);
       return { m, a, b, diff: a != null && b != null ? +(b - a).toFixed(3) : null };
@@ -247,60 +305,85 @@
       { h: dmy(d), num: true, v: (r) => num(r.b, 2) },
       { h: 'Difference', num: true, html: true, v: (r) => signed(r.diff, 2) },
     ], cur ? certRows : [], { empty: 'No figures for this day' });
-
     const certs = ch.filter((x) => x.section === 'Recycler Certificates');
     if (certs.length) {
       const pick = (s, k) => toNum((String(s || '').match(new RegExp(`${k}:\\s*([0-9.,\\-]+)`)) || [])[1]);
       h += '<div style="height:.75rem"></div>';
       h += table([
-        dateCol, ...who('Recycler behind the change'),
+        dateCol, ...co('Recycler behind the change'),
         { h: 'Generated', num: true, html: true, v: (r) => signed(+(pick(r.new, 'Generated') - (pick(r.old, 'Generated') || 0)).toFixed(3), 2) },
         { h: 'Transferred', num: true, html: true, v: (r) => signed(+(pick(r.new, 'Transferred') - (pick(r.old, 'Transferred') || 0)).toFixed(3), 2) },
         { h: 'Available now', num: true, v: (r) => num(pick(r.new, 'Available'), 2) },
       ], certs);
     }
-    h += block('Recycler', 'Recycler', parts('Recycler'), 2);
+    h += regTables(regParts(ch, 'Recycler'), 'Recycler', 2);
+
+    h += '<div class="group">Certificate transfers (credit report)</div>';
+    h += creditReport((cr?.changes || []).filter((c) => c.section.startsWith('Used Oil')), cr?.runs || [], {
+      sec: UO_SEC, from: UO_FROM, word: 'Certificate', unit: 'certificates',
+      yearCol: { h: 'Year', v: (r) => String(r.item).replace(/^Used oil /, ''), cls: 'sm' },
+      fromNote: 'Producers’ certificates received are read from 8 Dec 2026 (about 4 pm IST) onwards; recycler sales before that cannot be matched to a buyer.',
+      pairNote: 'CPCB does not publish who sold to whom: a pair is shown when a recycler’s certificates transferred and a producer’s certificates received rose by exactly the same amount on the same day.',
+      upNote: '',
+    });
+
+    h += '<div class="group">Other registrations</div>';
+    h += regReport(ch, [['Collection Agent', 'Collection Agents'], ['Collection Agent1', 'Collection Agent1'], ['Used Oil Importer', 'Used Oil Importers']]);
     $('oil-body').innerHTML = h;
   }
 
   // ---- E-Waste ----
   async function ewaste(d) {
-    const hist = await get('/data/ewaste/cards-history.json');
+    const [hist, regs] = await Promise.all([get('/data/ewaste/cards-history.json'), get(`/data/ewaste/changes/${d}.json`)]);
     const pd = prevDay(hist, d);
     const cur = hist?.[d];
     const old = pd ? hist[pd] : null;
-    const metals = [['Iron', 'MT', 1], ['Gold', 'Kg', 1000], ['Copper', 'MT', 1], ['Aluminium', 'MT', 1]];
-    const val = (obj, m, what) => {
-      if (!obj) return null;
-      const k = Object.keys(obj).find((x) => x.endsWith(`|${m}|${what}`));
-      return k ? +obj[k] : null;
-    };
-    const build = (what) => {
-      const rows = metals.map(([m, unit, f]) => {
-        const a = val(old, m, what);
-        const b = val(cur, m, what);
-        return { label: `${m} (${unit})`, a: a == null ? null : a * f, b: b == null ? null : b * f, ta: a, tb: b };
+    const tbl = Object.keys(cur || {}).map((k) => k.split('|')[0]).find((t) => /^EPR Targets & Credits FY/.test(t)) || '';
+    const fy = (tbl.match(/FY (\d{4}-\d{4})/) || [])[1] || '';
+    const v = (snap, k) => (snap && snap[k] != null ? +snap[k] : null);
+    // figures saved before 8 Dec 2026 were rounded to 2 decimals (tonnes): shown that way, never padded with zeros
+    const coarse = (snap) => !!snap && ['Iron', 'Copper', 'Aluminium'].every((m) => { const x = snap[`${tbl}|${m}|EPR Target`]; return x == null || Math.abs(x * 100 - Math.round(x * 100)) < 1e-7; });
+    const cCur = coarse(cur), cOld = coarse(old);
+    const span = pd ? `${dmy(pd)} → ${dmy(d)}` : '';
+    const dayCols = (f) => [
+      { h: pd ? dmy(pd) : 'Previous', num: true, html: true, v: (r) => f(r, 'a') },
+      { h: dmy(d), num: true, html: true, v: (r) => f(r, 'b') },
+    ];
+
+    let h = '';
+    // registrations granted (dashboard)
+    const regRows = [['Producers', 'Producer'], ['Recyclers', 'Recycler'], ['Manufacturers', 'Manufacturer'], ['Refurbishers', 'Refurbisher']].map(([label, role]) => {
+      const k = `Application Status|${role}|Registration Granted`, a = v(old, k), b = v(cur, k);
+      return { label, a, b, d: a != null && b != null ? b - a : null };
+    });
+    h += h3('#', 'Registrations granted', 'CPCB dashboard');
+    h += table([{ h: 'Registrations', v: (r) => r.label, cls: 'co' }, ...dayCols((r, k) => num(r[k], 0)), { h: 'Difference', num: true, html: true, v: (r) => (r.d == null ? '–' : r.d === 0 ? '0' : signed(r.d, 0)) }], cur ? regRows : [], { empty: 'No figures for this day' });
+
+    const build = (col) => {
+      let ta = 0, tb = 0, okA = !!old, okB = true;
+      const rows = ['Iron', 'Gold', 'Copper', 'Aluminium'].map((m) => {
+        const k = `${tbl}|${m}|${col}`, a = v(old, k), b = v(cur, k);
+        if (a == null) okA = false; else ta += a;
+        if (b == null) okB = false; else tb += b;
+        const gold = m === 'Gold', mul = gold ? 1000 : 1;
+        const dpA = cOld ? (gold ? 0 : 2) : 6, dpB = cCur ? (gold ? 0 : 2) : 6;
+        const dd = a != null && b != null && !(gold && (cOld || cCur)) ? (b - a) * mul : null;   // Gold to 2 decimals of a tonne is only known to ±5 kg
+        const show = (x, dp, c) => (x == null ? '–' : (c && gold ? '≈' : '') + num(x * mul, dp) + (c ? '*' : ''));
+        return { label: `${m} (${gold ? 'Kg' : 'MT'})`, a: show(a, dpA, cOld), b: show(b, dpB, cCur), d: dd == null ? '–' : signed(+dd.toFixed(Math.min(dpA, dpB)), Math.min(dpA, dpB)) };
       });
-      const sum = (k) => (rows.every((r) => r[k] != null) ? rows.reduce((s, r) => s + r[k], 0) : null);
-      const A = sum('ta'), B = sum('tb');
-      const cols = [
-        { h: 'End product', v: (r) => r.label, cls: 'co' },
-        { h: pd ? dmy(pd) : 'Previous', num: true, v: (r) => num(r.a, 6, 0) },
-        { h: dmy(d), num: true, v: (r) => num(r.b, 6, 0) },
-        { h: 'Difference', num: true, html: true, v: (r) => signed(r.a != null && r.b != null ? +(r.b - r.a).toFixed(6) : null, 6) },
-      ];
-      let t = table(cols, cur ? rows : [], { empty: 'No figures for this day' });
-      if (cur && A != null && B != null) {
-        t = t.replace('</tbody>', `<tr class="total"><td>Total (MT)</td><td class="num">${num(A, 5, 0)}</td><td class="num">${num(B, 5, 0)}</td><td class="num">${signed(+(B - A).toFixed(5), 5)}</td></tr></tbody>`);
-      }
-      return t;
+      const dp = cOld || cCur ? 2 : 6;
+      let t = table([{ h: 'End product', v: (r) => r.label, cls: 'co' }, ...dayCols((r, k) => r[k]), { h: 'Difference', num: true, html: true, v: (r) => r.d }], cur ? rows : [], { empty: 'No figures for this day' });
+      if (cur) t = t.replace('</tbody>', `<tr class="total"><td>Total (MT)</td><td class="num">${okA ? num(ta, cOld ? 2 : 6) : '–'}</td><td class="num">${okB ? num(tb, cCur ? 2 : 6) : '–'}</td><td class="num">${okA && okB ? signed(+(tb - ta).toFixed(dp), dp) : '–'}</td></tr></tbody>`);
+      return t + hint(cOld || cCur ? '* Saved to 2 decimals (tonnes) before 8 Dec 2026; exact figures (to the gram) from then on.' : '');
     };
-    let h = '<div class="group">Producers</div>';
-    h += h3(1, 'Recycling targets', pd ? `${dmy(pd)} → ${dmy(d)}` : '');
+    h += '<div class="group">Producers</div>';
+    h += h3(1, 'Recycling targets', [fy && `FY ${fy}`, span].filter(Boolean).join(' · '));
     h += build('EPR Target');
     h += '<div class="group">Recyclers</div>';
-    h += h3(1, 'Target achieved', pd ? `${dmy(pd)} → ${dmy(d)}` : '');
+    h += h3(1, 'Target achieved', [fy && `FY ${fy}`, span].filter(Boolean).join(' · '));
     h += build('Target Achieved');
+    h += '<div class="group">Registrations</div>';
+    h += regReport((regs?.changes || []).filter((c) => c.section && !['Dashboard', 'Summary'].includes(c.section)), [['Producer', 'Producers'], ['Manufacturer', 'Manufacturers'], ['Refurbisher', 'Refurbishers'], ['Recycler', 'Recyclers']]);
     $('ewaste-body').innerHTML = h;
   }
 

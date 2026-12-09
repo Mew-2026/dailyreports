@@ -117,3 +117,5 @@ tr.total td.num .mt { display: block; }
 td.co { min-width: 0; overflow-wrap: break-word; }
 .pair th, .pair td { padding: .5rem .5rem; }
 .pair th:first-child, .pair td:first-child { padding-left: .7rem; }
+h4.sub { font: 600 .9rem "Inter Tight", sans-serif; margin: 1.25rem 0 .5rem; color: #3a3a37; }
+.small { font-size: .78rem; }
