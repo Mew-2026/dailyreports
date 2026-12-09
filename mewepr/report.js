@@ -102,6 +102,7 @@
   }
 
   // ---- Battery ----
+  const REC_FROM = '2026-12-08T06:16:00Z'; // recycler figures are saved from this check on: earlier purchases cannot be matched to a seller
   async function battery(d) {
     const data = await get(`/data/credits/changes/${d}.json`);
     const all = (data?.changes || []).filter((c) => c.section.startsWith('Battery'));
@@ -158,7 +159,8 @@
         { total: { label: 'Total', value: creditTotal(lostRec) }, empty: 'No untraceable transfers' }));
     h += blk(h3(4, 'Untraceable transfer – producers', 'credits received, seller not matched') +
       table([...coS('Producer'), ...metalCol, { h: 'Target', num: true, v: (r) => t3(r.target) }, credit('Received')], lostProd,
-        { total: { label: 'Total', value: creditTotal(lostProd) }, empty: 'No untraceable purchases' }));
+        { total: { label: 'Total', value: creditTotal(lostProd) }, empty: 'No untraceable purchases' }) +
+      (lostProd.some((c) => c.at < REC_FROM) ? '<p class="hint">Bought before recycler figures were saved (up to 11:45 am IST on 8 Dec 2026), so the seller cannot be identified.</p>' : ''));
     h += '</div>';
 
     h += blk(h3(5, 'Return filing', 'deadline notices from the Battery portal') + await returnNotices(d));
