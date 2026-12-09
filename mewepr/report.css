@@ -87,3 +87,33 @@ tr.empty td { color: var(--muted); text-align: center; padding: 1rem; }
 .notices .pill { margin-left: .35rem; }
 .pill.y { background: var(--yellow); }
 .sm-t { font-size: .8rem; margin-top: .15rem; }
+.day button.print { width: auto; padding: 0 .8rem; font-size: .85rem; margin-left: .35rem; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.5rem; }
+.pair > .blk { min-width: 0; }
+.hint { font-size: .8rem; color: var(--muted); margin: .5rem 0 0; }
+h3 .cap { margin-left: auto; align-self: center; font: 500 .75rem Inter, sans-serif; padding: .2rem .6rem; border-radius: .5rem; border: 1px solid #d6d5cf; background: var(--sheet); color: var(--muted); cursor: pointer; }
+h3 .cap:hover { color: var(--ink); border-color: var(--ink); }
+h3 .cap:disabled { opacity: .6; cursor: default; }
+/* desktop: tables never scroll sideways; long names wrap instead */
+.tw { overflow: visible; }
+td.co { overflow-wrap: anywhere; min-width: 9rem; }
+.cap-box { position: fixed; left: -10000px; top: 0; background: #fff; padding: 20px; font: 400 14px/1.45 Inter, system-ui, sans-serif; }
+.cap-box .cap-top { font: 600 13px Inter, sans-serif; color: var(--muted); margin-bottom: -.75rem; }
+.cap-box h3 { margin-top: 1rem; }
+.cap-box .cap-foot { font-size: 11px; color: #8a8a85; margin-top: 10px; }
+@media (max-width: 960px) { .pair { grid-template-columns: 1fr; } }
+@media (max-width: 720px) {
+  .tw { overflow-x: auto; }
+  td.co { min-width: 11rem; overflow-wrap: normal; }
+  .day button.print { display: none; }
+}
+@media print { h3 .cap, .day, .hint { display: none !important; } .pair { grid-template-columns: 1fr; } }
+/* fit tables to their box: headings wrap, cells a little tighter */
+th { white-space: normal; line-height: 1.25; }
+th, td { padding: .5rem .65rem; }
+td.co { min-width: 7.5rem; }
+td.sm { white-space: normal; }
+tr.total td.num .mt { display: block; }
+td.co { min-width: 0; overflow-wrap: break-word; }
+.pair th, .pair td { padding: .5rem .5rem; }
+.pair th:first-child, .pair td:first-child { padding-left: .7rem; }

@@ -27,17 +27,60 @@
     const body = rows.length
       ? rows.map((r) => `<tr>${cols.map((c) => `<td class="${c.cls || (c.num ? 'num' : '')}">${c.html ? c.v(r) : esc(c.v(r))}</td>`).join('')}</tr>`).join('')
       : `<tr class="empty"><td colspan="${cols.length}">${esc(empty)}</td></tr>`;
-    const foot = total && rows.length ? `<tr class="total"><td colspan="${cols.length - 1}">${esc(total.label)}</td><td class="num">${total.value}</td></tr>` : '';
+    const foot = total && rows.length ? `<tr class="total"><td colspan="${Math.max(1, cols.length - 2)}">${esc(total.label)}</td><td class="num" colspan="${cols.length > 2 ? 2 : 1}">${total.value}</td></tr>` : '';
     return `<div class="tw"><table><thead><tr>${head}</tr></thead><tbody>${body}${foot}</tbody></table></div>`;
   }
-  const h3 = (n, text, note = '') => `<h3><span class="n">${n}</span>${esc(text)}${note ? `<span class="note">${esc(note)}</span>` : ''}</h3>`;
+  const h3 = (n, text, note = '') => `<h3><span class="n">${n}</span>${esc(text)}${note ? `<span class="note">${esc(note)}</span>` : ''}<button type="button" class="cap" title="Copy this table as an image">Copy image</button></h3>`;
+
+  // ---- copy a table (with its heading) as a PNG, for WhatsApp / email ----
+  const LIB = 'https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js';
+  let libP = null;
+  const lib = () => (libP ||= new Promise((ok, bad) => document.head.appendChild(Object.assign(document.createElement('script'), { src: LIB, onload: () => ok(window.htmlToImage), onerror: () => bad(new Error('library')) }))));
+  function partsOf(h) {
+    const b = h.closest('.blk');
+    if (b) return [b];
+    const out = [h];
+    for (let n = h.nextElementSibling; n && !n.matches('h3, .group, .blk, .pair'); n = n.nextElementSibling) out.push(n);
+    return out;
+  }
+  async function copyImage(btn) {
+    const h = btn.closest('h3');
+    const label = btn.textContent;
+    const say = (t, ms) => { btn.textContent = t; if (ms) setTimeout(() => { btn.textContent = label; btn.disabled = false; }, ms); };
+    btn.disabled = true; say('Copying…');
+    const parts = partsOf(h);
+    const stream = h.closest('.stream')?.querySelector('h2')?.textContent.trim() || '';
+    const box = document.createElement('div');
+    box.className = 'cap-box';
+    box.style.width = Math.ceil(Math.max(...parts.map((p) => p.scrollWidth), 360) + 40) + 'px';
+    box.innerHTML = `<div class="cap-top">${esc(stream)} · ${esc(dmy(day))}</div>`;
+    for (const p of parts) { const c = p.cloneNode(true); c.querySelectorAll('.cap').forEach((x) => x.remove()); box.appendChild(c); }
+    box.insertAdjacentHTML('beforeend', '<div class="cap-foot">MEW EPR · from the CPCB EPR portals</div>');
+    document.body.appendChild(box);
+    try {
+      const h2i = await lib();
+      const blobP = h2i.toBlob(box, { pixelRatio: 2, backgroundColor: '#ffffff', skipFonts: true });
+      if (navigator.clipboard?.write && window.ClipboardItem) {
+        try {
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blobP.then((b) => b || Promise.reject(new Error('empty'))) })]);
+          return say('Copied', 1800);
+        } catch (e) { if (e.name !== 'NotAllowedError' && e.name !== 'SecurityError') throw e; }
+      }
+      const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(await blobP), download: `MEW-EPR-${day}.png` });
+      a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      say('Saved as PNG', 2200);
+    } catch (e) {
+      console.warn('Copy image failed', e); say('Could not copy', 2500);
+    } finally { box.remove(); }
+  }
+  document.addEventListener('click', (e) => { const b = e.target.closest('button.cap'); if (b) copyImage(b); });
 
   // total of credits; when several metals are mixed, total each metal separately
   function creditTotal(rows) {
     const by = new Map();
     for (const r of rows) by.set(r.item, (by.get(r.item) || 0) + (+r.delta || 0));
     if (by.size === 1) return num([...by.values()][0]);
-    return [...by].map(([m, v]) => `${esc(m)} ${num(v)}`).join(' · ');
+    return [...by].map(([m, v]) => `<span class="mt">${esc(m)} ${num(v)}</span>`).join('');
   }
 
   // ---- state ----
@@ -77,36 +120,48 @@
     const lostRec = transferred.filter((c) => !c.to);
     const lostProd = bought.filter((c) => !c.from);
 
-    const metalCol = { h: 'Metal', v: (r) => r.item, cls: 'sm' };
+    const one = metal !== 'All';
+    const metalCol = one ? [] : [{ h: 'Metal', v: (r) => r.item, cls: 'sm' }];
+    const t3 = (v) => (v == null ? '–' : num(v));
     const credit = (h = 'Credits (t)') => ({ h, num: true, v: (r) => num(r.delta) });
     const co = (h, f = (r) => r) => [
       { h, v: (r) => f(r).name, cls: 'co' },
       { h: 'State', v: (r) => f(r).state || '–' },
       { h: 'City', v: (r) => place(f(r).city) },
     ];
+    // side-by-side tables: state and city share one column so the table fits half the width
+    const coS = (h) => [
+      { h, v: (r) => r.name, cls: 'co' },
+      { h: 'Location', html: true, v: (r) => { const c = place(r.city); return esc(r.state || '–') + (c !== '–' ? `<div class="muted">${esc(c)}</div>` : ''); } },
+    ];
+    const blk = (inner) => `<div class="blk">${inner}</div>`;
 
     let h = '';
-    h += h3(1, 'Credit transfer', 'between companies');
-    h += table([...co('Recycler', (r) => r.from), ...co('Producer'), metalCol, credit('Credits transferred (t)')], transfers,
-      { total: { label: 'Total credit transfer', value: creditTotal(transfers) }, empty: 'No credit transfers' });
+    h += blk(h3(1, 'Credit transfer', 'between companies') +
+      table([...co('Recycler', (r) => r.from), ...co('Producer'), ...metalCol,
+        { h: 'Recycler net available', num: true, v: (r) => t3(r.from?.avail) },
+        { h: 'Producer target', num: true, v: (r) => t3(r.target) },
+        credit('Credits transferred')], transfers,
+      { total: { label: 'Total credit transfer', value: creditTotal(transfers) }, empty: 'No credit transfers' }) +
+      '<p class="hint">CPCB does not publish who sold to whom: a pair is shown when a recycler’s credits used and a producer’s credits received rose by exactly the same amount of the same metal in the same hourly check.</p>');
 
-    h += h3(2, 'Target generated', 'producer companies');
-    h += table([...co('Company'), metalCol, credit('Target (t)')], targets,
-      { total: { label: 'Total target generated', value: creditTotal(targets) }, empty: 'No new targets' });
+    h += '<div class="pair">';
+    h += blk(h3(2, 'Target generated', 'producer companies') +
+      table([...coS('Producer'), ...metalCol, { h: 'Target now', num: true, v: (r) => t3(r.new) }, credit('New target')], targets,
+        { total: { label: 'Total target generated', value: creditTotal(targets) }, empty: 'No new targets' }));
+    h += blk(h3(3, 'Credit generated', 'recycler companies') +
+      table([...coS('Recycler'), ...metalCol, { h: 'Net available', num: true, v: (r) => t3(r.avail) }, credit('New credits')], generated,
+        { total: { label: 'Total credit generated', value: creditTotal(generated) }, empty: 'No credits generated' }));
+    h += '</div><div class="pair">';
+    h += blk(h3(4, 'Untraceable transfer – recyclers', 'credits used, buyer not matched') +
+      table([...coS('Recycler'), ...metalCol, { h: 'Net available', num: true, v: (r) => t3(r.avail) }, credit('Transferred')], lostRec,
+        { total: { label: 'Total', value: creditTotal(lostRec) }, empty: 'No untraceable transfers' }));
+    h += blk(h3(4, 'Untraceable transfer – producers', 'credits received, seller not matched') +
+      table([...coS('Producer'), ...metalCol, { h: 'Target', num: true, v: (r) => t3(r.target) }, credit('Received')], lostProd,
+        { total: { label: 'Total', value: creditTotal(lostProd) }, empty: 'No untraceable purchases' }));
+    h += '</div>';
 
-    h += h3(3, 'Credit generated', 'recycler companies');
-    h += table([...co('Recycler'), metalCol, credit()], generated,
-      { total: { label: 'Total credit generated', value: creditTotal(generated) }, empty: 'No credits generated' });
-
-    h += h3(4, 'Transfer untraceable', 'a credit moved but its other side could not be matched');
-    h += table([...co('Recycler'), metalCol, credit('Transferred (t)')], lostRec,
-      { total: { label: 'Total', value: creditTotal(lostRec) }, empty: 'No untraceable recycler transfers' });
-    h += '<div style="height:.75rem"></div>';
-    h += table([...co('Producer'), metalCol, credit('Bought (t)')], lostProd,
-      { total: { label: 'Total', value: creditTotal(lostProd) }, empty: 'No untraceable producer purchases' });
-
-    h += h3(5, 'Return filing', 'deadline notices from the Battery portal');
-    h += await returnNotices(d);
+    h += blk(h3(5, 'Return filing', 'deadline notices from the Battery portal') + await returnNotices(d));
     $('battery-body').innerHTML = h;
   }
 
