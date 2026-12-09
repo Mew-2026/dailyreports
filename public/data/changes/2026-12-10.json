@@ -1,7 +1,12 @@
 {
  "date": "2026-12-10",
  "runs": [
-  {"at":"2026-12-09T19:17:27.466Z","count":0,"baseline":false,"warnings":[],"source":"manual"}
+  {"at":"2026-12-09T19:17:27.466Z","count":0,"baseline":false,"warnings":[],"source":"manual"},
+  {"at":"2026-12-09T20:01:52.248Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
- "changes": []
+ "changes": [
+  {"at":"2026-12-09T20:01:52.248Z","section":"Summary","type":"COUNT CHANGED","name":"Applications Received (Total)","state":"Producers","city":"","old":"259","new":"258","key":"SUMMARY|Producers|Applications Received (Total)"},
+  {"at":"2026-12-09T20:01:52.248Z","section":"Summary","type":"COUNT CHANGED","name":"Incomplete","state":"Producers","city":"","old":"107","new":"106","key":"SUMMARY|Producers|Incomplete"},
+  {"at":"2026-12-09T20:01:52.248Z","section":"Producer","type":"REMOVED","name":"Avinash Laxman Shukla","state":"Maharashtra","city":"Pune","old":"Incomplete","new":"","key":"APP|Producer|AVINASH LAXMAN SHUKLA|26-2 VINODE CHAL , MARUNJE ROAD, HINJEWADI, PUNE|14-12-2025"}
+ ]
 }
