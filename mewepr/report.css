@@ -179,3 +179,4 @@ thead th, thead th.num { white-space: normal; }
 thead th.num { min-width: 5.5rem; }
 td.co { min-width: 8.5rem; }
 td .pill { white-space: normal; }
+.mtag { display: block; font-size: .72rem; font-weight: 400; color: var(--muted); margin-top: .1rem; }

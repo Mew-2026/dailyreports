@@ -49,6 +49,13 @@
               : i < expand.lead ? '<td></td>' : cell(c, p))).join('')}</tr>`).join('');
             return main + subs;
           }
+          if (expand && r.parts?.length === 1) {
+            // a single metal: name it next to the figure
+            const tds = cols.map((c, i) => (i === cols.length - 1
+              ? cell(c, r).slice(0, -5) + `<span class="mtag">${esc(r.parts[0].item)}</span></td>`
+              : cell(c, r)));
+            return `<tr>${tds.join('')}</tr>`;
+          }
           if (!group) return `<tr>${cols.map((c) => cell(c, r)).join('')}</tr>`;
           const n = span.get(r);
           if (n) left = n;
