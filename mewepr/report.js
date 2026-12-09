@@ -105,9 +105,28 @@
     h += table([...co('Producer'), metalCol, credit('Bought (t)')], lostProd,
       { total: { label: 'Total', value: creditTotal(lostProd) }, empty: 'No untraceable producer purchases' });
 
-    h += h3(5, 'Return filing');
-    h += '<div class="na">Return filing is not tracked yet: the tracker does not read it from the Battery portal.</div>';
+    h += h3(5, 'Return filing', 'deadline notices from the Battery portal');
+    h += await returnNotices(d);
     $('battery-body').innerHTML = h;
+  }
+
+
+  // Battery annual-return (AR) notices: the portal does not publish who has filed, only deadlines and extensions
+  async function returnNotices(d) {
+    const news = await get('/data/news/posts.json');
+    const fy = (t) => +((String(t).match(/FY\s*(\d{4})/i) || [])[1] || 0);
+    const list = (news?.posts || [])
+      .filter((p) => p.type === 'official' && (p.streams || []).includes('battery') && /annual return|return filing|filing AR\b|\bAR\b.*FY/i.test(p.title))
+      .sort((a, b) => fy(b.title) - fy(a.title) || String(b.date).localeCompare(String(a.date)));
+    if (!list.length) return '<div class="na">No return-filing notices on the Battery portal.</div>';
+    const dayOf = (iso) => atDate(iso).split('-').reverse().join('-');
+    const items = list.map((p, i) => {
+      const isNew = !p.baseline && dayOf(p.date) === d;
+      const badges = (i === 0 ? '<span class="pill g">Latest</span>' : '') + (isNew ? '<span class="pill y">New today</span>' : '');
+      const when = p.baseline ? 'on the portal when tracking began' : `first seen ${atDate(p.date)} ${atTime(p.date)} IST`;
+      return `<li><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title.replace(/\s+\.$/, ''))}</a> ${badges}<div class="muted sm-t">PDF · ${when}</div></li>`;
+    }).join('');
+    return `<ul class="notices">${items}</ul><p class="muted sm-t" style="margin:.5rem 0 0">The portal does not show which companies have filed; that is only visible in each company's own login.</p>`;
   }
 
   // ---- Used Oil ----
