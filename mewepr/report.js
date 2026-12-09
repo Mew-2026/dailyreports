@@ -23,7 +23,7 @@
 
   // ---- table helper ----
   // group: { key: (row) => string, cols: n } - rows with the same key are kept together and share their first n cells
-  function table(cols, rows, { total, empty = 'Nothing today', group } = {}) {
+  function table(cols, rows, { total, empty = 'Nothing today', group, expand } = {}) {
     const head = cols.map((c) => `<th class="${c.num ? 'num' : ''}">${esc(c.h)}</th>`).join('');
     const cell = (c, r, extra = '') => `<td class="${c.cls || (c.num ? 'num' : '')}"${extra}>${c.html ? c.v(r) : esc(c.v(r))}</td>`;
     let list = rows;
@@ -38,6 +38,17 @@
     let left = 0;
     const body = list.length
       ? list.map((r) => {
+          if (expand && r.parts) {
+            // company row (metals added up) + hidden metal-wise rows under it
+            const id = 'x' + (++xid);
+            const main = `<tr class="xrow" data-x="${id}">${cols.map((c, i) => (i === 0
+              ? `<td class="${c.cls || ''}"><button type="button" class="xt" aria-expanded="false" aria-label="Show metal-wise">▸</button>${c.html ? c.v(r) : esc(c.v(r))}</td>`
+              : cell(c, r))).join('')}</tr>`;
+            const subs = r.parts.map((p) => `<tr class="xsub" data-of="${id}" hidden>${cols.map((c, i) => (i === 0
+              ? `<td class="xm">↳ ${esc(p.item)}</td>`
+              : i < expand.lead ? '<td></td>' : cell(c, p))).join('')}</tr>`).join('');
+            return main + subs;
+          }
           if (!group) return `<tr>${cols.map((c) => cell(c, r)).join('')}</tr>`;
           const n = span.get(r);
           if (n) left = n;
@@ -49,6 +60,7 @@
     const foot = total && rows.length ? `<tr class="total"><td colspan="${Math.max(1, cols.length - 2)}">${esc(total.label)}</td><td class="num" colspan="${cols.length > 2 ? 2 : 1}">${total.value}</td></tr>` : '';
     return `<div class="tw"><table><thead><tr>${head}</tr></thead><tbody>${body}${foot}</tbody></table></div>`;
   }
+  let xid = 0;
   const h3 = (n, text, note = '') => `<h3><span class="n">${n}</span>${esc(text)}${note ? `<span class="note">${esc(note)}</span>` : ''}<button type="button" class="cap" title="Copy this table as an image">Copy image</button></h3>`;
 
   // ---- copy a table (with its heading) as a PNG, for WhatsApp / email ----
@@ -96,6 +108,22 @@
     } finally { box.remove(); }
   }
   document.addEventListener('click', (e) => { const b = e.target.closest('button.cap'); if (b) copyImage(b); });
+  // metal-wise: one company (row arrow) or the whole table (heading button)
+  const openRow = (tr, on) => {
+    tr.classList.toggle('open', on);
+    const t = tr.querySelector('.xt'); t.textContent = on ? '▾' : '▸'; t.setAttribute('aria-expanded', String(on));
+    tr.closest('tbody').querySelectorAll(`tr[data-of="${tr.dataset.x}"]`).forEach((x) => { x.hidden = !on; });
+  };
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('button.xt');
+    if (t) { const tr = t.closest('tr'); openRow(tr, !tr.classList.contains('open')); return; }
+    const m = e.target.closest('button.mw');
+    if (m) {
+      const on = m.getAttribute('aria-pressed') !== 'true';
+      m.setAttribute('aria-pressed', String(on)); m.textContent = on ? 'Hide metal-wise' : 'Show metal-wise';
+      m.closest('.blk').querySelectorAll('tr.xrow').forEach((tr) => openRow(tr, on));
+    }
+  });
 
   // total of credits; when several metals are mixed, total each metal separately
   function creditTotal(rows) {
@@ -157,7 +185,8 @@
       for (const c of list) {
         const k = key(c);
         const m = by.get(k);
-        if (!m) { by.set(k, { ...c, to: c.to ? { ...c.to } : c.to }); continue; }
+        if (!m) { by.set(k, { ...c, to: c.to ? { ...c.to } : c.to, parts: [c], metals: [c.item] }); continue; }
+        m.parts.push(c); if (!m.metals.includes(c.item)) m.metals.push(c.item);
         for (const f of ['delta', 'new', 'old', 'avail', 'target']) m[f] = sumN(m[f], c[f]);
         if (m.to && c.to) m.to.target = sumN(m.to.target, c.to.target);
         if (c.at < m.at) m.at = c.at;
@@ -165,32 +194,35 @@
       return [...by.values()];
     };
     const who = (c) => c.name + '|' + c.state;
-    const pairs = merge(of(K.sec.used).filter((c) => c.to), (c) => who(c) + '|' + c.to.name + '|' + c.item);   // one row per metal   // recycler rise matched with a producer rise
+    // all metals: company rows by default, metal-wise rows behind a toggle
+    const xo = (lead) => (K.combine ? { lead } : undefined);
+    const H3 = (...a) => (K.combine ? h3(...a).replace('<button type="button" class="cap"', '<button type="button" class="mw" aria-pressed="false" title="Show every metal under each company">Show metal-wise</button><button type="button" class="cap"') : h3(...a));
+    const pairs = merge(of(K.sec.used).filter((c) => c.to), (c) => who(c) + '|' + c.to.name);   // recycler rise matched with a producer rise
     const gen = merge(of(K.sec.gen), who);
     const tg = merge(of(K.sec.target), who);
     const lostRec = merge(of(K.sec.used).filter((c) => !c.to), who);
     const lostProd = merge(of(K.sec.bought).filter((c) => !c.from), who);
     const u = K.unit;
     let h = '';
-    h += blk(h3(1, `${K.word} transfer`, 'between companies') +
+    h += blk(H3(1, `${K.word} transfer`, 'between companies') +
       table([...co('Recycler'), ...co('Producer', (r) => r.to), ...(K.transferCol ? [K.transferCol] : ic),
         { h: 'Recycler net available', num: true, v: (r) => t3(r.avail) },
         { h: 'Producer target', num: true, v: (r) => t3(r.to?.target) },
         credit(`${K.word}s transferred`)], pairs,
-      { total: { label: `Total ${K.word.toLowerCase()} transfer`, value: creditTotal(pairs) }, empty: `No ${K.word.toLowerCase()} transfers`, group: { key: (r) => r.name + '|' + r.to?.name, cols: 6 } }) +
+      { total: { label: `Total ${K.word.toLowerCase()} transfer`, value: creditTotal(pairs) }, empty: `No ${K.word.toLowerCase()} transfers`, group: { key: (r) => r.name + '|' + r.to?.name, cols: 6 }, expand: xo(6) }) +
       hint((recNote ? recNote + ' ' : '') + K.pairNote));
-    h += blk(h3(2, 'Target generated', 'producer companies') +
+    h += blk(H3(2, 'Target generated', 'producer companies') +
       table([...co('Producer'), ...(K.yearCol ? [K.yearCol] : ic), { h: 'Target now', num: true, v: (r) => t3(r.new) }, credit('New target')], tg,
-        { total: { label: 'Total target generated', value: creditTotal(tg) }, empty: 'No new targets', group: { key: (r) => r.name + '|' + r.state, cols: 3 } }));
-    h += blk(h3(3, `${K.word} generated`, 'recycler companies') +
+        { total: { label: 'Total target generated', value: creditTotal(tg) }, empty: 'No new targets', group: { key: (r) => r.name + '|' + r.state, cols: 3 }, expand: xo(3) }));
+    h += blk(H3(3, `${K.word} generated`, 'recycler companies') +
       table([...co('Recycler'), ...ic, { h: 'Net available', num: true, v: (r) => t3(r.avail) }, credit(`New ${K.word.toLowerCase()}s`)], gen,
-        { total: { label: `Total ${K.word.toLowerCase()} generated`, value: creditTotal(gen) }, empty: `No ${K.word.toLowerCase()}s generated`, group: { key: (r) => r.name + '|' + r.state, cols: 3 } }) + hint(recNote));
-    h += blk(h3(4, 'Untraceable transfer – recyclers', `${u} used, buyer not matched`) +
+        { total: { label: `Total ${K.word.toLowerCase()} generated`, value: creditTotal(gen) }, empty: `No ${K.word.toLowerCase()}s generated`, group: { key: (r) => r.name + '|' + r.state, cols: 3 }, expand: xo(3) }) + hint(recNote));
+    h += blk(H3(4, 'Untraceable transfer – recyclers', `${u} used, buyer not matched`) +
       table([...co('Recycler'), ...ic, { h: 'Net available', num: true, v: (r) => t3(r.avail) }, credit('Transferred')], lostRec,
-        { total: { label: 'Total', value: creditTotal(lostRec) }, empty: 'No untraceable transfers', group: { key: (r) => r.name + '|' + r.state, cols: 3 } }) + hint(recNote));
-    h += blk(h3(5, 'Untraceable transfer – producers', `${u} received, seller not matched`) +
+        { total: { label: 'Total', value: creditTotal(lostRec) }, empty: 'No untraceable transfers', group: { key: (r) => r.name + '|' + r.state, cols: 3 }, expand: xo(3) }) + hint(recNote));
+    h += blk(H3(5, 'Untraceable transfer – producers', `${u} received, seller not matched`) +
       table([...co('Producer'), ...ic, { h: 'Target', num: true, v: (r) => t3(r.target) }, credit('Received')], lostProd,
-        { total: { label: 'Total', value: creditTotal(lostProd) }, empty: 'No untraceable purchases', group: { key: (r) => r.name + '|' + r.state, cols: 3 } }) +
+        { total: { label: 'Total', value: creditTotal(lostProd) }, empty: 'No untraceable purchases', group: { key: (r) => r.name + '|' + r.state, cols: 3 }, expand: xo(3) }) +
       hint(K.upNote && lostProd.some((c) => c.at < K.from) ? K.upNote : ''));
     return h;
   }
@@ -282,7 +314,7 @@
     h += creditReport(rows, data?.runs || [], {
       sec: BAT_SEC, from: REC_FROM, word: 'Credit', unit: 'credits',
       combine: true,
-      transferCol: { h: 'Metal', v: (r) => r.item, cls: 'sm' },
+      transferCol: { h: 'Metal', v: (r) => (r.metals || [r.item]).join(', '), cls: 'sm' },
       fromNote: 'Recycler figures are saved from 8 Dec 2026 (after 11:45 am IST) onwards, so recycler-side rows start from then.',
       pairNote: 'CPCB does not publish who sold to whom: a pair is shown when a recycler’s credits used and a producer’s credits received rose by exactly the same amount of the same metal on the same day.',
       upNote: 'Bought before recycler figures were saved (up to 11:45 am IST on 8 Dec 2026), so the seller cannot be identified.',

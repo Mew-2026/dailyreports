@@ -163,3 +163,19 @@ html.busy .top::after { content: ""; position: absolute; left: 0; bottom: -1px; 
 }
 @media (max-width: 520px) { .crumb { display: none; } .day { margin-left: auto; } }
 @media print { .side, .side-backdrop, .menu { display: none !important; } .shell { margin-left: 0; } }
+
+/* metal-wise rows */
+.xt { border: 0; background: none; padding: 0 .35rem 0 0; margin-left: -.1rem; cursor: pointer; font-size: .8rem; color: var(--muted); line-height: 1; }
+.xt:hover { color: var(--ink); }
+tr.xrow.open td { border-bottom-color: #f0efeb; }
+tr.xsub td { background: #fafaf7; font-size: .86em; color: #555; padding-top: .35rem; padding-bottom: .35rem; border-bottom-color: #f0efeb; }
+tr.xsub td.xm { padding-left: 1.6rem; color: var(--ink); font-weight: 500; }
+tr.xsub[hidden] { display: none; }
+h3 .mw { margin-left: auto; font: 500 .75rem Inter, sans-serif; border: 1px solid #d6d5cf; background: var(--sheet); border-radius: 999px; padding: .25rem .65rem; cursor: pointer; }
+h3 .mw[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+h3 .mw + .cap { margin-left: .4rem; }
+@media print { .xt, h3 .mw { display: none; } }
+thead th, thead th.num { white-space: normal; }
+thead th.num { min-width: 5.5rem; }
+td.co { min-width: 8.5rem; }
+td .pill { white-space: normal; }
