@@ -12,6 +12,10 @@
     {
       "source": "/(battery|used-oil|e-waste)",
       "destination": "/index.html"
+    },
+    {
+      "source": "/(battery|used-oil|e-waste)/(recycler|producer|transfer)",
+      "destination": "/index.html"
     }
   ],
   "headers": [

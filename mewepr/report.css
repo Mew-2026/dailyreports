@@ -180,3 +180,11 @@ thead th.num { min-width: 5.5rem; }
 td.co { min-width: 8.5rem; }
 td .pill { white-space: normal; }
 .mtag { display: block; font-size: .72rem; font-weight: 400; color: var(--muted); margin-top: .1rem; }
+
+/* tabs: Recycler / Producer / Transfer */
+.tabs { display: flex; gap: .25rem; margin: 0 0 1rem; padding: .25rem; background: rgb(255 255 255 / .7); border: 1px solid rgb(0 0 0 / .07); border-radius: .8rem; width: max-content; max-width: 100%; }
+.tabs a { padding: .45rem 1.1rem; border-radius: .6rem; color: var(--muted); text-decoration: none; font-weight: 500; font-size: .92rem; }
+.tabs a:hover { color: var(--ink); }
+.tabs a[aria-selected="true"] { background: var(--ink); color: #fff; }
+.pane[hidden] { display: none; }
+@media print { .tabs { display: none; } }

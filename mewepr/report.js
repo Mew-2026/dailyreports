@@ -210,28 +210,28 @@
     const lostRec = merge(of(K.sec.used).filter((c) => !c.to), who);
     const lostProd = merge(of(K.sec.bought).filter((c) => !c.from), who);
     const u = K.unit;
-    let h = '';
-    h += blk(h3(1, `${K.word} transfer`, 'between companies') +
+    const T = { transfer: '', producer: '', recycler: '' };
+    T.transfer += blk(h3(1, `${K.word} transfer`, 'between companies') +
       table([...co('Recycler'), ...co('Producer', (r) => r.to), ...(K.transferCol ? [K.transferCol] : ic),
         { h: 'Recycler net available', num: true, v: (r) => t3(r.avail) },
         { h: 'Producer target', num: true, v: (r) => t3(r.to?.target) },
         credit(`${K.word}s transferred`)], pairs,
       { total: { label: `Total ${K.word.toLowerCase()} transfer`, value: creditTotal(pairs) }, empty: `No ${K.word.toLowerCase()} transfers`, group: { key: (r) => r.name + '|' + r.to?.name, cols: 6 } }) +
       hint((recNote ? recNote + ' ' : '') + K.pairNote));
-    h += blk(H3(tg, 2, 'Target generated', 'producer companies') +
+    T.producer += blk(H3(tg, 1, 'Target generated', 'producer companies') +
       table([...co('Producer'), ...(K.yearCol ? [K.yearCol] : ic), { h: 'Target now', num: true, v: (r) => t3(r.new) }, credit('New target')], tg,
         { total: { label: 'Total target generated', value: creditTotal(tg) }, empty: 'No new targets', group: { key: (r) => r.name + '|' + r.state, cols: 3 }, expand: xo(3) }));
-    h += blk(H3(gen, 3, `${K.word} generated`, 'recycler companies') +
+    T.recycler += blk(H3(gen, 1, `${K.word} generated`, 'recycler companies') +
       table([...co('Recycler'), ...ic, { h: 'Net available', num: true, v: (r) => t3(r.avail) }, credit(`New ${K.word.toLowerCase()}s`)], gen,
         { total: { label: `Total ${K.word.toLowerCase()} generated`, value: creditTotal(gen) }, empty: `No ${K.word.toLowerCase()}s generated`, group: { key: (r) => r.name + '|' + r.state, cols: 3 }, expand: xo(3) }) + hint(recNote));
-    h += blk(H3(lostRec, 4, 'Untraceable transfer – recyclers', `${u} used, buyer not matched`) +
+    T.transfer += blk(H3(lostRec, 2, 'Untraceable transfer – recyclers', `${u} used, buyer not matched`) +
       table([...co('Recycler'), ...ic, { h: 'Net available', num: true, v: (r) => t3(r.avail) }, credit('Transferred')], lostRec,
         { total: { label: 'Total', value: creditTotal(lostRec) }, empty: 'No untraceable transfers', group: { key: (r) => r.name + '|' + r.state, cols: 3 }, expand: xo(3) }) + hint(recNote));
-    h += blk(H3(lostProd, 5, 'Untraceable transfer – producers', `${u} received, seller not matched`) +
+    T.transfer += blk(H3(lostProd, 3, 'Untraceable transfer – producers', `${u} received, seller not matched`) +
       table([...co('Producer'), ...ic, { h: 'Target', num: true, v: (r) => t3(r.target) }, credit('Received')], lostProd,
         { total: { label: 'Total', value: creditTotal(lostProd) }, empty: 'No untraceable purchases', group: { key: (r) => r.name + '|' + r.state, cols: 3 }, expand: xo(3) }) +
       hint(K.upNote && lostProd.some((c) => c.at < K.from) ? K.upNote : ''));
-    return h;
+    return T;
   }
 
   // ---- registration changes (same rules as the main site's Daily Reports) ----
@@ -284,16 +284,17 @@
   }
 
   // dashboard figures: one table per dashboard section, latest value and the change since the previous tracked day
-  function dashTables(hist, d) {
+  function dashTables(hist, d, keep = () => true) {
     const pd = prevDay(hist, d), cur = hist?.[d], old = pd ? hist[pd] : null;
     if (!cur) return '<div class="na">No dashboard figures saved for this day.</div>';
     const groups = new Map();
     for (const k of Object.keys(cur)) {
-      const [g, r, c] = k.split('|'); if (c == null) continue;
+      const [g, r, c] = k.split('|'); if (c == null || !keep(g, r)) continue;
       if (!groups.has(g)) groups.set(g, { rows: [], cols: [] });
       const G = groups.get(g); if (!G.rows.includes(r)) G.rows.push(r); if (!G.cols.includes(c)) G.cols.push(c);
     }
     const fmtv = (n) => (Number.isInteger(n) ? num(n, 0) : num(n, 3));
+    if (!groups.size) return '';
     let s = '';
     for (const [g, G] of groups) {
       s += `<h4 class="sub">${esc(g)}</h4>` + table([{ h: '', v: (r) => r, cls: 'co' }, ...G.cols.map((c) => ({ h: c, num: true, html: true, v: (r) => {
@@ -303,6 +304,13 @@
     }
     return s + hint(`Latest figures on ${dmy(d)}; the small number under a figure is the change since ${pd ? dmy(pd) : 'the previous tracked day'} (none shown when unchanged).`);
   }
+
+
+  // ---- the three tabs of every page ----
+  const TABS = [['recycler', 'Recycler'], ['producer', 'Producer'], ['transfer', 'Transfer']];
+  let tab = 'recycler';
+  const panes = (P) => TABS.map(([k]) => `<div class="pane" data-tab="${k}"${k === tab ? '' : ' hidden'}>${P[k] || '<div class="na">Nothing here.</div>'}</div>`).join('');
+  const G = (t) => `<div class="group">${esc(t)}</div>`;
 
   // ---- Battery ----
   const REC_FROM = '2026-12-08T06:16:00Z'; // recycler figures are saved from this check on: earlier purchases cannot be matched to a seller
@@ -317,8 +325,7 @@
     $('metals').innerHTML = ['All', ...metals].map((m) => `<button type="button" data-m="${esc(m)}" aria-pressed="${m === metal}">${m === 'All' ? 'All metals' : esc(m)}</button>`).join('');
     const rows = all.filter((c) => metal === 'All' || c.item === metal);
 
-    let h = '<div class="group">Credits</div>';
-    h += creditReport(rows, data?.runs || [], {
+    const C = creditReport(rows, data?.runs || [], {
       sec: BAT_SEC, from: REC_FROM, word: 'Credit', unit: 'credits',
       combine: true,
       transferCol: { h: 'Metal', v: (r) => r.item, cls: 'sm' },
@@ -326,10 +333,14 @@
       pairNote: 'CPCB does not publish who sold to whom: a pair is shown when a recycler’s credits used and a producer’s credits received rose by exactly the same amount of the same metal on the same day.',
       upNote: 'Bought before recycler figures were saved (up to 11:45 am IST on 8 Dec 2026), so the seller cannot be identified.',
     });
-    h += '<div class="group">Registrations</div>';
-    h += regReport((regs?.changes || []).filter((c) => c.section && !['Dashboard', 'Summary'].includes(c.section)), [['Producer', 'Producers'], ['Recycler', 'Recyclers'], ['Refurbisher', 'Refurbishers']]);
-    h += '<div class="group">Dashboard figures</div>' + dashTables(hist, d);
-    $('battery-body').innerHTML = h;
+    const rc = (regs?.changes || []).filter((c) => c.section && !['Dashboard', 'Summary'].includes(c.section));
+    $('battery-body').innerHTML = panes({
+      recycler: G('Credits') + C.recycler + G('Registrations') + regReport(rc, [['Recycler', 'Recyclers'], ['Refurbisher', 'Refurbishers']])
+        + G('Dashboard figures') + dashTables(hist, d, (g, r) => g === 'Recycler Credits' || (g === 'Application Status' && r !== 'Producer')),
+      producer: G('Targets') + C.producer + G('Registrations') + regReport(rc, [['Producer', 'Producers']])
+        + G('Dashboard figures') + dashTables(hist, d, (g, r) => g === 'EPR Targets' || (g === 'Application Status' && r === 'Producer')),
+      transfer: G('Credit transfers') + C.transfer,
+    });
   }
 
   // Battery annual-return (AR) notices: the portal does not publish who has filed, only deadlines and extensions
@@ -357,10 +368,7 @@
     const [data, hist, cr] = await Promise.all([get(`/data/changes/${d}.json`), get('/data/cards-history.json'), get(`/data/credits/changes/${d}.json`)]);
     const ch = data?.changes || [];
 
-    let h = '<div class="group">Producers</div>';
-    h += regTables(regParts(ch, 'Producer'), 'Producer', 1);
-
-    h += '<div class="group">Recyclers</div>';
+    let h = '';
     // 1. change in certificate: end of previous tracked day vs end of this day
     const pd = prevDay(hist, d);
     const cur = hist?.[d];
@@ -388,10 +396,9 @@
         { h: 'Available now', num: true, v: (r) => num(pick(r.new, 'Available'), 2) },
       ], certs);
     }
-    h += regTables(regParts(ch, 'Recycler'), 'Recycler', 2);
+    const recHead = h;
 
-    h += '<div class="group">Certificate transfers (credit report)</div>';
-    h += creditReport((cr?.changes || []).filter((c) => c.section.startsWith('Used Oil')), cr?.runs || [], {
+    const C = creditReport((cr?.changes || []).filter((c) => c.section.startsWith('Used Oil')), cr?.runs || [], {
       sec: UO_SEC, from: UO_FROM, word: 'Certificate', unit: 'certificates',
       yearCol: { h: 'Year', v: (r) => String(r.item).replace(/^Used oil /, ''), cls: 'sm' },
       fromNote: 'Producers’ certificates received are read from 8 Dec 2026 (about 4 pm IST) onwards; recycler sales before that cannot be matched to a buyer.',
@@ -399,9 +406,14 @@
       upNote: '',
     });
 
-    h += '<div class="group">Other registrations</div>';
-    h += regReport(ch, [['Collection Agent', 'Collection Agents'], ['Collection Agent1', 'Collection Agent1'], ['Used Oil Importer', 'Used Oil Importers']]);
-    $('oil-body').innerHTML = h;
+    $('oil-body').innerHTML = panes({
+      recycler: G('Certificates') + recHead + C.recycler.replace('<span class="n">1</span>', '<span class="n">2</span>')
+        + G('Registrations') + regTables(regParts(ch, 'Recycler'), 'Recycler', 1)
+        + G('Collection agents') + regReport(ch, [['Collection Agent', 'Collection Agents'], ['Collection Agent1', 'Collection Agent1']]),
+      producer: G('Targets') + C.producer + G('Registrations') + regTables(regParts(ch, 'Producer'), 'Producer', 1)
+        + G('Importers') + regReport(ch, [['Used Oil Importer', 'Used Oil Importers']]),
+      transfer: G('Certificate transfers') + C.transfer,
+    });
   }
 
   // ---- E-Waste ----
@@ -422,15 +434,13 @@
       { h: dmy(d), num: true, html: true, v: (r) => f(r, 'b') },
     ];
 
-    let h = '';
-    // registrations granted (dashboard)
-    const regRows = [['Producers', 'Producer'], ['Recyclers', 'Recycler'], ['Manufacturers', 'Manufacturer'], ['Refurbishers', 'Refurbisher']].map(([label, role]) => {
+    // registrations granted (dashboard), split by who it is about
+    const regRows = (roles) => roles.map(([label, role]) => {
       const k = `Application Status|${role}|Registration Granted`, a = v(old, k), b = v(cur, k);
       return { label, a, b, d: a != null && b != null ? b - a : null };
     });
-    h += h3('#', 'Registrations granted', 'CPCB dashboard');
-    h += table([{ h: 'Registrations', v: (r) => r.label, cls: 'co' }, ...dayCols((r, k) => num(r[k], 0)), { h: 'Difference', num: true, html: true, v: (r) => (r.d == null ? '–' : r.d === 0 ? '0' : signed(r.d, 0)) }], cur ? regRows : [], { empty: 'No figures for this day' });
-
+    const granted = (roles) => h3('#', 'Registrations granted', 'CPCB dashboard')
+      + table([{ h: 'Registrations', v: (r) => r.label, cls: 'co' }, ...dayCols((r, k) => num(r[k], 0)), { h: 'Difference', num: true, html: true, v: (r) => (r.d == null ? '–' : r.d === 0 ? '0' : signed(r.d, 0)) }], cur ? regRows(roles) : [], { empty: 'No figures for this day' });
     const build = (col) => {
       let ta = 0, tb = 0, okA = !!old, okB = true;
       const rows = ['Iron', 'Gold', 'Copper', 'Aluminium'].map((m) => {
@@ -448,15 +458,15 @@
       if (cur) t = t.replace('</tbody>', `<tr class="total"><td>Total (MT)</td><td class="num">${okA ? num(ta, cOld ? 2 : 6) : '–'}</td><td class="num">${okB ? num(tb, cCur ? 2 : 6) : '–'}</td><td class="num">${okA && okB ? signed(+(tb - ta).toFixed(dp), dp) : '–'}</td></tr></tbody>`);
       return t + hint(cOld || cCur ? '* Saved to 2 decimals (tonnes) before 8 Dec 2026; exact figures (to the gram) from then on.' : '');
     };
-    h += '<div class="group">Producers</div>';
-    h += h3(1, 'Recycling targets', [fy && `FY ${fy}`, span].filter(Boolean).join(' · '));
-    h += build('EPR Target');
-    h += '<div class="group">Recyclers</div>';
-    h += h3(1, 'Target achieved', [fy && `FY ${fy}`, span].filter(Boolean).join(' · '));
-    h += build('Target Achieved');
-    h += '<div class="group">Registrations</div>';
-    h += regReport((regs?.changes || []).filter((c) => c.section && !['Dashboard', 'Summary'].includes(c.section)), [['Producer', 'Producers'], ['Manufacturer', 'Manufacturers'], ['Refurbisher', 'Refurbishers'], ['Recycler', 'Recyclers']]);
-    $('ewaste-body').innerHTML = h;
+    const fyNote = [fy && `FY ${fy}`, span].filter(Boolean).join(' · ');
+    const rc = (regs?.changes || []).filter((c) => c.section && !['Dashboard', 'Summary'].includes(c.section));
+    $('ewaste-body').innerHTML = panes({
+      recycler: G('Targets') + h3(1, 'Target achieved', fyNote) + build('Target Achieved')
+        + G('Registrations') + granted([['Recyclers', 'Recycler'], ['Refurbishers', 'Refurbisher']]) + regReport(rc, [['Recycler', 'Recyclers'], ['Refurbisher', 'Refurbishers']]),
+      producer: G('Targets') + h3(1, 'Recycling targets', fyNote) + build('EPR Target')
+        + G('Registrations') + granted([['Producers', 'Producer'], ['Manufacturers', 'Manufacturer']]) + regReport(rc, [['Producer', 'Producers'], ['Manufacturer', 'Manufacturers']]),
+      transfer: '<div class="na">The E-Waste portal does not publish credit transfers between companies, so there is nothing to show here.</div>',
+    });
   }
 
   // ---- pages: one per portal, switched in place (no reload); the day is kept in the address after # ----
@@ -465,7 +475,11 @@
     oil: { path: '/used-oil', label: 'Used Oil', render: (d) => oil(d) },
     ewaste: { path: '/e-waste', label: 'E-Waste', render: (d) => ewaste(d) },
   };
-  const pageOf = (path) => Object.keys(PAGES).find((k) => PAGES[k].path === path.replace(/\/+$/, '')) || 'battery';
+  const seg = (path) => path.replace(/[/]+$/, '').split('/').filter(Boolean);
+  const pageOf = (path) => Object.keys(PAGES).find((k) => PAGES[k].path === '/' + (seg(path)[0] || '')) || 'battery';
+  const tabOf = (path) => (TABS.some(([k]) => k === seg(path)[1]) ? seg(path)[1] : 'recycler');
+  const addr = () => `${PAGES[page].path}/${tab}#${day}`;
+  tab = tabOf(location.pathname);
   let page = pageOf(location.pathname);
   let last = null;
   let ticket = 0;
@@ -478,25 +492,37 @@
     $('prev').disabled = i >= days.length - 1;
     $('next').disabled = i <= 0;
     const P = PAGES[page];
-    document.title = `${P.label} · ${dmy(day)} · MEW EPR`;
+    const TL = TABS.find(([k]) => k === tab)[1];
+    document.title = `${P.label} · ${TL} · ${dmy(day)} · MEW EPR`;
     $('title').textContent = `${P.label} · ${dmy(day)}`;
-    $('crumb').textContent = P.label;
+    $('crumb').textContent = `${P.label} · ${TL}`;
     $('sub').textContent = sub();
     for (const k of Object.keys(PAGES)) $(k).hidden = k !== page;
+    document.querySelectorAll('#tabs a').forEach((a) => { a.href = `${P.path}/${a.dataset.tab}#${day}`; a.setAttribute('aria-selected', String(a.dataset.tab === tab)); });
     document.querySelectorAll('.side-nav a').forEach((a) => a.setAttribute('aria-current', a.dataset.page === page ? 'page' : 'false'));
-    const want = `${P.path}#${day}`;
+    const want = addr();
     if (location.pathname + location.hash !== want) history.replaceState(null, '', want);
     document.documentElement.classList.add('busy');
     try { await P.render(day); } finally { if (my === ticket) document.documentElement.classList.remove('busy'); }
   }
   function navigate(to, push = true) {
-    const next = pageOf(to);
+    const next = pageOf(to), nt = tabOf(to);
     setMenu(false);
-    if (next === page) return;
-    page = next;
-    if (push) history.pushState(null, '', `${PAGES[page].path}#${day}`);
+    if (next === page && nt === tab) return;
+    const samePage = next === page;
+    page = next; tab = nt;
+    if (push) history.pushState(null, '', addr());
+    if (samePage) { switchTab(); return; }
     scrollTo(0, 0);
     show();
+  }
+  // same page, other tab: the tables are already built, just show the other pane
+  function switchTab() {
+    const P = PAGES[page], TL = TABS.find(([k]) => k === tab)[1];
+    document.title = `${P.label} · ${TL} · ${dmy(day)} · MEW EPR`;
+    $('crumb').textContent = `${P.label} · ${TL}`;
+    document.querySelectorAll('#tabs a').forEach((a) => a.setAttribute('aria-selected', String(a.dataset.tab === tab)));
+    document.querySelectorAll(`#${page} .pane`).forEach((p) => { p.hidden = p.dataset.tab !== tab; });
   }
   function setMenu(open) {
     document.body.classList.toggle('menu-open', open);
@@ -520,11 +546,13 @@
       const a = e.target.closest('a[data-nav]');
       if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      navigate(new URL(a.href).pathname);
+      const u = new URL(a.href).pathname;
+      navigate(a.dataset.page && !a.closest('#tabs') ? `${u}/${tab}` : u);
     });
     addEventListener('popstate', () => {
       const d = location.hash.slice(1);
       const p = pageOf(location.pathname);
+      tab = tabOf(location.pathname);
       if (days.includes(d)) day = d;
       if (p !== page) { page = p; scrollTo(0, 0); }
       show();
