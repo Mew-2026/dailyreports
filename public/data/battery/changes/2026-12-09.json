@@ -6,7 +6,8 @@
   {"at":"2026-12-09T04:58:51.322Z","count":2,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-09T05:47:14.960Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-09T07:10:00.985Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-09T08:18:56.903Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-09T08:18:56.903Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-09T08:56:51.834Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-09T04:40:11.759Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"217","new":"216"},
@@ -20,6 +21,9 @@
   {"at":"2026-12-09T08:18:56.903Z","section":"Dashboard","name":"Producer – Total Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Total Received","type":"VALUE CHANGED","old":"6961","new":"6962"},
   {"at":"2026-12-09T08:18:56.903Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1297","new":"1298"},
   {"at":"2026-12-09T08:18:56.903Z","section":"Dashboard","name":"Recycler – Total Received","state":"Application Status","city":"","key":"METRIC|Application Status|Recycler|Total Received","type":"VALUE CHANGED","old":"825","new":"826"},
-  {"at":"2026-12-09T08:18:56.903Z","section":"Dashboard","name":"Recycler – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Recycler|In-Process","type":"VALUE CHANGED","old":"75","new":"76"}
+  {"at":"2026-12-09T08:18:56.903Z","section":"Dashboard","name":"Recycler – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Recycler|In-Process","type":"VALUE CHANGED","old":"75","new":"76"},
+  {"at":"2026-12-09T08:56:51.834Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"216","new":"215"},
+  {"at":"2026-12-09T08:56:51.834Z","section":"Dashboard","name":"Producer – Registration Issued","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Registration Issued","type":"VALUE CHANGED","old":"5448","new":"5449"},
+  {"at":"2026-12-09T08:56:51.834Z","section":"Producer","name":"RAMA GARG","state":"Uttar Pradesh","city":"","key":"REG|Producer|8173","type":"NEW REGISTRATION","old":"","new":"Issued 09-12-2026 | Labelling: No","status":""}
  ]
 }
