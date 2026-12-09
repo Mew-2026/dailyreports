@@ -529,6 +529,12 @@
     $('menu').setAttribute('aria-expanded', String(open));
   }
 
+  function toast(msg) {
+    let t = document.getElementById('toast');
+    if (!t) { t = Object.assign(document.createElement('div'), { id: 'toast', className: 'toast' }); t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 6000);
+  }
   async function start() {
     last = await loadDays();
     if (!days.length) { $('sub').textContent = 'Could not load the data. Please refresh.'; return; }
@@ -558,6 +564,38 @@
       show();
     });
     addEventListener('hashchange', () => go(location.hash.slice(1)));
+    // ---- auto-refresh: look for a newer portal check every 5 minutes (and when the tab comes back into view) ----
+    let checking = false;
+    const checkNew = async () => {
+      if (checking || document.hidden) return;
+      checking = true;
+      try {
+        const idx = await Promise.all(['/data/credits/index.json', '/data/index.json', '/data/ewaste/index.json', '/data/battery/index.json']
+          .map((u) => fetch(u, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null)));
+        const latest = idx.reduce((m, i) => (i?.lastRun?.at && (!m || i.lastRun.at > m) ? i.lastRun.at : m), null);
+        if (!latest || (last && latest <= last)) return;
+        // keep what the reader has open: scroll, metal-wise toggles, expanded companies
+        const y = scrollY;
+        const onNewest = day === days[0];
+        const pane = () => document.querySelector(`#${page} .pane:not([hidden])`);
+        const blocks = () => [...(pane()?.querySelectorAll('.blk') || [])];
+        const pressed = blocks().map((b) => b.querySelector('button.mw')?.getAttribute('aria-pressed') === 'true');
+        const opened = blocks().map((b) => [...b.querySelectorAll('tr.xrow.open')].map((tr) => tr.cells[0].textContent));
+        cache.clear();
+        last = await loadDays();
+        $('date').innerHTML = days.map((d) => `<option value="${d}">${dmy(d)}</option>`).join('');
+        if (onNewest || !days.includes(day)) day = days[0];
+        await show();
+        blocks().forEach((b, i) => {
+          if (pressed[i]) b.querySelector('button.mw')?.click();
+          else b.querySelectorAll('tr.xrow').forEach((tr) => { if (opened[i]?.includes(tr.cells[0].textContent)) tr.querySelector('.xt')?.click(); });
+        });
+        scrollTo(0, y);
+        toast(`Updated with the ${atTime(last)} IST portal check`);
+      } finally { checking = false; }
+    };
+    setInterval(checkNew, 5 * 60 * 1000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) checkNew(); });
     $('menu').onclick = () => setMenu(!document.body.classList.contains('menu-open'));
     $('backdrop').onclick = () => setMenu(false);
     addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });

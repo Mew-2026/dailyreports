@@ -188,3 +188,9 @@ td .pill { white-space: normal; }
 .tabs a[aria-selected="true"] { background: var(--ink); color: #fff; }
 .pane[hidden] { display: none; }
 @media print { .tabs { display: none; } }
+
+/* "updated" notice after an automatic refresh */
+.toast { position: fixed; left: 50%; bottom: 1.25rem; transform: translate(-50%, 1rem); opacity: 0; pointer-events: none; z-index: 40;
+  background: var(--ink); color: #fff; font-size: .85rem; font-weight: 500; padding: .55rem 1rem; border-radius: 999px; box-shadow: 0 6px 24px rgb(0 0 0 / .18); transition: opacity .25s, transform .25s; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+@media print { .toast { display: none; } }
