@@ -8,7 +8,8 @@
   {"at":"2026-12-09T07:10:00.985Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-09T08:18:56.903Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-09T08:56:51.834Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-09T10:07:34.230Z","count":7,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-09T10:07:34.230Z","count":7,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-09T11:17:12.998Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-09T04:40:11.759Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"217","new":"216"},
@@ -32,6 +33,8 @@
   {"at":"2026-12-09T10:07:34.230Z","section":"Dashboard","name":"Producer – Registration Issued","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Registration Issued","type":"VALUE CHANGED","old":"5449","new":"5452"},
   {"at":"2026-12-09T10:07:34.230Z","section":"Producer","name":"POWER BRIDGE SYSTEMS PRIVATE LIMITED","state":"Karnataka","city":"","key":"REG|Producer|8535","type":"NEW REGISTRATION","old":"","new":"Issued 09-12-2026 | Labelling: No","status":""},
   {"at":"2026-12-09T10:07:34.230Z","section":"Producer","name":"PANKAJ GUPTA","state":"Rajasthan","city":"","key":"REG|Producer|8618","type":"NEW REGISTRATION","old":"","new":"Issued 09-12-2026 | Labelling: No","status":""},
-  {"at":"2026-12-09T10:07:34.230Z","section":"Producer","name":"MEENAKSHI MOLDINGS PRIVATE LIMITED","state":"Tamil Nadu","city":"","key":"REG|Producer|8642","type":"NEW REGISTRATION","old":"","new":"Issued 09-12-2026 | Labelling: No","status":""}
+  {"at":"2026-12-09T10:07:34.230Z","section":"Producer","name":"MEENAKSHI MOLDINGS PRIVATE LIMITED","state":"Tamil Nadu","city":"","key":"REG|Producer|8642","type":"NEW REGISTRATION","old":"","new":"Issued 09-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-09T11:17:12.998Z","section":"Dashboard","name":"Producer – Total Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Total Received","type":"VALUE CHANGED","old":"6964","new":"6965"},
+  {"at":"2026-12-09T11:17:12.998Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"216","new":"217"}
  ]
 }

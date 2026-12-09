@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-09T10:07:34.229Z",
+ "updatedAt": "2026-12-09T11:17:12.997Z",
  "cards": [
   {"tab":"Producers","card":"Applications Received (Total)","display":"259","value":259},
   {"tab":"Producers","card":"Under Process","display":"28","value":28},
@@ -9,8 +9,8 @@
   {"tab":"Producers","card":"2024-2025","display":"69701.15 MT","value":69701.15},
   {"tab":"Producers","card":"2025-2026","display":"140438.60 MT","value":140438.6},
   {"tab":"Recyclers","card":"Applications Received (Total)","display":"323","value":323},
-  {"tab":"Recyclers","card":"Under Process","display":"56","value":56},
-  {"tab":"Recyclers","card":"Incomplete","display":"89","value":89},
+  {"tab":"Recyclers","card":"Under Process","display":"57","value":57},
+  {"tab":"Recyclers","card":"Incomplete","display":"88","value":88},
   {"tab":"Recyclers","card":"Granted (Total)","display":"178","value":178},
   {"tab":"Recyclers","card":"Rejected (Total)","display":"0","value":0},
   {"tab":"Recyclers","card":"Certificate Generated","display":"158,299.100","value":158299.1},
@@ -456,7 +456,7 @@
   {"key":"APP|Recycler|BLT INDUSTRIES LLP|PATWARI HALKA NO. 54 BAJRANGPIPLIYA, SURVEY NO. 107 AND 108, GRAM AMLIKHEDA TEHSIL SANWER DISTRICT INDORE|27-09-2025","category":"Recycler","sno":162,"unit":"BLT INDUSTRIES LLP","address":"PATWARI HALKA NO. 54 BAJRANGPIPLIYA, SURVEY NO. 107 AND 108, GRAM AMLIKHEDA TEHSIL SANWER DISTRICT INDORE","state":"Madhya Pradesh","district":"Indore","date":"27-09-2025","status":"Granted","statusCode":3,"cid":"C4TNSBZC4"},
   {"key":"APP|Recycler|STAR PETRO CHEM INDUSTRIES|GUT NO 421/422, VILLAGE USAR POST : UCHAT TALUKA [WADA] PALGHAR, MAHARASHTRA INDIA|20-09-2025","category":"Recycler","sno":163,"unit":"STAR PETRO CHEM INDUSTRIES","address":"Gut No 421/422, Village Usar Post : Uchat Taluka [Wada] Palghar, Maharashtra INDIA","state":"Maharashtra","district":"Palghar","date":"20-09-2025","status":"Granted","statusCode":3,"cid":"C497BQF1D"},
   {"key":"APP|Recycler|RAKESHKUMAR LALLAI KHUSHVAHA|PLOT NO 21 GIDC BHARUCH PHASE-1, NARMADANAGAR|20-09-2025","category":"Recycler","sno":164,"unit":"RAKESHKUMAR LALLAI KHUSHVAHA","address":"PLOT NO 21 GIDC BHARUCH PHASE-1, NARMADANAGAR","state":"Gujarat","district":"Bharuch","date":"20-09-2025","status":"Incomplete","statusCode":7,"cid":"C6ZE6X4RN"},
-  {"key":"APP|Recycler|MINAZHUSEN RIZVANALI RAJANI|SARVE NO 57, PLOT NO, 7A, INDUSTRIAL ERIYA, AT MAMSA, TAGHOGHA, BHAVNAGAR, GUJARAT 364002|20-09-2025","category":"Recycler","sno":165,"unit":"MINAZHUSEN RIZVANALI RAJANI","address":"Sarve No 57, Plot No, 7A, Industrial Eriya, At Mamsa, Taghogha, Bhavnagar, Gujarat 364002","state":"Gujarat","district":"Bhavnagar","date":"20-09-2025","status":"Incomplete","statusCode":7,"cid":"CPSBEAM4X"},
+  {"key":"APP|Recycler|MINAZHUSEN RIZVANALI RAJANI|SARVE NO 57, PLOT NO, 7A, INDUSTRIAL ERIYA, AT MAMSA, TAGHOGHA, BHAVNAGAR, GUJARAT 364002|20-09-2025","category":"Recycler","sno":165,"unit":"MINAZHUSEN RIZVANALI RAJANI","address":"Sarve No 57, Plot No, 7A, Industrial Eriya, At Mamsa, Taghogha, Bhavnagar, Gujarat 364002","state":"Gujarat","district":"Bhavnagar","date":"20-09-2025","status":"Under Process","statusCode":5,"cid":"CPSBEAM4X"},
   {"key":"APP|Recycler|PATEL PETROLEUM|PLOT NO 24,25,26,27 PANJETANI ESTATE|19-09-2025","category":"Recycler","sno":166,"unit":"PATEL PETROLEUM","address":"Plot No 24,25,26,27 Panjetani Estate","state":"Gujarat","district":"Ahmedabad","date":"19-09-2025","status":"Under Process","statusCode":5,"cid":"CM761G911"},
   {"key":"APP|Recycler|KARAM PETROLEUM PRODUCTS P LTD|PLOT NO 1915 GIDC SARIGAM|12-09-2025","category":"Recycler","sno":167,"unit":"KARAM PETROLEUM PRODUCTS P LTD","address":"Plot No 1915 GIDC Sarigam","state":"Gujarat","district":"Valsad","date":"12-09-2025","status":"Granted","statusCode":3,"cid":"CMDJB0YRF"},
   {"key":"APP|Recycler|GAJKARNA REFINERY PRIVATE LIMITED|PLOT 55, THAKUR COLONY, KOHARA|11-09-2025","category":"Recycler","sno":168,"unit":"GAJKARNA REFINERY PRIVATE LIMITED","address":"PLOT 55, THAKUR COLONY, KOHARA","state":"Punjab","district":"Ludhiana","date":"11-09-2025","status":"Incomplete","statusCode":7,"cid":"CBNH21GMB"},
