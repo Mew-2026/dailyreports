@@ -1,0 +1,10 @@
+{
+ "date": "2026-12-10",
+ "runs": [
+  {"at":"2026-12-09T19:17:27.478Z","count":2,"baseline":false,"warnings":[],"source":"manual"}
+ ],
+ "changes": [
+  {"at":"2026-12-09T19:17:27.478Z","section":"Dashboard","name":"Copper – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Generated","type":"VALUE CHANGED","old":"26,446.673893","new":"26,449.213893"},
+  {"at":"2026-12-09T19:17:27.478Z","section":"Dashboard","name":"Copper – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Available","type":"VALUE CHANGED","old":"31,497.898887","new":"31,500.438887"}
+ ]
+}
