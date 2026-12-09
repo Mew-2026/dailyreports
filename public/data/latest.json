@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-09T08:56:51.834Z",
+ "updatedAt": "2026-12-09T10:07:34.229Z",
  "cards": [
   {"tab":"Producers","card":"Applications Received (Total)","display":"259","value":259},
   {"tab":"Producers","card":"Under Process","display":"28","value":28},
@@ -14,8 +14,8 @@
   {"tab":"Recyclers","card":"Granted (Total)","display":"178","value":178},
   {"tab":"Recyclers","card":"Rejected (Total)","display":"0","value":0},
   {"tab":"Recyclers","card":"Certificate Generated","display":"158,299.100","value":158299.1},
-  {"tab":"Recyclers","card":"Certificate Transferred","display":"132,428.600","value":132428.6},
-  {"tab":"Recyclers","card":"Certificate Available","display":"25,870.500(MT)","value":25870.5},
+  {"tab":"Recyclers","card":"Certificate Transferred","display":"132,429.000","value":132429},
+  {"tab":"Recyclers","card":"Certificate Available","display":"25,870.100(MT)","value":25870.1},
   {"tab":"Collection Agents","card":"Applications Received (Total)","display":"30","value":30},
   {"tab":"Collection Agents","card":"Under Process","display":"1","value":1},
   {"tab":"Collection Agents","card":"Incomplete","display":"29","value":29},
@@ -697,7 +697,7 @@
   {"key":"CERT|BHARAT OIL COMPANY (INDIA ) REGD|SITE -IV, E 18, SAHIBABAD INDUSTRIAL AREA, SAHIBABAD, GHAZIABAD, GHAZIABAD, UTTAR PRADESH, 201010","company":"BHARAT OIL COMPANY (INDIA ) REGD","address":"SITE -IV, E 18, SAHIBABAD INDUSTRIAL AREA, SAHIBABAD, GHAZIABAD, Ghaziabad, Uttar Pradesh, 201010","state":"Uttar Pradesh","district":"Ghaziabad","generated":604.5,"transferred":601.1,"available":3.4},
   {"key":"CERT|SURAJ BARREL SUPPLY CO|135/1/2/3 PLOT NO.15 , PANJETANI ESTATE ,OPP. PWD ,CHANDOLA LAKE , DANILIMDA ,AHMEDABAD.","company":"SURAJ BARREL SUPPLY CO","address":"135/1/2/3 PLOT NO.15 , PANJETANI ESTATE ,OPP. PWD ,CHANDOLA LAKE , DANILIMDA ,AHMEDABAD.","state":"Gujarat","district":"Ahmedabad","generated":186.4,"transferred":185.8,"available":0.6},
   {"key":"CERT|APJ REFINERIES PRIVATE LIMITED|8/1209, ROAD NO. 9, NIDA, KANJIKODE, PALAKKAD","company":"APJ REFINERIES PRIVATE LIMITED","address":"8/1209, Road No. 9, NIDA, Kanjikode, Palakkad","state":"Kerala","district":"Palakkad","generated":11332.6,"transferred":11241,"available":91.6},
-  {"key":"CERT|MUSTAK GAFFARBHAI MEMON|S.NO : 133 PAIKI ,PLOT NO : 8 AND 10, OPP: PWD STORES , DANILIMDA, AHMEDABAD -380028","company":"MUSTAK GAFFARBHAI MEMON","address":"S.No : 133 Paiki ,Plot No : 8 AND 10, Opp: PWD Stores , Danilimda, Ahmedabad -380028","state":"Gujarat","district":"Ahmedabad","generated":507.2,"transferred":326.6,"available":180.6},
+  {"key":"CERT|MUSTAK GAFFARBHAI MEMON|S.NO : 133 PAIKI ,PLOT NO : 8 AND 10, OPP: PWD STORES , DANILIMDA, AHMEDABAD -380028","company":"MUSTAK GAFFARBHAI MEMON","address":"S.No : 133 Paiki ,Plot No : 8 AND 10, Opp: PWD Stores , Danilimda, Ahmedabad -380028","state":"Gujarat","district":"Ahmedabad","generated":507.2,"transferred":327,"available":180.2},
   {"key":"CERT|GLORIOUS MARINEFUELS PRIVATE LIMITED|PLOT NO.19-23, 51-60, 131-134, 147-150, 163-166/B, OFFICE NO. B/204, LEELA SHANTI, ISCON MEGACITY, VIDYA NAGAR, BHAVNAGAR, BHAVNAGAR, GUJARAT, 364002","company":"GLORIOUS MARINEFUELS PRIVATE LIMITED","address":"Plot No.19-23, 51-60, 131-134, 147-150, 163-166/B, Office No. B/204, Leela Shanti, Iscon Megacity, Vidya Nagar, Bhavnagar, Bhavnagar, Gujarat, 364002","state":"Gujarat","district":"Bhavnagar","generated":231.7,"transferred":231.1,"available":0.6},
   {"key":"CERT|KHAWJA PETROLEUMS PRIVATE LIMITED|PLOT NO 3, KIADB INDUSTRIAL AREA, S.G.KOTE POST, BANGARAPET","company":"KHAWJA PETROLEUMS PRIVATE LIMITED","address":"PLOT NO 3, KIADB INDUSTRIAL AREA, S.G.KOTE POST, BANGARAPET","state":"Karnataka","district":"Kolar","generated":688.8,"transferred":60.3,"available":628.5},
   {"key":"CERT|PATEL PETRO PRIVATE LIMITED|PLOT NO H-4 AND 5 , MIDC ,GOKUL SHIRGAON","company":"PATEL PETRO PRIVATE LIMITED","address":"Plot no H-4 and 5 , MIDC ,Gokul shirgaon","state":"Maharashtra","district":"Kolhapur","generated":5562,"transferred":5562,"available":0},

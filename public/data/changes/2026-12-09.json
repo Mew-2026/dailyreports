@@ -6,7 +6,8 @@
   {"at":"2026-12-09T05:47:14.959Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-09T07:10:00.980Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-09T08:18:56.902Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-09T08:56:51.834Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-09T08:56:51.834Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-09T10:07:34.229Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-09T04:58:51.321Z","section":"Summary","type":"COUNT CHANGED","name":"Applications Received (Total)","state":"Recyclers","city":"","old":"322","new":"323","key":"SUMMARY|Recyclers|Applications Received (Total)"},
@@ -23,6 +24,9 @@
   {"at":"2026-12-09T08:18:56.902Z","section":"Recycler Certificates","type":"VALUES CHANGED","name":"VASANTLAL HARJIBHAI MERJA","state":"Gujarat","city":"Morbi","old":"Generated: 487.7 | Transferred: 347 | Available: 140.7","new":"Generated: 487.7 | Transferred: 350 | Available: 137.7","key":"CERT|VASANTLAL HARJIBHAI MERJA|PLOT NO : 2, SURVEY NO : 21/1/P1,OPP : SAMARAN LAMINATES,RAJPAR ROAD,SAKTA SANALA,TA DIST : MORBI"},
   {"at":"2026-12-09T08:56:51.834Z","section":"Summary","type":"COUNT CHANGED","name":"Certificate Transferred","state":"Recyclers","city":"","old":"132,402.000","new":"132,428.600","key":"SUMMARY|Recyclers|Certificate Transferred"},
   {"at":"2026-12-09T08:56:51.834Z","section":"Summary","type":"COUNT CHANGED","name":"Certificate Available","state":"Recyclers","city":"","old":"25,897.100(MT)","new":"25,870.500(MT)","key":"SUMMARY|Recyclers|Certificate Available"},
-  {"at":"2026-12-09T08:56:51.834Z","section":"Recycler Certificates","type":"VALUES CHANGED","name":"MUSTAK GAFFARBHAI MEMON","state":"Gujarat","city":"Ahmedabad","old":"Generated: 507.2 | Transferred: 300 | Available: 207.2","new":"Generated: 507.2 | Transferred: 326.6 | Available: 180.6","key":"CERT|MUSTAK GAFFARBHAI MEMON|S.NO : 133 PAIKI ,PLOT NO : 8 AND 10, OPP: PWD STORES , DANILIMDA, AHMEDABAD -380028"}
+  {"at":"2026-12-09T08:56:51.834Z","section":"Recycler Certificates","type":"VALUES CHANGED","name":"MUSTAK GAFFARBHAI MEMON","state":"Gujarat","city":"Ahmedabad","old":"Generated: 507.2 | Transferred: 300 | Available: 207.2","new":"Generated: 507.2 | Transferred: 326.6 | Available: 180.6","key":"CERT|MUSTAK GAFFARBHAI MEMON|S.NO : 133 PAIKI ,PLOT NO : 8 AND 10, OPP: PWD STORES , DANILIMDA, AHMEDABAD -380028"},
+  {"at":"2026-12-09T10:07:34.229Z","section":"Summary","type":"COUNT CHANGED","name":"Certificate Transferred","state":"Recyclers","city":"","old":"132,428.600","new":"132,429.000","key":"SUMMARY|Recyclers|Certificate Transferred"},
+  {"at":"2026-12-09T10:07:34.229Z","section":"Summary","type":"COUNT CHANGED","name":"Certificate Available","state":"Recyclers","city":"","old":"25,870.500(MT)","new":"25,870.100(MT)","key":"SUMMARY|Recyclers|Certificate Available"},
+  {"at":"2026-12-09T10:07:34.229Z","section":"Recycler Certificates","type":"VALUES CHANGED","name":"MUSTAK GAFFARBHAI MEMON","state":"Gujarat","city":"Ahmedabad","old":"Generated: 507.2 | Transferred: 326.6 | Available: 180.6","new":"Generated: 507.2 | Transferred: 327 | Available: 180.2","key":"CERT|MUSTAK GAFFARBHAI MEMON|S.NO : 133 PAIKI ,PLOT NO : 8 AND 10, OPP: PWD STORES , DANILIMDA, AHMEDABAD -380028"}
  ]
 }

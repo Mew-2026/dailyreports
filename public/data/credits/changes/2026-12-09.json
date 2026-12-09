@@ -5,7 +5,8 @@
   {"at":"2026-12-09T05:47:14.967Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-09T07:10:00.992Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-09T08:18:56.908Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-09T08:56:51.846Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-09T08:56:51.846Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-09T10:07:34.237Z","count":1,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-09T05:47:14.967Z","section":"Used Oil – certificates transferred (recyclers)","type":"CREDITS","key":"UO|ABDULRAZAK MOHAMMEDBHAI MEMON|OPP PWD STORE CHANDOLA LAKE DANILIMDA","name":"ABDULRAZAK MOHAMMEDBHAI MEMON","gst":"","state":"Gujarat","city":"Ahmedabad","item":"Used oil","old":0,"new":197,"delta":197,"avail":0},
@@ -16,7 +17,8 @@
   {"at":"2026-12-09T08:18:56.908Z","section":"Used Oil – certificates transferred (recyclers)","type":"CREDITS","key":"UO|VASANTLAL HARJIBHAI MERJA|PLOT NO : 2, SURVEY NO : 21/1/P1,OPP : SAMARAN LAMINATES,RAJPAR ROAD,SAKTA SANALA,TA DIST : MORBI","name":"VASANTLAL HARJIBHAI MERJA","gst":"","state":"Gujarat","city":"Morbi","item":"Used oil","old":347,"new":350,"delta":3,"avail":137.7,"to":{"key":"UOB|27AADCK5714H1ZK","name":"KIRLOSKAR OIL ENGINES LIMITED","state":"Maharashtra","city":"Pune","gst":"27AADCK5714H1ZK","target":944.16}},
   {"at":"2026-12-09T08:18:56.908Z","section":"Used Oil – certificates bought (producers)","type":"CREDITS","key":"UOB|27AADCK5714H1ZK","name":"KIRLOSKAR OIL ENGINES LIMITED","gst":"27AADCK5714H1ZK","state":"Maharashtra","city":"Pune","item":"Used oil","old":1383,"new":1386,"delta":3,"target":944.16,"from":{"key":"UO|VASANTLAL HARJIBHAI MERJA|PLOT NO : 2, SURVEY NO : 21/1/P1,OPP : SAMARAN LAMINATES,RAJPAR ROAD,SAKTA SANALA,TA DIST : MORBI","name":"VASANTLAL HARJIBHAI MERJA","state":"Gujarat","city":"Morbi","gst":"","avail":137.7}},
   {"at":"2026-12-09T08:56:51.846Z","section":"Used Oil – certificates transferred (recyclers)","type":"CREDITS","key":"UO|MUSTAK GAFFARBHAI MEMON|S.NO : 133 PAIKI ,PLOT NO : 8 AND 10, OPP: PWD STORES , DANILIMDA, AHMEDABAD -380028","name":"MUSTAK GAFFARBHAI MEMON","gst":"","state":"Gujarat","city":"Ahmedabad","item":"Used oil","old":300,"new":326.6,"delta":26.6,"avail":180.6},
-  {"at":"2026-12-09T08:56:51.846Z","section":"Used Oil – certificates bought (producers)","type":"CREDITS","key":"UOB|27AADCK5714H1ZK","name":"KIRLOSKAR OIL ENGINES LIMITED","gst":"27AADCK5714H1ZK","state":"Maharashtra","city":"Pune","item":"Used oil","old":1386,"new":1413,"delta":27,"target":944.16}
+  {"at":"2026-12-09T08:56:51.846Z","section":"Used Oil – certificates bought (producers)","type":"CREDITS","key":"UOB|27AADCK5714H1ZK","name":"KIRLOSKAR OIL ENGINES LIMITED","gst":"27AADCK5714H1ZK","state":"Maharashtra","city":"Pune","item":"Used oil","old":1386,"new":1413,"delta":27,"target":944.16},
+  {"at":"2026-12-09T10:07:34.237Z","section":"Used Oil – certificates transferred (recyclers)","type":"CREDITS","key":"UO|MUSTAK GAFFARBHAI MEMON|S.NO : 133 PAIKI ,PLOT NO : 8 AND 10, OPP: PWD STORES , DANILIMDA, AHMEDABAD -380028","name":"MUSTAK GAFFARBHAI MEMON","gst":"","state":"Gujarat","city":"Ahmedabad","item":"Used oil","old":326.6,"new":327,"delta":0.4,"avail":180.2}
  ],
  "national": {},
  "decreases": [
