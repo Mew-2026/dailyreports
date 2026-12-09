@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-09T05:47:14.959Z",
+ "updatedAt": "2026-12-09T07:10:00.980Z",
  "cards": [
   {"tab":"Producers","card":"Applications Received (Total)","display":"259","value":259},
   {"tab":"Producers","card":"Under Process","display":"28","value":28},
@@ -14,8 +14,8 @@
   {"tab":"Recyclers","card":"Granted (Total)","display":"178","value":178},
   {"tab":"Recyclers","card":"Rejected (Total)","display":"0","value":0},
   {"tab":"Recyclers","card":"Certificate Generated","display":"158,299.100","value":158299.1},
-  {"tab":"Recyclers","card":"Certificate Transferred","display":"132,379.000","value":132379},
-  {"tab":"Recyclers","card":"Certificate Available","display":"25,920.100(MT)","value":25920.1},
+  {"tab":"Recyclers","card":"Certificate Transferred","display":"132,399.000","value":132399},
+  {"tab":"Recyclers","card":"Certificate Available","display":"25,900.100(MT)","value":25900.1},
   {"tab":"Collection Agents","card":"Applications Received (Total)","display":"30","value":30},
   {"tab":"Collection Agents","card":"Under Process","display":"1","value":1},
   {"tab":"Collection Agents","card":"Incomplete","display":"29","value":29},
@@ -708,7 +708,7 @@
   {"key":"CERT|MAHADEV PETROCHEMICALS|D 116 INDSTRIAL FOCAL POINT MANDI GOBINDGARH","company":"MAHADEV PETROCHEMICALS","address":"D 116 INDSTRIAL FOCAL POINT MANDI GOBINDGARH","state":"Punjab","district":"Fatehgarh Sahib","generated":144.4,"transferred":144.4,"available":0},
   {"key":"CERT|ARAZZAK USMANBHAI MEMON|PLOT NO: 36, GIDC, MATAR ,TA DIST :KHEDA","company":"ARAZZAK USMANBHAI MEMON","address":"Plot No: 36, GIDC, Matar ,Ta Dist :Kheda","state":"Gujarat","district":"Kheda","generated":129.5,"transferred":0,"available":129.5},
   {"key":"CERT|BHARAT INDUSTRIAL OIL CO.|S-758 (I), ROAD NO9F1, VKI AREA,JAIPUR","company":"BHARAT INDUSTRIAL OIL CO.","address":"S-758 (I), Road no9f1, vki area,jaipur","state":"Rajasthan","district":"Jaipur","generated":1559,"transferred":1544,"available":15},
-  {"key":"CERT|BANGARUPERUMAL RAJAMANI|540/1, SARAVANAM PATTI ROAD, VELLAKINAR VILLAGE","company":"BANGARUPERUMAL RAJAMANI","address":"540/1, SARAVANAM PATTI ROAD, VELLAKINAR VILLAGE","state":"Tamil Nadu","district":"Coimbatore","generated":90.1,"transferred":69.1,"available":21},
+  {"key":"CERT|BANGARUPERUMAL RAJAMANI|540/1, SARAVANAM PATTI ROAD, VELLAKINAR VILLAGE","company":"BANGARUPERUMAL RAJAMANI","address":"540/1, SARAVANAM PATTI ROAD, VELLAKINAR VILLAGE","state":"Tamil Nadu","district":"Coimbatore","generated":90.1,"transferred":89.1,"available":1},
   {"key":"CERT|STEAM OIL GENERAL INDUSTRIES|C-187, B.S. ROAD INDUSTRIAL AREA","company":"STEAM OIL GENERAL INDUSTRIES","address":"C-187, B.S. ROAD INDUSTRIAL AREA","state":"Uttar Pradesh","district":"Ghaziabad","generated":203.9,"transferred":0,"available":203.9},
   {"key":"CERT|ROHTAK STEEL ROLLING MILLS|PLOT NO 28 , PHASE - 2 , SECTOR 31B , IMT ROHTAK","company":"ROHTAK STEEL ROLLING MILLS","address":"Plot no 28 , PHASE - 2 , Sector 31B , IMT ROHTAK","state":"Haryana","district":"Rohtak","generated":1170,"transferred":0,"available":1170},
   {"key":"CERT|SAURABH VERMA|VILLAGE DARAR, INDRI ROAD, KARNAL","company":"SAURABH VERMA","address":"VIllage Darar, Indri Road, Karnal","state":"Haryana","district":"Karnal","generated":5102.5,"transferred":4520.8,"available":581.7},

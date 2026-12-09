@@ -2,12 +2,15 @@
  "date": "2026-12-09",
  "runs": [
   {"at":"2026-12-08T19:22:53.150Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-09T05:47:14.967Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-09T05:47:14.967Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-09T07:10:00.992Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-09T05:47:14.967Z","section":"Used Oil – certificates transferred (recyclers)","type":"CREDITS","key":"UO|ABDULRAZAK MOHAMMEDBHAI MEMON|OPP PWD STORE CHANDOLA LAKE DANILIMDA","name":"ABDULRAZAK MOHAMMEDBHAI MEMON","gst":"","state":"Gujarat","city":"Ahmedabad","item":"Used oil","old":0,"new":197,"delta":197,"avail":0},
   {"at":"2026-12-09T05:47:14.967Z","section":"Used Oil – certificates generated (recyclers)","type":"CREDITS","key":"UOG|ABDULRAZAK MOHAMMEDBHAI MEMON|OPP PWD STORE CHANDOLA LAKE DANILIMDA","name":"ABDULRAZAK MOHAMMEDBHAI MEMON","gst":"","state":"Gujarat","city":"Ahmedabad","item":"Used oil","old":0,"new":197,"delta":197,"avail":0},
-  {"at":"2026-12-09T05:47:14.967Z","section":"Used Oil – certificates bought (producers)","type":"CREDITS","key":"UOB|27AADCK5714H1ZK","name":"KIRLOSKAR OIL ENGINES LIMITED","gst":"27AADCK5714H1ZK","state":"Maharashtra","city":"Pune","item":"Used oil","old":1166,"new":1364,"delta":198,"target":944.16}
+  {"at":"2026-12-09T05:47:14.967Z","section":"Used Oil – certificates bought (producers)","type":"CREDITS","key":"UOB|27AADCK5714H1ZK","name":"KIRLOSKAR OIL ENGINES LIMITED","gst":"27AADCK5714H1ZK","state":"Maharashtra","city":"Pune","item":"Used oil","old":1166,"new":1364,"delta":198,"target":944.16},
+  {"at":"2026-12-09T07:10:00.992Z","section":"Used Oil – certificates transferred (recyclers)","type":"CREDITS","key":"UO|BANGARUPERUMAL RAJAMANI|540/1, SARAVANAM PATTI ROAD, VELLAKINAR VILLAGE","name":"BANGARUPERUMAL RAJAMANI","gst":"","state":"Tamil Nadu","city":"Coimbatore","item":"Used oil","old":69.1,"new":89.1,"delta":20,"avail":1},
+  {"at":"2026-12-09T07:10:00.992Z","section":"Used Oil – certificates bought (producers)","type":"CREDITS","key":"UOB|27AADCK5714H1ZK","name":"KIRLOSKAR OIL ENGINES LIMITED","gst":"27AADCK5714H1ZK","state":"Maharashtra","city":"Pune","item":"Used oil","old":1364,"new":1383,"delta":19,"target":944.16}
  ],
  "national": {},
  "decreases": [

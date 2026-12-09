@@ -3,7 +3,8 @@
  "runs": [
   {"at":"2026-12-08T19:22:53.142Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-09T04:58:51.321Z","count":3,"baseline":false,"warnings":[],"source":"manual"},
-  {"at":"2026-12-09T05:47:14.959Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-09T05:47:14.959Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-09T07:10:00.980Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-09T04:58:51.321Z","section":"Summary","type":"COUNT CHANGED","name":"Applications Received (Total)","state":"Recyclers","city":"","old":"322","new":"323","key":"SUMMARY|Recyclers|Applications Received (Total)"},
@@ -11,6 +12,9 @@
   {"at":"2026-12-09T04:58:51.321Z","section":"Recycler","type":"NEW ENTRY","name":"VIKCHNARI REFINARY","state":"Chhattisgarh","city":"Raipur","old":"","new":"Under Process","key":"APP|Recycler|VIKCHNARI REFINARY|397 KONARI, PH NO. 13, TILDA, RAIPUR, CHHATISGARH|"},
   {"at":"2026-12-09T05:47:14.959Z","section":"Summary","type":"COUNT CHANGED","name":"Certificate Generated","state":"Recyclers","city":"","old":"158,102.100","new":"158,299.100","key":"SUMMARY|Recyclers|Certificate Generated"},
   {"at":"2026-12-09T05:47:14.959Z","section":"Summary","type":"COUNT CHANGED","name":"Certificate Transferred","state":"Recyclers","city":"","old":"132,182.000","new":"132,379.000","key":"SUMMARY|Recyclers|Certificate Transferred"},
-  {"at":"2026-12-09T05:47:14.959Z","section":"Recycler Certificates","type":"NEW ENTRY","name":"ABDULRAZAK MOHAMMEDBHAI MEMON","state":"Gujarat","city":"Ahmedabad","old":"","new":"Generated: 197 | Transferred: 197 | Available: 0","key":"CERT|ABDULRAZAK MOHAMMEDBHAI MEMON|OPP PWD STORE CHANDOLA LAKE DANILIMDA"}
+  {"at":"2026-12-09T05:47:14.959Z","section":"Recycler Certificates","type":"NEW ENTRY","name":"ABDULRAZAK MOHAMMEDBHAI MEMON","state":"Gujarat","city":"Ahmedabad","old":"","new":"Generated: 197 | Transferred: 197 | Available: 0","key":"CERT|ABDULRAZAK MOHAMMEDBHAI MEMON|OPP PWD STORE CHANDOLA LAKE DANILIMDA"},
+  {"at":"2026-12-09T07:10:00.980Z","section":"Summary","type":"COUNT CHANGED","name":"Certificate Transferred","state":"Recyclers","city":"","old":"132,379.000","new":"132,399.000","key":"SUMMARY|Recyclers|Certificate Transferred"},
+  {"at":"2026-12-09T07:10:00.980Z","section":"Summary","type":"COUNT CHANGED","name":"Certificate Available","state":"Recyclers","city":"","old":"25,920.100(MT)","new":"25,900.100(MT)","key":"SUMMARY|Recyclers|Certificate Available"},
+  {"at":"2026-12-09T07:10:00.980Z","section":"Recycler Certificates","type":"VALUES CHANGED","name":"BANGARUPERUMAL RAJAMANI","state":"Tamil Nadu","city":"Coimbatore","old":"Generated: 90.1 | Transferred: 69.1 | Available: 21","new":"Generated: 90.1 | Transferred: 89.1 | Available: 1","key":"CERT|BANGARUPERUMAL RAJAMANI|540/1, SARAVANAM PATTI ROAD, VELLAKINAR VILLAGE"}
  ]
 }
