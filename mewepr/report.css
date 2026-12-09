@@ -125,3 +125,5 @@ td[rowspan] { vertical-align: top; }
 tbody tr.g-start:not(:first-child) td { border-top: 1px solid var(--rule); }
 td.co { min-width: 10rem; }
 td[rowspan] { border-bottom-color: var(--rule) !important; }
+.cap-box .tw { overflow: visible !important; }
+.cap-box table { width: 100%; }

@@ -71,14 +71,17 @@
     const stream = h.closest('.stream')?.querySelector('h2')?.textContent.trim() || '';
     const box = document.createElement('div');
     box.className = 'cap-box';
-    box.style.width = Math.ceil(Math.max(...parts.map((p) => p.scrollWidth), 360) + 40) + 'px';
+    // full width of the widest table, also when it scrolls sideways on screen (phones)
+    const wide = Math.max(...parts.map((p) => p.scrollWidth), ...parts.flatMap((p) => [...(p.matches('table') ? [p] : p.querySelectorAll('table'))].map((t) => t.scrollWidth)), 360);
+    box.style.width = Math.ceil(wide + 42) + 'px';
     box.innerHTML = `<div class="cap-top">${esc(stream)} · ${esc(dmy(day))}</div>`;
     for (const p of parts) { const c = p.cloneNode(true); c.querySelectorAll('.cap').forEach((x) => x.remove()); box.appendChild(c); }
     box.insertAdjacentHTML('beforeend', '<div class="cap-foot">MEW EPR · from the CPCB EPR portals</div>');
     document.body.appendChild(box);
     try {
       const h2i = await lib();
-      const blobP = h2i.toBlob(box, { pixelRatio: 2, backgroundColor: '#ffffff', skipFonts: true });
+      // the box sits off-screen; the picture must be taken as if it were at the page's top-left, or it comes out blank
+      const blobP = h2i.toBlob(box, { pixelRatio: 2, backgroundColor: '#ffffff', skipFonts: true, width: box.offsetWidth, height: box.offsetHeight, style: { position: 'static', left: '0', top: '0', margin: '0' } });
       if (navigator.clipboard?.write && window.ClipboardItem) {
         try {
           await navigator.clipboard.write([new ClipboardItem({ 'image/png': blobP.then((b) => b || Promise.reject(new Error('empty'))) })]);
