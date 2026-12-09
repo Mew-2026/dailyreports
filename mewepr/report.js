@@ -165,7 +165,7 @@
       return [...by.values()];
     };
     const who = (c) => c.name + '|' + c.state;
-    const pairs = merge(of(K.sec.used).filter((c) => c.to), (c) => who(c) + '|' + c.to.name);   // recycler rise matched with a producer rise
+    const pairs = merge(of(K.sec.used).filter((c) => c.to), (c) => who(c) + '|' + c.to.name + '|' + c.item);   // one row per metal   // recycler rise matched with a producer rise
     const gen = merge(of(K.sec.gen), who);
     const tg = merge(of(K.sec.target), who);
     const lostRec = merge(of(K.sec.used).filter((c) => !c.to), who);
@@ -173,7 +173,7 @@
     const u = K.unit;
     let h = '';
     h += blk(h3(1, `${K.word} transfer`, 'between companies') +
-      table([...co('Recycler'), ...co('Producer', (r) => r.to), ...ic,
+      table([...co('Recycler'), ...co('Producer', (r) => r.to), ...(K.transferCol ? [K.transferCol] : ic),
         { h: 'Recycler net available', num: true, v: (r) => t3(r.avail) },
         { h: 'Producer target', num: true, v: (r) => t3(r.to?.target) },
         credit(`${K.word}s transferred`)], pairs,
@@ -282,6 +282,7 @@
     h += creditReport(rows, data?.runs || [], {
       sec: BAT_SEC, from: REC_FROM, word: 'Credit', unit: 'credits',
       combine: true,
+      transferCol: { h: 'Metal', v: (r) => r.item, cls: 'sm' },
       fromNote: 'Recycler figures are saved from 8 Dec 2026 (after 11:45 am IST) onwards, so recycler-side rows start from then.',
       pairNote: 'CPCB does not publish who sold to whom: a pair is shown when a recycler’s credits used and a producer’s credits received rose by exactly the same amount of the same metal on the same day.',
       upNote: 'Bought before recycler figures were saved (up to 11:45 am IST on 8 Dec 2026), so the seller cannot be identified.',
