@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MEW EPR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: light; --ink:#0a0a0a; --ground:#ecebe7; --yellow:#eef21f; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body { font-family: Inter, system-ui, sans-serif; color: var(--ink); background: var(--ground);
+         min-height: 100vh; display: grid; place-items: center; padding: 2rem; position: relative; overflow: hidden; }
+  body::before { content: ""; position: absolute; inset: -10% -10% auto; height: 70vh; z-index: 0;
+         background: radial-gradient(40% 60% at 25% 40%, #eef21f 0, transparent 70%),
+                     radial-gradient(35% 55% at 55% 30%, #ff9ad5 0, transparent 70%),
+                     radial-gradient(35% 55% at 80% 45%, #b9a8ff 0, transparent 70%),
+                     radial-gradient(30% 50% at 65% 70%, #8ff0e6 0, transparent 70%);
+         filter: blur(30px); opacity: .8;
+         -webkit-mask-image: linear-gradient(#000 40%, transparent); mask-image: linear-gradient(#000 40%, transparent); }
+  main { position: relative; z-index: 1; max-width: 40rem; text-align: center; }
+  .mark { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: .75rem;
+          background: var(--yellow); font: 600 1rem "Inter Tight", sans-serif; margin-bottom: 1.5rem; }
+  h1 { font: 500 clamp(2.4rem, 7vw, 4rem)/1.02 "Inter Tight", sans-serif; letter-spacing: -.045em; margin: 0 0 1rem; }
+  p { font-size: 1.05rem; line-height: 1.55; color: #3a3a38; margin: 0; }
+</style>
+</head>
+<body>
+<main>
+  <div class="mark">M</div>
+  <h1>MEW EPR</h1>
+  <p>Coming soon.</p>
+</main>
+</body>
+</html>
