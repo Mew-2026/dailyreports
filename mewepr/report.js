@@ -22,10 +22,29 @@
   };
 
   // ---- table helper ----
-  function table(cols, rows, { total, empty = 'Nothing today' } = {}) {
+  // group: { key: (row) => string, cols: n } - rows with the same key are kept together and share their first n cells
+  function table(cols, rows, { total, empty = 'Nothing today', group } = {}) {
     const head = cols.map((c) => `<th class="${c.num ? 'num' : ''}">${esc(c.h)}</th>`).join('');
-    const body = rows.length
-      ? rows.map((r) => `<tr>${cols.map((c) => `<td class="${c.cls || (c.num ? 'num' : '')}">${c.html ? c.v(r) : esc(c.v(r))}</td>`).join('')}</tr>`).join('')
+    const cell = (c, r, extra = '') => `<td class="${c.cls || (c.num ? 'num' : '')}"${extra}>${c.html ? c.v(r) : esc(c.v(r))}</td>`;
+    let list = rows;
+    const span = new Map();
+    if (group && rows.length) {
+      const order = [];
+      const by = new Map();
+      for (const r of rows) { const k = group.key(r); if (!by.has(k)) { by.set(k, []); order.push(k); } by.get(k).push(r); }
+      list = order.flatMap((k) => by.get(k));
+      for (const k of order) span.set(by.get(k)[0], by.get(k).length);
+    }
+    let left = 0;
+    const body = list.length
+      ? list.map((r) => {
+          if (!group) return `<tr>${cols.map((c) => cell(c, r)).join('')}</tr>`;
+          const n = span.get(r);
+          if (n) left = n;
+          left--;
+          const cls = [n ? 'g-start' : 'g-cont', left > 0 ? 'g-more' : ''].filter(Boolean).join(' ');
+          return `<tr class="${cls}">${cols.map((c, i) => (i < group.cols ? (n ? cell(c, r, n > 1 ? ` rowspan="${n}"` : '') : '') : cell(c, r))).join('')}</tr>`;
+        }).join('')
       : `<tr class="empty"><td colspan="${cols.length}">${esc(empty)}</td></tr>`;
     const foot = total && rows.length ? `<tr class="total"><td colspan="${Math.max(1, cols.length - 2)}">${esc(total.label)}</td><td class="num" colspan="${cols.length > 2 ? 2 : 1}">${total.value}</td></tr>` : '';
     return `<div class="tw"><table><thead><tr>${head}</tr></thead><tbody>${body}${foot}</tbody></table></div>`;
@@ -141,24 +160,21 @@
         { h: 'Recycler net available', num: true, v: (r) => t3(r.avail) },
         { h: 'Producer target', num: true, v: (r) => t3(r.to?.target) },
         credit(`${K.word}s transferred`)], pairs,
-      { total: { label: `Total ${K.word.toLowerCase()} transfer`, value: creditTotal(pairs) }, empty: `No ${K.word.toLowerCase()} transfers` }) +
+      { total: { label: `Total ${K.word.toLowerCase()} transfer`, value: creditTotal(pairs) }, empty: `No ${K.word.toLowerCase()} transfers`, group: { key: (r) => r.name + '|' + r.to?.name, cols: 6 } }) +
       hint((recNote ? recNote + ' ' : '') + K.pairNote));
-    h += '<div class="pair">';
     h += blk(h3(2, 'Target generated', 'producer companies') +
-      table([...coS('Producer'), ...(K.yearCol ? [K.yearCol] : ic), { h: 'Target now', num: true, v: (r) => t3(r.new) }, credit('New target')], tg,
-        { total: { label: 'Total target generated', value: creditTotal(tg) }, empty: 'No new targets' }));
+      table([...co('Producer'), ...(K.yearCol ? [K.yearCol] : ic), { h: 'Target now', num: true, v: (r) => t3(r.new) }, credit('New target')], tg,
+        { total: { label: 'Total target generated', value: creditTotal(tg) }, empty: 'No new targets', group: { key: (r) => r.name + '|' + r.state, cols: 3 } }));
     h += blk(h3(3, `${K.word} generated`, 'recycler companies') +
-      table([...coS('Recycler'), ...ic, { h: 'Net available', num: true, v: (r) => t3(r.avail) }, credit(`New ${K.word.toLowerCase()}s`)], gen,
-        { total: { label: `Total ${K.word.toLowerCase()} generated`, value: creditTotal(gen) }, empty: `No ${K.word.toLowerCase()}s generated` }) + hint(recNote));
-    h += '</div><div class="pair">';
+      table([...co('Recycler'), ...ic, { h: 'Net available', num: true, v: (r) => t3(r.avail) }, credit(`New ${K.word.toLowerCase()}s`)], gen,
+        { total: { label: `Total ${K.word.toLowerCase()} generated`, value: creditTotal(gen) }, empty: `No ${K.word.toLowerCase()}s generated`, group: { key: (r) => r.name + '|' + r.state, cols: 3 } }) + hint(recNote));
     h += blk(h3(4, 'Untraceable transfer – recyclers', `${u} used, buyer not matched`) +
-      table([...coS('Recycler'), ...ic, { h: 'Net available', num: true, v: (r) => t3(r.avail) }, credit('Transferred')], lostRec,
-        { total: { label: 'Total', value: creditTotal(lostRec) }, empty: 'No untraceable transfers' }) + hint(recNote));
-    h += blk(h3(4, 'Untraceable transfer – producers', `${u} received, seller not matched`) +
-      table([...coS('Producer'), ...ic, { h: 'Target', num: true, v: (r) => t3(r.target) }, credit('Received')], lostProd,
-        { total: { label: 'Total', value: creditTotal(lostProd) }, empty: 'No untraceable purchases' }) +
+      table([...co('Recycler'), ...ic, { h: 'Net available', num: true, v: (r) => t3(r.avail) }, credit('Transferred')], lostRec,
+        { total: { label: 'Total', value: creditTotal(lostRec) }, empty: 'No untraceable transfers', group: { key: (r) => r.name + '|' + r.state, cols: 3 } }) + hint(recNote));
+    h += blk(h3(5, 'Untraceable transfer – producers', `${u} received, seller not matched`) +
+      table([...co('Producer'), ...ic, { h: 'Target', num: true, v: (r) => t3(r.target) }, credit('Received')], lostProd,
+        { total: { label: 'Total', value: creditTotal(lostProd) }, empty: 'No untraceable purchases', group: { key: (r) => r.name + '|' + r.state, cols: 3 } }) +
       hint(K.upNote && lostProd.some((c) => c.at < K.from) ? K.upNote : ''));
-    h += '</div>';
     return h;
   }
 
@@ -253,7 +269,6 @@
       pairNote: 'CPCB does not publish who sold to whom: a pair is shown when a recycler’s credits used and a producer’s credits received rose by exactly the same amount of the same metal on the same day.',
       upNote: 'Bought before recycler figures were saved (up to 11:45 am IST on 8 Dec 2026), so the seller cannot be identified.',
     });
-    h += blk(h3(5, 'Return filing', 'deadline notices from the Battery portal') + await returnNotices(d));
     h += '<div class="group">Registrations</div>';
     h += regReport((regs?.changes || []).filter((c) => c.section && !['Dashboard', 'Summary'].includes(c.section)), [['Producer', 'Producers'], ['Recycler', 'Recyclers'], ['Refurbisher', 'Refurbishers']]);
     h += '<div class="group">Dashboard figures</div>' + dashTables(hist, d);

@@ -119,3 +119,9 @@ td.co { min-width: 0; overflow-wrap: break-word; }
 .pair th:first-child, .pair td:first-child { padding-left: .7rem; }
 h4.sub { font: 600 .9rem "Inter Tight", sans-serif; margin: 1.25rem 0 .5rem; color: #3a3a37; }
 .small { font-size: .78rem; }
+/* grouped rows: one company, several metals - the inner lines are faint, the company's block keeps its full border */
+tr.g-more td { border-bottom-color: #f0efeb; }
+td[rowspan] { vertical-align: top; }
+tbody tr.g-start:not(:first-child) td { border-top: 1px solid var(--rule); }
+td.co { min-width: 10rem; }
+td[rowspan] { border-bottom-color: var(--rule) !important; }
