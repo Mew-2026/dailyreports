@@ -99,11 +99,9 @@
 
   // total of credits; when several metals are mixed, total each metal separately
   function creditTotal(rows) {
-    const by = new Map();
-    for (const r of rows) by.set(r.item, (by.get(r.item) || 0) + (+r.delta || 0));
-    if (by.size === 1) return num([...by.values()][0]);
-    return [...by].map(([m, v]) => `<span class="mt">${esc(m)} ${num(v)}</span>`).join('');
+    return num(rows.reduce((t, r) => t + (+r.delta || 0), 0));
   }
+
 
   // ---- state ----
   let days = [];
@@ -151,11 +149,27 @@
     const lastRun = runs.length ? runs[runs.length - 1].at : null;
     const recNote = lastRun && lastRun > K.from ? '' : K.fromNote;
     const ic = K.itemCol ? [K.itemCol] : [];
-    const pairs = of(K.sec.used).filter((c) => c.to);           // recycler rise matched with a producer rise
-    const gen = of(K.sec.gen);
-    const tg = of(K.sec.target);
-    const lostRec = of(K.sec.used).filter((c) => !c.to);
-    const lostProd = of(K.sec.bought).filter((c) => !c.from);
+    // all metals together: one row per company (or recycler-producer pair), its metals' figures added up
+    const sumN = (x, y) => (x == null && y == null ? null : (+x || 0) + (+y || 0));
+    const merge = (list, key) => {
+      if (!K.combine) return list;
+      const by = new Map();
+      for (const c of list) {
+        const k = key(c);
+        const m = by.get(k);
+        if (!m) { by.set(k, { ...c, to: c.to ? { ...c.to } : c.to }); continue; }
+        for (const f of ['delta', 'new', 'old', 'avail', 'target']) m[f] = sumN(m[f], c[f]);
+        if (m.to && c.to) m.to.target = sumN(m.to.target, c.to.target);
+        if (c.at < m.at) m.at = c.at;
+      }
+      return [...by.values()];
+    };
+    const who = (c) => c.name + '|' + c.state;
+    const pairs = merge(of(K.sec.used).filter((c) => c.to), (c) => who(c) + '|' + c.to.name);   // recycler rise matched with a producer rise
+    const gen = merge(of(K.sec.gen), who);
+    const tg = merge(of(K.sec.target), who);
+    const lostRec = merge(of(K.sec.used).filter((c) => !c.to), who);
+    const lostProd = merge(of(K.sec.bought).filter((c) => !c.from), who);
     const u = K.unit;
     let h = '';
     h += blk(h3(1, `${K.word} transfer`, 'between companies') +
@@ -267,7 +281,7 @@
     let h = '<div class="group">Credits</div>';
     h += creditReport(rows, data?.runs || [], {
       sec: BAT_SEC, from: REC_FROM, word: 'Credit', unit: 'credits',
-      itemCol: metal === 'All' ? { h: 'Metal', v: (r) => r.item, cls: 'sm' } : null,
+      combine: true,
       fromNote: 'Recycler figures are saved from 8 Dec 2026 (after 11:45 am IST) onwards, so recycler-side rows start from then.',
       pairNote: 'CPCB does not publish who sold to whom: a pair is shown when a recycler’s credits used and a producer’s credits received rose by exactly the same amount of the same metal on the same day.',
       upNote: 'Bought before recycler figures were saved (up to 11:45 am IST on 8 Dec 2026), so the seller cannot be identified.',
