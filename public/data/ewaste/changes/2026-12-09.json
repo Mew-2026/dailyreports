@@ -11,7 +11,8 @@
   {"at":"2026-12-09T10:07:34.234Z","count":14,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-09T11:17:13.002Z","count":16,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-09T12:31:49.072Z","count":15,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-09T13:26:39.098Z","count":11,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-09T13:26:39.098Z","count":11,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-09T14:38:46.951Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-08T21:42:22.250Z","section":"Dashboard","name":"Producer – Registration Granted","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Registration Granted","type":"VALUE CHANGED","old":"14,471","new":"14,514"},
@@ -135,6 +136,9 @@
   {"at":"2026-12-09T13:26:39.098Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"2,95,540.171204","new":"2,95,697.341954"},
   {"at":"2026-12-09T13:26:39.098Z","section":"Dashboard","name":"Copper – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Available","type":"VALUE CHANGED","old":"31,480.338887","new":"31,480.868887"},
   {"at":"2026-12-09T13:26:39.098Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,145.15873","new":"33,146.98327"},
-  {"at":"2026-12-09T13:26:39.098Z","section":"Producer","name":"HARSYS TECHNOLOGY PRIVATE LIMITED","state":"Rajasthan","city":"Jaipur","key":"REG|Producer|98552","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
+  {"at":"2026-12-09T13:26:39.098Z","section":"Producer","name":"HARSYS TECHNOLOGY PRIVATE LIMITED","state":"Rajasthan","city":"Jaipur","key":"REG|Producer|98552","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
+  {"at":"2026-12-09T14:38:46.951Z","section":"Dashboard","name":"Producer – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Applications Received","type":"VALUE CHANGED","old":"17,166","new":"17,167"},
+  {"at":"2026-12-09T14:38:46.951Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"543","new":"544"},
+  {"at":"2026-12-09T14:38:46.951Z","section":"Producer","name":"ACUFLOW BIOPROCESS LLP","state":"Maharashtra","city":"Mumbai","key":"REG|Producer|98513","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
  ]
 }
