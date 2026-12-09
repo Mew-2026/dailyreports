@@ -194,3 +194,12 @@ td .pill { white-space: normal; }
   background: var(--ink); color: #fff; font-size: .85rem; font-weight: 500; padding: .55rem 1rem; border-radius: 999px; box-shadow: 0 6px 24px rgb(0 0 0 / .18); transition: opacity .25s, transform .25s; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 @media print { .toast { display: none; } }
+
+/* one Copy image for the whole tab, beside the tabs */
+.tabbar { display: flex; align-items: center; gap: .75rem; margin: 0 0 1rem; flex-wrap: wrap; }
+.tabbar .tabs { margin: 0; }
+.tabbar .cap { margin-left: auto; font: 500 .82rem Inter, sans-serif; padding: .5rem .95rem; border-radius: .7rem; border: 1px solid #d6d5cf; background: var(--sheet); color: var(--ink); cursor: pointer; }
+.tabbar .cap:hover { border-color: var(--ink); }
+.tabbar .cap:disabled { opacity: .6; cursor: default; }
+h3 .mw { margin-left: auto; }
+@media print { .tabbar { display: none; } }

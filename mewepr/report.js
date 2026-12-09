@@ -68,33 +68,32 @@
     return `<div class="tw"><table><thead><tr>${head}</tr></thead><tbody>${body}${foot}</tbody></table></div>`;
   }
   let xid = 0;
-  const h3 = (n, text, note = '') => `<h3><span class="n">${n}</span>${esc(text)}${note ? `<span class="note">${esc(note)}</span>` : ''}<button type="button" class="cap" title="Copy this table as an image">Copy image</button></h3>`;
+  const h3 = (n, text, note = '') => `<h3><span class="n">${n}</span>${esc(text)}${note ? `<span class="note">${esc(note)}</span>` : ''}</h3>`;
 
   // ---- copy a table (with its heading) as a PNG, for WhatsApp / email ----
   const LIB = 'https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js';
   let libP = null;
   const lib = () => (libP ||= new Promise((ok, bad) => document.head.appendChild(Object.assign(document.createElement('script'), { src: LIB, onload: () => ok(window.htmlToImage), onerror: () => bad(new Error('library')) }))));
-  function partsOf(h) {
-    const b = h.closest('.blk');
-    if (b) return [b];
-    const out = [h];
-    for (let n = h.nextElementSibling; n && !n.matches('h3, .group, .blk, .pair'); n = n.nextElementSibling) out.push(n);
-    return out;
-  }
+
   async function copyImage(btn) {
-    const h = btn.closest('h3');
-    const label = btn.textContent;
+    const label = 'Copy image';
     const say = (t, ms) => { btn.textContent = t; if (ms) setTimeout(() => { btn.textContent = label; btn.disabled = false; }, ms); };
     btn.disabled = true; say('Copying…');
-    const parts = partsOf(h);
-    const stream = h.closest('.stream')?.querySelector('h2')?.textContent.trim() || '';
+    // everything in the tab that is open now
+    const sec = document.querySelector('.stream:not([hidden])');
+    const pane = sec?.querySelector('.pane:not([hidden])');
+    if (!pane) return say('Nothing to copy', 1800);
+    const parts = [pane];
+    const tabName = document.querySelector('#tabs a[aria-selected="true"]')?.textContent || '';
+    const metalName = sec.id === 'battery' && metal !== 'All' ? metal : '';
+    const stream = [sec.querySelector('h2')?.textContent.trim(), tabName, metalName].filter(Boolean).join(' · ');
     const box = document.createElement('div');
     box.className = 'cap-box';
     // full width of the widest table, also when it scrolls sideways on screen (phones)
     const wide = Math.max(...parts.map((p) => p.scrollWidth), ...parts.flatMap((p) => [...(p.matches('table') ? [p] : p.querySelectorAll('table'))].map((t) => t.scrollWidth)), 360);
     box.style.width = Math.ceil(wide + 42) + 'px';
     box.innerHTML = `<div class="cap-top">${esc(stream)} · ${esc(dmy(day))}</div>`;
-    for (const p of parts) { const c = p.cloneNode(true); c.querySelectorAll('.cap').forEach((x) => x.remove()); box.appendChild(c); }
+    for (const p of parts) { const c = p.cloneNode(true); c.querySelectorAll('.cap, .mw, .xt').forEach((x) => x.remove()); c.hidden = false; box.appendChild(c); }
     box.insertAdjacentHTML('beforeend', '<div class="cap-foot">MEW EPR · from the CPCB EPR portals</div>');
     document.body.appendChild(box);
     try {
@@ -107,7 +106,7 @@
           return say('Copied', 1800);
         } catch (e) { if (e.name !== 'NotAllowedError' && e.name !== 'SecurityError') throw e; }
       }
-      const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(await blobP), download: `MEW-EPR-${day}.png` });
+      const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(await blobP), download: `MEW-EPR-${sec.id}-${tabName.toLowerCase()}-${day}.png` });
       a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
       say('Saved as PNG', 2200);
     } catch (e) {
@@ -203,7 +202,7 @@
     const who = (c) => c.name + '|' + c.state;
     // all metals: company rows by default, metal-wise rows behind a toggle
     const xo = (lead) => (K.combine ? { lead } : undefined);
-    const H3 = (list, ...a) => (K.combine && list.some((r) => r.parts?.length > 1) ? h3(...a).replace('<button type="button" class="cap"', '<button type="button" class="mw" aria-pressed="false" title="Show every metal under each company">Show metal-wise</button><button type="button" class="cap"') : h3(...a));
+    const H3 = (list, ...a) => (K.combine && list.some((r) => r.parts?.length > 1) ? h3(...a).slice(0, -5) + ('<button type="button" class="mw" aria-pressed="false" title="Show every metal under each company">Show metal-wise</button></h3>') : h3(...a));
     const pairs = merge(of(K.sec.used).filter((c) => c.to), (c) => who(c) + '|' + c.to.name + '|' + c.item);   // one row per metal   // recycler rise matched with a producer rise
     const gen = merge(of(K.sec.gen), who);
     const tg = merge(of(K.sec.target), who);
