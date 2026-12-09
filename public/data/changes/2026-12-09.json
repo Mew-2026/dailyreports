@@ -4,7 +4,8 @@
   {"at":"2026-12-08T19:22:53.142Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-09T04:58:51.321Z","count":3,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-09T05:47:14.959Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-09T07:10:00.980Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-09T07:10:00.980Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-09T08:18:56.902Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-09T04:58:51.321Z","section":"Summary","type":"COUNT CHANGED","name":"Applications Received (Total)","state":"Recyclers","city":"","old":"322","new":"323","key":"SUMMARY|Recyclers|Applications Received (Total)"},
@@ -15,6 +16,9 @@
   {"at":"2026-12-09T05:47:14.959Z","section":"Recycler Certificates","type":"NEW ENTRY","name":"ABDULRAZAK MOHAMMEDBHAI MEMON","state":"Gujarat","city":"Ahmedabad","old":"","new":"Generated: 197 | Transferred: 197 | Available: 0","key":"CERT|ABDULRAZAK MOHAMMEDBHAI MEMON|OPP PWD STORE CHANDOLA LAKE DANILIMDA"},
   {"at":"2026-12-09T07:10:00.980Z","section":"Summary","type":"COUNT CHANGED","name":"Certificate Transferred","state":"Recyclers","city":"","old":"132,379.000","new":"132,399.000","key":"SUMMARY|Recyclers|Certificate Transferred"},
   {"at":"2026-12-09T07:10:00.980Z","section":"Summary","type":"COUNT CHANGED","name":"Certificate Available","state":"Recyclers","city":"","old":"25,920.100(MT)","new":"25,900.100(MT)","key":"SUMMARY|Recyclers|Certificate Available"},
-  {"at":"2026-12-09T07:10:00.980Z","section":"Recycler Certificates","type":"VALUES CHANGED","name":"BANGARUPERUMAL RAJAMANI","state":"Tamil Nadu","city":"Coimbatore","old":"Generated: 90.1 | Transferred: 69.1 | Available: 21","new":"Generated: 90.1 | Transferred: 89.1 | Available: 1","key":"CERT|BANGARUPERUMAL RAJAMANI|540/1, SARAVANAM PATTI ROAD, VELLAKINAR VILLAGE"}
+  {"at":"2026-12-09T07:10:00.980Z","section":"Recycler Certificates","type":"VALUES CHANGED","name":"BANGARUPERUMAL RAJAMANI","state":"Tamil Nadu","city":"Coimbatore","old":"Generated: 90.1 | Transferred: 69.1 | Available: 21","new":"Generated: 90.1 | Transferred: 89.1 | Available: 1","key":"CERT|BANGARUPERUMAL RAJAMANI|540/1, SARAVANAM PATTI ROAD, VELLAKINAR VILLAGE"},
+  {"at":"2026-12-09T08:18:56.902Z","section":"Summary","type":"COUNT CHANGED","name":"Certificate Transferred","state":"Recyclers","city":"","old":"132,399.000","new":"132,402.000","key":"SUMMARY|Recyclers|Certificate Transferred"},
+  {"at":"2026-12-09T08:18:56.902Z","section":"Summary","type":"COUNT CHANGED","name":"Certificate Available","state":"Recyclers","city":"","old":"25,900.100(MT)","new":"25,897.100(MT)","key":"SUMMARY|Recyclers|Certificate Available"},
+  {"at":"2026-12-09T08:18:56.902Z","section":"Recycler Certificates","type":"VALUES CHANGED","name":"VASANTLAL HARJIBHAI MERJA","state":"Gujarat","city":"Morbi","old":"Generated: 487.7 | Transferred: 347 | Available: 140.7","new":"Generated: 487.7 | Transferred: 350 | Available: 137.7","key":"CERT|VASANTLAL HARJIBHAI MERJA|PLOT NO : 2, SURVEY NO : 21/1/P1,OPP : SAMARAN LAMINATES,RAJPAR ROAD,SAKTA SANALA,TA DIST : MORBI"}
  ]
 }

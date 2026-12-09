@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-09T07:10:00.980Z",
+ "updatedAt": "2026-12-09T08:18:56.902Z",
  "cards": [
   {"tab":"Producers","card":"Applications Received (Total)","display":"259","value":259},
   {"tab":"Producers","card":"Under Process","display":"28","value":28},
@@ -14,8 +14,8 @@
   {"tab":"Recyclers","card":"Granted (Total)","display":"178","value":178},
   {"tab":"Recyclers","card":"Rejected (Total)","display":"0","value":0},
   {"tab":"Recyclers","card":"Certificate Generated","display":"158,299.100","value":158299.1},
-  {"tab":"Recyclers","card":"Certificate Transferred","display":"132,399.000","value":132399},
-  {"tab":"Recyclers","card":"Certificate Available","display":"25,900.100(MT)","value":25900.1},
+  {"tab":"Recyclers","card":"Certificate Transferred","display":"132,402.000","value":132402},
+  {"tab":"Recyclers","card":"Certificate Available","display":"25,897.100(MT)","value":25897.1},
   {"tab":"Collection Agents","card":"Applications Received (Total)","display":"30","value":30},
   {"tab":"Collection Agents","card":"Under Process","display":"1","value":1},
   {"tab":"Collection Agents","card":"Incomplete","display":"29","value":29},
@@ -714,7 +714,7 @@
   {"key":"CERT|SAURABH VERMA|VILLAGE DARAR, INDRI ROAD, KARNAL","company":"SAURABH VERMA","address":"VIllage Darar, Indri Road, Karnal","state":"Haryana","district":"Karnal","generated":5102.5,"transferred":4520.8,"available":581.7},
   {"key":"CERT|ASIF JAWRAWALA|200/34, BEHIND KASHIRAM MILLS, NAROL, AHMEDABAD 382405","company":"ASIF JAWRAWALA","address":"200/34, behind kashiram mills, Narol, Ahmedabad 382405","state":"Gujarat","district":"Ahmedabad","generated":1996.8,"transferred":1856.1,"available":140.7},
   {"key":"CERT|H.I. INDUSTRIES|S. NO : 141,142,143, PAKI, SUB PLOT NO: 3 ,NEAR AMC SOLID WASTE DUMP SITE, BEHRAMPURA , AHMEDABAD","company":"H.I. INDUSTRIES","address":"S. No : 141,142,143, Paki, Sub Plot No: 3 ,Near AMC Solid Waste Dump Site, Behrampura , Ahmedabad","state":"Gujarat","district":"Ahmedabad","generated":388,"transferred":387,"available":1},
-  {"key":"CERT|VASANTLAL HARJIBHAI MERJA|PLOT NO : 2, SURVEY NO : 21/1/P1,OPP : SAMARAN LAMINATES,RAJPAR ROAD,SAKTA SANALA,TA DIST : MORBI","company":"VASANTLAL HARJIBHAI MERJA","address":"Plot No : 2, Survey No : 21/1/P1,Opp : Samaran Laminates,Rajpar Road,Sakta Sanala,Ta Dist : Morbi","state":"Gujarat","district":"Morbi","generated":487.7,"transferred":347,"available":140.7},
+  {"key":"CERT|VASANTLAL HARJIBHAI MERJA|PLOT NO : 2, SURVEY NO : 21/1/P1,OPP : SAMARAN LAMINATES,RAJPAR ROAD,SAKTA SANALA,TA DIST : MORBI","company":"VASANTLAL HARJIBHAI MERJA","address":"Plot No : 2, Survey No : 21/1/P1,Opp : Samaran Laminates,Rajpar Road,Sakta Sanala,Ta Dist : Morbi","state":"Gujarat","district":"Morbi","generated":487.7,"transferred":350,"available":137.7},
   {"key":"CERT|SEIKO CHEMICAL WORKS PVT LIMITED|G-3 AMOUSI STATION ROAD NADARGANJ IND AREA LUCKNOW","company":"SEIKO CHEMICAL WORKS PVT LIMITED","address":"G-3 AMOUSI STATION ROAD NADARGANJ IND AREA LUCKNOW","state":"Uttar Pradesh","district":"Lucknow","generated":415.7,"transferred":0,"available":415.7},
   {"key":"CERT|ABC PETROCHEM PRIVATE LIMITED|\"GUT NO -10, VILLAGE VARDHA, POST - UCHAT, TAL - WADA, DIST - PALGHAR\"","company":"ABC PETROCHEM PRIVATE LIMITED","address":"\"Gut No -10, Village Vardha, Post - Uchat, Tal - Wada, Dist - Palghar\"","state":"Maharashtra","district":"Palghar","generated":73.2,"transferred":0,"available":73.2},
   {"key":"CERT|SELVAM|64, THANNEERPANDALAPALYAM ROAD, SUNNAMBU ODAI VEERAPANDI PUDUR, ERODE, TAMIL NADU, 638005","company":"SELVAM","address":"64, Thanneerpandalapalyam Road, Sunnambu Odai Veerapandi Pudur, Erode, Tamil Nadu, 638005","state":"Tamil Nadu","district":"Erode","generated":300,"transferred":300,"available":0},
