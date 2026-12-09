@@ -1,8 +1,17 @@
 {
  "date": "2026-12-09",
  "runs": [
-  {"at":"2026-12-08T19:22:53.150Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-08T19:22:53.150Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-09T05:47:14.967Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
- "changes": [],
- "national": {}
+ "changes": [
+  {"at":"2026-12-09T05:47:14.967Z","section":"Used Oil – certificates transferred (recyclers)","type":"CREDITS","key":"UO|ABDULRAZAK MOHAMMEDBHAI MEMON|OPP PWD STORE CHANDOLA LAKE DANILIMDA","name":"ABDULRAZAK MOHAMMEDBHAI MEMON","gst":"","state":"Gujarat","city":"Ahmedabad","item":"Used oil","old":0,"new":197,"delta":197,"avail":0},
+  {"at":"2026-12-09T05:47:14.967Z","section":"Used Oil – certificates generated (recyclers)","type":"CREDITS","key":"UOG|ABDULRAZAK MOHAMMEDBHAI MEMON|OPP PWD STORE CHANDOLA LAKE DANILIMDA","name":"ABDULRAZAK MOHAMMEDBHAI MEMON","gst":"","state":"Gujarat","city":"Ahmedabad","item":"Used oil","old":0,"new":197,"delta":197,"avail":0},
+  {"at":"2026-12-09T05:47:14.967Z","section":"Used Oil – certificates bought (producers)","type":"CREDITS","key":"UOB|27AADCK5714H1ZK","name":"KIRLOSKAR OIL ENGINES LIMITED","gst":"27AADCK5714H1ZK","state":"Maharashtra","city":"Pune","item":"Used oil","old":1166,"new":1364,"delta":198,"target":944.16}
+ ],
+ "national": {},
+ "decreases": [
+  {"at":"2026-12-09T05:47:14.967Z","section":"Battery – credits bought (producers)","key":"BAT|lead|4491","name":"KIRLOSKAR OIL ENGINES LIMITED","item":"Lead","old":750,"new":null,"delta":-750,"gone":true},
+  {"at":"2026-12-09T05:47:14.967Z","section":"Battery – credits bought (producers)","key":"BAT|lead|386","name":"HYUNDAI CONSTRUCTION EQUIPMENT INDIA PRIVATE LIMITED","item":"Lead","old":5.498,"new":null,"delta":-5.498,"gone":true}
+ ]
 }

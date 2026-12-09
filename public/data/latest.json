@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-09T04:58:51.321Z",
+ "updatedAt": "2026-12-09T05:47:14.959Z",
  "cards": [
   {"tab":"Producers","card":"Applications Received (Total)","display":"259","value":259},
   {"tab":"Producers","card":"Under Process","display":"28","value":28},
@@ -13,8 +13,8 @@
   {"tab":"Recyclers","card":"Incomplete","display":"89","value":89},
   {"tab":"Recyclers","card":"Granted (Total)","display":"178","value":178},
   {"tab":"Recyclers","card":"Rejected (Total)","display":"0","value":0},
-  {"tab":"Recyclers","card":"Certificate Generated","display":"158,102.100","value":158102.1},
-  {"tab":"Recyclers","card":"Certificate Transferred","display":"132,182.000","value":132182},
+  {"tab":"Recyclers","card":"Certificate Generated","display":"158,299.100","value":158299.1},
+  {"tab":"Recyclers","card":"Certificate Transferred","display":"132,379.000","value":132379},
   {"tab":"Recyclers","card":"Certificate Available","display":"25,920.100(MT)","value":25920.1},
   {"tab":"Collection Agents","card":"Applications Received (Total)","display":"30","value":30},
   {"tab":"Collection Agents","card":"Under Process","display":"1","value":1},
@@ -685,6 +685,7 @@
   {"key":"CERT|S.K.PETROLEUM|S.NO : 141,142,143, PAIKI, SUB PLOT NO: 2 ,NEAR AMC SOLID WASTE DUMP SITE, BEHRAMPURA, AHMEDABAD-380022","company":"S.K.PETROLEUM","address":"S.No : 141,142,143, PaIki, Sub Plot No: 2 ,Near AMC Solid Waste Dump Site, Behrampura, Ahmedabad-380022","state":"Gujarat","district":"Ahmedabad","generated":41.5,"transferred":0,"available":41.5},
   {"key":"CERT|JEEVAN JAIN|E-403, PHASE-VI, FOCAL POINT, LUDHIANA, LUDHIANA, PUNJAB, 141010","company":"JEEVAN JAIN","address":"E-403, PHASE-VI, FOCAL POINT, LUDHIANA, Ludhiana, Punjab, 141010","state":"Punjab","district":"Ludhiana","generated":1500,"transferred":1500,"available":0},
   {"key":"CERT|MOHAMMED JAVID USMANGANI BHAI MEMON|SUB PLOT NO 11 FROM PLOT NO 80 ELABEN ESTATE NEAR HOKABAJ ESTATE RV DENIM NAROL AHMEDABAD","company":"MOHAMMED JAVID USMANGANI BHAI MEMON","address":"sub plot no 11 from plot no 80 elaben estate near hokabaj estate RV denim Narol AHMEDABAD","state":"Gujarat","district":"Ahmedabad","generated":34,"transferred":0,"available":34},
+  {"key":"CERT|ABDULRAZAK MOHAMMEDBHAI MEMON|OPP PWD STORE CHANDOLA LAKE DANILIMDA","company":"ABDULRAZAK MOHAMMEDBHAI MEMON","address":"OPP PWD STORE CHANDOLA LAKE DANILIMDA","state":"Gujarat","district":"Ahmedabad","generated":197,"transferred":197,"available":0},
   {"key":"CERT|BLT INDUSTRIES LLP|PATWARI HALKA NO. 54 BAJRANGPIPLIYA, SURVEY NO. 107 AND 108, GRAM AMLIKHEDA TEHSIL SANWER DISTRICT INDORE","company":"BLT INDUSTRIES LLP","address":"PATWARI HALKA NO. 54 BAJRANGPIPLIYA, SURVEY NO. 107 AND 108, GRAM AMLIKHEDA TEHSIL SANWER DISTRICT INDORE","state":"Madhya Pradesh","district":"Indore","generated":261,"transferred":261,"available":0},
   {"key":"CERT|I F P PETRO PRODUCTS PRIVATE LIMITED|16/2C, I F P PETRO PRODUCTS PRIVATE LIMITED, SITE-IV, INDUSTRIAL AREA, SAHIBABAD, GHAZIABAD, UTTAR PRADESH","company":"I F P PETRO PRODUCTS PRIVATE LIMITED","address":"16/2C, I F P PETRO PRODUCTS PRIVATE LIMITED, SITE-IV, INDUSTRIAL AREA, SAHIBABAD, Ghaziabad, Uttar Pradesh","state":"Uttar Pradesh","district":"Ghaziabad","generated":22492.9,"transferred":22082.9,"available":410},
   {"key":"CERT|VENKATACHALAM NITHIYA|S. F. NO. 247/3A 247/3B, OMAANTHOOR VILLAGE, MANNACHANALLUR TALUK AND THIRUCHIRAPALLI DISTRICT","company":"VENKATACHALAM NITHIYA","address":"S. F. No. 247/3A 247/3B, OMAANTHOOR village, Mannachanallur Taluk and Thiruchirapalli District","state":"Tamil Nadu","district":"Tiruchirappalli","generated":4568,"transferred":4534,"available":34},
