@@ -38,7 +38,7 @@
     let left = 0;
     const body = list.length
       ? list.map((r) => {
-          if (expand && r.parts) {
+          if (expand && r.parts && r.parts.length > 1) {
             // company row (metals added up) + hidden metal-wise rows under it
             const id = 'x' + (++xid);
             const main = `<tr class="xrow" data-x="${id}">${cols.map((c, i) => (i === 0
@@ -196,31 +196,31 @@
     const who = (c) => c.name + '|' + c.state;
     // all metals: company rows by default, metal-wise rows behind a toggle
     const xo = (lead) => (K.combine ? { lead } : undefined);
-    const H3 = (...a) => (K.combine ? h3(...a).replace('<button type="button" class="cap"', '<button type="button" class="mw" aria-pressed="false" title="Show every metal under each company">Show metal-wise</button><button type="button" class="cap"') : h3(...a));
-    const pairs = merge(of(K.sec.used).filter((c) => c.to), (c) => who(c) + '|' + c.to.name);   // recycler rise matched with a producer rise
+    const H3 = (list, ...a) => (K.combine && list.some((r) => r.parts?.length > 1) ? h3(...a).replace('<button type="button" class="cap"', '<button type="button" class="mw" aria-pressed="false" title="Show every metal under each company">Show metal-wise</button><button type="button" class="cap"') : h3(...a));
+    const pairs = merge(of(K.sec.used).filter((c) => c.to), (c) => who(c) + '|' + c.to.name + '|' + c.item);   // one row per metal   // recycler rise matched with a producer rise
     const gen = merge(of(K.sec.gen), who);
     const tg = merge(of(K.sec.target), who);
     const lostRec = merge(of(K.sec.used).filter((c) => !c.to), who);
     const lostProd = merge(of(K.sec.bought).filter((c) => !c.from), who);
     const u = K.unit;
     let h = '';
-    h += blk(H3(1, `${K.word} transfer`, 'between companies') +
+    h += blk(h3(1, `${K.word} transfer`, 'between companies') +
       table([...co('Recycler'), ...co('Producer', (r) => r.to), ...(K.transferCol ? [K.transferCol] : ic),
         { h: 'Recycler net available', num: true, v: (r) => t3(r.avail) },
         { h: 'Producer target', num: true, v: (r) => t3(r.to?.target) },
         credit(`${K.word}s transferred`)], pairs,
-      { total: { label: `Total ${K.word.toLowerCase()} transfer`, value: creditTotal(pairs) }, empty: `No ${K.word.toLowerCase()} transfers`, group: { key: (r) => r.name + '|' + r.to?.name, cols: 6 }, expand: xo(6) }) +
+      { total: { label: `Total ${K.word.toLowerCase()} transfer`, value: creditTotal(pairs) }, empty: `No ${K.word.toLowerCase()} transfers`, group: { key: (r) => r.name + '|' + r.to?.name, cols: 6 } }) +
       hint((recNote ? recNote + ' ' : '') + K.pairNote));
-    h += blk(H3(2, 'Target generated', 'producer companies') +
+    h += blk(H3(tg, 2, 'Target generated', 'producer companies') +
       table([...co('Producer'), ...(K.yearCol ? [K.yearCol] : ic), { h: 'Target now', num: true, v: (r) => t3(r.new) }, credit('New target')], tg,
         { total: { label: 'Total target generated', value: creditTotal(tg) }, empty: 'No new targets', group: { key: (r) => r.name + '|' + r.state, cols: 3 }, expand: xo(3) }));
-    h += blk(H3(3, `${K.word} generated`, 'recycler companies') +
+    h += blk(H3(gen, 3, `${K.word} generated`, 'recycler companies') +
       table([...co('Recycler'), ...ic, { h: 'Net available', num: true, v: (r) => t3(r.avail) }, credit(`New ${K.word.toLowerCase()}s`)], gen,
         { total: { label: `Total ${K.word.toLowerCase()} generated`, value: creditTotal(gen) }, empty: `No ${K.word.toLowerCase()}s generated`, group: { key: (r) => r.name + '|' + r.state, cols: 3 }, expand: xo(3) }) + hint(recNote));
-    h += blk(H3(4, 'Untraceable transfer – recyclers', `${u} used, buyer not matched`) +
+    h += blk(H3(lostRec, 4, 'Untraceable transfer – recyclers', `${u} used, buyer not matched`) +
       table([...co('Recycler'), ...ic, { h: 'Net available', num: true, v: (r) => t3(r.avail) }, credit('Transferred')], lostRec,
         { total: { label: 'Total', value: creditTotal(lostRec) }, empty: 'No untraceable transfers', group: { key: (r) => r.name + '|' + r.state, cols: 3 }, expand: xo(3) }) + hint(recNote));
-    h += blk(H3(5, 'Untraceable transfer – producers', `${u} received, seller not matched`) +
+    h += blk(H3(lostProd, 5, 'Untraceable transfer – producers', `${u} received, seller not matched`) +
       table([...co('Producer'), ...ic, { h: 'Target', num: true, v: (r) => t3(r.target) }, credit('Received')], lostProd,
         { total: { label: 'Total', value: creditTotal(lostProd) }, empty: 'No untraceable purchases', group: { key: (r) => r.name + '|' + r.state, cols: 3 }, expand: xo(3) }) +
       hint(K.upNote && lostProd.some((c) => c.at < K.from) ? K.upNote : ''));
@@ -314,7 +314,7 @@
     h += creditReport(rows, data?.runs || [], {
       sec: BAT_SEC, from: REC_FROM, word: 'Credit', unit: 'credits',
       combine: true,
-      transferCol: { h: 'Metal', v: (r) => (r.metals || [r.item]).join(', '), cls: 'sm' },
+      transferCol: { h: 'Metal', v: (r) => r.item, cls: 'sm' },
       fromNote: 'Recycler figures are saved from 8 Dec 2026 (after 11:45 am IST) onwards, so recycler-side rows start from then.',
       pairNote: 'CPCB does not publish who sold to whom: a pair is shown when a recycler’s credits used and a producer’s credits received rose by exactly the same amount of the same metal on the same day.',
       upNote: 'Bought before recycler figures were saved (up to 11:45 am IST on 8 Dec 2026), so the seller cannot be identified.',
