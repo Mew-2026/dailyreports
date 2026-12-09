@@ -203,20 +203,39 @@
     // all metals: company rows by default, metal-wise rows behind a toggle
     const xo = (lead) => (K.combine ? { lead } : undefined);
     const H3 = (list, ...a) => (K.combine && list.some((r) => r.parts?.length > 1) ? h3(...a).slice(0, -5) + ('<button type="button" class="mw" aria-pressed="false" title="Show every metal under each company">Show metal-wise</button></h3>') : h3(...a));
-    const pairs = merge(of(K.sec.used).filter((c) => c.to), (c) => who(c) + '|' + c.to.name + '|' + c.item);   // one row per metal   // recycler rise matched with a producer rise
+    // Day-total matching. The portal's recycler and producer figures can update an hour apart or split a sale
+    // differently (197 + 20 sold, 198 + 19 received), so exact matching misses some sales. When, for one metal on one day,
+    // every unmatched purchase belongs to a single producer and the unmatched sales add up to exactly the same amount,
+    // those sales can only have gone to that producer. Purchases made before recycler figures were saved are left out.
+    let recLeft = of(K.sec.used).filter((c) => !c.to);
+    let prodLeft = of(K.sec.bought).filter((c) => !c.from);
+    const byDay = [];
+    for (const item of new Set(recLeft.map((c) => c.item))) {
+      const R = recLeft.filter((c) => c.item === item);
+      const P = prodLeft.filter((c) => c.item === item && !(c.at < K.from));
+      if (!R.length || !P.length || new Set(P.map((c) => c.name + '|' + c.state)).size !== 1) continue;
+      const sum = (l) => l.reduce((t, c) => t + (+c.delta || 0), 0);
+      if (Math.abs(sum(R) - sum(P)) > 0.0005) continue;
+      const b = P[P.length - 1];
+      for (const c of R) byDay.push({ ...c, byDay: true, to: { name: b.name, state: b.state, city: b.city, target: b.target } });
+      recLeft = recLeft.filter((c) => !R.includes(c));
+      prodLeft = prodLeft.filter((c) => !P.includes(c));
+    }
+    const pairs = merge([...of(K.sec.used).filter((c) => c.to), ...byDay], (c) => who(c) + '|' + c.to.name + '|' + c.item + '|' + !!c.byDay);   // one row per metal   // recycler rise matched with a producer rise
     const gen = merge(of(K.sec.gen), who);
     const tg = merge(of(K.sec.target), who);
-    const lostRec = merge(of(K.sec.used).filter((c) => !c.to), who);
-    const lostProd = merge(of(K.sec.bought).filter((c) => !c.from), who);
+    const lostRec = merge(recLeft, who);
+    const lostProd = merge(prodLeft, who);
     const u = K.unit;
     const T = { transfer: '', producer: '', recycler: '' };
     T.transfer += blk(h3(1, `${K.word} transfer`, 'between companies') +
       table([...co('Recycler'), ...co('Producer', (r) => r.to), ...(K.transferCol ? [K.transferCol] : ic),
         { h: 'Recycler net available', num: true, v: (r) => t3(r.avail) },
         { h: 'Producer target', num: true, v: (r) => t3(r.to?.target) },
-        credit(`${K.word}s transferred`)], pairs,
+        credit(`${K.word}s transferred`),
+        ...(byDay.length ? [{ h: 'Matched by', html: true, v: (r) => (r.byDay ? '<span class="pill y nw">Day total</span>' : '<span class="pill g nw">Exact</span>') }] : [])], pairs,
       { total: { label: `Total ${K.word.toLowerCase()} transfer`, value: creditTotal(pairs) }, empty: `No ${K.word.toLowerCase()} transfers`, group: { key: (r) => r.name + '|' + r.to?.name, cols: 6 } }) +
-      hint((recNote ? recNote + ' ' : '') + K.pairNote));
+      hint((recNote ? recNote + ' ' : '') + K.pairNote + (byDay.length ? ' “Day total”: the portal’s two sides updated at different times, so amounts differ per hour, but all unmatched sales of the day add up exactly to what the only buying producer received.' : '')));
     T.producer += blk(H3(tg, 1, 'Target generated', 'producer companies') +
       table([...co('Producer'), ...(K.yearCol ? [K.yearCol] : ic), { h: 'Target now', num: true, v: (r) => t3(r.new) }, credit('New target')], tg,
         { total: { label: 'Total target generated', value: creditTotal(tg) }, empty: 'No new targets', group: { key: (r) => r.name + '|' + r.state, cols: 3 }, expand: xo(3) }));

@@ -231,3 +231,4 @@ h3 .mw { margin-left: auto; }
 .day .cal .cal-latest { padding: .3rem .65rem; border-radius: .5rem; background: var(--yellow); color: var(--ink); font-weight: 600; font-size: .78rem; }
 @media (max-width: 520px) { .cal { position: fixed; top: 3.9rem; right: .75rem; left: .75rem; width: auto; transform: none; } .day .datebtn span { font-size: .82rem; } }
 @media print { .cal { display: none !important; } }
+td .pill.nw { white-space: nowrap; }
