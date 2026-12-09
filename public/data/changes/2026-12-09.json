@@ -1,7 +1,12 @@
 {
  "date": "2026-12-09",
  "runs": [
-  {"at":"2026-12-08T19:22:53.142Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-08T19:22:53.142Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-09T04:58:51.321Z","count":3,"baseline":false,"warnings":[],"source":"manual"}
  ],
- "changes": []
+ "changes": [
+  {"at":"2026-12-09T04:58:51.321Z","section":"Summary","type":"COUNT CHANGED","name":"Applications Received (Total)","state":"Recyclers","city":"","old":"322","new":"323","key":"SUMMARY|Recyclers|Applications Received (Total)"},
+  {"at":"2026-12-09T04:58:51.321Z","section":"Summary","type":"COUNT CHANGED","name":"Under Process","state":"Recyclers","city":"","old":"55","new":"56","key":"SUMMARY|Recyclers|Under Process"},
+  {"at":"2026-12-09T04:58:51.321Z","section":"Recycler","type":"NEW ENTRY","name":"VIKCHNARI REFINARY","state":"Chhattisgarh","city":"Raipur","old":"","new":"Under Process","key":"APP|Recycler|VIKCHNARI REFINARY|397 KONARI, PH NO. 13, TILDA, RAIPUR, CHHATISGARH|"}
+ ]
 }

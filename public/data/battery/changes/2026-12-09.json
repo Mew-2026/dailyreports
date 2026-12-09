@@ -2,10 +2,13 @@
  "date": "2026-12-09",
  "runs": [
   {"at":"2026-12-08T19:22:53.143Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-09T04:40:11.759Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-09T04:40:11.759Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-09T04:58:51.322Z","count":2,"baseline":false,"warnings":[],"source":"manual"}
  ],
  "changes": [
   {"at":"2026-12-09T04:40:11.759Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"217","new":"216"},
-  {"at":"2026-12-09T04:40:11.759Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1296","new":"1297"}
+  {"at":"2026-12-09T04:40:11.759Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1296","new":"1297"},
+  {"at":"2026-12-09T04:58:51.322Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"216","new":"214"},
+  {"at":"2026-12-09T04:58:51.322Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1297","new":"1299"}
  ]
 }
