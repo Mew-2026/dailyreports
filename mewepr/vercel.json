@@ -5,9 +5,31 @@
   "installCommand": "",
   "outputDirectory": ".",
   "rewrites": [
-    { "source": "/data/:path*", "destination": "https://mew-epr.vercel.app/data/:path*" }
+    {
+      "source": "/data/:path*",
+      "destination": "https://mew-epr.vercel.app/data/:path*"
+    },
+    {
+      "source": "/(battery|used-oil|e-waste)",
+      "destination": "/index.html"
+    }
   ],
   "headers": [
-    { "source": "/data/(.*)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+    {
+      "source": "/data/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/battery",
+      "permanent": false
+    }
   ]
 }

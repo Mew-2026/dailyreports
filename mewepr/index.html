@@ -6,53 +6,61 @@
 <title>MEW EPR · Daily report</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="report.css">
+<link rel="stylesheet" href="/report.css">
 </head>
 <body>
-<header class="top">
-  <div class="wrap top-in">
-    <a class="brand" href="/"><span class="mark">M</span><span>MEW EPR</span></a>
-    <nav class="jump">
-      <a href="#battery">Battery</a>
-      <a href="#oil">Used Oil</a>
-      <a href="#ewaste">E-Waste</a>
-    </nav>
-    <div class="day">
-      <button id="prev" type="button" aria-label="Previous day">‹</button>
-      <select id="date" aria-label="Report date"></select>
-      <button id="next" type="button" aria-label="Next day">›</button>
-      <button id="print" type="button" class="print" onclick="print()">Print / PDF</button>
+<aside class="side" id="side">
+  <a class="brand" href="/battery" data-nav><span class="mark">M</span><span>MEW EPR</span></a>
+  <div class="side-label">Daily reports</div>
+  <nav class="side-nav">
+    <a href="/battery" data-nav data-page="battery"><span class="dot" style="--c:#f59f00"></span>Battery</a>
+    <a href="/used-oil" data-nav data-page="oil"><span class="dot" style="--c:#0ca678"></span>Used Oil</a>
+    <a href="/e-waste" data-nav data-page="ewaste"><span class="dot" style="--c:#7048e8"></span>E-Waste</a>
+  </nav>
+  <p class="side-foot">From the CPCB EPR portals, checked every hour. A day runs 00:00–23:59 IST.</p>
+</aside>
+<div class="side-backdrop" id="backdrop"></div>
+
+<div class="shell">
+  <header class="top">
+    <div class="top-in">
+      <button id="menu" class="menu" type="button" aria-label="Open menu" aria-controls="side" aria-expanded="false">☰</button>
+      <div class="crumb" id="crumb">Battery</div>
+      <div class="day">
+        <button id="prev" type="button" aria-label="Previous day">‹</button>
+        <select id="date" aria-label="Report date"></select>
+        <button id="next" type="button" aria-label="Next day">›</button>
+        <button id="print" type="button" class="print" onclick="print()">Print / PDF</button>
+      </div>
     </div>
-  </div>
-</header>
+  </header>
 
-<main class="wrap">
-  <div class="hero">
-    <h1 id="title">Daily report</h1>
-    <p id="sub" class="muted">Loading…</p>
-  </div>
-
-  <section id="battery" class="stream">
-    <div class="stream-head">
-      <h2><span class="dot" style="--c:#f59f00"></span>Battery</h2>
-      <div id="metals" class="chips" role="group" aria-label="Metal"></div>
+  <main class="wrap">
+    <div class="hero">
+      <h1 id="title">Daily report</h1>
+      <p id="sub" class="muted">Loading…</p>
     </div>
-    <div id="battery-body"></div>
-  </section>
 
-  <section id="oil" class="stream">
-    <div class="stream-head"><h2><span class="dot" style="--c:#0ca678"></span>Used Oil</h2></div>
-    <div id="oil-body"></div>
-  </section>
+    <section id="battery" class="stream" hidden>
+      <div class="stream-head">
+        <h2><span class="dot" style="--c:#f59f00"></span>Battery</h2>
+        <div id="metals" class="chips" role="group" aria-label="Metal"></div>
+      </div>
+      <div id="battery-body"></div>
+    </section>
 
-  <section id="ewaste" class="stream">
-    <div class="stream-head"><h2><span class="dot" style="--c:#7048e8"></span>E-Waste</h2></div>
-    <div id="ewaste-body"></div>
-  </section>
+    <section id="oil" class="stream" hidden>
+      <div class="stream-head"><h2><span class="dot" style="--c:#0ca678"></span>Used Oil</h2></div>
+      <div id="oil-body"></div>
+    </section>
 
-  <p class="foot muted">Figures come from the CPCB EPR portals, checked every hour. A day runs 00:00–23:59 IST.</p>
-</main>
+    <section id="ewaste" class="stream" hidden>
+      <div class="stream-head"><h2><span class="dot" style="--c:#7048e8"></span>E-Waste</h2></div>
+      <div id="ewaste-body"></div>
+    </section>
+  </main>
+</div>
 
-<script src="report.js"></script>
+<script src="/report.js"></script>
 </body>
 </html>

@@ -419,32 +419,80 @@
     $('ewaste-body').innerHTML = h;
   }
 
-  // ---- page ----
-  async function show(d) {
-    day = d;
-    const i = days.indexOf(d);
-    $('date').value = d;
+  // ---- pages: one per portal, switched in place (no reload); the day is kept in the address after # ----
+  const PAGES = {
+    battery: { path: '/battery', label: 'Battery', render: (d) => battery(d) },
+    oil: { path: '/used-oil', label: 'Used Oil', render: (d) => oil(d) },
+    ewaste: { path: '/e-waste', label: 'E-Waste', render: (d) => ewaste(d) },
+  };
+  const pageOf = (path) => Object.keys(PAGES).find((k) => PAGES[k].path === path.replace(/\/+$/, '')) || 'battery';
+  let page = pageOf(location.pathname);
+  let last = null;
+  let ticket = 0;
+
+  const sub = () => `${longDay(day)}${last ? ` · last portal check ${atTime(last)} IST${atDate(last) !== dmy(day) ? ` on ${atDate(last)}` : ''}` : ''}`;
+  async function show() {
+    const my = ++ticket;
+    const i = days.indexOf(day);
+    $('date').value = day;
     $('prev').disabled = i >= days.length - 1;
     $('next').disabled = i <= 0;
-    $('title').textContent = `Daily report · ${dmy(d)}`;
-    if (location.hash.slice(1) !== d) history.replaceState(null, '', '#' + d);
-    await Promise.all([battery(d), oil(d), ewaste(d)]);
+    const P = PAGES[page];
+    document.title = `${P.label} · ${dmy(day)} · MEW EPR`;
+    $('title').textContent = `${P.label} · ${dmy(day)}`;
+    $('crumb').textContent = P.label;
+    $('sub').textContent = sub();
+    for (const k of Object.keys(PAGES)) $(k).hidden = k !== page;
+    document.querySelectorAll('.side-nav a').forEach((a) => a.setAttribute('aria-current', a.dataset.page === page ? 'page' : 'false'));
+    const want = `${P.path}#${day}`;
+    if (location.pathname + location.hash !== want) history.replaceState(null, '', want);
+    document.documentElement.classList.add('busy');
+    try { await P.render(day); } finally { if (my === ticket) document.documentElement.classList.remove('busy'); }
+  }
+  function navigate(to, push = true) {
+    const next = pageOf(to);
+    setMenu(false);
+    if (next === page) return;
+    page = next;
+    if (push) history.pushState(null, '', `${PAGES[page].path}#${day}`);
+    scrollTo(0, 0);
+    show();
+  }
+  function setMenu(open) {
+    document.body.classList.toggle('menu-open', open);
+    $('menu').setAttribute('aria-expanded', String(open));
   }
 
   async function start() {
-    const last = await loadDays();
+    last = await loadDays();
     if (!days.length) { $('sub').textContent = 'Could not load the data. Please refresh.'; return; }
     $('date').innerHTML = days.map((d) => `<option value="${d}">${dmy(d)}</option>`).join('');
     const want = location.hash.slice(1);
-    await show(days.includes(want) ? want : days[0]);
-    const sub = () => `${longDay(day)}${last ? ` · last portal check ${atTime(last)} IST${atDate(last) !== dmy(day) ? ` on ${atDate(last)}` : ''}` : ''}`;
-    $('sub').textContent = sub();
-    const go = async (d) => { await show(d); $('sub').textContent = sub(); };
+    day = days.includes(want) ? want : days[0];
+    await show();
+    const go = (d) => { if (d && d !== day) { day = d; show(); } };
     $('date').onchange = (e) => go(e.target.value);
     $('prev').onclick = () => go(days[days.indexOf(day) + 1]);
     $('next').onclick = () => go(days[days.indexOf(day) - 1]);
     $('metals').onclick = (e) => { const b = e.target.closest('button[data-m]'); if (b) { metal = b.dataset.m; battery(day); } };
-    addEventListener('hashchange', () => { const d = location.hash.slice(1); if (days.includes(d) && d !== day) go(d); });
+    // sidebar links switch the page in place; ctrl/cmd-click still opens a new tab
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[data-nav]');
+      if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+      e.preventDefault();
+      navigate(new URL(a.href).pathname);
+    });
+    addEventListener('popstate', () => {
+      const d = location.hash.slice(1);
+      const p = pageOf(location.pathname);
+      if (days.includes(d)) day = d;
+      if (p !== page) { page = p; scrollTo(0, 0); }
+      show();
+    });
+    addEventListener('hashchange', () => go(location.hash.slice(1)));
+    $('menu').onclick = () => setMenu(!document.body.classList.contains('menu-open'));
+    $('backdrop').onclick = () => setMenu(false);
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
   }
   start();
 })();
