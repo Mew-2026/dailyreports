@@ -488,6 +488,7 @@
     const my = ++ticket;
     const i = days.indexOf(day);
     $('date').value = day;
+    $('datelabel').textContent = shortDay(day);
     $('prev').disabled = i >= days.length - 1;
     $('next').disabled = i <= 0;
     const P = PAGES[page];
@@ -528,6 +529,43 @@
     $('menu').setAttribute('aria-expanded', String(open));
   }
 
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const shortDay = (d) => { const [y, m, dd] = d.split('-'); const wd = new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', timeZone: 'UTC' }); return `${wd}, ${+dd} ${MON[m - 1]} ${y}`; };
+
+  // ---- calendar: a month grid where only days with data can be picked ----
+  let calMonth = null;   // 'YYYY-MM' shown in the popup
+  function calOpen(open) {
+    const c = $('cal');
+    c.hidden = !open;
+    $('datebtn').setAttribute('aria-expanded', String(open));
+    if (open) { calMonth = day.slice(0, 7); calDraw(); c.querySelector('[aria-selected="true"], button.d:not(:disabled)')?.focus(); }
+  }
+  function calDraw() {
+    const [y, m] = calMonth.split('-').map(Number);
+    const have = new Set(days);
+    const first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();          // 0 = Sunday
+    const lead = (first + 6) % 7;                                         // weeks start on Monday
+    const len = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    const today = days[0];
+    const months = [...new Set(days.map((d) => d.slice(0, 7)))].sort();
+    let cells = '';
+    for (let i = 0; i < lead; i++) cells += '<span></span>';
+    for (let n = 1; n <= len; n++) {
+      const d = `${calMonth}-${String(n).padStart(2, '0')}`;
+      const cls = ['d', d === day ? 'sel' : '', d === today ? 'today' : ''].filter(Boolean).join(' ');
+      cells += `<button type="button" class="${cls}" data-d="${d}" ${have.has(d) ? '' : 'disabled'} aria-selected="${d === day}" aria-label="${shortDay(d)}${have.has(d) ? '' : ', no data'}">${n}</button>`;
+    }
+    $('cal').innerHTML = `
+      <div class="cal-head">
+        <button type="button" class="cal-nav" data-step="-1" aria-label="Previous month" ${calMonth <= months[0] ? 'disabled' : ''}>‹</button>
+        <div class="cal-title">${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][m - 1]} ${y}</div>
+        <button type="button" class="cal-nav" data-step="1" aria-label="Next month" ${calMonth >= months[months.length - 1] ? 'disabled' : ''}>›</button>
+      </div>
+      <div class="cal-week">${['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map((w) => `<span>${w}</span>`).join('')}</div>
+      <div class="cal-grid">${cells}</div>
+      <div class="cal-foot"><span><i class="dotk"></i>Data saved</span><button type="button" class="cal-latest" data-d="${today}">Latest day</button></div>`;
+  }
+
   function toast(msg) {
     let t = document.getElementById('toast');
     if (!t) { t = Object.assign(document.createElement('div'), { id: 'toast', className: 'toast' }); t.setAttribute('role', 'status'); document.body.appendChild(t); }
@@ -543,6 +581,16 @@
     await show();
     const go = (d) => { if (d && d !== day) { day = d; show(); } };
     $('date').onchange = (e) => go(e.target.value);
+    $('datebtn').onclick = (e) => { e.stopPropagation(); calOpen($('cal').hidden); };
+    $('cal').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const nav = e.target.closest('.cal-nav');
+      if (nav) { const [y, m] = calMonth.split('-').map(Number); const t = new Date(Date.UTC(y, m - 1 + +nav.dataset.step, 1)); calMonth = t.toISOString().slice(0, 7); calDraw(); return; }
+      const b = e.target.closest('button[data-d]');
+      if (b && !b.disabled) { calOpen(false); go(b.dataset.d); $('datebtn').focus(); }
+    });
+    document.addEventListener('click', () => { if (!$('cal').hidden) calOpen(false); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('cal').hidden) { calOpen(false); $('datebtn').focus(); } });
     $('prev').onclick = () => go(days[days.indexOf(day) + 1]);
     $('next').onclick = () => go(days[days.indexOf(day) - 1]);
     $('metals').onclick = (e) => { const b = e.target.closest('button[data-m]'); if (b) { metal = b.dataset.m; battery(day); } };
