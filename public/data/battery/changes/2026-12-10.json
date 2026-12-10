@@ -5,7 +5,8 @@
   {"at":"2026-12-10T04:40:11.957Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-10T05:47:14.844Z","count":18,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-10T07:10:00.977Z","count":9,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-10T08:18:56.999Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-10T08:18:56.999Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-10T08:56:52.149Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-10T04:40:11.957Z","section":"Dashboard","name":"Producer – Total Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Total Received","type":"VALUE CHANGED","old":"6966","new":"6967"},
@@ -39,6 +40,8 @@
   {"at":"2026-12-10T07:10:00.977Z","section":"Dashboard","name":"Lithium – Credits Transferred (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lithium|Credits Transferred (t)","type":"VALUE CHANGED","old":"719.478","new":"719.612"},
   {"at":"2026-12-10T07:10:00.977Z","section":"Dashboard","name":"Lithium – Credits Available (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lithium|Credits Available (t)","type":"VALUE CHANGED","old":"173.554","new":"173.565"},
   {"at":"2026-12-10T08:18:56.999Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"201","new":"203"},
-  {"at":"2026-12-10T08:18:56.999Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1314","new":"1312"}
+  {"at":"2026-12-10T08:18:56.999Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1314","new":"1312"},
+  {"at":"2026-12-10T08:56:52.149Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"203","new":"204"},
+  {"at":"2026-12-10T08:56:52.149Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1312","new":"1311"}
  ]
 }

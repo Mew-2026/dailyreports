@@ -1,7 +1,12 @@
 {
  "date": "2026-12-10",
  "runs": [
-  {"at":"2026-12-09T19:17:27.476Z","count":0,"baseline":false,"warnings":[],"source":"manual"}
+  {"at":"2026-12-09T19:17:27.476Z","count":0,"baseline":false,"warnings":[],"source":"manual"},
+  {"at":"2026-12-10T08:56:52.150Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
- "changes": []
+ "changes": [
+  {"at":"2026-12-10T08:56:52.150Z","section":"Dashboard","name":"RVSF – In Process","state":"Application Status","city":"","key":"METRIC|Application Status|RVSF|In Process","type":"VALUE CHANGED","old":"46","new":"47"},
+  {"at":"2026-12-10T08:56:52.150Z","section":"Dashboard","name":"RVSF – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|RVSF|Incomplete","type":"VALUE CHANGED","old":"7","new":"6"},
+  {"at":"2026-12-10T08:56:52.150Z","section":"RVSF","name":"INNOVATION ELEPHANTS PRIVATE LIMITED","state":"Uttar Pradesh","city":"","key":"REG|RVSF|INNOVATION ELEPHANTS PRIVATE LIMITED|KHASARA NO 794, BESIDE DELHI HIGWAY, GAURAPURA, NEAR VAISHNO RICE MILL, ETAWAH, ETAWAH, UTTAR PRADESH, 206001","type":"STATUS CHANGED","old":"Status: Incomplete | Submitted 23-07-2026","new":"Status: In Process | Submitted 23-07-2026","oldStatus":"Incomplete","status":"In Process"}
+ ]
 }
