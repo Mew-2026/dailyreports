@@ -693,11 +693,9 @@
     const capCol = { h: 'Capacity (MTA)', num: true, v: (r) => { const c = capByKey.get(r.key) ?? capOf(r.new); return c == null ? '–' : num(c, 0); } };
     $('ewaste-body').innerHTML = panes({
       recycler: G('Targets') + h3(1, 'Target achieved', fyNote) + build('Target Achieved')
-        + G('Registrations') + granted([['Recyclers', 'Recycler'], ['Refurbishers', 'Refurbisher']]) + regReport(rc, [['Recycler', 'Recyclers'], ['Refurbisher', 'Refurbishers']], { Recycler: [capCol] })
-        + G('Company list') + dirBlock(['Recycler', 'Refurbisher'], 'All recyclers and refurbishers'),
+        + G('Registrations') + granted([['Recyclers', 'Recycler'], ['Refurbishers', 'Refurbisher']]) + regReport(rc, [['Recycler', 'Recyclers'], ['Refurbisher', 'Refurbishers']], { Recycler: [capCol] }),
       producer: G('Targets') + h3(1, 'Recycling targets', fyNote) + build('EPR Target')
-        + G('Registrations') + granted([['Producers', 'Producer'], ['Manufacturers', 'Manufacturer']]) + regReport(rc, [['Producer', 'Producers'], ['Manufacturer', 'Manufacturers']])
-        + G('Company list') + dirBlock(['Producer', 'Manufacturer'], 'All producers and manufacturers'),
+        + G('Registrations') + granted([['Producers', 'Producer'], ['Manufacturers', 'Manufacturer']]) + regReport(rc, [['Producer', 'Producers'], ['Manufacturer', 'Manufacturers']]),
       transfer: '<div class="na">The E-Waste portal does not publish credit transfers between companies, so there is nothing to show here.</div>',
     });
     initDirs();
