@@ -3,7 +3,8 @@
  "runs": [
   {"at":"2026-12-09T19:17:27.480Z","count":0,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-10T05:47:14.859Z","count":13,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-10T07:10:00.989Z","count":15,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-10T07:10:00.989Z","count":15,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-10T10:07:33.903Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-10T05:47:14.859Z","section":"Battery – EPR targets generated (producers)","type":"CREDITS","key":"BATT|lithium|101","name":"Sony India Private Limited","gst":"07AABCS1571Q1ZY","state":"Delhi","city":"New Delhi","item":"Lithium","old":2.577,"new":2.981,"delta":0.404},
@@ -35,5 +36,11 @@
   {"at":"2026-12-10T07:10:00.989Z","section":"Battery – credits transferred (recyclers)","type":"CREDITS","key":"BATR|lithium|5810","name":"ADS RECYCLING PRIVATE LIMITED","gst":"","state":"Uttar Pradesh","city":"Meerut","item":"Lithium","old":4.341,"new":4.475,"delta":0.134,"avail":0.011},
   {"at":"2026-12-10T07:10:00.989Z","section":"Battery – credits generated (recyclers)","type":"CREDITS","key":"BATG|lithium|5810","name":"ADS RECYCLING PRIVATE LIMITED","gst":"","state":"Uttar Pradesh","city":"Meerut","item":"Lithium","old":4.341,"new":4.485,"delta":0.144,"avail":0.011}
  ],
- "national": {"Lithium":0.24}
+ "national": {"Lithium":0.24},
+ "decreases": [
+  {"at":"2026-12-10T10:07:33.903Z","section":"Battery – credits bought (producers)","key":"BAT|nickel|101","name":"Sony India Private Limited","item":"Nickel","old":2.6,"new":2.3,"delta":-0.3},
+  {"at":"2026-12-10T10:07:33.903Z","section":"Battery – credits bought (producers)","key":"BAT|aluminium|101","name":"Sony India Private Limited","item":"Aluminium","old":2.06,"new":1.06,"delta":-1},
+  {"at":"2026-12-10T10:07:33.903Z","section":"Battery – credits bought (producers)","key":"BAT|copper|101","name":"Sony India Private Limited","item":"Copper","old":3.04,"new":1.04,"delta":-2},
+  {"at":"2026-12-10T10:07:33.903Z","section":"Battery – credits bought (producers)","key":"BAT|iron|101","name":"Sony India Private Limited","item":"Iron","old":1.6,"new":null,"delta":-1.6,"gone":true}
+ ]
 }
