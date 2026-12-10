@@ -8,7 +8,8 @@
   {"at":"2026-12-10T08:56:52.149Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-10T10:07:33.896Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-10T11:17:13.094Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-10T12:31:48.934Z","count":9,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-10T12:31:48.934Z","count":9,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-10T13:26:38.974Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-10T07:10:00.977Z","section":"Dashboard","name":"FY 2026-2027 – Generated – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – domestic","type":"VALUE CHANGED","old":"1550873.298","new":"1552337.116"},
@@ -45,6 +46,10 @@
   {"at":"2026-12-10T12:31:48.934Z","section":"Dashboard","name":"FY 2026-2027 – Generated – imported","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – imported","type":"VALUE CHANGED","old":"480511.387","new":"480566.132"},
   {"at":"2026-12-10T12:31:48.934Z","section":"Dashboard","name":"FY 2026-2027 – Available – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – domestic","type":"VALUE CHANGED","old":"858870.363","new":"859181.863"},
   {"at":"2026-12-10T12:31:48.934Z","section":"Dashboard","name":"FY 2026-2027 – Available – imported","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – imported","type":"VALUE CHANGED","old":"401601.147","new":"401655.892"},
-  {"at":"2026-12-10T12:31:48.934Z","section":"Producer","name":"BALAJI CHEMICALS and SOLVENTS","state":"Maharashtra","city":"","key":"REG|Producer|13406","type":"STATUS CHANGED","old":"Status: In Process | Received 07-10-2026 | Imported (P6)","new":"Status: Incomplete | Received 10-12-2026 | Imported (P6)","oldStatus":"In Process","status":"Incomplete"}
+  {"at":"2026-12-10T12:31:48.934Z","section":"Producer","name":"BALAJI CHEMICALS and SOLVENTS","state":"Maharashtra","city":"","key":"REG|Producer|13406","type":"STATUS CHANGED","old":"Status: In Process | Received 07-10-2026 | Imported (P6)","new":"Status: Incomplete | Received 10-12-2026 | Imported (P6)","oldStatus":"In Process","status":"Incomplete"},
+  {"at":"2026-12-10T13:26:38.974Z","section":"Dashboard","name":"FY 2026-2027 – Generated – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – domestic","type":"VALUE CHANGED","old":"1555629.868","new":"1555861.963"},
+  {"at":"2026-12-10T13:26:38.974Z","section":"Dashboard","name":"FY 2026-2027 – Available – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – domestic","type":"VALUE CHANGED","old":"859181.863","new":"859413.958"},
+  {"at":"2026-12-10T13:26:38.974Z","section":"Dashboard","name":"FY 2027-2028 – P6","state":"EPR Obligation (MT)","city":"","key":"METRIC|EPR Obligation (MT)|FY 2027-2028|P6","type":"VALUE CHANGED","old":"160359.911","new":"161119.376"},
+  {"at":"2026-12-10T13:26:38.974Z","section":"Dashboard","name":"FY 2027-2028 – Total","state":"EPR Obligation (MT)","city":"","key":"METRIC|EPR Obligation (MT)|FY 2027-2028|Total","type":"VALUE CHANGED","old":"1127554.173","new":"1128313.638"}
  ]
 }

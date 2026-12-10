@@ -10,7 +10,8 @@
   {"at":"2026-12-10T08:56:52.153Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-10T10:07:33.900Z","count":12,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-10T11:17:13.097Z","count":21,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-10T12:31:48.938Z","count":19,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-10T12:31:48.938Z","count":19,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-10T13:26:38.978Z","count":12,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-09T19:17:27.478Z","section":"Dashboard","name":"Copper – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Generated","type":"VALUE CHANGED","old":"26,446.673893","new":"26,449.213893"},
@@ -117,6 +118,18 @@
   {"at":"2026-12-10T12:31:48.938Z","section":"Producer","name":"ITHINA INDIA PRIVATE LIMITED","state":"Haryana","city":"Gurgaon","key":"REG|Producer|98460","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
   {"at":"2026-12-10T12:31:48.938Z","section":"Producer","name":"J4S ALLIANCE LLP","state":"Rajasthan","city":"Jaipur","key":"REG|Producer|97064","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB"},
   {"at":"2026-12-10T12:31:48.938Z","section":"Producer","name":"M/S CONVEY INDIA PRIVATE LIMITED","state":"Uttar Pradesh","city":"Lucknow","key":"REG|Producer|98427","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
-  {"at":"2026-12-10T12:31:48.938Z","section":"Producer","name":"TANEJA APEX","state":"Punjab","city":"Ludhiana","key":"REG|Producer|98539","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
+  {"at":"2026-12-10T12:31:48.938Z","section":"Producer","name":"TANEJA APEX","state":"Punjab","city":"Ludhiana","key":"REG|Producer|98539","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
+  {"at":"2026-12-10T13:26:38.978Z","section":"Dashboard","name":"Producer – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Applications Received","type":"VALUE CHANGED","old":"17,181","new":"17,185"},
+  {"at":"2026-12-10T13:26:38.978Z","section":"Dashboard","name":"Producer – Pending at Applicant","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Pending at Applicant","type":"VALUE CHANGED","old":"1,123","new":"1,122"},
+  {"at":"2026-12-10T13:26:38.978Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"563","new":"567"},
+  {"at":"2026-12-10T13:26:38.978Z","section":"Dashboard","name":"Recycler – Pending at Applicant","state":"Application Status","city":"","key":"METRIC|Application Status|Recycler|Pending at Applicant","type":"VALUE CHANGED","old":"154","new":"153"},
+  {"at":"2026-12-10T13:26:38.978Z","section":"Dashboard","name":"Recycler – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Recycler|Under Process","type":"VALUE CHANGED","old":"484","new":"485"},
+  {"at":"2026-12-10T13:26:38.978Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,49,871.407922","new":"2,49,922.027922"},
+  {"at":"2026-12-10T13:26:38.978Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"2,95,967.232539","new":"2,96,017.852539"},
+  {"at":"2026-12-10T13:26:38.978Z","section":"Producer","name":"BULLWORK MOBILITY PRIVATE LIMITED","state":"Karnataka","city":"Bangalore","key":"REG|Producer|98566","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
+  {"at":"2026-12-10T13:26:38.978Z","section":"Producer","name":"TEJ CONTROL SYSTEMS PRIVATE LIMITED","state":"Maharashtra","city":"Thane","key":"REG|Producer|98580","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
+  {"at":"2026-12-10T13:26:38.978Z","section":"Producer","name":"VICOSPHI TECHNOLOGIES PRIVATE LIMITED","state":"Gujarat","city":"Jamnagar","key":"REG|Producer|98571","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
+  {"at":"2026-12-10T13:26:38.978Z","section":"Producer","name":"VIJAY FLEXI PACKAGING INDUSTRIES","state":"Tamil Nadu","city":"Virudhunagar","key":"REG|Producer|98105","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB"},
+  {"at":"2026-12-10T13:26:38.978Z","section":"Recycler","name":"VEERA WASTE MANAGEMENT SYSTEMS","state":"Andhra Pradesh","city":"Visakhapatnam","key":"REG|Recycler|5038232","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB"}
  ]
 }

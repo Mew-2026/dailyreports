@@ -9,7 +9,8 @@
   {"at":"2026-12-10T08:56:52.149Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-10T10:07:33.896Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-10T11:17:13.093Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-10T12:31:48.933Z","count":7,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-10T12:31:48.933Z","count":7,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-10T13:26:38.974Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-10T04:40:11.957Z","section":"Dashboard","name":"Producer – Total Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Total Received","type":"VALUE CHANGED","old":"6966","new":"6967"},
@@ -60,6 +61,9 @@
   {"at":"2026-12-10T12:31:48.933Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1311","new":"1309"},
   {"at":"2026-12-10T12:31:48.933Z","section":"Dashboard","name":"Copper – Credits Generated (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Copper|Credits Generated (t)","type":"VALUE CHANGED","old":"3703.226","new":"3733.371"},
   {"at":"2026-12-10T12:31:48.933Z","section":"Dashboard","name":"Copper – Credits Transferred (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Copper|Credits Transferred (t)","type":"VALUE CHANGED","old":"2248.537","new":"2278.168"},
-  {"at":"2026-12-10T12:31:48.933Z","section":"Dashboard","name":"Copper – Credits Available (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Copper|Credits Available (t)","type":"VALUE CHANGED","old":"1454.689","new":"1455.203"}
+  {"at":"2026-12-10T12:31:48.933Z","section":"Dashboard","name":"Copper – Credits Available (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Copper|Credits Available (t)","type":"VALUE CHANGED","old":"1454.689","new":"1455.203"},
+  {"at":"2026-12-10T13:26:38.974Z","section":"Dashboard","name":"Producer – Total Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Total Received","type":"VALUE CHANGED","old":"6973","new":"6974"},
+  {"at":"2026-12-10T13:26:38.974Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"212","new":"209"},
+  {"at":"2026-12-10T13:26:38.974Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1309","new":"1313"}
  ]
 }
