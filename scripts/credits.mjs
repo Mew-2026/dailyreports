@@ -53,7 +53,7 @@ async function batteryMetal(url, metal) {
     const name = clean(r.users?.legal_name), state = fixState(r.users?.state_name), city = cityOf(r.reg_address || r.users?.reg_address, r.users?.state_name);
     const credits = num(r.credits_received) || 0, target = num(r.epr_targets) || 0;
     const base = { name, state, city, item: title(metal) };
-    const r3 = (v) => Math.round(v * 1000) / 1000;
+    const r3 = (v) => Math.round(v * 1e6) / 1e6;   // the portal gives 6 decimals: keep them all
     if (credits > 0) out.push({ key: `BAT|${metal}|${r.user_id}`, section: 'battery', ...base, value: r3(credits), target: r3(target) });
     if (target > 0) out.push({ key: `BATT|${metal}|${r.user_id}`, section: 'batteryTarget', ...base, value: r3(target), credits: r3(credits) });
   }
@@ -73,7 +73,7 @@ async function batteryRecMetal(url, metal) {
   if (!Array.isArray(j.data)) throw new Error('no recycler list');
   // two rows per recycler: credits used so far (rises = transferred to producers) and credits generated so far
   // (used + net available; rises = new credits generated). Each carries the recycler's net available credits.
-  const r3 = (v) => Math.round(v * 1000) / 1000;
+  const r3 = (v) => Math.round(v * 1e6) / 1e6;   // the portal gives 6 decimals: keep them all
   const out = [];
   for (const r of j.data) {
     const u = r.user || r.user_info || {};
@@ -230,7 +230,9 @@ export function pairTransfers(changes) {
 }
 function pairOne(recs, prods) {
   for (const r of recs) {
-    const cands = prods.filter((p) => !p.from && p.item === r.item && Math.abs(p.delta - r.delta) < 0.0015);
+    const fine = (x) => Math.abs(x * 1000 - Math.round(x * 1000)) > 1e-6;   // 6-decimal figures match exactly
+    const tol = (p) => (fine(r.delta) || fine(p.delta) ? 0.000002 : 0.0015);
+    const cands = prods.filter((p) => !p.from && p.item === r.item && Math.abs(p.delta - r.delta) < tol(p));
     if (!cands.length) continue;
     const t = Date.parse(r.at);
     const p = cands.sort((a, b) => Math.abs(Date.parse(a.at) - t) - Math.abs(Date.parse(b.at) - t))[0];
@@ -248,6 +250,8 @@ export function buildUpdate({ at, cur, empty = [], errors = [] }, state, { sourc
     const old = prev.rows.filter((r) => r.section === sec);
     if (old.length) { cur.rows.push(...old); warnings.push(`${SECTIONS[sec]}: kept previous figures`); }
   }
+  // 6-decimal Battery figures from now on (older files held 3); kept-over rows from a failed run stay as they were
+  cur.precision = !empty.some((e) => String(e).startsWith('battery')) ? 6 : prev?.precision;
   const changes = [], drops = [];
   let moved = false;                                   // any figure changed at all (rises, falls, rows added / gone)
   if (prev) {
@@ -257,7 +261,9 @@ export function buildUpdate({ at, cur, empty = [], errors = [] }, state, { sourc
     for (const r of cur.rows) {
       if (!known.has(r.section)) { moved = true; continue; }   // saved now, compared from the next check on
       const old = pm.get(r.key)?.value ?? 0;
-      const delta = Math.round((r.value - old) * 1000) / 1000;
+      // files saved before 6-decimal figures held 3 decimals: compare like with like once, so rounding is not a transfer
+      const cmp = prev.precision === 6 || !String(r.key).startsWith('BAT') ? r.value : Math.round(r.value * 1000) / 1000;
+      const delta = Math.round((cmp - old) * 1e6) / 1e6;
       if (delta !== 0 || !pm.has(r.key)) moved = true;
       if (delta < 0) drops.push({ at, section: SECTIONS[r.section], key: r.key, name: r.name, item: r.item, old, new: r.value, delta });
       if (delta > 0) changes.push({ at, section: SECTIONS[r.section], type: 'CREDITS', key: r.key, name: r.name, gst: r.gst || '', state: r.state || '', city: r.city || '', item: r.item, old, new: r.value, delta,

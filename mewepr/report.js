@@ -133,7 +133,7 @@
 
   // total of credits; when several metals are mixed, total each metal separately
   function creditTotal(rows) {
-    return num(rows.reduce((t, r) => t + (+r.delta || 0), 0));
+    return num(Math.round(rows.reduce((t, r) => t + (+r.delta || 0), 0) * 1e6) / 1e6, 6, 3);
   }
 
 
@@ -159,8 +159,8 @@
   }
 
   const blk = (inner) => `<div class="blk">${inner}</div>`;
-  const t3 = (v) => (v == null ? '–' : num(v));
-  const credit = (h) => ({ h, num: true, v: (r) => num(r.delta) });
+  const t3 = (v) => (v == null ? '–' : num(v, 6, 3));   // the portal keeps 6 decimals: show them, at least 3
+  const credit = (h) => ({ h, num: true, v: (r) => t3(r.delta) });
   const co = (h, f = (r) => r) => [
     { h, html: true, v: (r) => coLink(f(r).name), cls: 'co' },
     { h: 'State', v: (r) => f(r).state || '–' },
