@@ -16,6 +16,10 @@
     {
       "source": "/(battery|used-oil|e-waste)/(recycler|producer|transfer)",
       "destination": "/index.html"
+    },
+    {
+      "source": "/company",
+      "destination": "/index.html"
     }
   ],
   "headers": [

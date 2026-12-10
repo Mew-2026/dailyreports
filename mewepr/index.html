@@ -17,6 +17,10 @@
     <a href="/used-oil" data-nav data-page="oil"><span class="dot" style="--c:#0ca678"></span>Used Oil</a>
     <a href="/e-waste" data-nav data-page="ewaste"><span class="dot" style="--c:#7048e8"></span>E-Waste</a>
   </nav>
+  <div class="side-label">Look up</div>
+  <nav class="side-nav">
+    <a href="/company" data-nav data-page="company"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>Company search</a>
+  </nav>
   <p class="side-foot">From the CPCB EPR portals, checked every hour. A day runs 00:00–23:59 IST.</p>
 </aside>
 <div class="side-backdrop" id="backdrop"></div>
@@ -68,6 +72,10 @@
     <section id="oil" class="stream" hidden>
       <div class="stream-head"><h2><span class="dot" style="--c:#0ca678"></span>Used Oil</h2></div>
       <div id="oil-body"></div>
+    </section>
+
+    <section id="company" class="stream" hidden>
+      <div id="company-body"></div>
     </section>
 
     <section id="ewaste" class="stream" hidden>

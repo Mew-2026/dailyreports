@@ -162,7 +162,7 @@
   const t3 = (v) => (v == null ? '–' : num(v));
   const credit = (h) => ({ h, num: true, v: (r) => num(r.delta) });
   const co = (h, f = (r) => r) => [
-    { h, v: (r) => f(r).name, cls: 'co' },
+    { h, html: true, v: (r) => coLink(f(r).name), cls: 'co' },
     { h: 'State', v: (r) => f(r).state || '–' },
     { h: 'City', v: (r) => place(f(r).city) },
   ];
@@ -362,7 +362,7 @@
       list.sort(st.sort === 'cap' && capCol ? (x, y) => (y.cap ?? -1) - (x.cap ?? -1) || x.name.localeCompare(y.name) : (x, y) => x.name.localeCompare(y.name));
       const total = list.length;
       const cols = [
-        { h: 'Company', v: (r) => r.name, cls: 'co' },
+        { h: 'Company', html: true, v: (r) => coLink(r.name), cls: 'co' },
         { h: 'State', v: (r) => r.state || '–' },
         { h: 'District', v: (r) => place(r.district) },
         ...(capCol ? [{ h: 'Capacity (MTA)', num: true, v: (r) => (r.cap == null ? '–' : num(r.cap, 0)) }] : []),
@@ -381,6 +381,156 @@
     if (hasCap) el.querySelector('.dir-sort').onchange = (e) => { st.sort = e.target.value; draw(); };
     let tq; el.querySelector('.dir-q').oninput = (e) => { clearTimeout(tq); tq = setTimeout(() => { st.q = e.target.value; st.shown = 50; draw(); }, 150); };
     draw();
+  }
+
+  // ---- company search: one company across E-Waste, Battery and Used Oil ----
+  // the same company is matched by name (M/s, Pvt/Ltd, punctuation and case ignored)
+  const nkey = (s) => String(s || '').toUpperCase()
+    .replace(/^M\s*\/\s*S\.?\s+/, '').replace(/^MESSRS\.?\s+/, '')
+    .replace(/&/g, ' AND ').replace(/\bPVT\b\.?/g, 'PRIVATE').replace(/\bPRIV\b\.?/g, 'PRIVATE').replace(/\bLTD\b\.?/g, 'LIMITED').replace(/\bCO\b\.?/g, 'COMPANY')
+    .replace(/[^A-Z0-9]+/g, ' ').trim();
+  const coLink = (name) => `<a class="colink" href="/company?c=${encodeURIComponent(nkey(name))}" data-nav>${esc(name)}</a>`;
+  let coKey = new URLSearchParams(location.search).get('c') || '';
+  let COIDX = null;
+
+  async function companyIndex() {
+    if (COIDX) return COIDX;
+    const [ew, bt, cr, uo] = await Promise.all(['/data/ewaste/latest.json', '/data/battery/latest.json', '/data/credits/latest.json', '/data/latest.json'].map(get));
+    const idx = new Map();
+    const at = (name) => { const k = nkey(name); if (!k) return null; if (!idx.has(k)) idx.set(k, { key: k, name: String(name).trim(), regs: [], credits: [] }); return idx.get(k); };
+    for (const r of ew?.regs || []) at(r.name)?.regs.push({ stream: 'E-Waste', role: r.category, state: r.state, place: r.district, status: r.status, cap: capOf(r.info), info: String(r.info || '').split('|')[0].trim() });
+    for (const r of bt?.regs || []) at(r.name)?.regs.push({ stream: 'Battery', role: r.category, state: r.state, place: '', status: r.status || 'Registered', since: r.date, info: r.info || '' });
+    for (const r of uo?.apps || []) at(r.unit)?.regs.push({ stream: 'Used Oil', role: r.category, state: r.state, place: r.district, status: r.status, since: r.date });
+    for (const r of uo?.certs || []) { const e = at(r.company); if (e) e.certs = r; }
+    for (const r of cr?.rows || []) at(r.name)?.credits.push(r);
+    // a readable display name: prefer the one written in capitals by the portal lists, else the first seen
+    COIDX = [...idx.values()].filter((e) => e.regs.length || e.credits.length);
+    return COIDX;
+  }
+
+  // every saved change for one company, newest first, from all streams' day files
+  async function companyHistory(key) {
+    const srcs = [
+      ['E-Waste', '/data/ewaste/index.json', (d) => `/data/ewaste/changes/${d}.json`],
+      ['Battery', '/data/battery/index.json', (d) => `/data/battery/changes/${d}.json`],
+      ['Used Oil', '/data/index.json', (d) => `/data/changes/${d}.json`],
+      ['Credits', '/data/credits/index.json', (d) => `/data/credits/changes/${d}.json`],
+    ];
+    const out = [];
+    await Promise.all(srcs.map(async ([stream, ix, file]) => {
+      const i = await get(ix);
+      const files = await Promise.all((i?.days || []).map((d) => get(file(d.date))));
+      for (const f of files) for (const c of f?.changes || []) {
+        if (!c.name || ['Dashboard', 'Summary'].includes(c.section) || nkey(c.name) !== key) continue;
+        const s = stream === 'Credits' ? (String(c.section).startsWith('Battery') ? 'Battery' : 'Used Oil') : stream;
+        out.push({ ...c, stream: s, credit: stream === 'Credits' });
+      }
+    }));
+    const seen = new Set();
+    return out.filter((c) => { const k = c.at + c.section + c.item + c.type + c.new; if (seen.has(k)) return false; seen.add(k); return true; })
+      .sort((a, b) => String(b.at).localeCompare(String(a.at)));
+  }
+
+  const STREAM_DOT = { 'E-Waste': '#7048e8', Battery: '#f59f00', 'Used Oil': '#0ca678' };
+  const streamTag = (s) => `<span class="stag"><span class="dot" style="--c:${STREAM_DOT[s] || '#999'}"></span>${esc(s)}</span>`;
+
+  async function companyPage() {
+    const body = $('company-body');
+    if (!body.querySelector('.co-search')) {
+      body.innerHTML = `<div class="co-search"><input id="coq" type="search" autocomplete="off" placeholder="Type a company name, e.g. Attero, Exide, Kirloskar" aria-label="Search companies"><div id="cores" class="co-res" role="listbox"></div></div><div id="coprof"></div>`;
+      let tq;
+      $('coq').oninput = (e) => { clearTimeout(tq); tq = setTimeout(() => coSuggest(e.target.value), 120); };
+      $('coq').onkeydown = (e) => { if (e.key === 'Enter') { const a = $('cores').querySelector('a'); if (a) { e.preventDefault(); a.click(); } } };
+    }
+    $('cores').innerHTML = '<div class="na">Loading the company lists…</div>';
+    const idx = await companyIndex();
+    $('cores').innerHTML = '';
+    if (coKey) await coProfile(coKey);
+    else { $('coprof').innerHTML = `<p class="muted co-hint">${num(idx.length, 0)} companies across the E-Waste, Battery and Used Oil portals. Start typing to find one.</p>`; $('coq').focus(); }
+  }
+
+  function coSuggest(q) {
+    const k = nkey(q);
+    if (k.length < 2) { $('cores').innerHTML = ''; return; }
+    const words = k.split(' ');
+    const hits = COIDX.filter((e) => words.every((w) => e.key.includes(w)))
+      .sort((a, b) => (b.key.startsWith(k) - a.key.startsWith(k)) || (b.regs.length + b.credits.length) - (a.regs.length + a.credits.length) || a.key.localeCompare(b.key))
+      .slice(0, 12);
+    $('cores').innerHTML = hits.length
+      ? hits.map((e) => {
+          const streams = [...new Set([...e.regs.map((r) => r.stream), ...e.credits.map((c) => (c.section.startsWith('battery') ? 'Battery' : 'Used Oil'))])];
+          const st = e.regs[0]?.state || e.credits[0]?.state || '';
+          return `<a href="/company?c=${encodeURIComponent(e.key)}" data-nav role="option"><span class="co-n">${esc(e.name)}</span><span class="co-m">${streams.map(streamTag).join('')}${st ? `<span class="muted">${esc(st)}</span>` : ''}</span></a>`;
+        }).join('')
+      : '<div class="na">No company matches</div>';
+  }
+
+  async function coProfile(key) {
+    const e = COIDX.find((x) => x.key === key);
+    $('cores').innerHTML = '';
+    if (!e) { $('coprof').innerHTML = '<div class="na">This company is not on the current portal lists.</div>'; return; }
+    $('coq').value = '';
+    document.title = `${e.name} · MEW EPR`;
+    $('title').textContent = e.name;
+    const streams = [...new Set([...e.regs.map((r) => r.stream), ...e.credits.map((c) => (c.section.startsWith('battery') ? 'Battery' : 'Used Oil'))])];
+    $('sub').innerHTML = streams.map(streamTag).join('') + `<span class="muted"> · current figures from the latest portal check${last ? ` (${atTime(last)} IST)` : ''}</span>`;
+    let h = '', n = 1;
+    // registrations
+    h += G('Registrations') + h3(n++, 'Where it is registered') + table([
+      { h: 'Portal', html: true, v: (r) => streamTag(r.stream) },
+      { h: 'Role', v: (r) => r.role },
+      { h: 'State', v: (r) => r.state || '–' },
+      { h: 'District', v: (r) => place(r.place) },
+      { h: 'Capacity (MTA)', num: true, v: (r) => (r.cap == null ? '–' : num(r.cap, 0)) },
+      { h: 'Since', v: (r) => r.since || '–', cls: 'sm' },
+      { h: 'Status', html: true, v: (r) => stagePill(r.status) },
+    ], e.regs, { empty: 'Not on the registration lists (credits only)' });
+    // battery credits
+    const B = (s) => e.credits.filter((c) => c.section === s);
+    const metalsOf = (...lists) => [...new Set(lists.flat().map((c) => c.item))];
+    const bt = B('batteryTarget'), bb = B('battery'), bg = B('batteryGenerated'), br = B('batteryRecycler');
+    if (bt.length || bb.length) {
+      const rows = metalsOf(bt, bb).map((m) => ({ m, target: (bt.find((c) => c.item === m) || bb.find((c) => c.item === m))?.[bt.find((c) => c.item === m) ? 'value' : 'target'], got: (bb.find((c) => c.item === m) || {}).value ?? (bt.find((c) => c.item === m) || {}).credits }));
+      h += G('Battery credits') + h3(n++, 'As a producer', 'EPR target and credits received, current year') + table([
+        { h: 'Metal', v: (r) => r.m }, { h: 'EPR target', num: true, v: (r) => t3(r.target) }, { h: 'Credits received', num: true, v: (r) => t3(r.got) },
+        { h: 'Covered', num: true, v: (r) => (r.target ? `${num(Math.min(999, (100 * (r.got || 0)) / r.target), 1)}%` : '–') },
+      ], rows);
+    }
+    if (bg.length || br.length) {
+      const rows = metalsOf(bg, br).map((m) => { const g = bg.find((c) => c.item === m), t = br.find((c) => c.item === m); return { m, gen: g?.value, used: t?.value, avail: (g || t)?.avail }; });
+      h += (bt.length || bb.length ? '' : G('Battery credits')) + h3(n++, 'As a recycler', 'credits generated, transferred and available') + table([
+        { h: 'Metal', v: (r) => r.m }, { h: 'Generated', num: true, v: (r) => t3(r.gen) }, { h: 'Transferred', num: true, v: (r) => t3(r.used) }, { h: 'Available', num: true, v: (r) => t3(r.avail) },
+      ], rows);
+    }
+    // used oil
+    const ut = B('usedOilTarget'), ub = B('usedOilBought');
+    if (e.certs || ut.length || ub.length) {
+      h += G('Used Oil certificates');
+      if (e.certs) h += h3(n++, 'As a recycler', 'certificates generated, transferred and available') + table([
+        { h: 'Generated', num: true, v: (r) => num(r.generated, 2) }, { h: 'Transferred', num: true, v: (r) => num(r.transferred, 2) }, { h: 'Available', num: true, v: (r) => num(r.available, 2) },
+      ], [e.certs]);
+      if (ut.length || ub.length) h += h3(n++, 'As a producer', 'EPR targets by year and certificates received') + table([
+        { h: 'Item', v: (r) => r.item }, { h: 'Target', num: true, v: (r) => t3(r.section === 'usedOilTarget' ? r.value : r.target) }, { h: 'Certificates received', num: true, v: (r) => (r.section === 'usedOilBought' ? t3(r.value) : '–') },
+      ], [...ut, ...ub]);
+    }
+    h += G('History') + `<div id="cohist"><div class="na">Loading the change history…</div></div>`;
+    $('coprof').innerHTML = `<p class="co-back"><a href="/company" data-nav>← Search another company</a></p>` + h;
+    const hist = await companyHistory(key);
+    if (COIDX.find((x) => x.key === coKey) !== e) return;   // another company was opened meanwhile
+    const what = (c) => {
+      if (c.credit) return `${esc(c.item)}: ${t3(c.old)} → ${t3(c.new)} <span class="${+c.delta >= 0 ? 'up' : 'down'}">(${+c.delta >= 0 ? '+' : ''}${num(c.delta)})</span>`;
+      const so = statusOf(c, 'old'), sn = statusOf(c, 'new');
+      if (c.type === 'STATUS CHANGED' && so && sn) return `${stagePill(so)} → ${stagePill(sn)}`;
+      if (c.type === 'NEW ENTRY' || c.type === 'NEW REGISTRATION') return `Added to the list ${sn ? stagePill(sn) : ''}`;
+      if (c.type === 'REMOVED') return `Removed from the list ${so ? `(was ${stagePill(so)})` : ''}`;
+      return `${esc(String(c.old || '').slice(0, 80))} → ${esc(String(c.new || '').slice(0, 80))}`;
+    };
+    $('cohist').innerHTML = h3(n++, 'Every recorded change', 'since tracking began, newest first') + table([
+      dateCol,
+      { h: 'Portal', html: true, v: (r) => streamTag(r.stream) },
+      { h: 'Section', v: (r) => String(r.section).replace(/^(Battery|Used Oil) – /, ''), cls: 'sm' },
+      { h: 'Change', html: true, v: what },
+    ], hist, { empty: 'No changes recorded for this company since tracking began' });
   }
 
   // ---- the three tabs of every page ----
@@ -558,11 +708,12 @@
     battery: { path: '/battery', label: 'Battery', render: (d) => battery(d) },
     oil: { path: '/used-oil', label: 'Used Oil', render: (d) => oil(d) },
     ewaste: { path: '/e-waste', label: 'E-Waste', render: (d) => ewaste(d) },
+    company: { path: '/company', label: 'Company search', render: () => companyPage(), solo: true },
   };
   const seg = (path) => path.replace(/[/]+$/, '').split('/').filter(Boolean);
   const pageOf = (path) => Object.keys(PAGES).find((k) => PAGES[k].path === '/' + (seg(path)[0] || '')) || 'battery';
   const tabOf = (path) => (TABS.some(([k]) => k === seg(path)[1]) ? seg(path)[1] : 'recycler');
-  const addr = () => `${PAGES[page].path}/${tab}#${day}`;
+  const addr = () => (PAGES[page].solo ? `/company${coKey ? `?c=${encodeURIComponent(coKey)}` : ''}` : `${PAGES[page].path}/${tab}#${day}`);
   tab = tabOf(location.pathname);
   let page = pageOf(location.pathname);
   let last = null;
@@ -578,21 +729,32 @@
     $('next').disabled = i <= 0;
     const P = PAGES[page];
     const TL = TABS.find(([k]) => k === tab)[1];
-    document.title = `${P.label} · ${TL} · ${dmy(day)} · MEW EPR`;
-    $('title').textContent = `${P.label} · ${dmy(day)}`;
-    $('crumb').textContent = `${P.label} · ${TL}`;
-    $('sub').textContent = sub();
+    document.body.classList.toggle('solo', !!P.solo);
+    document.title = P.solo ? 'Company search · MEW EPR' : `${P.label} · ${TL} · ${dmy(day)} · MEW EPR`;
+    $('title').textContent = P.solo ? 'Company search' : `${P.label} · ${dmy(day)}`;
+    $('crumb').textContent = P.solo ? P.label : `${P.label} · ${TL}`;
+    $('sub').textContent = P.solo ? 'One company across the E-Waste, Battery and Used Oil portals' : sub();
     for (const k of Object.keys(PAGES)) $(k).hidden = k !== page;
     document.querySelectorAll('#tabs a').forEach((a) => { a.href = `${P.path}/${a.dataset.tab}#${day}`; a.setAttribute('aria-selected', String(a.dataset.tab === tab)); });
     document.querySelectorAll('.side-nav a').forEach((a) => a.setAttribute('aria-current', a.dataset.page === page ? 'page' : 'false'));
     const want = addr();
-    if (location.pathname + location.hash !== want) history.replaceState(null, '', want);
+    if (location.pathname + location.search + location.hash !== want) history.replaceState(null, '', want);
     document.documentElement.classList.add('busy');
     try { await P.render(day); } finally { if (my === ticket) document.documentElement.classList.remove('busy'); }
   }
   function navigate(to, push = true) {
+    const u = new URL(to, location.origin);
+    to = u.pathname;
     const next = pageOf(to), nt = tabOf(to);
     setMenu(false);
+    if (PAGES[next].solo) {
+      coKey = u.searchParams.get('c') || '';
+      page = next;
+      if (push) history.pushState(null, '', addr());
+      scrollTo(0, 0);
+      show();
+      return;
+    }
     if (next === page && nt === tab) return;
     const samePage = next === page;
     page = next; tab = nt;
@@ -664,7 +826,7 @@
     const want = location.hash.slice(1);
     day = days.includes(want) ? want : days[0];
     await show();
-    const go = (d) => { if (d && d !== day) { day = d; show(); } };
+    const go = (d) => { if (d && d !== day) { day = d; if (!PAGES[page].solo) show(); } };
     $('date').onchange = (e) => go(e.target.value);
     $('datebtn').onclick = (e) => { e.stopPropagation(); calOpen($('cal').hidden); };
     $('cal').addEventListener('click', (e) => {
@@ -684,13 +846,15 @@
       const a = e.target.closest('a[data-nav]');
       if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      const u = new URL(a.href).pathname;
-      navigate(a.dataset.page && !a.closest('#tabs') ? `${u}/${tab}` : u);
+      const u = new URL(a.href);
+      navigate(a.dataset.page && a.dataset.page !== 'company' && !a.closest('#tabs') ? `${u.pathname}/${tab}` : u.pathname + u.search);
     });
     addEventListener('popstate', () => {
       const d = location.hash.slice(1);
       const p = pageOf(location.pathname);
       tab = tabOf(location.pathname);
+      coKey = new URLSearchParams(location.search).get('c') || '';
+      if (PAGES[p].solo) { page = p; show(); return; }
       if (days.includes(d)) day = d;
       if (p !== page) { page = p; scrollTo(0, 0); }
       show();
