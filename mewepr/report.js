@@ -93,7 +93,7 @@
     const wide = Math.max(...parts.map((p) => p.scrollWidth), ...parts.flatMap((p) => [...(p.matches('table') ? [p] : p.querySelectorAll('table'))].map((t) => t.scrollWidth)), 360);
     box.style.width = Math.ceil(wide + 42) + 'px';
     box.innerHTML = `<div class="cap-top">${esc(stream)} · ${esc(dmy(day))}</div>`;
-    for (const p of parts) { const c = p.cloneNode(true); c.querySelectorAll('.cap, .mw, .xt').forEach((x) => x.remove()); c.hidden = false; box.appendChild(c); }
+    for (const p of parts) { const c = p.cloneNode(true); c.querySelectorAll('.cap, .mw, .xt').forEach((x) => x.remove()); c.querySelectorAll('.dir').forEach((x) => { const b = x.closest('.blk'); const g = b?.previousElementSibling; if (g?.matches('.group')) g.remove(); b?.remove(); }); c.hidden = false; box.appendChild(c); }
     box.insertAdjacentHTML('beforeend', '<div class="cap-foot">MEW EPR · from the CPCB EPR portals</div>');
     document.body.appendChild(box);
     try {
@@ -273,30 +273,30 @@
     };
   };
   // the three tables (plus removals when there are any) for one category, always shown
-  function regTables(p, label, n) {
+  function regTables(p, label, n, extra = []) {
     let s = '';
     s += h3(n++, 'New registration');
-    s += table([dateCol, ...co(label), { h: 'Stage', v: (r) => stagePill(statusOf(r, 'new')), html: true }], p.fresh, { empty: 'No new registration' });
+    s += table([dateCol, ...co(label), ...extra, { h: 'Stage', v: (r) => stagePill(statusOf(r, 'new')), html: true }], p.fresh, { empty: 'No new registration' });
     s += h3(n++, 'New granted');
-    s += table([dateCol, ...co(label), { h: 'Previous stage', v: (r) => (r.type === 'STATUS CHANGED' ? stagePill(statusOf(r, 'old')) : '<span class="muted">new</span>'), html: true }, { h: 'Stage', v: (r) => stagePill(statusOf(r, 'new') || 'Registration issued'), html: true }], p.granted, { empty: 'No new granted' });
+    s += table([dateCol, ...co(label), ...extra, { h: 'Previous stage', v: (r) => (r.type === 'STATUS CHANGED' ? stagePill(statusOf(r, 'old')) : '<span class="muted">new</span>'), html: true }, { h: 'Stage', v: (r) => stagePill(statusOf(r, 'new') || 'Registration issued'), html: true }], p.granted, { empty: 'No new granted' });
     s += h3(n++, 'Stage change');
-    s += table([dateCol, ...co(label), { h: 'Previous stage', v: (r) => stagePill(statusOf(r, 'old')), html: true }, { h: 'Current stage', v: (r) => stagePill(statusOf(r, 'new')), html: true }], p.moved, { empty: 'No stage changes' });
+    s += table([dateCol, ...co(label), ...extra, { h: 'Previous stage', v: (r) => stagePill(statusOf(r, 'old')), html: true }, { h: 'Current stage', v: (r) => stagePill(statusOf(r, 'new')), html: true }], p.moved, { empty: 'No stage changes' });
     if (p.removed.length) {
       s += h3(n++, 'Removed from the portal list');
-      s += table([dateCol, ...co(label), { h: 'Last stage', v: (r) => stagePill(statusOf(r, 'old')), html: true }], p.removed);
+      s += table([dateCol, ...co(label), ...extra, { h: 'Last stage', v: (r) => stagePill(statusOf(r, 'old')), html: true }], p.removed);
     }
     return s;
   }
   // a summary of every category, then the lists for categories that changed
-  function regReport(changes, cats) {
-    const rows = cats.map(([sec, label]) => ({ label, ...regParts(changes, sec) }));
+  function regReport(changes, cats, extraBy = {}) {
+    const rows = cats.map(([sec, label]) => ({ sec, label, ...regParts(changes, sec) }));
     const cnt = (k) => ({ h: k[0], num: true, html: true, v: (r) => (r[k[1]].length ? `<b>${r[k[1]].length}</b>` : '<span class="muted">0</span>') });
     let s = h3('Σ', 'Registrations – summary of the day');
     s += table([{ h: 'Category', v: (r) => r.label, cls: 'co' }, cnt(['New registration', 'fresh']), cnt(['New granted', 'granted']), cnt(['Stage changes', 'moved']), cnt(['Removed', 'removed'])], rows);
     for (const r of rows) {
       if (!r.all.length) continue;
       s += `<div class="group">${esc(r.label)}</div>`;
-      s += regTables(r, r.label.replace(/s$/, ''), 1);
+      s += regTables(r, r.label.replace(/s$/, ''), 1, extraBy[r.sec] || []);
     }
     return s;
   }
@@ -323,6 +323,65 @@
     return s + hint(`Latest figures on ${dmy(d)}; the small number under a figure is the change since ${pd ? dmy(pd) : 'the previous tracked day'} (none shown when unchanged).`);
   }
 
+
+  // ---- E-Waste: full list of registered companies, with search and filters ----
+  const capOf = (info) => { const m = String(info || '').match(/Capacity ([0-9][0-9,.]*) MTA/); return m ? +m[1].replace(/,/g, '') : null; };
+  const dirBlock = (cats, title) => blk(`<h3><span class="n">≡</span>${esc(title)}<span class="note">every company on the CPCB portal list, refreshed hourly</span></h3><div class="dir" data-cats="${cats.join(',')}"><div class="na">Loading the list…</div></div>`);
+  const STATUS_ORDER = ['Authorized', 'Pending at CPCB', 'Pending at Applicant'];
+  let dirObs = null;
+  function initDirs() {
+    dirObs?.disconnect();
+    dirObs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { dirObs.unobserve(e.target); fillDir(e.target); } }), { rootMargin: '400px' });
+    document.querySelectorAll('.dir:not([data-ready])').forEach((el) => dirObs.observe(el));
+  }
+  async function fillDir(el) {
+    el.dataset.ready = '1';
+    const data = await get('/data/ewaste/latest.json');
+    const cats = el.dataset.cats.split(',');
+    const all = (data?.regs || []).filter((r) => cats.includes(r.category)).map((r) => ({ ...r, cap: capOf(r.info), type: String(r.info || '').split('|')[0].trim() }));
+    if (!all.length) { el.innerHTML = '<div class="na">The list could not be loaded.</div>'; return; }
+    const hasCap = cats.includes('Recycler');
+    const st = { cat: cats[0], status: 'Authorized', q: '', sort: hasCap ? 'cap' : 'name', shown: 50 };
+    const count = (fn) => all.filter(fn).length;
+    const statuses = [...STATUS_ORDER, ...[...new Set(all.map((r) => r.status))].filter((x) => x && !STATUS_ORDER.includes(x)).sort()];
+    el.innerHTML = `
+      <div class="dir-bar">
+        <div class="chips dir-cats">${cats.map((c) => `<button type="button" data-cat="${esc(c)}">${esc(c)}s <span class="muted">${num(count((r) => r.category === c), 0)}</span></button>`).join('')}</div>
+        <select class="dir-status" aria-label="Status"><option value="">All statuses</option>${statuses.map((x) => `<option>${esc(x)}</option>`).join('')}</select>
+        ${hasCap ? '<select class="dir-sort" aria-label="Sort"><option value="cap">Largest capacity first</option><option value="name">Name A–Z</option></select>' : ''}
+        <input class="dir-q" type="search" placeholder="Search company, state or district" aria-label="Search companies">
+      </div>
+      <div class="dir-out"></div>`;
+    const draw = () => {
+      el.querySelectorAll('.dir-cats button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === st.cat)));
+      el.querySelector('.dir-status').value = st.status;
+      const q = st.q.trim().toLowerCase();
+      let list = all.filter((r) => r.category === st.cat && (!st.status || r.status === st.status)
+        && (!q || `${r.name} ${r.state} ${r.district}`.toLowerCase().includes(q)));
+      const capCol = hasCap && st.cat === 'Recycler';
+      list.sort(st.sort === 'cap' && capCol ? (x, y) => (y.cap ?? -1) - (x.cap ?? -1) || x.name.localeCompare(y.name) : (x, y) => x.name.localeCompare(y.name));
+      const total = list.length;
+      const cols = [
+        { h: 'Company', v: (r) => r.name, cls: 'co' },
+        { h: 'State', v: (r) => r.state || '–' },
+        { h: 'District', v: (r) => place(r.district) },
+        ...(capCol ? [{ h: 'Capacity (MTA)', num: true, v: (r) => (r.cap == null ? '–' : num(r.cap, 0)) }] : []),
+        ...(st.cat !== 'Producer' ? [{ h: 'Type', v: (r) => r.type || '–', cls: 'sm' }] : []),
+        { h: 'Status', html: true, v: (r) => stagePill(r.status) },
+      ];
+      const capSum = capCol ? list.reduce((t, r) => t + (r.cap || 0), 0) : 0;
+      el.querySelector('.dir-out').innerHTML = table(cols, list.slice(0, st.shown), { empty: 'No company matches' })
+        + `<div class="dir-foot"><span class="muted">Showing ${num(Math.min(st.shown, total), 0)} of ${num(total, 0)}${capCol && total ? ` · total capacity ${num(capSum, 0)} MTA` : ''}</span>${total > st.shown ? '<button type="button" class="dir-more">Show 50 more</button>' : ''}</div>`;
+    };
+    el.addEventListener('click', (e) => {
+      const c = e.target.closest('.dir-cats button'); if (c) { st.cat = c.dataset.cat; st.shown = 50; draw(); return; }
+      if (e.target.closest('.dir-more')) { st.shown += 50; draw(); }
+    });
+    el.querySelector('.dir-status').onchange = (e) => { st.status = e.target.value; st.shown = 50; draw(); };
+    if (hasCap) el.querySelector('.dir-sort').onchange = (e) => { st.sort = e.target.value; draw(); };
+    let tq; el.querySelector('.dir-q').oninput = (e) => { clearTimeout(tq); tq = setTimeout(() => { st.q = e.target.value; st.shown = 50; draw(); }, 150); };
+    draw();
+  }
 
   // ---- the three tabs of every page ----
   const TABS = [['recycler', 'Recycler'], ['producer', 'Producer'], ['transfer', 'Transfer']];
@@ -478,13 +537,20 @@
     };
     const fyNote = [fy && `FY ${fy}`, span].filter(Boolean).join(' · ');
     const rc = (regs?.changes || []).filter((c) => c.section && !['Dashboard', 'Summary'].includes(c.section));
+    // recycler capacity from the saved company list (loaded only when recyclers changed that day)
+    const latest = rc.some((c) => c.section === 'Recycler') ? await get('/data/ewaste/latest.json') : null;
+    const capByKey = new Map((latest?.regs || []).filter((r) => r.category === 'Recycler').map((r) => [r.key, capOf(r.info)]));
+    const capCol = { h: 'Capacity (MTA)', num: true, v: (r) => { const c = capByKey.get(r.key) ?? capOf(r.new); return c == null ? '–' : num(c, 0); } };
     $('ewaste-body').innerHTML = panes({
       recycler: G('Targets') + h3(1, 'Target achieved', fyNote) + build('Target Achieved')
-        + G('Registrations') + granted([['Recyclers', 'Recycler'], ['Refurbishers', 'Refurbisher']]) + regReport(rc, [['Recycler', 'Recyclers'], ['Refurbisher', 'Refurbishers']]),
+        + G('Registrations') + granted([['Recyclers', 'Recycler'], ['Refurbishers', 'Refurbisher']]) + regReport(rc, [['Recycler', 'Recyclers'], ['Refurbisher', 'Refurbishers']], { Recycler: [capCol] })
+        + G('Company list') + dirBlock(['Recycler', 'Refurbisher'], 'All recyclers and refurbishers'),
       producer: G('Targets') + h3(1, 'Recycling targets', fyNote) + build('EPR Target')
-        + G('Registrations') + granted([['Producers', 'Producer'], ['Manufacturers', 'Manufacturer']]) + regReport(rc, [['Producer', 'Producers'], ['Manufacturer', 'Manufacturers']]),
+        + G('Registrations') + granted([['Producers', 'Producer'], ['Manufacturers', 'Manufacturer']]) + regReport(rc, [['Producer', 'Producers'], ['Manufacturer', 'Manufacturers']])
+        + G('Company list') + dirBlock(['Producer', 'Manufacturer'], 'All producers and manufacturers'),
       transfer: '<div class="na">The E-Waste portal does not publish credit transfers between companies, so there is nothing to show here.</div>',
     });
+    initDirs();
   }
 
   // ---- pages: one per portal, switched in place (no reload); the day is kept in the address after # ----
