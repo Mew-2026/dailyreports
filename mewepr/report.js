@@ -221,7 +221,21 @@
       recLeft = recLeft.filter((c) => !R.includes(c));
       prodLeft = prodLeft.filter((c) => !P.includes(c));
     }
-    const pairs = merge([...of(K.sec.used).filter((c) => c.to), ...byDay], (c) => who(c) + '|' + c.to.name + '|' + c.item + '|' + !!c.byDay);   // one row per metal   // recycler rise matched with a producer rise
+    // Only-seller matching: when, for one metal on one day, a single recycler is the only one with unmatched sales
+    // and the unmatched purchases of several producers add up to the same amount (within the 0.001 rounding of each
+    // figure), every one of those producers bought from that recycler.
+    for (const item of new Set(recLeft.map((c) => c.item))) {
+      const R = recLeft.filter((c) => c.item === item);
+      const P = prodLeft.filter((c) => c.item === item && !(c.at < K.from));
+      if (!R.length || P.length < 2 || new Set(R.map((c) => c.name + "|" + c.state)).size !== 1) continue;
+      const sum = (l) => l.reduce((t, c) => t + (+c.delta || 0), 0);
+      if (Math.abs(sum(R) - sum(P)) > 0.0005 * (R.length + P.length)) continue;
+      const r0 = R[R.length - 1];
+      for (const p of P) byDay.push({ ...r0, delta: p.delta, at: p.at, old: undefined, new: undefined, byDay: "seller", to: { name: p.name, state: p.state, city: p.city, target: p.target } });
+      recLeft = recLeft.filter((c) => !R.includes(c));
+      prodLeft = prodLeft.filter((c) => !P.includes(c));
+    }
+    const pairs = merge([...of(K.sec.used).filter((c) => c.to), ...byDay], (c) => who(c) + '|' + c.to.name + '|' + c.item + '|' + String(c.byDay || ''));   // one row per metal   // recycler rise matched with a producer rise
     const gen = merge(of(K.sec.gen), who);
     const tg = merge(of(K.sec.target), who);
     const lostRec = merge(recLeft, who);
@@ -233,9 +247,9 @@
         { h: 'Recycler net available', num: true, v: (r) => t3(r.avail) },
         { h: 'Producer target', num: true, v: (r) => t3(r.to?.target) },
         credit(`${K.word}s transferred`),
-        ...(byDay.length ? [{ h: 'Matched by', html: true, v: (r) => (r.byDay ? '<span class="pill y nw">Day total</span>' : '<span class="pill g nw">Exact</span>') }] : [])], pairs,
+        ...(byDay.length ? [{ h: 'Matched by', html: true, v: (r) => (r.byDay === 'seller' ? '<span class="pill y nw">Only seller</span>' : r.byDay ? '<span class="pill y nw">Day total</span>' : '<span class="pill g nw">Exact</span>') }] : [])], pairs,
       { total: { label: `Total ${K.word.toLowerCase()} transfer`, value: creditTotal(pairs) }, empty: `No ${K.word.toLowerCase()} transfers`, group: { key: (r) => r.name + '|' + r.to?.name, cols: 6 } }) +
-      hint((recNote ? recNote + ' ' : '') + K.pairNote + (byDay.length ? ' “Day total”: the portal’s two sides updated at different times, so amounts differ per hour, but all unmatched sales of the day add up exactly to what the only buying producer received.' : '')));
+      hint((recNote ? recNote + ' ' : '') + K.pairNote + (byDay.some((c) => c.byDay === true) ? ' “Day total”: the portal’s two sides updated at different times, so amounts differ per hour, but all unmatched sales of the day add up exactly to what the only buying producer received.' : '') + (byDay.some((c) => c.byDay === 'seller') ? ' “Only seller”: one recycler was the only seller of that metal that day, and what the buying producers received adds up to its sale (each portal figure is rounded to 0.001, so totals can differ by a few thousandths).' : '')));
     T.producer += blk(H3(tg, 1, 'Target generated', 'producer companies') +
       table([...co('Producer'), ...(K.yearCol ? [K.yearCol] : ic), { h: 'Target now', num: true, v: (r) => t3(r.new) }, credit('New target')], tg,
         { total: { label: 'Total target generated', value: creditTotal(tg) }, empty: 'No new targets', group: { key: (r) => r.name + '|' + r.state, cols: 3 }, expand: xo(3) }));
