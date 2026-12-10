@@ -11,7 +11,8 @@
   {"at":"2026-12-10T10:07:33.900Z","count":12,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-10T11:17:13.097Z","count":21,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-10T12:31:48.938Z","count":19,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-10T13:26:38.978Z","count":12,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-10T13:26:38.978Z","count":12,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-10T14:38:46.920Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-09T19:17:27.478Z","section":"Dashboard","name":"Copper – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Generated","type":"VALUE CHANGED","old":"26,446.673893","new":"26,449.213893"},
@@ -130,6 +131,8 @@
   {"at":"2026-12-10T13:26:38.978Z","section":"Producer","name":"TEJ CONTROL SYSTEMS PRIVATE LIMITED","state":"Maharashtra","city":"Thane","key":"REG|Producer|98580","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
   {"at":"2026-12-10T13:26:38.978Z","section":"Producer","name":"VICOSPHI TECHNOLOGIES PRIVATE LIMITED","state":"Gujarat","city":"Jamnagar","key":"REG|Producer|98571","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
   {"at":"2026-12-10T13:26:38.978Z","section":"Producer","name":"VIJAY FLEXI PACKAGING INDUSTRIES","state":"Tamil Nadu","city":"Virudhunagar","key":"REG|Producer|98105","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB"},
-  {"at":"2026-12-10T13:26:38.978Z","section":"Recycler","name":"VEERA WASTE MANAGEMENT SYSTEMS","state":"Andhra Pradesh","city":"Visakhapatnam","key":"REG|Recycler|5038232","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB"}
+  {"at":"2026-12-10T13:26:38.978Z","section":"Recycler","name":"VEERA WASTE MANAGEMENT SYSTEMS","state":"Andhra Pradesh","city":"Visakhapatnam","key":"REG|Recycler|5038232","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB"},
+  {"at":"2026-12-10T14:38:46.920Z","section":"Dashboard","name":"Iron – Credits Transferred","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Transferred","type":"VALUE CHANGED","old":"2,34,117.129949","new":"2,34,617.129949"},
+  {"at":"2026-12-10T14:38:46.920Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"2,96,017.852539","new":"2,95,517.852539"}
  ]
 }
