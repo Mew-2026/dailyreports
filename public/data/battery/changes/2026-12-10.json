@@ -2,11 +2,30 @@
  "date": "2026-12-10",
  "runs": [
   {"at":"2026-12-09T19:17:27.466Z","count":0,"baseline":false,"warnings":[],"source":"manual"},
-  {"at":"2026-12-10T04:40:11.957Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-10T04:40:11.957Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-10T05:47:14.844Z","count":18,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-10T04:40:11.957Z","section":"Dashboard","name":"Producer – Total Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Total Received","type":"VALUE CHANGED","old":"6966","new":"6967"},
   {"at":"2026-12-10T04:40:11.957Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"216","new":"206"},
-  {"at":"2026-12-10T04:40:11.957Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1298","new":"1309"}
+  {"at":"2026-12-10T04:40:11.957Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1298","new":"1309"},
+  {"at":"2026-12-10T05:47:14.844Z","section":"Dashboard","name":"Lithium – EPR Target (t)","state":"EPR Targets","city":"","key":"METRIC|EPR Targets|Lithium|EPR Target (t)","type":"VALUE CHANGED","old":"86106.129","new":"86106.533"},
+  {"at":"2026-12-10T05:47:14.844Z","section":"Dashboard","name":"Lithium – Credits Procured (t)","state":"EPR Targets","city":"","key":"METRIC|EPR Targets|Lithium|Credits Procured (t)","type":"VALUE CHANGED","old":"719.372","new":"719.478"},
+  {"at":"2026-12-10T05:47:14.844Z","section":"Dashboard","name":"Nickel – EPR Target (t)","state":"EPR Targets","city":"","key":"METRIC|EPR Targets|Nickel|EPR Target (t)","type":"VALUE CHANGED","old":"2270.639","new":"2271.137"},
+  {"at":"2026-12-10T05:47:14.844Z","section":"Dashboard","name":"Cobalt – EPR Target (t)","state":"EPR Targets","city":"","key":"METRIC|EPR Targets|Cobalt|EPR Target (t)","type":"VALUE CHANGED","old":"6692.574","new":"6695.362"},
+  {"at":"2026-12-10T05:47:14.844Z","section":"Dashboard","name":"Manganese – EPR Target (t)","state":"EPR Targets","city":"","key":"METRIC|EPR Targets|Manganese|EPR Target (t)","type":"VALUE CHANGED","old":"6889.484","new":"6893.346"},
+  {"at":"2026-12-10T05:47:14.844Z","section":"Dashboard","name":"Iron – EPR Target (t)","state":"EPR Targets","city":"","key":"METRIC|EPR Targets|Iron|EPR Target (t)","type":"VALUE CHANGED","old":"8873.458","new":"8875.695"},
+  {"at":"2026-12-10T05:47:14.844Z","section":"Dashboard","name":"Aluminium – EPR Target (t)","state":"EPR Targets","city":"","key":"METRIC|EPR Targets|Aluminium|EPR Target (t)","type":"VALUE CHANGED","old":"3264.232","new":"3265.638"},
+  {"at":"2026-12-10T05:47:14.844Z","section":"Dashboard","name":"Copper – EPR Target (t)","state":"EPR Targets","city":"","key":"METRIC|EPR Targets|Copper|EPR Target (t)","type":"VALUE CHANGED","old":"3552.2","new":"3553.785"},
+  {"at":"2026-12-10T05:47:14.844Z","section":"Dashboard","name":"Zinc – EPR Target (t)","state":"EPR Targets","city":"","key":"METRIC|EPR Targets|Zinc|EPR Target (t)","type":"VALUE CHANGED","old":"6441.986","new":"6444.013"},
+  {"at":"2026-12-10T05:47:14.844Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"206","new":"203"},
+  {"at":"2026-12-10T05:47:14.844Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1309","new":"1312"},
+  {"at":"2026-12-10T05:47:14.844Z","section":"Dashboard","name":"Lithium – Credits Generated (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lithium|Credits Generated (t)","type":"VALUE CHANGED","old":"892.604","new":"893.032"},
+  {"at":"2026-12-10T05:47:14.844Z","section":"Dashboard","name":"Lithium – Credits Transferred (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lithium|Credits Transferred (t)","type":"VALUE CHANGED","old":"719.372","new":"719.478"},
+  {"at":"2026-12-10T05:47:14.844Z","section":"Dashboard","name":"Lithium – Credits Available (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lithium|Credits Available (t)","type":"VALUE CHANGED","old":"173.232","new":"173.554"},
+  {"at":"2026-12-10T05:47:14.844Z","section":"Dashboard","name":"Nickel – Credits Generated (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Nickel|Credits Generated (t)","type":"VALUE CHANGED","old":"1758.347","new":"1759.347"},
+  {"at":"2026-12-10T05:47:14.844Z","section":"Dashboard","name":"Nickel – Credits Available (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Nickel|Credits Available (t)","type":"VALUE CHANGED","old":"835.934","new":"836.934"},
+  {"at":"2026-12-10T05:47:14.844Z","section":"Dashboard","name":"Manganese – Credits Generated (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Manganese|Credits Generated (t)","type":"VALUE CHANGED","old":"4306.969","new":"4309.633"},
+  {"at":"2026-12-10T05:47:14.844Z","section":"Dashboard","name":"Manganese – Credits Available (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Manganese|Credits Available (t)","type":"VALUE CHANGED","old":"2304.748","new":"2307.412"}
  ]
 }

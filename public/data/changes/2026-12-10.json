@@ -2,11 +2,15 @@
  "date": "2026-12-10",
  "runs": [
   {"at":"2026-12-09T19:17:27.466Z","count":0,"baseline":false,"warnings":[],"source":"manual"},
-  {"at":"2026-12-09T20:01:52.248Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-09T20:01:52.248Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-10T05:47:14.844Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-09T20:01:52.248Z","section":"Summary","type":"COUNT CHANGED","name":"Applications Received (Total)","state":"Producers","city":"","old":"259","new":"258","key":"SUMMARY|Producers|Applications Received (Total)"},
   {"at":"2026-12-09T20:01:52.248Z","section":"Summary","type":"COUNT CHANGED","name":"Incomplete","state":"Producers","city":"","old":"107","new":"106","key":"SUMMARY|Producers|Incomplete"},
-  {"at":"2026-12-09T20:01:52.248Z","section":"Producer","type":"REMOVED","name":"Avinash Laxman Shukla","state":"Maharashtra","city":"Pune","old":"Incomplete","new":"","key":"APP|Producer|AVINASH LAXMAN SHUKLA|26-2 VINODE CHAL , MARUNJE ROAD, HINJEWADI, PUNE|14-12-2025"}
+  {"at":"2026-12-09T20:01:52.248Z","section":"Producer","type":"REMOVED","name":"Avinash Laxman Shukla","state":"Maharashtra","city":"Pune","old":"Incomplete","new":"","key":"APP|Producer|AVINASH LAXMAN SHUKLA|26-2 VINODE CHAL , MARUNJE ROAD, HINJEWADI, PUNE|14-12-2025"},
+  {"at":"2026-12-10T05:47:14.844Z","section":"Summary","type":"COUNT CHANGED","name":"Applications Received (Total)","state":"Producers","city":"","old":"258","new":"259","key":"SUMMARY|Producers|Applications Received (Total)"},
+  {"at":"2026-12-10T05:47:14.844Z","section":"Summary","type":"COUNT CHANGED","name":"Under Process","state":"Producers","city":"","old":"28","new":"29","key":"SUMMARY|Producers|Under Process"},
+  {"at":"2026-12-10T05:47:14.844Z","section":"Producer","type":"NEW ENTRY","name":"NILAY YOGESHBHAI SHAH","state":"Gujarat","city":"Ahmedabad","old":"","new":"Under Process","key":"APP|Producer|NILAY YOGESHBHAI SHAH|BALAJI ESTATE, 1-2, OPP. AVTAR HOTEL, NAROL ISANPUR HIGHWAY, ISANPUR|06-05-2026"}
  ]
 }
