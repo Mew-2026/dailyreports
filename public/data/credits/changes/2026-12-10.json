@@ -5,7 +5,8 @@
   {"at":"2026-12-10T05:47:14.859Z","count":13,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-10T07:10:00.989Z","count":15,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-10T10:07:33.903Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-10T11:17:13.101Z","count":1,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-10T11:17:13.101Z","count":1,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-10T12:31:48.941Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-10T05:47:14.859Z","section":"Battery – EPR targets generated (producers)","type":"CREDITS","key":"BATT|lithium|101","name":"Sony India Private Limited","gst":"07AABCS1571Q1ZY","state":"Delhi","city":"New Delhi","item":"Lithium","old":2.577,"new":2.981,"delta":0.404},
@@ -36,9 +37,13 @@
   {"at":"2026-12-10T07:10:00.989Z","section":"Battery – EPR targets generated (producers)","type":"CREDITS","key":"BATT|zinc|101","name":"Sony India Private Limited","gst":"07AABCS1571Q1ZY","state":"Delhi","city":"New Delhi","item":"Zinc","old":6.555,"new":7.867,"delta":1.312},
   {"at":"2026-12-10T07:10:00.989Z","section":"Battery – credits transferred (recyclers)","type":"CREDITS","key":"BATR|lithium|5810","name":"ADS RECYCLING PRIVATE LIMITED","gst":"","state":"Uttar Pradesh","city":"Meerut","item":"Lithium","old":4.341,"new":4.475,"delta":0.134,"avail":0.011},
   {"at":"2026-12-10T07:10:00.989Z","section":"Battery – credits generated (recyclers)","type":"CREDITS","key":"BATG|lithium|5810","name":"ADS RECYCLING PRIVATE LIMITED","gst":"","state":"Uttar Pradesh","city":"Meerut","item":"Lithium","old":4.341,"new":4.485,"delta":0.144,"avail":0.011},
-  {"at":"2026-12-10T11:17:13.101Z","section":"Battery – EPR targets generated (producers)","type":"CREDITS","key":"BATT|lithium|2498","name":"MOBI OCEAN TECHNOLOGIES PRIVATE LIMITED","gst":"07AAJCM9384M1ZL","state":"Delhi","city":"South Delhi","item":"Lithium","old":0.005,"new":0.014,"delta":0.009}
+  {"at":"2026-12-10T11:17:13.101Z","section":"Battery – EPR targets generated (producers)","type":"CREDITS","key":"BATT|lithium|2498","name":"MOBI OCEAN TECHNOLOGIES PRIVATE LIMITED","gst":"07AAJCM9384M1ZL","state":"Delhi","city":"South Delhi","item":"Lithium","old":0.005,"new":0.014,"delta":0.009},
+  {"at":"2026-12-10T12:31:48.941Z","section":"Battery – credits bought (producers)","type":"CREDITS","key":"BAT|copper|752","name":"RELIANCE PROJECTS & PROPERTY MANAGEMENT SERVICES LIMITED","gst":"27AAJCR6636B2ZB","state":"Gujarat","city":"Gujarat","item":"Copper","old":0,"new":16.18,"delta":16.18,"target":563.449388},
+  {"at":"2026-12-10T12:31:48.941Z","section":"Battery – credits bought (producers)","type":"CREDITS","key":"BAT|copper|166","name":"Mahindra & Mahindra Limited","gst":"27AAACM3025E1ZZ","state":"Maharashtra","city":"Mumbai City","item":"Copper","old":13.513,"new":26.964488,"delta":13.451,"target":26.963865},
+  {"at":"2026-12-10T12:31:48.941Z","section":"Battery – credits transferred (recyclers)","type":"CREDITS","key":"BATR|copper|2499","name":"LOHUM CLEANTECH PRIVATE LIMITED","gst":"","state":"Uttar Pradesh","city":"Gautam Buddha Nagar","item":"Copper","old":1176.9,"new":1206.531455,"delta":29.631,"avail":0.518137},
+  {"at":"2026-12-10T12:31:48.941Z","section":"Battery – credits generated (recyclers)","type":"CREDITS","key":"BATG|copper|2499","name":"LOHUM CLEANTECH PRIVATE LIMITED","gst":"","state":"Uttar Pradesh","city":"Gautam Buddha Nagar","item":"Copper","old":1176.905,"new":1207.049592,"delta":30.145,"avail":0.518137}
  ],
- "national": {"Lithium":0.24},
+ "national": {"Lithium":0.24,"Copper":29.631},
  "decreases": [
   {"at":"2026-12-10T10:07:33.903Z","section":"Battery – credits bought (producers)","key":"BAT|nickel|101","name":"Sony India Private Limited","item":"Nickel","old":2.6,"new":2.3,"delta":-0.3},
   {"at":"2026-12-10T10:07:33.903Z","section":"Battery – credits bought (producers)","key":"BAT|aluminium|101","name":"Sony India Private Limited","item":"Aluminium","old":2.06,"new":1.06,"delta":-1},

@@ -5,7 +5,8 @@
   {"at":"2026-12-09T20:01:52.248Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-10T05:47:14.844Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-10T08:18:56.999Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-10T08:31:17.775Z","count":1,"baseline":false,"warnings":[],"source":"manual"}
+  {"at":"2026-12-10T08:31:17.775Z","count":1,"baseline":false,"warnings":[],"source":"manual"},
+  {"at":"2026-12-10T12:31:48.933Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-09T20:01:52.248Z","section":"Summary","type":"COUNT CHANGED","name":"Applications Received (Total)","state":"Producers","city":"","old":"259","new":"258","key":"SUMMARY|Producers|Applications Received (Total)"},
@@ -17,6 +18,9 @@
   {"at":"2026-12-10T08:18:56.999Z","section":"Summary","type":"COUNT CHANGED","name":"Under Process","state":"Recyclers","city":"","old":"57","new":"58","key":"SUMMARY|Recyclers|Under Process"},
   {"at":"2026-12-10T08:18:56.999Z","section":"Summary","type":"COUNT CHANGED","name":"Incomplete","state":"Recyclers","city":"","old":"88","new":"87","key":"SUMMARY|Recyclers|Incomplete"},
   {"at":"2026-12-10T08:18:56.999Z","section":"Recycler","type":"STATUS CHANGED","name":"SHRI SHYAM OILS","state":"Uttar Pradesh","city":"Hapur","old":"Incomplete","new":"Under Process","key":"APP|Recycler|SHRI SHYAM OILS|KHASRA NO 87 MODINAGAR ROAD, ABDULLAPUR BASANTPUR URF FARID|25-03-2026"},
-  {"at":"2026-12-10T08:31:17.775Z","section":"Collection Agent","type":"REMOVED","name":"MANOHAR LAL","state":"Himachal Pradesh","city":"Solan","old":"Incomplete","new":"","key":"APP|Collection Agent|MANOHAR LAL|VPO MANPURA, TEH. NALAGARH|21-09-2026"}
+  {"at":"2026-12-10T08:31:17.775Z","section":"Collection Agent","type":"REMOVED","name":"MANOHAR LAL","state":"Himachal Pradesh","city":"Solan","old":"Incomplete","new":"","key":"APP|Collection Agent|MANOHAR LAL|VPO MANPURA, TEH. NALAGARH|21-09-2026"},
+  {"at":"2026-12-10T12:31:48.933Z","section":"Summary","type":"COUNT CHANGED","name":"Applications Received (Total)","state":"Producers","city":"","old":"259","new":"260","key":"SUMMARY|Producers|Applications Received (Total)"},
+  {"at":"2026-12-10T12:31:48.933Z","section":"Summary","type":"COUNT CHANGED","name":"Incomplete","state":"Producers","city":"","old":"106","new":"107","key":"SUMMARY|Producers|Incomplete"},
+  {"at":"2026-12-10T12:31:48.933Z","section":"Producer","type":"NEW ENTRY","name":"Avinash Laxman Shukla","state":"Maharashtra","city":"Pune","old":"","new":"Incomplete","key":"APP|Producer|AVINASH LAXMAN SHUKLA|26-2 VINODE CHAL , MARUNJE ROAD, HINJEWADI, PUNE|14-12-2025"}
  ]
 }
