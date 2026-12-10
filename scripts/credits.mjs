@@ -168,13 +168,13 @@ async function usedOil() {
         const kg = num(p.total_denomination) || 0;
         if (kg > 0) {
           const bk = gst || clean(p.company_name).toUpperCase(), b = bought.get(bk);
-          const v = Math.round(kg) / 1000;
+          const v = Math.round(kg * 1000) / 1e6;   // kg -> tonnes, every decimal the portal gives
           if (!b || v > b.value || (v === b.value && t > 0)) bought.set(bk, { key: `UOB|${bk}`, section: 'usedOilBought', name: clean(p.company_name), gst, state: title(clean(p.state_name)),
-            city: cityOf(p.registered_address, p.state_name), item: 'Used oil', value: v, ...(t > 0 ? { target: Math.round(t * 1000) / 1000 } : b?.target != null ? { target: b.target } : {}) });
+            city: cityOf(p.registered_address, p.state_name), item: 'Used oil', value: v, ...(t > 0 ? { target: Math.round(t * 1e6) / 1e6 } : b?.target != null ? { target: b.target } : {}) });
         }
         if (t <= 0) continue;
         rows.push({ key: `UOT|${y.fy}|${gst || clean(p.company_name).toUpperCase()}`, section: 'usedOilTarget', name: clean(p.company_name), gst, state: title(clean(p.state_name)),
-          city: cityOf(p.registered_address, p.state_name), item: `Used oil FY ${y.fy}`, value: Math.round(t * 1000) / 1000 });
+          city: cityOf(p.registered_address, p.state_name), item: `Used oil FY ${y.fy}`, value: Math.round(t * 1e6) / 1e6 });
       }
     }
     rows.push(...bought.values());
@@ -262,7 +262,7 @@ export function buildUpdate({ at, cur, empty = [], errors = [] }, state, { sourc
       if (!known.has(r.section)) { moved = true; continue; }   // saved now, compared from the next check on
       const old = pm.get(r.key)?.value ?? 0;
       // files saved before 6-decimal figures held 3 decimals: compare like with like once, so rounding is not a transfer
-      const cmp = prev.precision === 6 || !String(r.key).startsWith('BAT') ? r.value : Math.round(r.value * 1000) / 1000;
+      const cmp = prev.precision === 6 ? r.value : Math.round(r.value * 1000) / 1000;
       const delta = Math.round((cmp - old) * 1e6) / 1e6;
       if (delta !== 0 || !pm.has(r.key)) moved = true;
       if (delta < 0) drops.push({ at, section: SECTIONS[r.section], key: r.key, name: r.name, item: r.item, old, new: r.value, delta });

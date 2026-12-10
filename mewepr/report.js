@@ -133,7 +133,7 @@
 
   // total of credits; when several metals are mixed, total each metal separately
   function creditTotal(rows) {
-    return num(Math.round(rows.reduce((t, r) => t + (+r.delta || 0), 0) * 1e6) / 1e6, 6, 3);
+    return t3(Math.round(rows.reduce((t, r) => t + (+r.delta || 0), 0) * 1e6) / 1e6);
   }
 
 
@@ -159,7 +159,12 @@
   }
 
   const blk = (inner) => `<div class="blk">${inner}</div>`;
-  const t3 = (v) => (v == null ? '–' : num(v, 6, 3));   // the portal keeps 6 decimals: show them, at least 3
+  // credit figures with the decimals the portal itself shows: Battery always 6, Used Oil as the figure is (up to 6)
+  let DP = [6, 6];
+  // Battery figures were saved with 3 decimals until the 10 Dec evening check, with the portal's 6 from then on
+  const SIX_FROM = '2026-12-10T12:00:00Z';
+  const batDp = (d) => (d < '2026-12-10' ? [3, 3] : d === '2026-12-10' ? [3, 6] : [6, 6]);
+  const t3 = (v) => (v == null ? '–' : num(v, DP[1], DP[0]));
   const credit = (h) => ({ h, num: true, v: (r) => t3(r.delta) });
   const co = (h, f = (r) => r) => [
     { h, html: true, v: (r) => coLink(f(r).name), cls: 'co' },
@@ -179,6 +184,7 @@
   // ---- credit report (same rules as the main site's Credit Transfers page) ----
   // K: sec {bought, used, target, gen}, from (first check with both sides read), itemCol (column for c.item), notes
   function creditReport(changes, runs, K) {
+    DP = K.dp || [6, 6];
     const of = (sec) => changes.filter((c) => c.section === sec);
     const lastRun = runs.length ? runs[runs.length - 1].at : null;
     const recNote = lastRun && lastRun > K.from ? '' : K.fromNote;
@@ -203,39 +209,82 @@
     // all metals: company rows by default, metal-wise rows behind a toggle
     const xo = (lead) => (K.combine ? { lead } : undefined);
     const H3 = (list, ...a) => (K.combine && list.some((r) => r.parts?.length > 1) ? h3(...a).slice(0, -5) + ('<button type="button" class="mw" aria-pressed="false" title="Show every metal under each company">Show metal-wise</button></h3>') : h3(...a));
-    // Day-total matching. The portal's recycler and producer figures can update an hour apart or split a sale
-    // differently (197 + 20 sold, 198 + 19 received), so exact matching misses some sales. When, for one metal on one day,
-    // every unmatched purchase belongs to a single producer and the unmatched sales add up to exactly the same amount,
-    // those sales can only have gone to that producer. Purchases made before recycler figures were saved are left out.
+    // Adds-up matching. CPCB publishes no pairs, and one sale is often split across several buyers (or one buyer
+    // buys from several sellers, or the two sides update an hour apart). For each metal, first within one hourly
+    // check and then across the day, a recycler's unmatched sales are matched to the one set of producer purchases
+    // that adds up to them exactly (and the other way round). If no set, or more than one set, adds up, nothing is
+    // matched and both sides stay untraceable. Battery figures saved before the 10 Dec evening check held 3 decimals, so for those each figure
+    // may be off by up to 0.0005. Purchases made before recycler figures were saved are left out.
     let recLeft = of(K.sec.used).filter((c) => !c.to);
-    let prodLeft = of(K.sec.bought).filter((c) => !c.from);
+    let prodLeft = of(K.sec.bought).filter((c) => !c.from && !(c.at < K.from));
+    const lostEarly = of(K.sec.bought).filter((c) => !c.from && c.at < K.from);
     const byDay = [], gaps = [];
+    const sumD = (l) => l.reduce((t, c) => t + (+c.delta || 0), 0);
+    const fine = (l) => l.some((c) => Math.abs(+c.delta * 1000 - Math.round(+c.delta * 1000)) > 1e-6);
+    // the subset of pool closest to target, within the margin (exact for 6-decimal figures); null when none fits,
+    // or when two different subsets fit equally well
+    const subsetSum = (pool, target, coarse, own) => {
+      const xs = [...pool].sort((a, b) => b.delta - a.delta);
+      const tol = (n) => (coarse ? 0.0005 * (n + own) : 0.000002);
+      const rest = xs.map((_, i) => sumD(xs.slice(i)));
+      let best = null, bestD = Infinity, ties = 0, steps = 0;
+      const go = (i, acc, pick) => {
+        if (++steps > 200000) return;
+        if (pick.length) {
+          const d = Math.abs(acc - target);
+          if (d <= tol(pick.length)) {
+            if (d < bestD - 1e-9) { best = [...pick]; bestD = d; ties = 0; } else if (Math.abs(d - bestD) <= 1e-9) ties++;
+          }
+        }
+        if (i >= xs.length || acc - tol(xs.length) > target || acc + rest[i] + tol(xs.length) < target) return;
+        pick.push(xs[i]); go(i + 1, acc + +xs[i].delta, pick); pick.pop(); go(i + 1, acc, pick);
+      };
+      go(0, 0, []);
+      return best && !ties && steps <= 200000 ? best : null;
+    };
+    const party = (p) => ({ name: p.name, state: p.state, city: p.city, target: p.target });
     for (const item of new Set(recLeft.map((c) => c.item))) {
-      const R = recLeft.filter((c) => c.item === item);
-      const P = prodLeft.filter((c) => c.item === item && !(c.at < K.from));
-      if (!R.length || !P.length || new Set(P.map((c) => c.name + '|' + c.state)).size !== 1) continue;
-      const sum = (l) => l.reduce((t, c) => t + (+c.delta || 0), 0);
-      if (Math.abs(sum(R) - sum(P)) > 0.0005) continue;
-      const b = P[P.length - 1];
-      for (const c of R) byDay.push({ ...c, byDay: true, to: { name: b.name, state: b.state, city: b.city, target: b.target } });
-      recLeft = recLeft.filter((c) => !R.includes(c));
-      prodLeft = prodLeft.filter((c) => !P.includes(c));
+      for (const scope of ['hour', 'day']) {
+        const keyOf = (c) => (scope === 'hour' ? c.at : '');
+        let progress = true;
+        while (progress) {
+          progress = false;
+          const R = recLeft.filter((c) => c.item === item), P = prodLeft.filter((c) => c.item === item);
+          if (!R.length || !P.length) break;
+          // one recycler's sales -> the producers that bought them
+          const recG = new Map();
+          for (const c of R) { const k = who(c) + '|' + keyOf(c); if (!recG.has(k)) recG.set(k, []); recG.get(k).push(c); }
+          for (const g of recG.values()) {
+            const pool = P.filter((p) => keyOf(p) === keyOf(g[0]) && prodLeft.includes(p));
+            const coarse = !fine([...g, ...pool]);
+            const s = subsetSum(pool, sumD(g), coarse, g.length);
+            if (!s) continue;
+            const r0 = g[g.length - 1];
+            if (coarse && Math.abs(sumD(g) - sumD(s)) > 0.0005) gaps.push(`${r0.name} sold ${t3(sumD(g))} ${item}, its buyers received ${t3(sumD(s))}: the ${t3(Math.abs(sumD(g) - sumD(s)))} difference comes from the 3-decimal figures saved before the evening of 10 Dec, not a missing buyer.`);
+            if (s.length === 1 && g.length > 1) for (const c of g) byDay.push({ ...c, byDay: true, to: party(s[0]) });
+            else for (const p of s) byDay.push({ ...r0, delta: p.delta, at: p.at, old: undefined, new: undefined, byDay: true, to: party(p) });
+            recLeft = recLeft.filter((c) => !g.includes(c));
+            prodLeft = prodLeft.filter((c) => !s.includes(c));
+            progress = true;
+          }
+          if (progress) continue;
+          // one producer's purchases -> the recycler sales that make them up
+          const prodG = new Map();
+          for (const c of P) { const k = who(c) + '|' + keyOf(c); if (!prodG.has(k)) prodG.set(k, []); prodG.get(k).push(c); }
+          for (const g of prodG.values()) {
+            const pool = recLeft.filter((r) => r.item === item && keyOf(r) === keyOf(g[0]));
+            const coarse = !fine([...g, ...pool]);
+            const s = subsetSum(pool, sumD(g), coarse, g.length);
+            if (!s) continue;
+            for (const c of s) byDay.push({ ...c, byDay: true, to: party(g[g.length - 1]) });
+            recLeft = recLeft.filter((c) => !s.includes(c));
+            prodLeft = prodLeft.filter((c) => !g.includes(c));
+            progress = true;
+          }
+        }
+      }
     }
-    // Only-seller matching: when, for one metal on one day, a single recycler is the only one with unmatched sales
-    // and the unmatched purchases of several producers add up to the same amount (within the 0.001 rounding of each
-    // figure), every one of those producers bought from that recycler.
-    for (const item of new Set(recLeft.map((c) => c.item))) {
-      const R = recLeft.filter((c) => c.item === item);
-      const P = prodLeft.filter((c) => c.item === item && !(c.at < K.from));
-      if (!R.length || P.length < 2 || new Set(R.map((c) => c.name + "|" + c.state)).size !== 1) continue;
-      const sum = (l) => l.reduce((t, c) => t + (+c.delta || 0), 0);
-      if (Math.abs(sum(R) - sum(P)) > 0.0005 * (R.length + P.length)) continue;
-      const r0 = R[R.length - 1];
-      if (Math.abs(sum(R) - sum(P)) > 0.0005) gaps.push(`${r0.name} sold ${t3(sum(R))} ${item}, its buyers received ${t3(sum(P))}: the ${t3(Math.abs(sum(R) - sum(P)))} difference is rounding on the portal, not a missing buyer.`);
-      for (const p of P) byDay.push({ ...r0, delta: p.delta, at: p.at, old: undefined, new: undefined, byDay: "seller", to: { name: p.name, state: p.state, city: p.city, target: p.target } });
-      recLeft = recLeft.filter((c) => !R.includes(c));
-      prodLeft = prodLeft.filter((c) => !P.includes(c));
-    }
+    prodLeft = [...prodLeft, ...lostEarly];
     const pairs = merge([...of(K.sec.used).filter((c) => c.to), ...byDay], (c) => who(c) + '|' + c.to.name + '|' + c.item + '|' + String(c.byDay || ''));   // one row per metal   // recycler rise matched with a producer rise
     const gen = merge(of(K.sec.gen), who);
     const tg = merge(of(K.sec.target), who);
@@ -248,9 +297,9 @@
         { h: 'Recycler net available', num: true, v: (r) => t3(r.avail) },
         { h: 'Producer target', num: true, v: (r) => t3(r.to?.target) },
         credit(`${K.word}s transferred`),
-        ...(byDay.length ? [{ h: 'Matched by', html: true, v: (r) => (r.byDay === 'seller' ? '<span class="pill y nw">Only seller</span>' : r.byDay ? '<span class="pill y nw">Day total</span>' : '<span class="pill g nw">Exact</span>') }] : [])], pairs,
+        ...(byDay.length ? [{ h: 'Matched by', html: true, v: (r) => (r.byDay ? '<span class="pill y nw">Adds up</span>' : '<span class="pill g nw">Exact</span>') }] : [])], pairs,
       { total: { label: `Total ${K.word.toLowerCase()} transfer`, value: creditTotal(pairs) }, empty: `No ${K.word.toLowerCase()} transfers`, group: { key: (r) => r.name + '|' + r.to?.name, cols: 6 } }) +
-      hint((recNote ? recNote + ' ' : '') + K.pairNote + (byDay.some((c) => c.byDay === true) ? ' “Day total”: the portal’s two sides updated at different times, so amounts differ per hour, but all unmatched sales of the day add up exactly to what the only buying producer received.' : '') + (byDay.some((c) => c.byDay === 'seller') ? ' “Only seller”: one recycler was the only seller of that metal that day, and what the buying producers received adds up to its sale (each portal figure is rounded to 0.001, so totals can differ by a few thousandths).' : '') + (gaps.length ? ' ' + gaps.join(' ') : '')));
+      hint((recNote ? recNote + ' ' : '') + K.pairNote + (byDay.length ? ' “Adds up”: the sale was split between several buyers (or one buyer bought from several sellers), so no single figure matches, but these purchases add up exactly to that sale, and no other combination does.' : '') + (gaps.length ? ' ' + gaps.join(' ') : '')));
     T.producer += blk(H3(tg, 1, 'Target generated', 'producer companies') +
       table([...co('Producer'), ...(K.yearCol ? [K.yearCol] : ic), { h: 'Target now', num: true, v: (r) => t3(r.new) }, credit('New target')], tg,
         { total: { label: 'Total target generated', value: creditTotal(tg) }, empty: 'No new targets', group: { key: (r) => r.name + '|' + r.state, cols: 3 }, expand: xo(3) }));
@@ -500,6 +549,7 @@
     const B = (s) => e.credits.filter((c) => c.section === s);
     const metalsOf = (...lists) => [...new Set(lists.flat().map((c) => c.item))];
     const bt = B('batteryTarget'), bb = B('battery'), bg = B('batteryGenerated'), br = B('batteryRecycler');
+    DP = [6, 6];
     if (bt.length || bb.length) {
       const rows = metalsOf(bt, bb).map((m) => ({ m, target: (bt.find((c) => c.item === m) || bb.find((c) => c.item === m))?.[bt.find((c) => c.item === m) ? 'value' : 'target'], got: (bb.find((c) => c.item === m) || {}).value ?? (bt.find((c) => c.item === m) || {}).credits }));
       h += G('Battery credits') + h3(n++, 'As a producer', 'EPR target and credits received, current year') + table([
@@ -515,10 +565,11 @@
     }
     // used oil
     const ut = B('usedOilTarget'), ub = B('usedOilBought');
+    DP = [0, 6];
     if (e.certs || ut.length || ub.length) {
       h += G('Used Oil certificates');
       if (e.certs) h += h3(n++, 'As a recycler', 'certificates generated, transferred and available') + table([
-        { h: 'Generated', num: true, v: (r) => num(r.generated, 2) }, { h: 'Transferred', num: true, v: (r) => num(r.transferred, 2) }, { h: 'Available', num: true, v: (r) => num(r.available, 2) },
+        { h: 'Generated', num: true, v: (r) => t3(r.generated) }, { h: 'Transferred', num: true, v: (r) => t3(r.transferred) }, { h: 'Available', num: true, v: (r) => t3(r.available) },
       ], [e.certs]);
       if (ut.length || ub.length) h += h3(n++, 'As a producer', 'EPR targets by year and certificates received') + table([
         { h: 'Item', v: (r) => r.item }, { h: 'Target', num: true, v: (r) => t3(r.section === 'usedOilTarget' ? r.value : r.target) }, { h: 'Certificates received', num: true, v: (r) => (r.section === 'usedOilBought' ? t3(r.value) : '–') },
@@ -529,7 +580,7 @@
     const hist = await companyHistory(key);
     if (COIDX.find((x) => x.key === coKey) !== e) return;   // another company was opened meanwhile
     const what = (c) => {
-      if (c.credit) return `${esc(c.item)}: ${t3(c.old)} → ${t3(c.new)} <span class="${+c.delta >= 0 ? 'up' : 'down'}">(${+c.delta >= 0 ? '+' : ''}${num(c.delta)})</span>`;
+      if (c.credit) { DP = c.stream !== 'Battery' ? [0, 6] : c.at < SIX_FROM ? [3, 3] : [6, 6]; return `${esc(c.item)}: ${t3(c.old)} → ${t3(c.new)} <span class="${+c.delta >= 0 ? 'up' : 'down'}">(${+c.delta >= 0 ? '+' : ''}${t3(c.delta)})</span>`; }
       const so = statusOf(c, 'old'), sn = statusOf(c, 'new');
       if (c.type === 'STATUS CHANGED' && so && sn) return `${stagePill(so)} → ${stagePill(sn)}`;
       if (c.type === 'NEW ENTRY' || c.type === 'NEW REGISTRATION') return `Added to the list ${sn ? stagePill(sn) : ''}`;
@@ -564,7 +615,7 @@
     const rows = all.filter((c) => metal === 'All' || c.item === metal);
 
     const C = creditReport(rows, data?.runs || [], {
-      sec: BAT_SEC, from: REC_FROM, word: 'Credit', unit: 'credits',
+      sec: BAT_SEC, from: REC_FROM, word: 'Credit', unit: 'credits', dp: batDp(d),
       combine: true,
       transferCol: { h: 'Metal', v: (r) => r.item, cls: 'sm' },
       fromNote: 'Recycler figures are saved from 8 Dec 2026 (after 11:45 am IST) onwards, so recycler-side rows start from then.',
@@ -637,7 +688,7 @@
     const recHead = h;
 
     const C = creditReport((cr?.changes || []).filter((c) => c.section.startsWith('Used Oil')), cr?.runs || [], {
-      sec: UO_SEC, from: UO_FROM, word: 'Certificate', unit: 'certificates',
+      sec: UO_SEC, from: UO_FROM, word: 'Certificate', unit: 'certificates', dp: [0, 6],
       yearCol: { h: 'Year', v: (r) => String(r.item).replace(/^Used oil /, ''), cls: 'sm' },
       fromNote: 'Producers’ certificates received are read from 8 Dec 2026 (about 4 pm IST) onwards; recycler sales before that cannot be matched to a buyer.',
       pairNote: 'CPCB does not publish who sold to whom: a pair is shown when a recycler’s certificates transferred and a producer’s certificates received rose by exactly the same amount on the same day.',
