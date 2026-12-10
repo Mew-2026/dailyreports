@@ -268,7 +268,7 @@
       all,
       fresh: all.filter((c) => c.type === 'NEW ENTRY'),
       granted: all.filter((c) => c.type === 'NEW REGISTRATION' || ((c.type === 'STATUS CHANGED' || c.type === 'NEW ENTRY') && isGranted(statusOf(c, 'new')))),
-      moved: all.filter((c) => c.type === 'STATUS CHANGED' && !isGranted(statusOf(c, 'new'))),
+      moved: all.filter((c) => (c.type === 'STATUS CHANGED' && !isGranted(statusOf(c, 'new'))) || c.type === 'REMOVED'),
       removed: all.filter((c) => c.type === 'REMOVED'),
     };
   };
@@ -280,11 +280,7 @@
     s += h3(n++, 'New granted');
     s += table([dateCol, ...co(label), ...extra, { h: 'Previous stage', v: (r) => (r.type === 'STATUS CHANGED' ? stagePill(statusOf(r, 'old')) : '<span class="muted">new</span>'), html: true }, { h: 'Stage', v: (r) => stagePill(statusOf(r, 'new') || 'Registration issued'), html: true }], p.granted, { empty: 'No new granted' });
     s += h3(n++, 'Stage change');
-    s += table([dateCol, ...co(label), ...extra, { h: 'Previous stage', v: (r) => stagePill(statusOf(r, 'old')), html: true }, { h: 'Current stage', v: (r) => stagePill(statusOf(r, 'new')), html: true }], p.moved, { empty: 'No stage changes' });
-    if (p.removed.length) {
-      s += h3(n++, 'Removed from the portal list');
-      s += table([dateCol, ...co(label), ...extra, { h: 'Last stage', v: (r) => stagePill(statusOf(r, 'old')), html: true }], p.removed);
-    }
+    s += table([dateCol, ...co(label), ...extra, { h: 'Previous stage', v: (r) => stagePill(statusOf(r, 'old')), html: true }, { h: 'Current stage', v: (r) => (r.type === 'REMOVED' ? '<span class="pill r">Not listed</span>' : stagePill(statusOf(r, 'new'))), html: true }], p.moved, { empty: 'No stage changes' });
     return s;
   }
   // a summary of every category, then the lists for categories that changed
@@ -292,7 +288,7 @@
     const rows = cats.map(([sec, label]) => ({ sec, label, ...regParts(changes, sec) }));
     const cnt = (k) => ({ h: k[0], num: true, html: true, v: (r) => (r[k[1]].length ? `<b>${r[k[1]].length}</b>` : '<span class="muted">0</span>') });
     let s = h3('Σ', 'Registrations – summary of the day');
-    s += table([{ h: 'Category', v: (r) => r.label, cls: 'co' }, cnt(['New registration', 'fresh']), cnt(['New granted', 'granted']), cnt(['Stage changes', 'moved']), cnt(['Removed', 'removed'])], rows);
+    s += table([{ h: 'Category', v: (r) => r.label, cls: 'co' }, cnt(['New registration', 'fresh']), cnt(['New granted', 'granted']), cnt(['Stage changes', 'moved'])], rows);
     for (const r of rows) {
       if (!r.all.length) continue;
       s += `<div class="group">${esc(r.label)}</div>`;
