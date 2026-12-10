@@ -264,3 +264,4 @@ body.solo .tabbar, body.solo .day { display: none; }
 .co-back a { color: var(--ink); }
 .co-hint { margin: 1rem .2rem; }
 #company { padding-top: 1rem; }
+.stag, td.sm { white-space: nowrap !important; }
