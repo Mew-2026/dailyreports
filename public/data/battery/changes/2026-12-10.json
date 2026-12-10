@@ -3,7 +3,8 @@
  "runs": [
   {"at":"2026-12-09T19:17:27.466Z","count":0,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-10T04:40:11.957Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-10T05:47:14.844Z","count":18,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-10T05:47:14.844Z","count":18,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-10T07:10:00.977Z","count":9,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-10T04:40:11.957Z","section":"Dashboard","name":"Producer – Total Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Total Received","type":"VALUE CHANGED","old":"6966","new":"6967"},
@@ -26,6 +27,15 @@
   {"at":"2026-12-10T05:47:14.844Z","section":"Dashboard","name":"Nickel – Credits Generated (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Nickel|Credits Generated (t)","type":"VALUE CHANGED","old":"1758.347","new":"1759.347"},
   {"at":"2026-12-10T05:47:14.844Z","section":"Dashboard","name":"Nickel – Credits Available (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Nickel|Credits Available (t)","type":"VALUE CHANGED","old":"835.934","new":"836.934"},
   {"at":"2026-12-10T05:47:14.844Z","section":"Dashboard","name":"Manganese – Credits Generated (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Manganese|Credits Generated (t)","type":"VALUE CHANGED","old":"4306.969","new":"4309.633"},
-  {"at":"2026-12-10T05:47:14.844Z","section":"Dashboard","name":"Manganese – Credits Available (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Manganese|Credits Available (t)","type":"VALUE CHANGED","old":"2304.748","new":"2307.412"}
+  {"at":"2026-12-10T05:47:14.844Z","section":"Dashboard","name":"Manganese – Credits Available (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Manganese|Credits Available (t)","type":"VALUE CHANGED","old":"2304.748","new":"2307.412"},
+  {"at":"2026-12-10T07:10:00.977Z","section":"Dashboard","name":"Lithium – Credits Procured (t)","state":"EPR Targets","city":"","key":"METRIC|EPR Targets|Lithium|Credits Procured (t)","type":"VALUE CHANGED","old":"719.478","new":"719.612"},
+  {"at":"2026-12-10T07:10:00.977Z","section":"Dashboard","name":"Manganese – EPR Target (t)","state":"EPR Targets","city":"","key":"METRIC|EPR Targets|Manganese|EPR Target (t)","type":"VALUE CHANGED","old":"6893.346","new":"6893.998"},
+  {"at":"2026-12-10T07:10:00.977Z","section":"Dashboard","name":"Iron – EPR Target (t)","state":"EPR Targets","city":"","key":"METRIC|EPR Targets|Iron|EPR Target (t)","type":"VALUE CHANGED","old":"8875.695","new":"8875.697"},
+  {"at":"2026-12-10T07:10:00.977Z","section":"Dashboard","name":"Zinc – EPR Target (t)","state":"EPR Targets","city":"","key":"METRIC|EPR Targets|Zinc|EPR Target (t)","type":"VALUE CHANGED","old":"6444.013","new":"6445.325"},
+  {"at":"2026-12-10T07:10:00.977Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"203","new":"201"},
+  {"at":"2026-12-10T07:10:00.977Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1312","new":"1314"},
+  {"at":"2026-12-10T07:10:00.977Z","section":"Dashboard","name":"Lithium – Credits Generated (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lithium|Credits Generated (t)","type":"VALUE CHANGED","old":"893.032","new":"893.177"},
+  {"at":"2026-12-10T07:10:00.977Z","section":"Dashboard","name":"Lithium – Credits Transferred (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lithium|Credits Transferred (t)","type":"VALUE CHANGED","old":"719.478","new":"719.612"},
+  {"at":"2026-12-10T07:10:00.977Z","section":"Dashboard","name":"Lithium – Credits Available (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lithium|Credits Available (t)","type":"VALUE CHANGED","old":"173.554","new":"173.565"}
  ]
 }
