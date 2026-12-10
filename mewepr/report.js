@@ -209,7 +209,7 @@
     // those sales can only have gone to that producer. Purchases made before recycler figures were saved are left out.
     let recLeft = of(K.sec.used).filter((c) => !c.to);
     let prodLeft = of(K.sec.bought).filter((c) => !c.from);
-    const byDay = [];
+    const byDay = [], gaps = [];
     for (const item of new Set(recLeft.map((c) => c.item))) {
       const R = recLeft.filter((c) => c.item === item);
       const P = prodLeft.filter((c) => c.item === item && !(c.at < K.from));
@@ -231,6 +231,7 @@
       const sum = (l) => l.reduce((t, c) => t + (+c.delta || 0), 0);
       if (Math.abs(sum(R) - sum(P)) > 0.0005 * (R.length + P.length)) continue;
       const r0 = R[R.length - 1];
+      if (Math.abs(sum(R) - sum(P)) > 0.0005) gaps.push(`${r0.name} sold ${t3(sum(R))} ${item}, its buyers received ${t3(sum(P))}: the ${t3(Math.abs(sum(R) - sum(P)))} difference is rounding on the portal, not a missing buyer.`);
       for (const p of P) byDay.push({ ...r0, delta: p.delta, at: p.at, old: undefined, new: undefined, byDay: "seller", to: { name: p.name, state: p.state, city: p.city, target: p.target } });
       recLeft = recLeft.filter((c) => !R.includes(c));
       prodLeft = prodLeft.filter((c) => !P.includes(c));
@@ -249,7 +250,7 @@
         credit(`${K.word}s transferred`),
         ...(byDay.length ? [{ h: 'Matched by', html: true, v: (r) => (r.byDay === 'seller' ? '<span class="pill y nw">Only seller</span>' : r.byDay ? '<span class="pill y nw">Day total</span>' : '<span class="pill g nw">Exact</span>') }] : [])], pairs,
       { total: { label: `Total ${K.word.toLowerCase()} transfer`, value: creditTotal(pairs) }, empty: `No ${K.word.toLowerCase()} transfers`, group: { key: (r) => r.name + '|' + r.to?.name, cols: 6 } }) +
-      hint((recNote ? recNote + ' ' : '') + K.pairNote + (byDay.some((c) => c.byDay === true) ? ' “Day total”: the portal’s two sides updated at different times, so amounts differ per hour, but all unmatched sales of the day add up exactly to what the only buying producer received.' : '') + (byDay.some((c) => c.byDay === 'seller') ? ' “Only seller”: one recycler was the only seller of that metal that day, and what the buying producers received adds up to its sale (each portal figure is rounded to 0.001, so totals can differ by a few thousandths).' : '')));
+      hint((recNote ? recNote + ' ' : '') + K.pairNote + (byDay.some((c) => c.byDay === true) ? ' “Day total”: the portal’s two sides updated at different times, so amounts differ per hour, but all unmatched sales of the day add up exactly to what the only buying producer received.' : '') + (byDay.some((c) => c.byDay === 'seller') ? ' “Only seller”: one recycler was the only seller of that metal that day, and what the buying producers received adds up to its sale (each portal figure is rounded to 0.001, so totals can differ by a few thousandths).' : '') + (gaps.length ? ' ' + gaps.join(' ') : '')));
     T.producer += blk(H3(tg, 1, 'Target generated', 'producer companies') +
       table([...co('Producer'), ...(K.yearCol ? [K.yearCol] : ic), { h: 'Target now', num: true, v: (r) => t3(r.new) }, credit('New target')], tg,
         { total: { label: 'Total target generated', value: creditTotal(tg) }, empty: 'No new targets', group: { key: (r) => r.name + '|' + r.state, cols: 3 }, expand: xo(3) }));
