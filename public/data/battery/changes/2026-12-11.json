@@ -3,7 +3,8 @@
  "runs": [
   {"at":"2026-12-10T19:22:53.044Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-11T05:47:14.888Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-11T07:10:00.890Z","count":8,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-11T07:10:00.890Z","count":8,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-11T08:18:57.058Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-11T05:47:14.888Z","section":"Dashboard","name":"Lead – Credits Procured (t)","state":"EPR Targets","city":"","key":"METRIC|EPR Targets|Lead|Credits Procured (t)","type":"VALUE CHANGED","old":"1626440.939","new":"1626441.11"},
@@ -18,6 +19,11 @@
   {"at":"2026-12-11T07:10:00.890Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1310","new":"1308"},
   {"at":"2026-12-11T07:10:00.890Z","section":"Dashboard","name":"Lead – Credits Generated (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lead|Credits Generated (t)","type":"VALUE CHANGED","old":"2474147.166","new":"2476519.437"},
   {"at":"2026-12-11T07:10:00.890Z","section":"Dashboard","name":"Lead – Credits Transferred (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lead|Credits Transferred (t)","type":"VALUE CHANGED","old":"1626441.11","new":"1628813.11"},
-  {"at":"2026-12-11T07:10:00.890Z","section":"Dashboard","name":"Lead – Credits Available (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lead|Credits Available (t)","type":"VALUE CHANGED","old":"847706.056","new":"847706.327"}
+  {"at":"2026-12-11T07:10:00.890Z","section":"Dashboard","name":"Lead – Credits Available (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lead|Credits Available (t)","type":"VALUE CHANGED","old":"847706.056","new":"847706.327"},
+  {"at":"2026-12-11T08:18:57.058Z","section":"Dashboard","name":"Producer – Total Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Total Received","type":"VALUE CHANGED","old":"6975","new":"6977"},
+  {"at":"2026-12-11T08:18:57.058Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"215","new":"220"},
+  {"at":"2026-12-11T08:18:57.058Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1308","new":"1305"},
+  {"at":"2026-12-11T08:18:57.058Z","section":"Dashboard","name":"Lithium – Credits Generated (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lithium|Credits Generated (t)","type":"VALUE CHANGED","old":"893.177","new":"893.178"},
+  {"at":"2026-12-11T08:18:57.058Z","section":"Dashboard","name":"Lithium – Credits Available (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lithium|Credits Available (t)","type":"VALUE CHANGED","old":"173.565","new":"173.566"}
  ]
 }
