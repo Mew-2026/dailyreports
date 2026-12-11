@@ -4,7 +4,8 @@
   {"at":"2026-12-10T19:22:53.050Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-11T05:47:14.892Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-11T07:10:00.904Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-11T08:18:57.072Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-11T08:18:57.072Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-11T08:56:52.153Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-11T05:47:14.892Z","section":"Battery – credits bought (producers)","type":"CREDITS","key":"BAT|lead|1681","name":"TENTACLE AEROLOGISTIX PRIVATE LIMTED","gst":"29AACCT9141Q1ZK","state":"Karnataka","city":"Bengaluru (Bangalore) Urban","item":"Lead","old":0,"new":0.171,"delta":0.171,"target":0.594,"from":{"key":"BATR|lead|3824","name":"GURBINDER SINGH","state":"Punjab","city":"Gt Road Khanna","gst":"","avail":221.723167}},
@@ -16,7 +17,12 @@
   {"at":"2026-12-11T07:10:00.904Z","section":"Battery – credits generated (recyclers)","type":"CREDITS","key":"BATG|lead|5306","name":"RML METALS AND ALLOYS PRIVATE LIMITED","gst":"","state":"Andhra Pradesh","city":"Sripotti Sriramulu Nellore","item":"Lead","old":3998.112,"new":6370.383,"delta":2372.271,"avail":0.383},
   {"at":"2026-12-11T08:18:57.072Z","section":"Battery – credits bought (producers)","type":"CREDITS","key":"BAT|lithium|150","name":"RAPIPAY FINTECH PRIVATE LIMITED","gst":"07AADCV0020H1ZU","state":"Delhi","city":"New Delhi","item":"Lithium","old":0.156042,"new":0.15642,"delta":0.000378,"target":0.15642,"from":{"key":"BATR|lithium|5810","name":"ADS RECYCLING PRIVATE LIMITED","state":"Uttar Pradesh","city":"Meerut","gst":"","avail":0.011814}},
   {"at":"2026-12-11T08:18:57.072Z","section":"Battery – credits transferred (recyclers)","type":"CREDITS","key":"BATR|lithium|5810","name":"ADS RECYCLING PRIVATE LIMITED","gst":"","state":"Uttar Pradesh","city":"Meerut","item":"Lithium","old":4.474562,"new":4.47494,"delta":0.000378,"avail":0.011814,"to":{"key":"BAT|lithium|150","name":"RAPIPAY FINTECH PRIVATE LIMITED","state":"Delhi","city":"New Delhi","gst":"07AADCV0020H1ZU","target":0.15642}},
-  {"at":"2026-12-11T08:18:57.072Z","section":"Battery – credits generated (recyclers)","type":"CREDITS","key":"BATG|lithium|5810","name":"ADS RECYCLING PRIVATE LIMITED","gst":"","state":"Uttar Pradesh","city":"Meerut","item":"Lithium","old":4.485376,"new":4.486754,"delta":0.001378,"avail":0.011814}
+  {"at":"2026-12-11T08:18:57.072Z","section":"Battery – credits generated (recyclers)","type":"CREDITS","key":"BATG|lithium|5810","name":"ADS RECYCLING PRIVATE LIMITED","gst":"","state":"Uttar Pradesh","city":"Meerut","item":"Lithium","old":4.485376,"new":4.486754,"delta":0.001378,"avail":0.011814},
+  {"at":"2026-12-11T08:56:52.153Z","section":"Battery – EPR targets generated (producers)","type":"CREDITS","key":"BATT|lead|4111","name":"D.LIGHT ENERGY PRIVATE LIMITED","gst":"06AABCJ9318G1ZL","state":"Haryana","city":"Gurgaon","item":"Lead","old":3.75192,"new":4.81662,"delta":1.0647},
+  {"at":"2026-12-11T08:56:52.153Z","section":"Battery – EPR targets generated (producers)","type":"CREDITS","key":"BATT|iron|4111","name":"D.LIGHT ENERGY PRIVATE LIMITED","gst":"06AABCJ9318G1ZL","state":"Haryana","city":"Gurgaon","item":"Iron","old":0,"new":0.01638,"delta":0.01638}
  ],
- "national": {"Lead":2372.171}
+ "national": {"Lead":2372.171},
+ "decreases": [
+  {"at":"2026-12-11T08:56:52.153Z","section":"Battery – credits bought (producers)","key":"BAT|lead|4111","name":"D.LIGHT ENERGY PRIVATE LIMITED","item":"Lead","old":2.436479,"new":1.436479,"delta":-1}
+ ]
 }

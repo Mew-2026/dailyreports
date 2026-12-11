@@ -4,7 +4,8 @@
   {"at":"2026-12-10T19:22:53.044Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-11T05:47:14.888Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-11T07:10:00.890Z","count":8,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-11T08:18:57.058Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-11T08:18:57.058Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-11T08:56:52.138Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-11T05:47:14.888Z","section":"Dashboard","name":"Lead – Credits Procured (t)","state":"EPR Targets","city":"","key":"METRIC|EPR Targets|Lead|Credits Procured (t)","type":"VALUE CHANGED","old":"1626440.939","new":"1626441.11"},
@@ -24,6 +25,10 @@
   {"at":"2026-12-11T08:18:57.058Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"215","new":"220"},
   {"at":"2026-12-11T08:18:57.058Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1308","new":"1305"},
   {"at":"2026-12-11T08:18:57.058Z","section":"Dashboard","name":"Lithium – Credits Generated (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lithium|Credits Generated (t)","type":"VALUE CHANGED","old":"893.177","new":"893.178"},
-  {"at":"2026-12-11T08:18:57.058Z","section":"Dashboard","name":"Lithium – Credits Available (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lithium|Credits Available (t)","type":"VALUE CHANGED","old":"173.565","new":"173.566"}
+  {"at":"2026-12-11T08:18:57.058Z","section":"Dashboard","name":"Lithium – Credits Available (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lithium|Credits Available (t)","type":"VALUE CHANGED","old":"173.565","new":"173.566"},
+  {"at":"2026-12-11T08:56:52.138Z","section":"Dashboard","name":"Lead – EPR Target (t)","state":"EPR Targets","city":"","key":"METRIC|EPR Targets|Lead|EPR Target (t)","type":"VALUE CHANGED","old":"2822577.77","new":"2822578.835"},
+  {"at":"2026-12-11T08:56:52.138Z","section":"Dashboard","name":"Iron – EPR Target (t)","state":"EPR Targets","city":"","key":"METRIC|EPR Targets|Iron|EPR Target (t)","type":"VALUE CHANGED","old":"8875.697","new":"8875.713"},
+  {"at":"2026-12-11T08:56:52.138Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"220","new":"223"},
+  {"at":"2026-12-11T08:56:52.138Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1305","new":"1302"}
  ]
 }
