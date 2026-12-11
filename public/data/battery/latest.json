@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-11T12:31:49.060Z",
+ "updatedAt": "2026-12-11T13:26:38.997Z",
  "metrics": [
   {"table":"EPR Targets","row":"Lead","col":"EPR Target (t)","display":"2822578.835","value":2822578.835},
   {"table":"EPR Targets","row":"Lead","col":"Credits Procured (t)","display":"1628813.11","value":1628813.11},
@@ -22,9 +22,9 @@
   {"table":"EPR Targets","row":"Zinc","col":"EPR Target (t)","display":"6445.325","value":6445.325},
   {"table":"EPR Targets","row":"Zinc","col":"Credits Procured (t)","display":"1263.598","value":1263.598},
   {"table":"Application Status","row":"Producer","col":"Total Received","display":"6984","value":6984},
-  {"table":"Application Status","row":"Producer","col":"In-Process","display":"195","value":195},
+  {"table":"Application Status","row":"Producer","col":"In-Process","display":"192","value":192},
   {"table":"Application Status","row":"Producer","col":"Rejected","display":"0","value":0},
-  {"table":"Application Status","row":"Producer","col":"Incomplete","display":"1313","value":1313},
+  {"table":"Application Status","row":"Producer","col":"Incomplete","display":"1316","value":1316},
   {"table":"Application Status","row":"Producer","col":"Registration Issued","display":"5476","value":5476},
   {"table":"Application Status","row":"Recycler","col":"Total Received","display":"826","value":826},
   {"table":"Application Status","row":"Recycler","col":"In-Process","display":"75","value":75},
