@@ -2,12 +2,17 @@
  "date": "2026-12-11",
  "runs": [
   {"at":"2026-12-10T19:22:53.050Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-11T05:47:14.892Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-11T05:47:14.892Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-11T07:10:00.904Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-11T05:47:14.892Z","section":"Battery – credits bought (producers)","type":"CREDITS","key":"BAT|lead|1681","name":"TENTACLE AEROLOGISTIX PRIVATE LIMTED","gst":"29AACCT9141Q1ZK","state":"Karnataka","city":"Bengaluru (Bangalore) Urban","item":"Lead","old":0,"new":0.171,"delta":0.171,"target":0.594,"from":{"key":"BATR|lead|3824","name":"GURBINDER SINGH","state":"Punjab","city":"Gt Road Khanna","gst":"","avail":221.723167}},
   {"at":"2026-12-11T05:47:14.892Z","section":"Battery – credits transferred (recyclers)","type":"CREDITS","key":"BATR|lead|3824","name":"GURBINDER SINGH","gst":"","state":"Punjab","city":"Gt Road Khanna","item":"Lead","old":1496.320307,"new":1496.491307,"delta":0.171,"avail":221.723167,"to":{"key":"BAT|lead|1681","name":"TENTACLE AEROLOGISTIX PRIVATE LIMTED","state":"Karnataka","city":"Bengaluru (Bangalore) Urban","gst":"29AACCT9141Q1ZK","target":0.594}},
-  {"at":"2026-12-11T05:47:14.892Z","section":"Battery – credits generated (recyclers)","type":"CREDITS","key":"BATG|lead|3824","name":"GURBINDER SINGH","gst":"","state":"Punjab","city":"Gt Road Khanna","item":"Lead","old":1718.043474,"new":1718.214474,"delta":0.171,"avail":221.723167}
+  {"at":"2026-12-11T05:47:14.892Z","section":"Battery – credits generated (recyclers)","type":"CREDITS","key":"BATG|lead|3824","name":"GURBINDER SINGH","gst":"","state":"Punjab","city":"Gt Road Khanna","item":"Lead","old":1718.043474,"new":1718.214474,"delta":0.171,"avail":221.723167},
+  {"at":"2026-12-11T07:10:00.904Z","section":"Battery – credits bought (producers)","type":"CREDITS","key":"BAT|lead|648","name":"AMARA RAJA ENERGY & MOBILITY LIMITED","gst":"37AABCA9264E1ZO","state":"Andhra Pradesh","city":"Tirupati","item":"Lead","old":10179.18,"new":12551.18,"delta":2372,"target":544253.457895,"from":{"key":"BATR|lead|5306","name":"RML METALS AND ALLOYS PRIVATE LIMITED","state":"Andhra Pradesh","city":"Sripotti Sriramulu Nellore","gst":"","avail":0.383}},
+  {"at":"2026-12-11T07:10:00.904Z","section":"Battery – EPR targets generated (producers)","type":"CREDITS","key":"BATT|lithium|1701","name":"PROFFER IT CONSULTANCY PRIVATE LIMITED","gst":"07AAICP4373J1Z2","state":"Delhi","city":"South Delhi","item":"Lithium","old":0.000593,"new":0.004522,"delta":0.003929},
+  {"at":"2026-12-11T07:10:00.904Z","section":"Battery – credits transferred (recyclers)","type":"CREDITS","key":"BATR|lead|5306","name":"RML METALS AND ALLOYS PRIVATE LIMITED","gst":"","state":"Andhra Pradesh","city":"Sripotti Sriramulu Nellore","item":"Lead","old":3998,"new":6370,"delta":2372,"avail":0.383,"to":{"key":"BAT|lead|648","name":"AMARA RAJA ENERGY & MOBILITY LIMITED","state":"Andhra Pradesh","city":"Tirupati","gst":"37AABCA9264E1ZO","target":544253.457895}},
+  {"at":"2026-12-11T07:10:00.904Z","section":"Battery – credits generated (recyclers)","type":"CREDITS","key":"BATG|lead|5306","name":"RML METALS AND ALLOYS PRIVATE LIMITED","gst":"","state":"Andhra Pradesh","city":"Sripotti Sriramulu Nellore","item":"Lead","old":3998.112,"new":6370.383,"delta":2372.271,"avail":0.383}
  ],
- "national": {"Lead":0.171}
+ "national": {"Lead":2372.171}
 }
