@@ -2,7 +2,8 @@
  "date": "2026-12-11",
  "runs": [
   {"at":"2026-12-10T19:22:53.044Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-11T10:07:34.011Z","count":6,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-11T10:07:34.011Z","count":6,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-11T12:31:49.059Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-11T10:07:34.011Z","section":"Summary","type":"COUNT CHANGED","name":"Applications Received (Total)","state":"Producers","city":"","old":"260","new":"259","key":"SUMMARY|Producers|Applications Received (Total)"},
@@ -10,6 +11,11 @@
   {"at":"2026-12-11T10:07:34.011Z","section":"Summary","type":"COUNT CHANGED","name":"Under Process","state":"Recyclers","city":"","old":"58","new":"59","key":"SUMMARY|Recyclers|Under Process"},
   {"at":"2026-12-11T10:07:34.011Z","section":"Summary","type":"COUNT CHANGED","name":"Incomplete","state":"Recyclers","city":"","old":"87","new":"86","key":"SUMMARY|Recyclers|Incomplete"},
   {"at":"2026-12-11T10:07:34.011Z","section":"Recycler","type":"STATUS CHANGED","name":"SWARA ENTERPRISE","state":"Gujarat","city":"Surat","old":"Incomplete","new":"Under Process","key":"APP|Recycler|SWARA ENTERPRISE|BLOCK NO.201, PLOT NO.6, KARANJ, MANDVI, SURAT, GUJARAT, 394110|05-10-2026"},
-  {"at":"2026-12-11T10:07:34.011Z","section":"Producer","type":"REMOVED","name":"SUN OIL COMPANY PRIVATE LIMITED","state":"West Bengal","city":"Kolkata","old":"Under Process","new":"","key":"APP|Producer|SUN OIL COMPANY PRIVATE LIMITED|10-B , BRITISH INDIAN STREET|30-06-2026"}
+  {"at":"2026-12-11T10:07:34.011Z","section":"Producer","type":"REMOVED","name":"SUN OIL COMPANY PRIVATE LIMITED","state":"West Bengal","city":"Kolkata","old":"Under Process","new":"","key":"APP|Producer|SUN OIL COMPANY PRIVATE LIMITED|10-B , BRITISH INDIAN STREET|30-06-2026"},
+  {"at":"2026-12-11T12:31:49.059Z","section":"Summary","type":"COUNT CHANGED","name":"Applications Received (Total)","state":"Producers","city":"","old":"259","new":"260","key":"SUMMARY|Producers|Applications Received (Total)"},
+  {"at":"2026-12-11T12:31:49.059Z","section":"Summary","type":"COUNT CHANGED","name":"Under Process","state":"Producers","city":"","old":"28","new":"30","key":"SUMMARY|Producers|Under Process"},
+  {"at":"2026-12-11T12:31:49.059Z","section":"Summary","type":"COUNT CHANGED","name":"Incomplete","state":"Producers","city":"","old":"107","new":"106","key":"SUMMARY|Producers|Incomplete"},
+  {"at":"2026-12-11T12:31:49.059Z","section":"Producer","type":"NEW ENTRY","name":"SUN OIL COMPANY PRIVATE LIMITED","state":"West Bengal","city":"Kolkata","old":"","new":"Under Process","key":"APP|Producer|SUN OIL COMPANY PRIVATE LIMITED|10-B , BRITISH INDIAN STREET|30-06-2026"},
+  {"at":"2026-12-11T12:31:49.059Z","section":"Producer","type":"STATUS CHANGED","name":"VIKAS GOEL","state":"Delhi","city":"North West","old":"Incomplete","new":"Under Process","key":"APP|Producer|VIKAS GOEL|FLAT NO 805, FIRST FLOOR ANMOL APARTMENT PKT B1 DDA LIG FLATS LOKNAYAK PURAM DELHI|27-01-2026"}
  ]
 }

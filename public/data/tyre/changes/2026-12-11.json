@@ -7,7 +7,8 @@
   {"at":"2026-12-11T08:18:57.059Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-11T08:56:52.138Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-11T10:07:34.012Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-11T11:17:13.054Z","count":9,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-11T11:17:13.054Z","count":9,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-11T12:31:49.061Z","count":15,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-11T05:47:14.888Z","section":"Dashboard","name":"FY 2026-2027 – Generated – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – domestic","type":"VALUE CHANGED","old":"1555861.963","new":"1557073.603"},
@@ -34,6 +35,21 @@
   {"at":"2026-12-11T11:17:13.054Z","section":"Dashboard","name":"FY 2026-2027 – Generated – imported","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – imported","type":"VALUE CHANGED","old":"480948.518","new":"481199.088"},
   {"at":"2026-12-11T11:17:13.054Z","section":"Dashboard","name":"FY 2026-2027 – Available – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – domestic","type":"VALUE CHANGED","old":"864193.254","new":"865102.586"},
   {"at":"2026-12-11T11:17:13.054Z","section":"Dashboard","name":"FY 2026-2027 – Available – imported","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – imported","type":"VALUE CHANGED","old":"402038.278","new":"402288.848"},
-  {"at":"2026-12-11T11:17:13.054Z","section":"Producer","name":"OVESH ENTERPRISE","state":"Gujarat","city":"","key":"REG|Producer|13283","type":"STATUS CHANGED","old":"Status: In Process | Received 25-08-2026 | Domestic (P1–P5)","new":"Status: Incomplete | Received 11-12-2026 | Domestic (P1–P5)","oldStatus":"In Process","status":"Incomplete"}
+  {"at":"2026-12-11T11:17:13.054Z","section":"Producer","name":"OVESH ENTERPRISE","state":"Gujarat","city":"","key":"REG|Producer|13283","type":"STATUS CHANGED","old":"Status: In Process | Received 25-08-2026 | Domestic (P1–P5)","new":"Status: Incomplete | Received 11-12-2026 | Domestic (P1–P5)","oldStatus":"In Process","status":"Incomplete"},
+  {"at":"2026-12-11T12:31:49.061Z","section":"Dashboard","name":"Producer – In Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In Process","type":"VALUE CHANGED","old":"59","new":"57"},
+  {"at":"2026-12-11T12:31:49.061Z","section":"Dashboard","name":"Producer – domestic (P1–P5) – In Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer – domestic (P1–P5)|In Process","type":"VALUE CHANGED","old":"33","new":"32"},
+  {"at":"2026-12-11T12:31:49.061Z","section":"Dashboard","name":"Producer – imported (P6) – In Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer – imported (P6)|In Process","type":"VALUE CHANGED","old":"26","new":"25"},
+  {"at":"2026-12-11T12:31:49.061Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"38","new":"40"},
+  {"at":"2026-12-11T12:31:49.061Z","section":"Dashboard","name":"Producer – domestic (P1–P5) – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer – domestic (P1–P5)|Incomplete","type":"VALUE CHANGED","old":"16","new":"17"},
+  {"at":"2026-12-11T12:31:49.061Z","section":"Dashboard","name":"Producer – imported (P6) – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer – imported (P6)|Incomplete","type":"VALUE CHANGED","old":"22","new":"23"},
+  {"at":"2026-12-11T12:31:49.061Z","section":"Dashboard","name":"Recycler – In Process","state":"Application Status","city":"","key":"METRIC|Application Status|Recycler|In Process","type":"VALUE CHANGED","old":"213","new":"212"},
+  {"at":"2026-12-11T12:31:49.061Z","section":"Dashboard","name":"Recycler – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Recycler|Incomplete","type":"VALUE CHANGED","old":"46","new":"47"},
+  {"at":"2026-12-11T12:31:49.061Z","section":"Dashboard","name":"FY 2026-2027 – Generated – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – domestic","type":"VALUE CHANGED","old":"1561550.591","new":"1561690.057"},
+  {"at":"2026-12-11T12:31:49.061Z","section":"Dashboard","name":"FY 2026-2027 – Generated – imported","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – imported","type":"VALUE CHANGED","old":"481199.088","new":"481578.351"},
+  {"at":"2026-12-11T12:31:49.061Z","section":"Dashboard","name":"FY 2026-2027 – Available – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – domestic","type":"VALUE CHANGED","old":"865102.586","new":"865242.052"},
+  {"at":"2026-12-11T12:31:49.061Z","section":"Dashboard","name":"FY 2026-2027 – Available – imported","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – imported","type":"VALUE CHANGED","old":"402288.848","new":"402668.111"},
+  {"at":"2026-12-11T12:31:49.061Z","section":"Producer","name":"ASIA INTERNATIONAL","state":"Delhi","city":"","key":"REG|Producer|13415","type":"STATUS CHANGED","old":"Status: In Process | Received 21-10-2026 | Domestic (P1–P5)","new":"Status: Incomplete | Received 11-12-2026 | Domestic (P1–P5)","oldStatus":"In Process","status":"Incomplete"},
+  {"at":"2026-12-11T12:31:49.061Z","section":"Producer","name":"VK LEADS PRIVATE LIMITED","state":"Haryana","city":"","key":"REG|Producer|13005","type":"STATUS CHANGED","old":"Status: In Process | Received 16-05-2026 | Imported (P6)","new":"Status: Incomplete | Received 11-12-2026 | Imported (P6)","oldStatus":"In Process","status":"Incomplete"},
+  {"at":"2026-12-11T12:31:49.061Z","section":"Recycler","name":"TYROX RECYCLING PRIVATE LIMITED","state":"Gujarat","city":"","key":"REG|Recycler|13412","type":"STATUS CHANGED","old":"Status: In Process | Received 17-10-2026","new":"Status: Incomplete | Received 11-12-2026","oldStatus":"In Process","status":"Incomplete"}
  ]
 }

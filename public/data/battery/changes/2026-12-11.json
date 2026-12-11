@@ -7,7 +7,8 @@
   {"at":"2026-12-11T08:18:57.058Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-11T08:56:52.138Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-11T10:07:34.012Z","count":6,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-11T11:17:13.053Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-11T11:17:13.053Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-11T12:31:49.060Z","count":28,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-11T05:47:14.888Z","section":"Dashboard","name":"Lead – Credits Procured (t)","state":"EPR Targets","city":"","key":"METRIC|EPR Targets|Lead|Credits Procured (t)","type":"VALUE CHANGED","old":"1626440.939","new":"1626441.11"},
@@ -40,6 +41,34 @@
   {"at":"2026-12-11T10:07:34.012Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"223","new":"225"},
   {"at":"2026-12-11T11:17:13.053Z","section":"Dashboard","name":"Producer – Total Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Total Received","type":"VALUE CHANGED","old":"6979","new":"6981"},
   {"at":"2026-12-11T11:17:13.053Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"225","new":"226"},
-  {"at":"2026-12-11T11:17:13.053Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1302","new":"1303"}
+  {"at":"2026-12-11T11:17:13.053Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1302","new":"1303"},
+  {"at":"2026-12-11T12:31:49.060Z","section":"Dashboard","name":"Producer – Total Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Total Received","type":"VALUE CHANGED","old":"6981","new":"6984"},
+  {"at":"2026-12-11T12:31:49.060Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"226","new":"195"},
+  {"at":"2026-12-11T12:31:49.060Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1303","new":"1313"},
+  {"at":"2026-12-11T12:31:49.060Z","section":"Dashboard","name":"Producer – Registration Issued","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Registration Issued","type":"VALUE CHANGED","old":"5452","new":"5476"},
+  {"at":"2026-12-11T12:31:49.060Z","section":"Producer","name":"Zorya Solar Energy Private limited","state":"Rajasthan","city":"","key":"REG|Producer|7764","type":"NEW REGISTRATION","old":"","new":"Issued 11-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-11T12:31:49.060Z","section":"Producer","name":"WAAREE ENERGY STORAGE SOLUTIONS PRIVATE LIMITED","state":"Gujrat","city":"","key":"REG|Producer|6885","type":"NEW REGISTRATION","old":"","new":"Issued 11-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-11T12:31:49.060Z","section":"Producer","name":"TRUST WELD","state":"Tamil Nadu","city":"","key":"REG|Producer|7558","type":"NEW REGISTRATION","old":"","new":"Issued 11-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-11T12:31:49.060Z","section":"Producer","name":"TAJUDDIN MANSOOR MOMIN","state":"Maharashtra","city":"","key":"REG|Producer|8659","type":"NEW REGISTRATION","old":"","new":"Issued 11-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-11T12:31:49.060Z","section":"Producer","name":"SPOCLOG SOLUTIONS PRIVATE LIMITED","state":"Maharashtra","city":"","key":"REG|Producer|8314","type":"NEW REGISTRATION","old":"","new":"Issued 11-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-11T12:31:49.060Z","section":"Producer","name":"SHREE INFO SYSTEM SOLUTIONS PRIVATE LIMITED","state":"Tamil Nadu","city":"","key":"REG|Producer|7594","type":"NEW REGISTRATION","old":"","new":"Issued 11-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-11T12:31:49.060Z","section":"Producer","name":"SHANDONG HEAVY INDUSTRY INDIA PRIVATE LIMITED","state":"Maharashtra","city":"","key":"REG|Producer|8246","type":"NEW REGISTRATION","old":"","new":"Issued 11-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-11T12:31:49.060Z","section":"Producer","name":"ROOTSBERRY INTERNATIONAL ELECTRICAL PRODUCTS PRIVATE LIMITED","state":"Maharashtra","city":"","key":"REG|Producer|6366","type":"NEW REGISTRATION","old":"","new":"Issued 11-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-11T12:31:49.060Z","section":"Producer","name":"RAM RATNA INFRASTRUCTURE PVT LTD","state":"Orissa","city":"","key":"REG|Producer|8694","type":"NEW REGISTRATION","old":"","new":"Issued 11-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-11T12:31:49.060Z","section":"Producer","name":"NEEL KAMAL RUBBERS PRIVATE LIMITED","state":"Punjab","city":"","key":"REG|Producer|7204","type":"NEW REGISTRATION","old":"","new":"Issued 11-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-11T12:31:49.060Z","section":"Producer","name":"MOSFET ADVANCED MOBILITY INTEGRATED SYSTEMS PRIVATE LIMITED","state":"Delhi","city":"","key":"REG|Producer|8665","type":"NEW REGISTRATION","old":"","new":"Issued 11-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-11T12:31:49.060Z","section":"Producer","name":"MAGNIOUS E MOBILITY PRIVATE LIMITED","state":"Uttar Pradesh","city":"","key":"REG|Producer|8101","type":"NEW REGISTRATION","old":"","new":"Issued 11-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-11T12:31:49.060Z","section":"Producer","name":"Lockwell Industries","state":"Gujrat","city":"","key":"REG|Producer|8182","type":"NEW REGISTRATION","old":"","new":"Issued 11-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-11T12:31:49.060Z","section":"Producer","name":"LIFE AND LIMB PRIVATE LIMITED","state":"Uttar Pradesh","city":"","key":"REG|Producer|7847","type":"NEW REGISTRATION","old":"","new":"Issued 11-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-11T12:31:49.060Z","section":"Producer","name":"KOMATSU INDIA PRIVATE LIMITED","state":"Tamil Nadu","city":"","key":"REG|Producer|8688","type":"NEW REGISTRATION","old":"","new":"Issued 11-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-11T12:31:49.060Z","section":"Producer","name":"GLOBAL HYDRAULICS PRIVATE LIMITED","state":"Tamil Nadu","city":"","key":"REG|Producer|8699","type":"NEW REGISTRATION","old":"","new":"Issued 11-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-11T12:31:49.060Z","section":"Producer","name":"EXCELLOUS TECHNOLOGIES PRIVATE LIMITED","state":"Maharashtra","city":"","key":"REG|Producer|5499","type":"NEW REGISTRATION","old":"","new":"Issued 11-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-11T12:31:49.060Z","section":"Producer","name":"EETRIVON MOBILITY PRIVATE LIMITED","state":"Uttar Pradesh","city":"","key":"REG|Producer|8549","type":"NEW REGISTRATION","old":"","new":"Issued 11-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-11T12:31:49.060Z","section":"Producer","name":"DHARMARAJ DEVIDAS OMBASE","state":"Maharashtra","city":"","key":"REG|Producer|8679","type":"NEW REGISTRATION","old":"","new":"Issued 11-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-11T12:31:49.060Z","section":"Producer","name":"BONHOEFFER MACHINES PRIVATE LIMITED","state":"Haryana","city":"","key":"REG|Producer|7543","type":"NEW REGISTRATION","old":"","new":"Issued 11-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-11T12:31:49.060Z","section":"Producer","name":"BHAVESHBHAI CHHAGNBHAI RUDANI","state":"Gujrat","city":"","key":"REG|Producer|6560","type":"NEW REGISTRATION","old":"","new":"Issued 11-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-11T12:31:49.060Z","section":"Producer","name":"BHARATI JAGANNATH PATIL","state":"Maharashtra","city":"","key":"REG|Producer|6315","type":"NEW REGISTRATION","old":"","new":"Issued 11-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-11T12:31:49.060Z","section":"Producer","name":"BADARI VISHAL ADAVIKOLANU","state":"Karnataka","city":"","key":"REG|Producer|8609","type":"NEW REGISTRATION","old":"","new":"Issued 11-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-11T12:31:49.060Z","section":"Producer","name":"AMPIN ENERGY TRANSITION PRIVATE LIMITED","state":"Delhi","city":"","key":"REG|Producer|7790","type":"NEW REGISTRATION","old":"","new":"Issued 11-12-2026 | Labelling: No","status":""}
  ]
 }
