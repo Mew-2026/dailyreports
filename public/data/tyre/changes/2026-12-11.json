@@ -9,7 +9,8 @@
   {"at":"2026-12-11T10:07:34.012Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-11T11:17:13.054Z","count":9,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-11T12:31:49.061Z","count":15,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-11T13:26:38.997Z","count":9,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-11T13:26:38.997Z","count":9,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-11T16:29:19.910Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-11T05:47:14.888Z","section":"Dashboard","name":"FY 2026-2027 – Generated – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – domestic","type":"VALUE CHANGED","old":"1555861.963","new":"1557073.603"},
@@ -60,6 +61,8 @@
   {"at":"2026-12-11T13:26:38.997Z","section":"Dashboard","name":"FY 2026-2027 – Generated – imported","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – imported","type":"VALUE CHANGED","old":"481578.351","new":"481646.467"},
   {"at":"2026-12-11T13:26:38.997Z","section":"Dashboard","name":"FY 2026-2027 – Available – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – domestic","type":"VALUE CHANGED","old":"865242.052","new":"865333.835"},
   {"at":"2026-12-11T13:26:38.997Z","section":"Dashboard","name":"FY 2026-2027 – Available – imported","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – imported","type":"VALUE CHANGED","old":"402668.111","new":"402736.227"},
-  {"at":"2026-12-11T13:26:38.997Z","section":"Producer","name":"JSW MG MOTOR INDIA PRIVATE LIMITED","state":"Gujarat","city":"","key":"REG|Producer|12862","type":"STATUS CHANGED","old":"Status: In Process | Received 29-07-2026 | Domestic (P1–P5)","new":"Status: Incomplete | Received 11-12-2026 | Domestic (P1–P5)","oldStatus":"In Process","status":"Incomplete"}
+  {"at":"2026-12-11T13:26:38.997Z","section":"Producer","name":"JSW MG MOTOR INDIA PRIVATE LIMITED","state":"Gujarat","city":"","key":"REG|Producer|12862","type":"STATUS CHANGED","old":"Status: In Process | Received 29-07-2026 | Domestic (P1–P5)","new":"Status: Incomplete | Received 11-12-2026 | Domestic (P1–P5)","oldStatus":"In Process","status":"Incomplete"},
+  {"at":"2026-12-11T16:29:19.910Z","section":"Dashboard","name":"FY 2026-2027 – Generated – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – domestic","type":"VALUE CHANGED","old":"1561781.84","new":"1562385.636"},
+  {"at":"2026-12-11T16:29:19.910Z","section":"Dashboard","name":"FY 2026-2027 – Available – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – domestic","type":"VALUE CHANGED","old":"865333.835","new":"865937.631"}
  ]
 }

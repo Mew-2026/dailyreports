@@ -11,7 +11,8 @@
   {"at":"2026-12-11T11:17:13.062Z","count":24,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-11T12:31:49.064Z","count":53,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-11T13:26:39.001Z","count":52,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-11T14:38:47.156Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-11T14:38:47.156Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-11T16:29:19.913Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-10T22:46:37.892Z","section":"Dashboard","name":"Iron – EPR Target","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|EPR Target","type":"VALUE CHANGED","old":"4,29,086.830423","new":"4,29,157.402694"},
@@ -229,6 +230,10 @@
   {"at":"2026-12-11T14:38:47.156Z","section":"Dashboard","name":"Producer – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Applications Received","type":"VALUE CHANGED","old":"17,203","new":"17,205"},
   {"at":"2026-12-11T14:38:47.156Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"540","new":"542"},
   {"at":"2026-12-11T14:38:47.156Z","section":"Producer","name":"J.K.ELECTRIC CONTRACTOR LLP","state":"Rajasthan","city":"Jaipur","key":"REG|Producer|98567","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
-  {"at":"2026-12-11T14:38:47.156Z","section":"Producer","name":"SIDDHI VINAYAK INTERNATIONAL TECH","state":"Uttar Pradesh","city":"Gautam Buddha Nagar","key":"REG|Producer|98605","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
+  {"at":"2026-12-11T14:38:47.156Z","section":"Producer","name":"SIDDHI VINAYAK INTERNATIONAL TECH","state":"Uttar Pradesh","city":"Gautam Buddha Nagar","key":"REG|Producer|98605","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
+  {"at":"2026-12-11T16:29:19.913Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,50,441.819962","new":"2,50,597.489962"},
+  {"at":"2026-12-11T16:29:19.913Z","section":"Dashboard","name":"Aluminium – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Generated","type":"VALUE CHANGED","old":"32,121.023035","new":"32,127.028035"},
+  {"at":"2026-12-11T16:29:19.913Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"2,95,900.984567","new":"2,96,056.654567"},
+  {"at":"2026-12-11T16:29:19.913Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,215.367928","new":"33,221.372928"}
  ]
 }
