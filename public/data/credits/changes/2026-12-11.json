@@ -1,8 +1,13 @@
 {
  "date": "2026-12-11",
  "runs": [
-  {"at":"2026-12-10T19:22:53.050Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-10T19:22:53.050Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-11T05:47:14.892Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
- "changes": [],
- "national": {}
+ "changes": [
+  {"at":"2026-12-11T05:47:14.892Z","section":"Battery – credits bought (producers)","type":"CREDITS","key":"BAT|lead|1681","name":"TENTACLE AEROLOGISTIX PRIVATE LIMTED","gst":"29AACCT9141Q1ZK","state":"Karnataka","city":"Bengaluru (Bangalore) Urban","item":"Lead","old":0,"new":0.171,"delta":0.171,"target":0.594,"from":{"key":"BATR|lead|3824","name":"GURBINDER SINGH","state":"Punjab","city":"Gt Road Khanna","gst":"","avail":221.723167}},
+  {"at":"2026-12-11T05:47:14.892Z","section":"Battery – credits transferred (recyclers)","type":"CREDITS","key":"BATR|lead|3824","name":"GURBINDER SINGH","gst":"","state":"Punjab","city":"Gt Road Khanna","item":"Lead","old":1496.320307,"new":1496.491307,"delta":0.171,"avail":221.723167,"to":{"key":"BAT|lead|1681","name":"TENTACLE AEROLOGISTIX PRIVATE LIMTED","state":"Karnataka","city":"Bengaluru (Bangalore) Urban","gst":"29AACCT9141Q1ZK","target":0.594}},
+  {"at":"2026-12-11T05:47:14.892Z","section":"Battery – credits generated (recyclers)","type":"CREDITS","key":"BATG|lead|3824","name":"GURBINDER SINGH","gst":"","state":"Punjab","city":"Gt Road Khanna","item":"Lead","old":1718.043474,"new":1718.214474,"delta":0.171,"avail":221.723167}
+ ],
+ "national": {"Lead":0.171}
 }
