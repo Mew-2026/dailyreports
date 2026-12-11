@@ -5,7 +5,8 @@
   {"at":"2026-12-11T19:22:52.851Z","count":6,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-11T20:01:51.944Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-11T21:20:59.037Z","count":1,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-11T21:42:22.120Z","count":9,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-11T21:42:22.120Z","count":9,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-11T22:46:37.885Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-11T18:34:00.061Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,50,623.589962","new":"2,50,738.171351"},
@@ -31,6 +32,8 @@
   {"at":"2026-12-11T21:42:22.120Z","section":"Dashboard","name":"Iron – Target Achieved","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Target Achieved","type":"VALUE CHANGED","old":"2,34,224.798227","new":"2,34,361.458239"},
   {"at":"2026-12-11T21:42:22.120Z","section":"Dashboard","name":"Gold – Target Achieved","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Gold|Target Achieved","type":"VALUE CHANGED","old":"0.103081","new":"0.10326"},
   {"at":"2026-12-11T21:42:22.120Z","section":"Dashboard","name":"Copper – Target Achieved","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Target Achieved","type":"VALUE CHANGED","old":"24,684.587376","new":"24,693.1034"},
-  {"at":"2026-12-11T21:42:22.120Z","section":"Dashboard","name":"Aluminium – Target Achieved","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Target Achieved","type":"VALUE CHANGED","old":"31,584.601385","new":"31,605.90224"}
+  {"at":"2026-12-11T21:42:22.120Z","section":"Dashboard","name":"Aluminium – Target Achieved","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Target Achieved","type":"VALUE CHANGED","old":"31,584.601385","new":"31,605.90224"},
+  {"at":"2026-12-11T22:46:37.885Z","section":"Dashboard","name":"Producer – Registration / Renewal / Amendment Issued","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Registration / Renewal / Amendment Issued","type":"VALUE CHANGED","old":"14,994","new":"14,996"},
+  {"at":"2026-12-11T22:46:37.885Z","section":"Producer","name":"IRIS GLOBAL SERVICES LIMITED","state":"Delhi","city":"South West Delhi","key":"REG|Producer|85","type":"NEW ENTRY","old":"","new":"Status: Authorized | Authorization","status":"Authorized"}
  ]
 }
