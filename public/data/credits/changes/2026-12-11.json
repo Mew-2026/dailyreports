@@ -6,7 +6,8 @@
   {"at":"2026-12-11T07:10:00.904Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-11T08:18:57.072Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-11T08:56:52.153Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-11T10:07:34.026Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-11T10:07:34.026Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-11T14:38:47.160Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-11T05:47:14.892Z","section":"Battery – credits bought (producers)","type":"CREDITS","key":"BAT|lead|1681","name":"TENTACLE AEROLOGISTIX PRIVATE LIMTED","gst":"29AACCT9141Q1ZK","state":"Karnataka","city":"Bengaluru (Bangalore) Urban","item":"Lead","old":0,"new":0.171,"delta":0.171,"target":0.594,"from":{"key":"BATR|lead|3824","name":"GURBINDER SINGH","state":"Punjab","city":"Gt Road Khanna","gst":"","avail":221.723167}},
@@ -24,9 +25,12 @@
   {"at":"2026-12-11T10:07:34.026Z","section":"Battery – EPR targets generated (producers)","type":"CREDITS","key":"BATT|lithium|4111","name":"D.LIGHT ENERGY PRIVATE LIMITED","gst":"06AABCJ9318G1ZL","state":"Haryana","city":"Gurgaon","item":"Lithium","old":0.724725,"new":0.8061,"delta":0.081375},
   {"at":"2026-12-11T10:07:34.026Z","section":"Battery – EPR targets generated (producers)","type":"CREDITS","key":"BATT|iron|4111","name":"D.LIGHT ENERGY PRIVATE LIMITED","gst":"06AABCJ9318G1ZL","state":"Haryana","city":"Gurgaon","item":"Iron","old":0.01638,"new":2.94588,"delta":2.9295},
   {"at":"2026-12-11T10:07:34.026Z","section":"Battery – EPR targets generated (producers)","type":"CREDITS","key":"BATT|aluminium|4111","name":"D.LIGHT ENERGY PRIVATE LIMITED","gst":"06AABCJ9318G1ZL","state":"Haryana","city":"Gurgaon","item":"Aluminium","old":0,"new":0.48825,"delta":0.48825},
-  {"at":"2026-12-11T10:07:34.026Z","section":"Battery – EPR targets generated (producers)","type":"CREDITS","key":"BATT|copper|4111","name":"D.LIGHT ENERGY PRIVATE LIMITED","gst":"06AABCJ9318G1ZL","state":"Haryana","city":"Gurgaon","item":"Copper","old":0,"new":0.48825,"delta":0.48825}
+  {"at":"2026-12-11T10:07:34.026Z","section":"Battery – EPR targets generated (producers)","type":"CREDITS","key":"BATT|copper|4111","name":"D.LIGHT ENERGY PRIVATE LIMITED","gst":"06AABCJ9318G1ZL","state":"Haryana","city":"Gurgaon","item":"Copper","old":0,"new":0.48825,"delta":0.48825},
+  {"at":"2026-12-11T14:38:47.160Z","section":"Battery – credits bought (producers)","type":"CREDITS","key":"BAT|lead|5350","name":"P M K ENERGY PRIVATE LIMITED","gst":"27AAFCA1147G1ZZ","state":"Maharashtra","city":"Jaysingpur","item":"Lead","old":250,"new":640,"delta":390,"target":789.556785,"from":{"key":"BATR|lead|7148","name":"OPTERRO METALS & ALLOYS PRIVATE LIMITED","state":"Kerala","city":"Palakkad","gst":"","avail":0}},
+  {"at":"2026-12-11T14:38:47.160Z","section":"Battery – credits transferred (recyclers)","type":"CREDITS","key":"BATR|lead|7148","name":"OPTERRO METALS & ALLOYS PRIVATE LIMITED","gst":"","state":"Kerala","city":"Palakkad","item":"Lead","old":1409.403,"new":1799.403,"delta":390,"avail":0,"to":{"key":"BAT|lead|5350","name":"P M K ENERGY PRIVATE LIMITED","state":"Maharashtra","city":"Jaysingpur","gst":"27AAFCA1147G1ZZ","target":789.556785}},
+  {"at":"2026-12-11T14:38:47.160Z","section":"Battery – credits generated (recyclers)","type":"CREDITS","key":"BATG|lead|7148","name":"OPTERRO METALS & ALLOYS PRIVATE LIMITED","gst":"","state":"Kerala","city":"Palakkad","item":"Lead","old":1409.403,"new":1799.403,"delta":390,"avail":0}
  ],
- "national": {"Lead":2372.171},
+ "national": {"Lead":2762.171},
  "decreases": [
   {"at":"2026-12-11T08:56:52.153Z","section":"Battery – credits bought (producers)","key":"BAT|lead|4111","name":"D.LIGHT ENERGY PRIVATE LIMITED","item":"Lead","old":2.436479,"new":1.436479,"delta":-1},
   {"at":"2026-12-11T10:07:34.026Z","section":"Battery – credits bought (producers)","key":"BAT|lead|4111","name":"D.LIGHT ENERGY PRIVATE LIMITED","item":"Lead","old":1.436479,"new":null,"delta":-1.436479,"gone":true},
