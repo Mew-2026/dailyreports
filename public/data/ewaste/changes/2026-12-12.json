@@ -8,7 +8,8 @@
   {"at":"2026-12-11T21:42:22.120Z","count":9,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-11T22:46:37.885Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-12T05:47:14.888Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-12T07:10:01.076Z","count":9,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-12T07:10:01.076Z","count":9,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-12T08:18:57.011Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-11T18:34:00.061Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,50,623.589962","new":"2,50,738.171351"},
@@ -48,6 +49,11 @@
   {"at":"2026-12-12T07:10:01.076Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"2,96,426.195956","new":"2,96,479.080956"},
   {"at":"2026-12-12T07:10:01.076Z","section":"Dashboard","name":"Copper – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Available","type":"VALUE CHANGED","old":"31,581.668068","new":"31,584.684068"},
   {"at":"2026-12-12T07:10:01.076Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,255.952928","new":"33,271.826928"},
-  {"at":"2026-12-12T07:10:01.076Z","section":"Producer","name":"RESOL INDUSTRIES LIMITED","state":"Delhi","city":"West Delhi","key":"REG|Producer|96497","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB"}
+  {"at":"2026-12-12T07:10:01.076Z","section":"Producer","name":"RESOL INDUSTRIES LIMITED","state":"Delhi","city":"West Delhi","key":"REG|Producer|96497","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB"},
+  {"at":"2026-12-12T08:18:57.011Z","section":"Dashboard","name":"Producer – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Applications Received","type":"VALUE CHANGED","old":"17,207","new":"17,208"},
+  {"at":"2026-12-12T08:18:57.011Z","section":"Dashboard","name":"Producer – Pending at Applicant","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Pending at Applicant","type":"VALUE CHANGED","old":"1,132","new":"1,131"},
+  {"at":"2026-12-12T08:18:57.011Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"544","new":"546"},
+  {"at":"2026-12-12T08:18:57.011Z","section":"Producer","name":"GLUON ELECTRICAL PRIVATE LIMITED","state":"West Bengal","city":"South 24 Parganas","key":"REG|Producer|96932","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB"},
+  {"at":"2026-12-12T08:18:57.011Z","section":"Producer","name":"Jay International","state":"Karnataka","city":"Bangalore","key":"REG|Producer|98609","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
  ]
 }
