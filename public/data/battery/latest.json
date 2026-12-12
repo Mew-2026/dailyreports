@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-12T07:10:01.072Z",
+ "updatedAt": "2026-12-12T08:56:52.211Z",
  "metrics": [
   {"table":"EPR Targets","row":"Lead","col":"EPR Target (t)","display":"2822578.835","value":2822578.835},
   {"table":"EPR Targets","row":"Lead","col":"Credits Procured (t)","display":"1629203.11","value":1629203.11},
@@ -9,13 +9,13 @@
   {"table":"EPR Targets","row":"Nickel","col":"Credits Procured (t)","display":"922.413","value":922.413},
   {"table":"EPR Targets","row":"Cadmium","col":"EPR Target (t)","display":"488.561","value":488.561},
   {"table":"EPR Targets","row":"Cadmium","col":"Credits Procured (t)","display":"26.778","value":26.778},
-  {"table":"EPR Targets","row":"Cobalt","col":"EPR Target (t)","display":"6695.362","value":6695.362},
+  {"table":"EPR Targets","row":"Cobalt","col":"EPR Target (t)","display":"6695.363","value":6695.363},
   {"table":"EPR Targets","row":"Cobalt","col":"Credits Procured (t)","display":"4360.053","value":4360.053},
   {"table":"EPR Targets","row":"Manganese","col":"EPR Target (t)","display":"6893.998","value":6893.998},
   {"table":"EPR Targets","row":"Manganese","col":"Credits Procured (t)","display":"2002.222","value":2002.222},
-  {"table":"EPR Targets","row":"Iron","col":"EPR Target (t)","display":"8878.642","value":8878.642},
+  {"table":"EPR Targets","row":"Iron","col":"EPR Target (t)","display":"8878.643","value":8878.643},
   {"table":"EPR Targets","row":"Iron","col":"Credits Procured (t)","display":"2479.584","value":2479.584},
-  {"table":"EPR Targets","row":"Aluminium","col":"EPR Target (t)","display":"3266.126","value":3266.126},
+  {"table":"EPR Targets","row":"Aluminium","col":"EPR Target (t)","display":"3266.127","value":3266.127},
   {"table":"EPR Targets","row":"Aluminium","col":"Credits Procured (t)","display":"2170.319","value":2170.319},
   {"table":"EPR Targets","row":"Copper","col":"EPR Target (t)","display":"3554.273","value":3554.273},
   {"table":"EPR Targets","row":"Copper","col":"Credits Procured (t)","display":"2278.168","value":2278.168},
