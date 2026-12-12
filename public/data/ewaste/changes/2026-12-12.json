@@ -13,7 +13,8 @@
   {"at":"2026-12-12T08:56:52.215Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-12T09:53:43.463Z","count":7,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-12T10:07:33.900Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-12T11:17:12.911Z","count":11,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-12T11:17:12.911Z","count":11,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-12T12:31:48.888Z","count":11,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-11T18:34:00.061Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,50,623.589962","new":"2,50,738.171351"},
@@ -83,6 +84,17 @@
   {"at":"2026-12-12T11:17:12.911Z","section":"Dashboard","name":"Gold – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Gold|Credits Available","type":"VALUE CHANGED","old":"0.190241","new":"0.190314"},
   {"at":"2026-12-12T11:17:12.911Z","section":"Dashboard","name":"Copper – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Available","type":"VALUE CHANGED","old":"31,584.684068","new":"31,591.414068"},
   {"at":"2026-12-12T11:17:12.911Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,334.886928","new":"33,383.776928"},
-  {"at":"2026-12-12T11:17:12.911Z","section":"Producer","name":"GENESIS COATINGS PRIVATE LIMITED","state":"Maharashtra","city":"Pune","key":"REG|Producer|98578","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
+  {"at":"2026-12-12T11:17:12.911Z","section":"Producer","name":"GENESIS COATINGS PRIVATE LIMITED","state":"Maharashtra","city":"Pune","key":"REG|Producer|98578","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
+  {"at":"2026-12-12T12:31:48.888Z","section":"Dashboard","name":"Producer – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Applications Received","type":"VALUE CHANGED","old":"17,211","new":"17,214"},
+  {"at":"2026-12-12T12:31:48.888Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"549","new":"552"},
+  {"at":"2026-12-12T12:31:48.888Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,51,725.191351","new":"2,51,881.571351"},
+  {"at":"2026-12-12T12:31:48.888Z","section":"Dashboard","name":"Copper – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Generated","type":"VALUE CHANGED","old":"26,567.045493","new":"26,573.715493"},
+  {"at":"2026-12-12T12:31:48.888Z","section":"Dashboard","name":"Aluminium – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Generated","type":"VALUE CHANGED","old":"32,289.432035","new":"32,329.402035"},
+  {"at":"2026-12-12T12:31:48.888Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"2,97,184.355956","new":"2,97,340.735956"},
+  {"at":"2026-12-12T12:31:48.888Z","section":"Dashboard","name":"Copper – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Available","type":"VALUE CHANGED","old":"31,591.414068","new":"31,598.084068"},
+  {"at":"2026-12-12T12:31:48.888Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,383.776928","new":"33,423.746928"},
+  {"at":"2026-12-12T12:31:48.888Z","section":"Producer","name":"DEEZONE ELECTRONICS PRIVATE LIMITED","state":"Uttar Pradesh","city":"Lucknow","key":"REG|Producer|98613","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
+  {"at":"2026-12-12T12:31:48.888Z","section":"Producer","name":"EASTWEST COMMERCE PRIVATE LIMITED","state":"Maharashtra","city":"Mumbai","key":"REG|Producer|98428","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
+  {"at":"2026-12-12T12:31:48.888Z","section":"Producer","name":"JRT Inc","state":"Delhi","city":"West Delhi","key":"REG|Producer|98604","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
  ]
 }

@@ -5,7 +5,8 @@
   {"at":"2026-12-12T08:56:52.218Z","count":7,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-12T09:53:43.471Z","count":1,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-12T10:07:33.904Z","count":1,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-12T11:17:12.914Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-12T11:17:12.914Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-12T12:31:48.891Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-12T08:56:52.218Z","section":"Battery – EPR targets generated (producers)","type":"CREDITS","key":"BATT|lithium|8430","name":"VARIETY INNOVATION VENTURE PRIVATE LIMITED","gst":"06AAFCV9569F1ZU","state":"Haryana","city":"Gurgaon","item":"Lithium","old":0,"new":0.000022,"delta":0.000022},
@@ -20,7 +21,10 @@
   {"at":"2026-12-12T11:17:12.914Z","section":"Battery – credits bought (producers)","type":"CREDITS","key":"BAT|lead|3175","name":"JAGUAR LAND ROVER INDIA LIMITED","gst":"27AADCJ0039Q1ZA","state":"Maharashtra","city":"Mumbai – 400 013","item":"Lead","old":38.914,"new":48.914,"delta":10,"target":99.81675,"from":{"key":"BATR|lead|3307","name":"Lawraga Metals Pvt Ltd","state":"Karnataka","city":"Area Ivth Phase","gst":"","avail":1231.223465}},
   {"at":"2026-12-12T11:17:12.914Z","section":"Battery – credits generated (recyclers)","type":"CREDITS","key":"BATG|lead|3196","name":"MOHAN UDYOG","gst":"","state":"Maharashtra","city":"Krushnoor Tq Naigaon","item":"Lead","old":3217.405349,"new":3219.231349,"delta":1.826,"avail":7.69303},
   {"at":"2026-12-12T11:17:12.914Z","section":"Battery – credits transferred (recyclers)","type":"CREDITS","key":"BATR|lead|3307","name":"Lawraga Metals Pvt Ltd","gst":"","state":"Karnataka","city":"Area Ivth Phase","item":"Lead","old":26068.005388,"new":26078.005388,"delta":10,"avail":1231.223465,"to":{"key":"BAT|lead|3175","name":"JAGUAR LAND ROVER INDIA LIMITED","state":"Maharashtra","city":"Mumbai – 400 013","gst":"27AADCJ0039Q1ZA","target":99.81675}},
-  {"at":"2026-12-12T11:17:12.914Z","section":"Battery – credits generated (recyclers)","type":"CREDITS","key":"BATG|lead|3307","name":"Lawraga Metals Pvt Ltd","gst":"","state":"Karnataka","city":"Area Ivth Phase","item":"Lead","old":27282.228853,"new":27309.228853,"delta":27,"avail":1231.223465}
+  {"at":"2026-12-12T11:17:12.914Z","section":"Battery – credits generated (recyclers)","type":"CREDITS","key":"BATG|lead|3307","name":"Lawraga Metals Pvt Ltd","gst":"","state":"Karnataka","city":"Area Ivth Phase","item":"Lead","old":27282.228853,"new":27309.228853,"delta":27,"avail":1231.223465},
+  {"at":"2026-12-12T12:31:48.891Z","section":"Battery – credits bought (producers)","type":"CREDITS","key":"BAT|lead|7568","name":"VHOPESYSTEMS PRIVATE LIMITED","gst":"33AAHCV0497J1Z1","state":"Tamil Nadu","city":"Kancheepuram District","item":"Lead","old":0,"new":0.000913,"delta":0.000913,"target":0.077913,"from":{"key":"BATR|lead|3196","name":"MOHAN UDYOG","state":"Maharashtra","city":"Krushnoor Tq Naigaon","gst":"","avail":7.69403}},
+  {"at":"2026-12-12T12:31:48.891Z","section":"Battery – credits transferred (recyclers)","type":"CREDITS","key":"BATR|lead|3196","name":"MOHAN UDYOG","gst":"","state":"Maharashtra","city":"Krushnoor Tq Naigaon","item":"Lead","old":3211.538319,"new":3211.539232,"delta":0.000913,"avail":7.69403,"to":{"key":"BAT|lead|7568","name":"VHOPESYSTEMS PRIVATE LIMITED","state":"Tamil Nadu","city":"Kancheepuram District","gst":"33AAHCV0497J1Z1","target":0.077913}},
+  {"at":"2026-12-12T12:31:48.891Z","section":"Battery – credits generated (recyclers)","type":"CREDITS","key":"BATG|lead|3196","name":"MOHAN UDYOG","gst":"","state":"Maharashtra","city":"Krushnoor Tq Naigaon","item":"Lead","old":3219.231349,"new":3219.233262,"delta":0.001913,"avail":7.69403}
  ],
- "national": {"Lead":10}
+ "national": {"Lead":10.001}
 }

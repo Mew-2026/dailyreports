@@ -1,8 +1,8 @@
 {
- "updatedAt": "2026-12-12T11:17:12.899Z",
+ "updatedAt": "2026-12-12T12:31:48.884Z",
  "metrics": [
   {"table":"EPR Targets","row":"Lead","col":"EPR Target (t)","display":"2822578.835","value":2822578.835},
-  {"table":"EPR Targets","row":"Lead","col":"Credits Procured (t)","display":"1629213.11","value":1629213.11},
+  {"table":"EPR Targets","row":"Lead","col":"Credits Procured (t)","display":"1629213.111","value":1629213.111},
   {"table":"EPR Targets","row":"Lithium","col":"EPR Target (t)","display":"86106.628","value":86106.628},
   {"table":"EPR Targets","row":"Lithium","col":"Credits Procured (t)","display":"719.612","value":719.612},
   {"table":"EPR Targets","row":"Nickel","col":"EPR Target (t)","display":"2271.137","value":2271.137},
@@ -39,9 +39,9 @@
   {"table":"Recycler Credits","row":"Lithium","col":"Credits Generated (t)","display":"893.178","value":893.178},
   {"table":"Recycler Credits","row":"Lithium","col":"Credits Transferred (t)","display":"719.612","value":719.612},
   {"table":"Recycler Credits","row":"Lithium","col":"Credits Available (t)","display":"173.566","value":173.566},
-  {"table":"Recycler Credits","row":"Lead","col":"Credits Generated (t)","display":"2477000.265","value":2477000.265},
-  {"table":"Recycler Credits","row":"Lead","col":"Credits Transferred (t)","display":"1629213.11","value":1629213.11},
-  {"table":"Recycler Credits","row":"Lead","col":"Credits Available (t)","display":"847787.155","value":847787.155},
+  {"table":"Recycler Credits","row":"Lead","col":"Credits Generated (t)","display":"2477000.267","value":2477000.267},
+  {"table":"Recycler Credits","row":"Lead","col":"Credits Transferred (t)","display":"1629213.111","value":1629213.111},
+  {"table":"Recycler Credits","row":"Lead","col":"Credits Available (t)","display":"847787.156","value":847787.156},
   {"table":"Recycler Credits","row":"Nickel","col":"Credits Generated (t)","display":"1759.347","value":1759.347},
   {"table":"Recycler Credits","row":"Nickel","col":"Credits Transferred (t)","display":"922.413","value":922.413},
   {"table":"Recycler Credits","row":"Nickel","col":"Credits Available (t)","display":"836.934","value":836.934},
