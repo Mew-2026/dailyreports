@@ -2,7 +2,8 @@
  "date": "2026-12-12",
  "runs": [
   {"at":"2026-12-11T18:34:00.069Z","count":0,"baseline":false,"warnings":[],"source":"manual"},
-  {"at":"2026-12-12T08:56:52.218Z","count":7,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-12T08:56:52.218Z","count":7,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-12T09:53:43.471Z","count":1,"baseline":false,"warnings":[],"source":"manual"}
  ],
  "changes": [
   {"at":"2026-12-12T08:56:52.218Z","section":"Battery – EPR targets generated (producers)","type":"CREDITS","key":"BATT|lithium|8430","name":"VARIETY INNOVATION VENTURE PRIVATE LIMITED","gst":"06AAFCV9569F1ZU","state":"Haryana","city":"Gurgaon","item":"Lithium","old":0,"new":0.000022,"delta":0.000022},
@@ -11,7 +12,8 @@
   {"at":"2026-12-12T08:56:52.218Z","section":"Battery – EPR targets generated (producers)","type":"CREDITS","key":"BATT|manganese|8430","name":"VARIETY INNOVATION VENTURE PRIVATE LIMITED","gst":"06AAFCV9569F1ZU","state":"Haryana","city":"Gurgaon","item":"Manganese","old":0,"new":0.000081,"delta":0.000081},
   {"at":"2026-12-12T08:56:52.218Z","section":"Battery – EPR targets generated (producers)","type":"CREDITS","key":"BATT|iron|8430","name":"VARIETY INNOVATION VENTURE PRIVATE LIMITED","gst":"06AAFCV9569F1ZU","state":"Haryana","city":"Gurgaon","item":"Iron","old":0,"new":0.000108,"delta":0.000108},
   {"at":"2026-12-12T08:56:52.218Z","section":"Battery – EPR targets generated (producers)","type":"CREDITS","key":"BATT|aluminium|8430","name":"VARIETY INNOVATION VENTURE PRIVATE LIMITED","gst":"06AAFCV9569F1ZU","state":"Haryana","city":"Gurgaon","item":"Aluminium","old":0,"new":0.000081,"delta":0.000081},
-  {"at":"2026-12-12T08:56:52.218Z","section":"Battery – EPR targets generated (producers)","type":"CREDITS","key":"BATT|copper|8430","name":"VARIETY INNOVATION VENTURE PRIVATE LIMITED","gst":"06AAFCV9569F1ZU","state":"Haryana","city":"Gurgaon","item":"Copper","old":0,"new":0.000108,"delta":0.000108}
+  {"at":"2026-12-12T08:56:52.218Z","section":"Battery – EPR targets generated (producers)","type":"CREDITS","key":"BATT|copper|8430","name":"VARIETY INNOVATION VENTURE PRIVATE LIMITED","gst":"06AAFCV9569F1ZU","state":"Haryana","city":"Gurgaon","item":"Copper","old":0,"new":0.000108,"delta":0.000108},
+  {"at":"2026-12-12T09:53:43.471Z","section":"Battery – credits generated (recyclers)","type":"CREDITS","key":"BATG|lead|3307","name":"Lawraga Metals Pvt Ltd","gst":"","state":"Karnataka","city":"Area Ivth Phase","item":"Lead","old":27220.226103,"new":27242.228853,"delta":22.00275,"avail":1174.223465}
  ],
  "national": {}
 }

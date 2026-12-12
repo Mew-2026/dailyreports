@@ -3,13 +3,18 @@
  "runs": [
   {"at":"2026-12-11T18:34:00.057Z","count":0,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-12T07:10:01.072Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-12T08:56:52.211Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-12T08:56:52.211Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-12T09:53:43.459Z","count":4,"baseline":false,"warnings":[],"source":"manual"}
  ],
  "changes": [
   {"at":"2026-12-12T07:10:01.072Z","section":"Dashboard","name":"Producer – Total Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Total Received","type":"VALUE CHANGED","old":"6985","new":"6988"},
   {"at":"2026-12-12T07:10:01.072Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"193","new":"196"},
   {"at":"2026-12-12T08:56:52.211Z","section":"Dashboard","name":"Cobalt – EPR Target (t)","state":"EPR Targets","city":"","key":"METRIC|EPR Targets|Cobalt|EPR Target (t)","type":"VALUE CHANGED","old":"6695.362","new":"6695.363"},
   {"at":"2026-12-12T08:56:52.211Z","section":"Dashboard","name":"Iron – EPR Target (t)","state":"EPR Targets","city":"","key":"METRIC|EPR Targets|Iron|EPR Target (t)","type":"VALUE CHANGED","old":"8878.642","new":"8878.643"},
-  {"at":"2026-12-12T08:56:52.211Z","section":"Dashboard","name":"Aluminium – EPR Target (t)","state":"EPR Targets","city":"","key":"METRIC|EPR Targets|Aluminium|EPR Target (t)","type":"VALUE CHANGED","old":"3266.126","new":"3266.127"}
+  {"at":"2026-12-12T08:56:52.211Z","section":"Dashboard","name":"Aluminium – EPR Target (t)","state":"EPR Targets","city":"","key":"METRIC|EPR Targets|Aluminium|EPR Target (t)","type":"VALUE CHANGED","old":"3266.126","new":"3266.127"},
+  {"at":"2026-12-12T09:53:43.459Z","section":"Dashboard","name":"Producer – Total Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Total Received","type":"VALUE CHANGED","old":"6988","new":"6991"},
+  {"at":"2026-12-12T09:53:43.459Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"196","new":"199"},
+  {"at":"2026-12-12T09:53:43.459Z","section":"Dashboard","name":"Lead – Credits Generated (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lead|Credits Generated (t)","type":"VALUE CHANGED","old":"2476909.437","new":"2476931.439"},
+  {"at":"2026-12-12T09:53:43.459Z","section":"Dashboard","name":"Lead – Credits Available (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lead|Credits Available (t)","type":"VALUE CHANGED","old":"847706.327","new":"847728.329"}
  ]
 }

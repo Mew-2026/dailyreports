@@ -10,7 +10,8 @@
   {"at":"2026-12-12T05:47:14.888Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-12T07:10:01.076Z","count":9,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-12T08:18:57.011Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-12T08:56:52.215Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-12T08:56:52.215Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-12T09:53:43.463Z","count":7,"baseline":false,"warnings":[],"source":"manual"}
  ],
  "changes": [
   {"at":"2026-12-11T18:34:00.061Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,50,623.589962","new":"2,50,738.171351"},
@@ -58,6 +59,13 @@
   {"at":"2026-12-12T08:18:57.011Z","section":"Producer","name":"Jay International","state":"Karnataka","city":"Bangalore","key":"REG|Producer|98609","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
   {"at":"2026-12-12T08:56:52.215Z","section":"Dashboard","name":"Producer – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Applications Received","type":"VALUE CHANGED","old":"17,208","new":"17,209"},
   {"at":"2026-12-12T08:56:52.215Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"546","new":"547"},
-  {"at":"2026-12-12T08:56:52.215Z","section":"Producer","name":"CLIMATROL CORPORATION","state":"Delhi","city":"South Delhi","key":"REG|Producer|98615","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
+  {"at":"2026-12-12T08:56:52.215Z","section":"Producer","name":"CLIMATROL CORPORATION","state":"Delhi","city":"South Delhi","key":"REG|Producer|98615","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
+  {"at":"2026-12-12T09:53:43.463Z","section":"Dashboard","name":"Producer – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Applications Received","type":"VALUE CHANGED","old":"17,209","new":"17,210"},
+  {"at":"2026-12-12T09:53:43.463Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"547","new":"548"},
+  {"at":"2026-12-12T09:53:43.463Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,51,019.916351","new":"2,51,210.841351"},
+  {"at":"2026-12-12T09:53:43.463Z","section":"Dashboard","name":"Aluminium – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Generated","type":"VALUE CHANGED","old":"32,177.482035","new":"32,196.602035"},
+  {"at":"2026-12-12T09:53:43.463Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"2,96,479.080956","new":"2,96,670.005956"},
+  {"at":"2026-12-12T09:53:43.463Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,271.826928","new":"33,290.946928"},
+  {"at":"2026-12-12T09:53:43.463Z","section":"Producer","name":"KRA VENTURE LLP","state":"Delhi","city":"North West Delhi","key":"REG|Producer|98616","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
  ]
 }
