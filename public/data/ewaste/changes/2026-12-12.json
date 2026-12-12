@@ -6,7 +6,8 @@
   {"at":"2026-12-11T20:01:51.944Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-11T21:20:59.037Z","count":1,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-11T21:42:22.120Z","count":9,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-11T22:46:37.885Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-11T22:46:37.885Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-12T05:47:14.888Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-11T18:34:00.061Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,50,623.589962","new":"2,50,738.171351"},
@@ -34,6 +35,9 @@
   {"at":"2026-12-11T21:42:22.120Z","section":"Dashboard","name":"Copper – Target Achieved","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Target Achieved","type":"VALUE CHANGED","old":"24,684.587376","new":"24,693.1034"},
   {"at":"2026-12-11T21:42:22.120Z","section":"Dashboard","name":"Aluminium – Target Achieved","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Target Achieved","type":"VALUE CHANGED","old":"31,584.601385","new":"31,605.90224"},
   {"at":"2026-12-11T22:46:37.885Z","section":"Dashboard","name":"Producer – Registration / Renewal / Amendment Issued","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Registration / Renewal / Amendment Issued","type":"VALUE CHANGED","old":"14,994","new":"14,996"},
-  {"at":"2026-12-11T22:46:37.885Z","section":"Producer","name":"IRIS GLOBAL SERVICES LIMITED","state":"Delhi","city":"South West Delhi","key":"REG|Producer|85","type":"NEW ENTRY","old":"","new":"Status: Authorized | Authorization","status":"Authorized"}
+  {"at":"2026-12-11T22:46:37.885Z","section":"Producer","name":"IRIS GLOBAL SERVICES LIMITED","state":"Delhi","city":"South West Delhi","key":"REG|Producer|85","type":"NEW ENTRY","old":"","new":"Status: Authorized | Authorization","status":"Authorized"},
+  {"at":"2026-12-12T05:47:14.888Z","section":"Dashboard","name":"Producer – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Applications Received","type":"VALUE CHANGED","old":"17,206","new":"17,207"},
+  {"at":"2026-12-12T05:47:14.888Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"542","new":"543"},
+  {"at":"2026-12-12T05:47:14.888Z","section":"Producer","name":"EJAZ TANNING PRIVATE LIMITED","state":"Tamil Nadu","city":"Tiruvallur","key":"REG|Producer|98612","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
  ]
 }
