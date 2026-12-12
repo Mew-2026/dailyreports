@@ -1,0 +1,9 @@
+{
+ "date": "2026-12-13",
+ "runs": [
+  {"at":"2026-12-12T19:22:53.006Z","count":1,"baseline":false,"warnings":[],"source":"scheduled"}
+ ],
+ "changes": [
+  {"at":"2026-12-12T19:22:53.006Z","section":"Recycler","name":"Think Recycling Private Limited","state":"Karnataka","city":"Bangalore","key":"REG|Recycler|76","type":"DETAILS CHANGED","old":"Status: Authorized | Authorization | Capacity 300 MTA","new":"Status: Authorized | Authorization | Capacity 720 MTA"}
+ ]
+}
