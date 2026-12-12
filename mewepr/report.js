@@ -326,13 +326,24 @@
     return `<span class="pill ${cls}">${esc(t)}</span>`;
   };
   const dateCol = { h: 'Date', v: (r) => `${atDate(r.at)} <span class="muted">${atTime(r.at)}</span>`, html: true, cls: 'sm' };
+  // an application that drops off the portal list and comes back later is the same application, not a new one:
+  // keys removed on earlier checks (this day or up to 60 days back) mark a "new entry" as back on the list
+  let GONE = new Map();
+  async function loadGone(dir, d) {
+    const ix = await get(`${dir}/index.json`);
+    const ds = (ix?.days || []).map((x) => x.date).filter((x) => x <= d).sort().slice(-60);
+    const files = await Promise.all(ds.map((x) => get(`${dir}/changes/${x}.json`)));
+    GONE = new Map();
+    for (const fl of files) for (const c of fl?.changes || []) if (c.type === 'REMOVED' && c.key) { if (!GONE.has(c.key)) GONE.set(c.key, []); GONE.get(c.key).push(c.at); }
+  }
+  const isBack = (c) => c.type === 'NEW ENTRY' && (GONE.get(c.key) || []).some((t) => t < c.at);
   const regParts = (changes, sec) => {
     const all = changes.filter((c) => c.section === sec);
     return {
       all,
-      fresh: all.filter((c) => c.type === 'NEW ENTRY'),
-      granted: all.filter((c) => c.type === 'NEW REGISTRATION' || ((c.type === 'STATUS CHANGED' || c.type === 'NEW ENTRY') && isGranted(statusOf(c, 'new')))),
-      moved: all.filter((c) => (c.type === 'STATUS CHANGED' && !isGranted(statusOf(c, 'new'))) || c.type === 'REMOVED'),
+      fresh: all.filter((c) => c.type === 'NEW ENTRY' && !isBack(c)),
+      granted: all.filter((c) => c.type === 'NEW REGISTRATION' || ((c.type === 'STATUS CHANGED' || (c.type === 'NEW ENTRY' && !isBack(c))) && isGranted(statusOf(c, 'new')))),
+      moved: all.filter((c) => (c.type === 'STATUS CHANGED' && !isGranted(statusOf(c, 'new'))) || c.type === 'REMOVED' || isBack(c)).sort((a, b) => String(a.at).localeCompare(String(b.at))),
       removed: all.filter((c) => c.type === 'REMOVED'),
     };
   };
@@ -344,7 +355,7 @@
     s += h3(n++, 'New granted');
     s += table([dateCol, ...co(label), ...extra, { h: 'Previous stage', v: (r) => (r.type === 'STATUS CHANGED' ? stagePill(statusOf(r, 'old')) : '<span class="muted">new</span>'), html: true }, { h: 'Stage', v: (r) => stagePill(statusOf(r, 'new') || 'Registration issued'), html: true }], p.granted, { empty: 'No new granted' });
     s += h3(n++, 'Stage change');
-    s += table([dateCol, ...co(label), ...extra, { h: 'Previous stage', v: (r) => stagePill(statusOf(r, 'old')), html: true }, { h: 'Current stage', v: (r) => (r.type === 'REMOVED' ? '<span class="pill r">Not listed</span>' : stagePill(statusOf(r, 'new'))), html: true }], p.moved, { empty: 'No stage changes' });
+    s += table([dateCol, ...co(label), ...extra, { h: 'Previous stage', v: (r) => (isBack(r) ? '<span class="pill r">Not listed</span>' : stagePill(statusOf(r, 'old'))), html: true }, { h: 'Current stage', v: (r) => (r.type === 'REMOVED' ? '<span class="pill r">Not listed</span>' : stagePill(statusOf(r, 'new'))), html: true }], p.moved, { empty: 'No stage changes' });
     return s;
   }
   // a summary of every category, then the lists for categories that changed
@@ -605,7 +616,7 @@
   const REC_FROM = '2026-12-08T06:16:00Z'; // recycler figures are saved from this check on: earlier purchases cannot be matched to a seller
   const BAT_SEC = { bought: 'Battery – credits bought (producers)', used: 'Battery – credits transferred (recyclers)', target: 'Battery – EPR targets generated (producers)', gen: 'Battery – credits generated (recyclers)' };
   async function battery(d) {
-    const [data, regs, hist] = await Promise.all([get(`/data/credits/changes/${d}.json`), get(`/data/battery/changes/${d}.json`), get('/data/battery/cards-history.json')]);
+    const [data, regs, hist] = await Promise.all([get(`/data/credits/changes/${d}.json`), get(`/data/battery/changes/${d}.json`), get('/data/battery/cards-history.json'), loadGone('/data/battery', d)]);
     const all = (data?.changes || []).filter((c) => c.section.startsWith('Battery'));
     const metals = [...new Set(all.map((c) => c.item))];
     const order = ['Lead', 'Lithium', 'Nickel', 'Cobalt', 'Manganese', 'Cadmium', 'Iron', 'Aluminium', 'Copper', 'Zinc'];
@@ -654,7 +665,7 @@
   const UO_SEC = { bought: 'Used Oil – certificates bought (producers)', used: 'Used Oil – certificates transferred (recyclers)', target: 'Used Oil – EPR targets generated (producers)', gen: 'Used Oil – certificates generated (recyclers)' };
   const UO_FROM = '2026-12-08T10:30:00Z';
   async function oil(d) {
-    const [data, hist, cr] = await Promise.all([get(`/data/changes/${d}.json`), get('/data/cards-history.json'), get(`/data/credits/changes/${d}.json`)]);
+    const [data, hist, cr] = await Promise.all([get(`/data/changes/${d}.json`), get('/data/cards-history.json'), get(`/data/credits/changes/${d}.json`), loadGone('/data', d)]);
     const ch = data?.changes || [];
 
     let h = '';
@@ -707,7 +718,7 @@
 
   // ---- E-Waste ----
   async function ewaste(d) {
-    const [hist, regs] = await Promise.all([get('/data/ewaste/cards-history.json'), get(`/data/ewaste/changes/${d}.json`)]);
+    const [hist, regs] = await Promise.all([get('/data/ewaste/cards-history.json'), get(`/data/ewaste/changes/${d}.json`), loadGone('/data/ewaste', d)]);
     const pd = prevDay(hist, d);
     const cur = hist?.[d];
     const old = pd ? hist[pd] : null;
