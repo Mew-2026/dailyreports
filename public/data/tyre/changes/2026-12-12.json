@@ -9,7 +9,8 @@
   {"at":"2026-12-12T08:56:52.211Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-12T09:53:43.460Z","count":2,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-12T11:17:12.908Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-12T12:31:48.885Z","count":6,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-12T12:31:48.885Z","count":6,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-12T13:26:38.850Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-12T04:40:11.940Z","section":"Dashboard","name":"FY 2026-2027 – Generated – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – domestic","type":"VALUE CHANGED","old":"1563092.313","new":"1563738.311"},
@@ -45,6 +46,8 @@
   {"at":"2026-12-12T12:31:48.885Z","section":"Dashboard","name":"FY 2026-2027 – Available – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – domestic","type":"VALUE CHANGED","old":"870291.203","new":"870571.91"},
   {"at":"2026-12-12T12:31:48.885Z","section":"Dashboard","name":"FY 2026-2027 – Available – imported","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – imported","type":"VALUE CHANGED","old":"406076.265","new":"406207.363"},
   {"at":"2026-12-12T12:31:48.885Z","section":"Dashboard","name":"FY 2027-2028 – P6","state":"EPR Obligation (MT)","city":"","key":"METRIC|EPR Obligation (MT)|FY 2027-2028|P6","type":"VALUE CHANGED","old":"163247.288","new":"166720.575"},
-  {"at":"2026-12-12T12:31:48.885Z","section":"Dashboard","name":"FY 2027-2028 – Total","state":"EPR Obligation (MT)","city":"","key":"METRIC|EPR Obligation (MT)|FY 2027-2028|Total","type":"VALUE CHANGED","old":"1130441.55","new":"1133914.837"}
+  {"at":"2026-12-12T12:31:48.885Z","section":"Dashboard","name":"FY 2027-2028 – Total","state":"EPR Obligation (MT)","city":"","key":"METRIC|EPR Obligation (MT)|FY 2027-2028|Total","type":"VALUE CHANGED","old":"1130441.55","new":"1133914.837"},
+  {"at":"2026-12-12T13:26:38.850Z","section":"Dashboard","name":"FY 2027-2028 – P6","state":"EPR Obligation (MT)","city":"","key":"METRIC|EPR Obligation (MT)|FY 2027-2028|P6","type":"VALUE CHANGED","old":"166720.575","new":"167628.224"},
+  {"at":"2026-12-12T13:26:38.850Z","section":"Dashboard","name":"FY 2027-2028 – Total","state":"EPR Obligation (MT)","city":"","key":"METRIC|EPR Obligation (MT)|FY 2027-2028|Total","type":"VALUE CHANGED","old":"1133914.837","new":"1134822.486"}
  ]
 }

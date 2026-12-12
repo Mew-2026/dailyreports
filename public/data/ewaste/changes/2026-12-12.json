@@ -14,7 +14,8 @@
   {"at":"2026-12-12T09:53:43.463Z","count":7,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-12T10:07:33.900Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-12T11:17:12.911Z","count":11,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-12T12:31:48.888Z","count":11,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-12T12:31:48.888Z","count":11,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-12T13:26:38.852Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-11T18:34:00.061Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,50,623.589962","new":"2,50,738.171351"},
@@ -95,6 +96,9 @@
   {"at":"2026-12-12T12:31:48.888Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,383.776928","new":"33,423.746928"},
   {"at":"2026-12-12T12:31:48.888Z","section":"Producer","name":"DEEZONE ELECTRONICS PRIVATE LIMITED","state":"Uttar Pradesh","city":"Lucknow","key":"REG|Producer|98613","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
   {"at":"2026-12-12T12:31:48.888Z","section":"Producer","name":"EASTWEST COMMERCE PRIVATE LIMITED","state":"Maharashtra","city":"Mumbai","key":"REG|Producer|98428","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
-  {"at":"2026-12-12T12:31:48.888Z","section":"Producer","name":"JRT Inc","state":"Delhi","city":"West Delhi","key":"REG|Producer|98604","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
+  {"at":"2026-12-12T12:31:48.888Z","section":"Producer","name":"JRT Inc","state":"Delhi","city":"West Delhi","key":"REG|Producer|98604","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
+  {"at":"2026-12-12T13:26:38.852Z","section":"Dashboard","name":"Producer – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Applications Received","type":"VALUE CHANGED","old":"17,214","new":"17,215"},
+  {"at":"2026-12-12T13:26:38.852Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"552","new":"553"},
+  {"at":"2026-12-12T13:26:38.852Z","section":"Producer","name":"TECHSPAN IMPORTS PRIVATE LIMITED","state":"Maharashtra","city":"Mumbai","key":"REG|Producer|98420","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
  ]
 }
