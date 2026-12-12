@@ -11,7 +11,8 @@
   {"at":"2026-12-12T07:10:01.076Z","count":9,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-12T08:18:57.011Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-12T08:56:52.215Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-12T09:53:43.463Z","count":7,"baseline":false,"warnings":[],"source":"manual"}
+  {"at":"2026-12-12T09:53:43.463Z","count":7,"baseline":false,"warnings":[],"source":"manual"},
+  {"at":"2026-12-12T10:07:33.900Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-11T18:34:00.061Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,50,623.589962","new":"2,50,738.171351"},
@@ -66,6 +67,10 @@
   {"at":"2026-12-12T09:53:43.463Z","section":"Dashboard","name":"Aluminium – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Generated","type":"VALUE CHANGED","old":"32,177.482035","new":"32,196.602035"},
   {"at":"2026-12-12T09:53:43.463Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"2,96,479.080956","new":"2,96,670.005956"},
   {"at":"2026-12-12T09:53:43.463Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,271.826928","new":"33,290.946928"},
-  {"at":"2026-12-12T09:53:43.463Z","section":"Producer","name":"KRA VENTURE LLP","state":"Delhi","city":"North West Delhi","key":"REG|Producer|98616","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
+  {"at":"2026-12-12T09:53:43.463Z","section":"Producer","name":"KRA VENTURE LLP","state":"Delhi","city":"North West Delhi","key":"REG|Producer|98616","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
+  {"at":"2026-12-12T10:07:33.900Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,51,210.841351","new":"2,51,382.781351"},
+  {"at":"2026-12-12T10:07:33.900Z","section":"Dashboard","name":"Aluminium – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Generated","type":"VALUE CHANGED","old":"32,196.602035","new":"32,240.542035"},
+  {"at":"2026-12-12T10:07:33.900Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"2,96,670.005956","new":"2,96,841.945956"},
+  {"at":"2026-12-12T10:07:33.900Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,290.946928","new":"33,334.886928"}
  ]
 }

@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-12T09:53:43.459Z",
+ "updatedAt": "2026-12-12T10:07:33.890Z",
  "metrics": [
   {"table":"EPR Targets","row":"Lead","col":"EPR Target (t)","display":"2822578.835","value":2822578.835},
   {"table":"EPR Targets","row":"Lead","col":"Credits Procured (t)","display":"1629203.11","value":1629203.11},
@@ -39,9 +39,9 @@
   {"table":"Recycler Credits","row":"Lithium","col":"Credits Generated (t)","display":"893.178","value":893.178},
   {"table":"Recycler Credits","row":"Lithium","col":"Credits Transferred (t)","display":"719.612","value":719.612},
   {"table":"Recycler Credits","row":"Lithium","col":"Credits Available (t)","display":"173.566","value":173.566},
-  {"table":"Recycler Credits","row":"Lead","col":"Credits Generated (t)","display":"2476931.439","value":2476931.439},
+  {"table":"Recycler Credits","row":"Lead","col":"Credits Generated (t)","display":"2476971.439","value":2476971.439},
   {"table":"Recycler Credits","row":"Lead","col":"Credits Transferred (t)","display":"1629203.11","value":1629203.11},
-  {"table":"Recycler Credits","row":"Lead","col":"Credits Available (t)","display":"847728.329","value":847728.329},
+  {"table":"Recycler Credits","row":"Lead","col":"Credits Available (t)","display":"847768.329","value":847768.329},
   {"table":"Recycler Credits","row":"Nickel","col":"Credits Generated (t)","display":"1759.347","value":1759.347},
   {"table":"Recycler Credits","row":"Nickel","col":"Credits Transferred (t)","display":"922.413","value":922.413},
   {"table":"Recycler Credits","row":"Nickel","col":"Credits Available (t)","display":"836.934","value":836.934},
