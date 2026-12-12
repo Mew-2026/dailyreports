@@ -7,7 +7,8 @@
   {"at":"2026-12-11T21:20:59.037Z","count":1,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-11T21:42:22.120Z","count":9,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-11T22:46:37.885Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-12T05:47:14.888Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-12T05:47:14.888Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-12T07:10:01.076Z","count":9,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-11T18:34:00.061Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,50,623.589962","new":"2,50,738.171351"},
@@ -38,6 +39,15 @@
   {"at":"2026-12-11T22:46:37.885Z","section":"Producer","name":"IRIS GLOBAL SERVICES LIMITED","state":"Delhi","city":"South West Delhi","key":"REG|Producer|85","type":"NEW ENTRY","old":"","new":"Status: Authorized | Authorization","status":"Authorized"},
   {"at":"2026-12-12T05:47:14.888Z","section":"Dashboard","name":"Producer – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Applications Received","type":"VALUE CHANGED","old":"17,206","new":"17,207"},
   {"at":"2026-12-12T05:47:14.888Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"542","new":"543"},
-  {"at":"2026-12-12T05:47:14.888Z","section":"Producer","name":"EJAZ TANNING PRIVATE LIMITED","state":"Tamil Nadu","city":"Tiruvallur","key":"REG|Producer|98612","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
+  {"at":"2026-12-12T05:47:14.888Z","section":"Producer","name":"EJAZ TANNING PRIVATE LIMITED","state":"Tamil Nadu","city":"Tiruvallur","key":"REG|Producer|98612","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
+  {"at":"2026-12-12T07:10:01.076Z","section":"Dashboard","name":"Producer – Pending at Applicant","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Pending at Applicant","type":"VALUE CHANGED","old":"1,133","new":"1,132"},
+  {"at":"2026-12-12T07:10:01.076Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"543","new":"544"},
+  {"at":"2026-12-12T07:10:01.076Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,50,967.031351","new":"2,51,019.916351"},
+  {"at":"2026-12-12T07:10:01.076Z","section":"Dashboard","name":"Copper – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Generated","type":"VALUE CHANGED","old":"26,557.299493","new":"26,560.315493"},
+  {"at":"2026-12-12T07:10:01.076Z","section":"Dashboard","name":"Aluminium – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Generated","type":"VALUE CHANGED","old":"32,161.608035","new":"32,177.482035"},
+  {"at":"2026-12-12T07:10:01.076Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"2,96,426.195956","new":"2,96,479.080956"},
+  {"at":"2026-12-12T07:10:01.076Z","section":"Dashboard","name":"Copper – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Available","type":"VALUE CHANGED","old":"31,581.668068","new":"31,584.684068"},
+  {"at":"2026-12-12T07:10:01.076Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,255.952928","new":"33,271.826928"},
+  {"at":"2026-12-12T07:10:01.076Z","section":"Producer","name":"RESOL INDUSTRIES LIMITED","state":"Delhi","city":"West Delhi","key":"REG|Producer|96497","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB"}
  ]
 }
