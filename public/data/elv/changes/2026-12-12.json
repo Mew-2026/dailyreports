@@ -1,7 +1,12 @@
 {
  "date": "2026-12-12",
  "runs": [
-  {"at":"2026-12-11T18:34:00.058Z","count":0,"baseline":false,"warnings":[],"source":"manual"}
+  {"at":"2026-12-11T18:34:00.058Z","count":0,"baseline":false,"warnings":[],"source":"manual"},
+  {"at":"2026-12-12T04:40:11.941Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
- "changes": []
+ "changes": [
+  {"at":"2026-12-12T04:40:11.941Z","section":"Dashboard","name":"Bulk Consumer – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Bulk Consumer|Applications Received","type":"VALUE CHANGED","old":"1","new":"2"},
+  {"at":"2026-12-12T04:40:11.941Z","section":"Dashboard","name":"Bulk Consumer – In Process","state":"Application Status","city":"","key":"METRIC|Application Status|Bulk Consumer|In Process","type":"VALUE CHANGED","old":"1","new":"2"},
+  {"at":"2026-12-12T04:40:11.941Z","section":"Bulk Consumer","name":"Vedanta Aluminium Metal Limited, Aluminium & Power","state":"Odisha","city":"","key":"REG|Bulk Consumer|VEDANTA ALUMINIUM METAL LIMITED, ALUMINIUM & POWER|AT BHURKAMUNDA, SRIPURA, JHARSUGUDA 768 202","type":"NEW ENTRY","old":"","new":"Status: In Process | Submitted 12-12-2026","status":"In Process"}
+ ]
 }

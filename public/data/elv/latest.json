@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-11T18:34:00.058Z",
+ "updatedAt": "2026-12-12T04:40:11.941Z",
  "metrics": [
   {"table":"Application Status","row":"Producer","col":"Applications Received","display":"24","value":24},
   {"table":"Application Status","row":"Producer","col":"In Process","display":"7","value":7},
@@ -11,8 +11,8 @@
   {"table":"Application Status","row":"RVSF","col":"Incomplete","display":"6","value":6},
   {"table":"Application Status","row":"RVSF","col":"Granted","display":"16","value":16},
   {"table":"Application Status","row":"RVSF","col":"Rejected","display":"0","value":0},
-  {"table":"Application Status","row":"Bulk Consumer","col":"Applications Received","display":"1","value":1},
-  {"table":"Application Status","row":"Bulk Consumer","col":"In Process","display":"1","value":1},
+  {"table":"Application Status","row":"Bulk Consumer","col":"Applications Received","display":"2","value":2},
+  {"table":"Application Status","row":"Bulk Consumer","col":"In Process","display":"2","value":2},
   {"table":"Application Status","row":"Bulk Consumer","col":"Incomplete","display":"0","value":0},
   {"table":"Application Status","row":"Bulk Consumer","col":"Granted","display":"0","value":0},
   {"table":"Application Status","row":"Bulk Consumer","col":"Rejected","display":"0","value":0}
@@ -111,6 +111,7 @@
   {"key":"REG|RVSF|SAM IMPEX|KHASRA NO 81 10 2, 9 2 2 2, 12 1 1 2, 11 1, 20, VILLAGE BARHANA, TESHIL BERY, BERI, JHAJJAR, HARYANA, 124107","category":"RVSF","name":"SAM IMPEX","address":"KHASRA NO 81 10 2, 9 2 2 2, 12 1 1 2, 11 1, 20, VILLAGE BARHANA, TESHIL BERY, Beri, Jhajjar, Haryana, 124107","state":"Haryana","status":"Granted","date":"25-05-2026","dateLabel":"Submitted","cid":"CKTTZ56CN"},
   {"key":"REG|RVSF|GLOBAL ULTRA TECH|VILL. BISHANPUR JAGIR, P.O BILASPUR, DISTRICT RAMPUR, UTTAR PRADESH 244921","category":"RVSF","name":"GLOBAL ULTRA TECH","address":"Vill. Bishanpur Jagir, P.O Bilaspur, District Rampur, Uttar Pradesh 244921","state":"Uttar Pradesh","status":"Granted","date":"24-06-2026","dateLabel":"Submitted","cid":"CG1A44HEB"},
   {"key":"REG|RVSF|M/S V.VENTURES|KHASRA NO 164 PEERAKHAR SHAHDARA OLD FIROZABAD ROAD AGRA AGRA UTTAR PRADESH 282006","category":"RVSF","name":"M/S V.VENTURES","address":"khasra no 164 Peerakhar Shahdara Old Firozabad Road Agra Agra Uttar Pradesh 282006","state":"Uttar Pradesh","status":"Granted","date":"27-07-2026","dateLabel":"Submitted","cid":"CQ58HRT0Q"},
-  {"key":"REG|Bulk Consumer|PU PROFESSIONAL UTILITIES PRIVATE LIMITED|804, 8TH FLOOR, BHANDARI HOUSE 91, NEHRU PLACE, NEW DELHI 110019, INDIA","category":"Bulk Consumer","name":"PU PROFESSIONAL UTILITIES PRIVATE LIMITED","address":"804, 8TH FLOOR, BHANDARI HOUSE 91, NEHRU PLACE, NEW DELHI 110019, INDIA","state":"Delhi","status":"In Process","date":"13-11-2026","dateLabel":"Submitted","cid":"CGP5A3G84"}
+  {"key":"REG|Bulk Consumer|PU PROFESSIONAL UTILITIES PRIVATE LIMITED|804, 8TH FLOOR, BHANDARI HOUSE 91, NEHRU PLACE, NEW DELHI 110019, INDIA","category":"Bulk Consumer","name":"PU PROFESSIONAL UTILITIES PRIVATE LIMITED","address":"804, 8TH FLOOR, BHANDARI HOUSE 91, NEHRU PLACE, NEW DELHI 110019, INDIA","state":"Delhi","status":"In Process","date":"13-11-2026","dateLabel":"Submitted","cid":"CGP5A3G84"},
+  {"key":"REG|Bulk Consumer|VEDANTA ALUMINIUM METAL LIMITED, ALUMINIUM & POWER|AT BHURKAMUNDA, SRIPURA, JHARSUGUDA 768 202","category":"Bulk Consumer","name":"Vedanta Aluminium Metal Limited, Aluminium & Power","address":"At Bhurkamunda, Sripura, Jharsuguda 768 202","state":"Odisha","status":"In Process","date":"12-12-2026","dateLabel":"Submitted","cid":"CPF83TQE4"}
  ]
 }
