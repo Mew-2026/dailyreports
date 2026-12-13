@@ -3,7 +3,8 @@
  "runs": [
   {"at":"2026-12-12T19:22:53.006Z","count":1,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-12T21:20:58.833Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-12T21:42:21.879Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-12T21:42:21.879Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-13T11:17:12.958Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-12T19:22:53.006Z","section":"Recycler","name":"Think Recycling Private Limited","state":"Karnataka","city":"Bangalore","key":"REG|Recycler|76","type":"DETAILS CHANGED","old":"Status: Authorized | Authorization | Capacity 300 MTA","new":"Status: Authorized | Authorization | Capacity 720 MTA"},
@@ -12,6 +13,9 @@
   {"at":"2026-12-12T21:42:21.879Z","section":"Dashboard","name":"Producer – Registration Granted","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Registration Granted","type":"VALUE CHANGED","old":"14,549","new":"14,550"},
   {"at":"2026-12-12T21:42:21.879Z","section":"Dashboard","name":"Iron – EPR Target","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|EPR Target","type":"VALUE CHANGED","old":"4,29,171.874488","new":"4,31,938.271887"},
   {"at":"2026-12-12T21:42:21.879Z","section":"Dashboard","name":"Copper – EPR Target","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|EPR Target","type":"VALUE CHANGED","old":"42,892.818954","new":"42,999.973398"},
-  {"at":"2026-12-12T21:42:21.879Z","section":"Dashboard","name":"Aluminium – EPR Target","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|EPR Target","type":"VALUE CHANGED","old":"59,496.064818","new":"59,603.219262"}
+  {"at":"2026-12-12T21:42:21.879Z","section":"Dashboard","name":"Aluminium – EPR Target","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|EPR Target","type":"VALUE CHANGED","old":"59,496.064818","new":"59,603.219262"},
+  {"at":"2026-12-13T11:17:12.958Z","section":"Dashboard","name":"Refurbisher – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Refurbisher|Applications Received","type":"VALUE CHANGED","old":"278","new":"279"},
+  {"at":"2026-12-13T11:17:12.958Z","section":"Dashboard","name":"Refurbisher – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Refurbisher|Under Process","type":"VALUE CHANGED","old":"192","new":"193"},
+  {"at":"2026-12-13T11:17:12.958Z","section":"Refurbisher","name":"Clean World","state":"Maharashtra","city":"Pune","key":"REG|Refurbisher|5033480","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Received 13-12-2026 | Authorization","status":"Pending at CPCB"}
  ]
 }
