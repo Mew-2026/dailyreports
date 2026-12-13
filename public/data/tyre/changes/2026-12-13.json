@@ -6,7 +6,8 @@
   {"at":"2026-12-13T08:18:56.843Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-13T10:07:33.831Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-13T16:29:20.039Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-13T16:59:32.872Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-13T16:59:32.872Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-13T17:56:20.943Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-13T07:10:00.757Z","section":"Dashboard","name":"FY 2026-2027 – Generated – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – domestic","type":"VALUE CHANGED","old":"1567019.915","new":"1567558.472"},
@@ -18,6 +19,11 @@
   {"at":"2026-12-13T16:29:20.039Z","section":"Dashboard","name":"FY 2026-2027 – Generated – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – domestic","type":"VALUE CHANGED","old":"1568011.796","new":"1568659.434"},
   {"at":"2026-12-13T16:29:20.039Z","section":"Dashboard","name":"FY 2026-2027 – Available – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – domestic","type":"VALUE CHANGED","old":"871563.791","new":"872211.429"},
   {"at":"2026-12-13T16:59:32.872Z","section":"Dashboard","name":"FY 2026-2027 – Generated – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – domestic","type":"VALUE CHANGED","old":"1568659.434","new":"1569030.821"},
-  {"at":"2026-12-13T16:59:32.872Z","section":"Dashboard","name":"FY 2026-2027 – Available – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – domestic","type":"VALUE CHANGED","old":"872211.429","new":"872582.816"}
+  {"at":"2026-12-13T16:59:32.872Z","section":"Dashboard","name":"FY 2026-2027 – Available – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – domestic","type":"VALUE CHANGED","old":"872211.429","new":"872582.816"},
+  {"at":"2026-12-13T17:56:20.943Z","section":"Dashboard","name":"Recycler – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Recycler|Applications Received","type":"VALUE CHANGED","old":"878","new":"879"},
+  {"at":"2026-12-13T17:56:20.943Z","section":"Dashboard","name":"Recycler – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Recycler|Incomplete","type":"VALUE CHANGED","old":"49","new":"50"},
+  {"at":"2026-12-13T17:56:20.943Z","section":"Dashboard","name":"FY 2026-2027 – Generated – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – domestic","type":"VALUE CHANGED","old":"1569030.821","new":"1569059.281"},
+  {"at":"2026-12-13T17:56:20.943Z","section":"Dashboard","name":"FY 2026-2027 – Available – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – domestic","type":"VALUE CHANGED","old":"872582.816","new":"872611.276"},
+  {"at":"2026-12-13T17:56:20.943Z","section":"Recycler","name":"VIGHNAHARTA TYRE RECYCLING ENTERPRISES","state":"Maharashtra","city":"","key":"REG|Recycler|13154","type":"NEW ENTRY","old":"","new":"Status: Incomplete | Received 13-12-2026","status":"Incomplete"}
  ]
 }
