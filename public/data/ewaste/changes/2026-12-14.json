@@ -9,7 +9,8 @@
   {"at":"2026-12-14T10:07:33.843Z","count":17,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-14T11:17:13.254Z","count":18,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-14T12:31:49.069Z","count":18,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-14T13:26:39.037Z","count":10,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-14T13:26:39.037Z","count":10,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-14T17:56:21.132Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-14T06:40:21.375Z","section":"Dashboard","name":"Producer – Pending at Applicant","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Pending at Applicant","type":"VALUE CHANGED","old":"1,131","new":"1,130"},
@@ -109,6 +110,8 @@
   {"at":"2026-12-14T13:26:39.037Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,363.668288","new":"33,423.347288"},
   {"at":"2026-12-14T13:26:39.037Z","section":"Producer","name":"INFINITY FEEDS PRIVATE LIMITED","state":"West Bengal","city":"Bankura","key":"REG|Producer|98636","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
   {"at":"2026-12-14T13:26:39.037Z","section":"Producer","name":"OPTIMAIR INNOVATIONS PRIVATE LIMITED","state":"Odisha","city":"Khorda","key":"REG|Producer|98413","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
-  {"at":"2026-12-14T13:26:39.037Z","section":"Producer","name":"PERINYX RPC PRIVATE LIMITED","state":"Maharashtra","city":"Mumbai","key":"REG|Producer|94485","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB"}
+  {"at":"2026-12-14T13:26:39.037Z","section":"Producer","name":"PERINYX RPC PRIVATE LIMITED","state":"Maharashtra","city":"Mumbai","key":"REG|Producer|94485","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB"},
+  {"at":"2026-12-14T17:56:21.132Z","section":"Dashboard","name":"Producer – Registration / Renewal / Amendment Issued","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Registration / Renewal / Amendment Issued","type":"VALUE CHANGED","old":"14,996","new":"14,997"},
+  {"at":"2026-12-14T17:56:21.132Z","section":"Producer","name":"YOUNITY ENERGY PRIVATE LIMITED","state":"Maharashtra","city":"Pune","key":"REG|Producer|98030","type":"STATUS CHANGED","old":"Status: Pending at CPCB | Authorization","new":"Status: Authorized | Authorization","oldStatus":"Pending at CPCB","status":"Authorized"}
  ]
 }
