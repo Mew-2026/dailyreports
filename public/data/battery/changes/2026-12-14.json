@@ -3,7 +3,8 @@
  "runs": [
   {"at":"2026-12-13T19:22:52.969Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-14T05:47:15.035Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-14T07:10:01.275Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-14T07:10:01.275Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-14T08:18:57.011Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-14T05:47:15.035Z","section":"Dashboard","name":"Producer – Total Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Total Received","type":"VALUE CHANGED","old":"6994","new":"6995"},
@@ -12,6 +13,8 @@
   {"at":"2026-12-14T07:10:01.275Z","section":"Dashboard","name":"Producer – Total Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Total Received","type":"VALUE CHANGED","old":"6995","new":"6996"},
   {"at":"2026-12-14T07:10:01.275Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"204","new":"205"},
   {"at":"2026-12-14T07:10:01.275Z","section":"Dashboard","name":"Cadmium – Credits Transferred (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Cadmium|Credits Transferred (t)","type":"VALUE CHANGED","old":"26.778","new":"27.474"},
-  {"at":"2026-12-14T07:10:01.275Z","section":"Dashboard","name":"Cadmium – Credits Available (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Cadmium|Credits Available (t)","type":"VALUE CHANGED","old":"29.146","new":"28.45"}
+  {"at":"2026-12-14T07:10:01.275Z","section":"Dashboard","name":"Cadmium – Credits Available (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Cadmium|Credits Available (t)","type":"VALUE CHANGED","old":"29.146","new":"28.45"},
+  {"at":"2026-12-14T08:18:57.011Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"205","new":"207"},
+  {"at":"2026-12-14T08:18:57.011Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1315","new":"1313"}
  ]
 }
