@@ -1,7 +1,11 @@
 {
  "date": "2026-12-14",
  "runs": [
-  {"at":"2026-12-13T19:22:52.969Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-13T19:22:52.969Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-14T05:47:15.035Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
- "changes": []
+ "changes": [
+  {"at":"2026-12-14T05:47:15.035Z","section":"Dashboard","name":"Producer – Total Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Total Received","type":"VALUE CHANGED","old":"6994","new":"6995"},
+  {"at":"2026-12-14T05:47:15.035Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"203","new":"204"}
+ ]
 }

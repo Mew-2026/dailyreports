@@ -1,8 +1,12 @@
 {
  "date": "2026-12-14",
  "runs": [
-  {"at":"2026-12-13T19:22:52.976Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-13T19:22:52.976Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-14T05:47:15.047Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [],
- "national": {}
+ "national": {},
+ "decreases": [
+  {"at":"2026-12-14T05:47:15.047Z","section":"Battery – credits bought (producers)","key":"BAT|lead|1681","name":"TENTACLE AEROLOGISTIX PRIVATE LIMTED","item":"Lead","old":0.171,"new":null,"delta":-0.171,"gone":true}
+ ]
 }

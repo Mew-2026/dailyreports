@@ -9,6 +9,6 @@
   {"date":"2026-12-08","count":22},
   {"date":"2026-12-07","count":0}
  ],
- "updatedAt": "2026-12-13T19:22:52.976Z",
- "lastRun": {"at":"2026-12-13T19:22:52.976Z","date":"2026-12-14","count":0,"baseline":false,"warnings":[],"source":"scheduled"}
+ "updatedAt": "2026-12-14T05:47:15.047Z",
+ "lastRun": {"at":"2026-12-14T05:47:15.047Z","date":"2026-12-14","count":0,"baseline":false,"warnings":[],"source":"scheduled"}
 }
