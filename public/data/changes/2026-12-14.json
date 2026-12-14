@@ -1,7 +1,12 @@
 {
  "date": "2026-12-14",
  "runs": [
-  {"at":"2026-12-13T19:22:52.969Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-13T19:22:52.969Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-14T06:40:21.370Z","count":3,"baseline":false,"warnings":[],"source":"manual"}
  ],
- "changes": []
+ "changes": [
+  {"at":"2026-12-14T06:40:21.370Z","section":"Summary","type":"COUNT CHANGED","name":"Under Process","state":"Recyclers","city":"","old":"59","new":"60","key":"SUMMARY|Recyclers|Under Process"},
+  {"at":"2026-12-14T06:40:21.370Z","section":"Summary","type":"COUNT CHANGED","name":"Incomplete","state":"Recyclers","city":"","old":"86","new":"85","key":"SUMMARY|Recyclers|Incomplete"},
+  {"at":"2026-12-14T06:40:21.370Z","section":"Recycler","type":"STATUS CHANGED","name":"GULSHAN CHEMICAL INDS","state":"Uttar Pradesh","city":"Shamli","old":"Incomplete","new":"Under Process","key":"APP|Recycler|GULSHAN CHEMICAL INDS|1, MUZAFFARNAGAR ROAD, SHAMLI, SHAMALI, UTTAR PRADESH, 247776|31-03-2026"}
+ ]
 }

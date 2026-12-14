@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-13T19:22:52.969Z",
+ "updatedAt": "2026-12-14T06:40:21.370Z",
  "cards": [
   {"tab":"Producers","card":"Applications Received (Total)","display":"260","value":260},
   {"tab":"Producers","card":"Under Process","display":"30","value":30},
@@ -9,8 +9,8 @@
   {"tab":"Producers","card":"2024-2025","display":"69701.15 MT","value":69701.15},
   {"tab":"Producers","card":"2025-2026","display":"140438.60 MT","value":140438.6},
   {"tab":"Recyclers","card":"Applications Received (Total)","display":"323","value":323},
-  {"tab":"Recyclers","card":"Under Process","display":"59","value":59},
-  {"tab":"Recyclers","card":"Incomplete","display":"86","value":86},
+  {"tab":"Recyclers","card":"Under Process","display":"60","value":60},
+  {"tab":"Recyclers","card":"Incomplete","display":"85","value":85},
   {"tab":"Recyclers","card":"Granted (Total)","display":"178","value":178},
   {"tab":"Recyclers","card":"Rejected (Total)","display":"0","value":0},
   {"tab":"Recyclers","card":"Certificate Generated","display":"158,317.100","value":158317.1},
@@ -381,7 +381,7 @@
   {"key":"APP|Recycler|CAREWELL LABRICANTS INDUSTRIES|SANDHIR ROAD, NILOKHERI|05-04-2026","category":"Recycler","sno":86,"unit":"CAREWELL LABRICANTS INDUSTRIES","address":"sandhir road, nilokheri","state":"Haryana","district":"Karnal","date":"05-04-2026","status":"Under Process","statusCode":5,"cid":"C518YBTS9"},
   {"key":"APP|Recycler|RAKESH KUMAR YADAV|PLOT NO. G1-72, RIICO INDUSTRIAL AREA, MANDA PHAGE-I, CHOMU, JAIPUR, RAJASTHAN, 302029|01-04-2026","category":"Recycler","sno":87,"unit":"RAKESH KUMAR YADAV","address":"PLOT NO. G1-72, RIICO INDUSTRIAL AREA, MANDA PHAGE-I, CHOMU, Jaipur, Rajasthan, 302029","state":"Rajasthan","district":"Jaipur","date":"01-04-2026","status":"Incomplete","statusCode":7,"cid":"CZB71BXHN"},
   {"key":"APP|Recycler|SWARN LUBRICANTS PRIVATE LIMITED|699 AKVN INDUSTRIAL AREA SECTOR -3 PITHAMPUR DISTT DHAR|01-04-2026","category":"Recycler","sno":88,"unit":"SWARN LUBRICANTS PRIVATE LIMITED","address":"699 AKVN INDUSTRIAL AREA SECTOR -3 Pithampur distt Dhar","state":"Madhya Pradesh","district":"Dhar","date":"01-04-2026","status":"Incomplete","statusCode":7,"cid":"C3FXQD3PR"},
-  {"key":"APP|Recycler|GULSHAN CHEMICAL INDS|1, MUZAFFARNAGAR ROAD, SHAMLI, SHAMALI, UTTAR PRADESH, 247776|31-03-2026","category":"Recycler","sno":89,"unit":"GULSHAN CHEMICAL INDS","address":"1, MUZAFFARNAGAR ROAD, SHAMLI, Shamali, Uttar Pradesh, 247776","state":"Uttar Pradesh","district":"Shamli","date":"31-03-2026","status":"Incomplete","statusCode":7,"cid":"CQ8WK6JWX"},
+  {"key":"APP|Recycler|GULSHAN CHEMICAL INDS|1, MUZAFFARNAGAR ROAD, SHAMLI, SHAMALI, UTTAR PRADESH, 247776|31-03-2026","category":"Recycler","sno":89,"unit":"GULSHAN CHEMICAL INDS","address":"1, MUZAFFARNAGAR ROAD, SHAMLI, Shamali, Uttar Pradesh, 247776","state":"Uttar Pradesh","district":"Shamli","date":"31-03-2026","status":"Under Process","statusCode":5,"cid":"CQ8WK6JWX"},
   {"key":"APP|Recycler|IMTIYAZ MOHMANDAHUSENBHAI GALIYARA|PLOT NO. 175, SHAHWADI, NR ILABEN PATEL GHAT, NAROL VASNA ROAD, AHMEDABAD|30-03-2026","category":"Recycler","sno":90,"unit":"IMTIYAZ MOHMANDAHUSENBHAI GALIYARA","address":"Plot No. 175, Shahwadi, Nr Ilaben Patel Ghat, Narol Vasna Road, Ahmedabad","state":"Gujarat","district":"Ahmedabad","date":"30-03-2026","status":"Under Process","statusCode":5,"cid":"CPS7Y8AB6"},
   {"key":"APP|Recycler|SHRI SHYAM OILS|KHASRA NO 87 MODINAGAR ROAD, ABDULLAPUR BASANTPUR URF FARID|25-03-2026","category":"Recycler","sno":91,"unit":"SHRI SHYAM OILS","address":"KHASRA NO 87 MODINAGAR ROAD, ABDULLAPUR BASANTPUR URF FARID","state":"Uttar Pradesh","district":"Hapur","date":"25-03-2026","status":"Under Process","statusCode":5,"cid":"CFC27J5MN"},
   {"key":"APP|Recycler|SAIRAM INDUSTRIES|1ST FLOOR, 35/10, VIJAY PLAZA, KAMARAJ NAGAR, MG ROAD, AVARAMPALAYAM, COIMBATORE, COIMBATORE, TAMIL NADU, 641006|23-03-2026","category":"Recycler","sno":92,"unit":"SAIRAM INDUSTRIES","address":"1ST FLOOR, 35/10, VIJAY PLAZA, KAMARAJ NAGAR, MG ROAD, AVARAMPALAYAM, Coimbatore, Coimbatore, Tamil Nadu, 641006","state":"Tamil Nadu","district":"Coimbatore","date":"23-03-2026","status":"Incomplete","statusCode":7,"cid":"CFXA09F5W"},
