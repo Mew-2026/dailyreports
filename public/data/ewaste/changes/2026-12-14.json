@@ -4,7 +4,8 @@
   {"at":"2026-12-13T19:22:52.973Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-14T06:40:21.375Z","count":9,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-14T07:10:01.278Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-14T08:18:57.015Z","count":15,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-14T08:18:57.015Z","count":15,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-14T08:56:51.958Z","count":8,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-14T06:40:21.375Z","section":"Dashboard","name":"Producer – Pending at Applicant","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Pending at Applicant","type":"VALUE CHANGED","old":"1,131","new":"1,130"},
@@ -33,6 +34,14 @@
   {"at":"2026-12-14T08:18:57.015Z","section":"Producer","name":"NVENT ENCLOSURES INDIA PRIVATE LIMITED","state":"Gujarat","city":"Valsad","key":"REG|Producer|98091","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB"},
   {"at":"2026-12-14T08:18:57.015Z","section":"Producer","name":"SINEFLUX ENERGY PRIVATE LIMITED","state":"Jharkhand","city":"Ranchi","key":"REG|Producer|96981","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB"},
   {"at":"2026-12-14T08:18:57.015Z","section":"Producer","name":"VRB DEC INTERNATIONAL PRIVATE LIMITED","state":"Maharashtra","city":"Mumbai","key":"REG|Producer|98581","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
-  {"at":"2026-12-14T08:18:57.015Z","section":"Producer","name":"YOGSHRI TECH CONSULTING PRIVATE LIMITED","state":"Maharashtra","city":"Thane","key":"REG|Producer|98620","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
+  {"at":"2026-12-14T08:18:57.015Z","section":"Producer","name":"YOGSHRI TECH CONSULTING PRIVATE LIMITED","state":"Maharashtra","city":"Thane","key":"REG|Producer|98620","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
+  {"at":"2026-12-14T08:56:51.958Z","section":"Dashboard","name":"Copper – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Generated","type":"VALUE CHANGED","old":"26,576.681093","new":"26,585.251093"},
+  {"at":"2026-12-14T08:56:51.958Z","section":"Dashboard","name":"Aluminium – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Generated","type":"VALUE CHANGED","old":"32,329.402035","new":"32,351.552035"},
+  {"at":"2026-12-14T08:56:51.958Z","section":"Dashboard","name":"Iron – Credits Transferred","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Transferred","type":"VALUE CHANGED","old":"2,35,046.657961","new":"2,35,278.553857"},
+  {"at":"2026-12-14T08:56:51.958Z","section":"Dashboard","name":"Copper – Credits Transferred","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Transferred","type":"VALUE CHANGED","old":"24,839.537345","new":"24,855.430376"},
+  {"at":"2026-12-14T08:56:51.958Z","section":"Dashboard","name":"Aluminium – Credits Transferred","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Transferred","type":"VALUE CHANGED","old":"31,703.450599","new":"31,734.549229"},
+  {"at":"2026-12-14T08:56:51.958Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"2,97,106.747956","new":"2,96,874.85206"},
+  {"at":"2026-12-14T08:56:51.958Z","section":"Dashboard","name":"Copper – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Available","type":"VALUE CHANGED","old":"31,592.167588","new":"31,584.844557"},
+  {"at":"2026-12-14T08:56:51.958Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,377.012668","new":"33,368.064038"}
  ]
 }
