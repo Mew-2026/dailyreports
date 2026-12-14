@@ -5,7 +5,8 @@
   {"at":"2026-12-14T05:47:15.035Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-14T07:10:01.275Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-14T08:18:57.011Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-14T10:07:33.840Z","count":16,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-14T10:07:33.840Z","count":16,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-14T11:17:13.250Z","count":8,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-14T05:47:15.035Z","section":"Dashboard","name":"Producer – Total Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Total Received","type":"VALUE CHANGED","old":"6994","new":"6995"},
@@ -32,6 +33,14 @@
   {"at":"2026-12-14T10:07:33.840Z","section":"Dashboard","name":"Copper – Credits Available (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Copper|Credits Available (t)","type":"VALUE CHANGED","old":"1455.203","new":"1454.703"},
   {"at":"2026-12-14T10:07:33.840Z","section":"Dashboard","name":"Zinc – Credits Generated (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Zinc|Credits Generated (t)","type":"VALUE CHANGED","old":"2612.002","new":"2612.432"},
   {"at":"2026-12-14T10:07:33.840Z","section":"Dashboard","name":"Zinc – Credits Transferred (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Zinc|Credits Transferred (t)","type":"VALUE CHANGED","old":"1263.598","new":"1264.098"},
-  {"at":"2026-12-14T10:07:33.840Z","section":"Dashboard","name":"Zinc – Credits Available (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Zinc|Credits Available (t)","type":"VALUE CHANGED","old":"1348.403","new":"1348.333"}
+  {"at":"2026-12-14T10:07:33.840Z","section":"Dashboard","name":"Zinc – Credits Available (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Zinc|Credits Available (t)","type":"VALUE CHANGED","old":"1348.403","new":"1348.333"},
+  {"at":"2026-12-14T11:17:13.250Z","section":"Dashboard","name":"Lead – Credits Procured (t)","state":"EPR Targets","city":"","key":"METRIC|EPR Targets|Lead|Credits Procured (t)","type":"VALUE CHANGED","old":"1629213.111","new":"1629250.149"},
+  {"at":"2026-12-14T11:17:13.250Z","section":"Dashboard","name":"Producer – Total Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Total Received","type":"VALUE CHANGED","old":"6996","new":"6998"},
+  {"at":"2026-12-14T11:17:13.250Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"207","new":"211"},
+  {"at":"2026-12-14T11:17:13.250Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1313","new":"1311"},
+  {"at":"2026-12-14T11:17:13.250Z","section":"Dashboard","name":"Recycler – Total Received","state":"Application Status","city":"","key":"METRIC|Application Status|Recycler|Total Received","type":"VALUE CHANGED","old":"827","new":"828"},
+  {"at":"2026-12-14T11:17:13.250Z","section":"Dashboard","name":"Recycler – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Recycler|In-Process","type":"VALUE CHANGED","old":"76","new":"77"},
+  {"at":"2026-12-14T11:17:13.250Z","section":"Dashboard","name":"Lead – Credits Generated (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lead|Credits Generated (t)","type":"VALUE CHANGED","old":"2477000.267","new":"2477037.305"},
+  {"at":"2026-12-14T11:17:13.250Z","section":"Dashboard","name":"Lead – Credits Transferred (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lead|Credits Transferred (t)","type":"VALUE CHANGED","old":"1629213.111","new":"1629250.149"}
  ]
 }

@@ -4,7 +4,8 @@
   {"at":"2026-12-13T19:22:52.976Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-14T05:47:15.047Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-14T07:10:01.282Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-14T10:07:33.847Z","count":20,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-14T10:07:33.847Z","count":20,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-14T11:17:13.258Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-14T07:10:01.282Z","section":"Battery – credits bought (producers)","type":"CREDITS","key":"BAT|cadmium|336","name":"Avenue Supermarts Limited","gst":"27AACCA8432H1ZQ","state":"Maharashtra","city":"Mumbai Suburban","item":"Cadmium","old":0,"new":0.696,"delta":0.696,"target":9.49275,"from":{"key":"BATR|cadmium|6551","name":"KAPIL CHAGANTY","state":"Telangana","city":"Choutuppal","gst":"","avail":23.061633}},
@@ -28,10 +29,15 @@
   {"at":"2026-12-14T10:07:33.847Z","section":"Used Oil – EPR targets generated (producers)","type":"CREDITS","key":"UOT|2025-2026|33AAACL1018J1ZZ","name":"LUCAS INDIAN SERVICE LTD","gst":"33AAACL1018J1ZZ","state":"Tamil Nadu","city":"Chennai","item":"Used oil FY 2025-2026","old":0,"new":136.75,"delta":136.75},
   {"at":"2026-12-14T10:07:33.847Z","section":"Used Oil – EPR targets generated (producers)","type":"CREDITS","key":"UOT|2025-2026|09FIGPS2515P1ZK","name":"MOKSH MOHAN SURI","gst":"09FIGPS2515P1ZK","state":"Uttar Pradesh","city":"Ghaziabad","item":"Used oil FY 2025-2026","old":0,"new":16.11,"delta":16.11},
   {"at":"2026-12-14T10:07:33.847Z","section":"Used Oil – EPR targets generated (producers)","type":"CREDITS","key":"UOT|2025-2026|26AAACI5746C1ZT","name":"IPSA TEXCHEM PVT LTD","gst":"26AAACI5746C1ZT","state":"The Dadra And Nagar Haveli And Daman And Diu","city":"Nani Daman","item":"Used oil FY 2025-2026","old":0,"new":0.23,"delta":0.23},
-  {"at":"2026-12-14T10:07:33.847Z","section":"Used Oil – EPR targets generated (producers)","type":"CREDITS","key":"UOT|2025-2026|24AAFCP1656D1ZQ","name":"PLATINA OIL FIELD PRIVATE LIMITED","gst":"24AAFCP1656D1ZQ","state":"Gujarat","city":"Valsad","item":"Used oil FY 2025-2026","old":0,"new":38.5,"delta":38.5}
+  {"at":"2026-12-14T10:07:33.847Z","section":"Used Oil – EPR targets generated (producers)","type":"CREDITS","key":"UOT|2025-2026|24AAFCP1656D1ZQ","name":"PLATINA OIL FIELD PRIVATE LIMITED","gst":"24AAFCP1656D1ZQ","state":"Gujarat","city":"Valsad","item":"Used oil FY 2025-2026","old":0,"new":38.5,"delta":38.5},
+  {"at":"2026-12-14T11:17:13.258Z","section":"Battery – credits bought (producers)","type":"CREDITS","key":"BAT|lead|336","name":"Avenue Supermarts Limited","gst":"27AACCA8432H1ZQ","state":"Maharashtra","city":"Mumbai Suburban","item":"Lead","old":0.038,"new":37.076,"delta":37.038,"target":148.186269,"from":{"key":"BATR|lead|3644","name":"MAMTA JAISWAL","state":"West Bengal","city":"Nh6","gst":"","avail":0}},
+  {"at":"2026-12-14T11:17:13.258Z","section":"Battery – credits transferred (recyclers)","type":"CREDITS","key":"BATR|lead|3644","name":"MAMTA JAISWAL","gst":"","state":"West Bengal","city":"Nh6","item":"Lead","old":7700,"new":7737.038,"delta":37.038,"avail":0,"to":{"key":"BAT|lead|336","name":"Avenue Supermarts Limited","state":"Maharashtra","city":"Mumbai Suburban","gst":"27AACCA8432H1ZQ","target":148.186269}},
+  {"at":"2026-12-14T11:17:13.258Z","section":"Battery – credits generated (recyclers)","type":"CREDITS","key":"BATG|lead|3644","name":"MAMTA JAISWAL","gst":"","state":"West Bengal","city":"Nh6","item":"Lead","old":7700,"new":7737.038,"delta":37.038,"avail":0}
  ],
- "national": {"Cadmium":0.696,"Manganese":4.472,"Iron":0.603,"Copper":12,"Zinc":0.5},
+ "national": {"Cadmium":0.696,"Manganese":4.472,"Iron":0.603,"Copper":12,"Zinc":0.5,"Lead":37.038},
  "decreases": [
-  {"at":"2026-12-14T05:47:15.047Z","section":"Battery – credits bought (producers)","key":"BAT|lead|1681","name":"TENTACLE AEROLOGISTIX PRIVATE LIMTED","item":"Lead","old":0.171,"new":null,"delta":-0.171,"gone":true}
+  {"at":"2026-12-14T05:47:15.047Z","section":"Battery – credits bought (producers)","key":"BAT|lead|1681","name":"TENTACLE AEROLOGISTIX PRIVATE LIMTED","item":"Lead","old":0.171,"new":null,"delta":-0.171,"gone":true},
+  {"at":"2026-12-14T11:17:13.258Z","section":"Battery – credits bought (producers)","key":"BAT|manganese|101","name":"Sony India Private Limited","item":"Manganese","old":4.472,"new":null,"delta":-4.472,"gone":true},
+  {"at":"2026-12-14T11:17:13.258Z","section":"Battery – credits bought (producers)","key":"BAT|iron|101","name":"Sony India Private Limited","item":"Iron","old":0.603,"new":null,"delta":-0.603,"gone":true}
  ]
 }
