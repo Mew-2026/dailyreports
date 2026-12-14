@@ -2,7 +2,8 @@
  "date": "2026-12-14",
  "runs": [
   {"at":"2026-12-13T19:22:52.973Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-14T06:40:21.375Z","count":9,"baseline":false,"warnings":[],"source":"manual"}
+  {"at":"2026-12-14T06:40:21.375Z","count":9,"baseline":false,"warnings":[],"source":"manual"},
+  {"at":"2026-12-14T07:10:01.278Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-14T06:40:21.375Z","section":"Dashboard","name":"Producer – Pending at Applicant","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Pending at Applicant","type":"VALUE CHANGED","old":"1,131","new":"1,130"},
@@ -13,6 +14,9 @@
   {"at":"2026-12-14T06:40:21.375Z","section":"Dashboard","name":"Aluminium – Credits Transferred","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Transferred","type":"VALUE CHANGED","old":"31,656.716339","new":"31,656.798599"},
   {"at":"2026-12-14T06:40:21.375Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"2,97,368.430956","new":"2,97,384.419956"},
   {"at":"2026-12-14T06:40:21.375Z","section":"Dashboard","name":"Copper – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Available","type":"VALUE CHANGED","old":"31,598.084068","new":"31,599.275788"},
-  {"at":"2026-12-14T06:40:21.375Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,423.746928","new":"33,423.664668"}
+  {"at":"2026-12-14T06:40:21.375Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,423.746928","new":"33,423.664668"},
+  {"at":"2026-12-14T07:10:01.278Z","section":"Dashboard","name":"Producer – Pending at Applicant","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Pending at Applicant","type":"VALUE CHANGED","old":"1,130","new":"1,129"},
+  {"at":"2026-12-14T07:10:01.278Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"553","new":"554"},
+  {"at":"2026-12-14T07:10:01.278Z","section":"Producer","name":"MERAKSIGMA HVAC INDIA PRIVATE LIMITED","state":"Haryana","city":"Palwal","key":"REG|Producer|97022","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB"}
  ]
 }

@@ -2,10 +2,14 @@
  "date": "2026-12-14",
  "runs": [
   {"at":"2026-12-13T19:22:52.976Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-14T05:47:15.047Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-14T05:47:15.047Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-14T07:10:01.282Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
- "changes": [],
- "national": {},
+ "changes": [
+  {"at":"2026-12-14T07:10:01.282Z","section":"Battery – credits bought (producers)","type":"CREDITS","key":"BAT|cadmium|336","name":"Avenue Supermarts Limited","gst":"27AACCA8432H1ZQ","state":"Maharashtra","city":"Mumbai Suburban","item":"Cadmium","old":0,"new":0.696,"delta":0.696,"target":9.49275,"from":{"key":"BATR|cadmium|6551","name":"KAPIL CHAGANTY","state":"Telangana","city":"Choutuppal","gst":"","avail":23.061633}},
+  {"at":"2026-12-14T07:10:01.282Z","section":"Battery – credits transferred (recyclers)","type":"CREDITS","key":"BATR|cadmium|6551","name":"KAPIL CHAGANTY","gst":"","state":"Telangana","city":"Choutuppal","item":"Cadmium","old":23.920359,"new":24.616359,"delta":0.696,"avail":23.061633,"to":{"key":"BAT|cadmium|336","name":"Avenue Supermarts Limited","state":"Maharashtra","city":"Mumbai Suburban","gst":"27AACCA8432H1ZQ","target":9.49275}}
+ ],
+ "national": {"Cadmium":0.696},
  "decreases": [
   {"at":"2026-12-14T05:47:15.047Z","section":"Battery – credits bought (producers)","key":"BAT|lead|1681","name":"TENTACLE AEROLOGISTIX PRIVATE LIMTED","item":"Lead","old":0.171,"new":null,"delta":-0.171,"gone":true}
  ]
