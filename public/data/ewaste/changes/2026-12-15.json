@@ -7,7 +7,8 @@
   {"at":"2026-12-15T05:47:15.022Z","count":7,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-15T07:10:01.009Z","count":18,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-15T08:18:56.900Z","count":14,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-15T08:56:52.002Z","count":11,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-15T08:56:52.002Z","count":11,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-15T10:07:34.091Z","count":11,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-14T21:42:21.998Z","section":"Dashboard","name":"Gold – EPR Target","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Gold|EPR Target","type":"VALUE CHANGED","old":"0.456931","new":"0.456934"},
@@ -69,6 +70,17 @@
   {"at":"2026-12-15T08:56:52.002Z","section":"Dashboard","name":"Gold – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Gold|Credits Available","type":"VALUE CHANGED","old":"0.193207","new":"0.202474"},
   {"at":"2026-12-15T08:56:52.002Z","section":"Dashboard","name":"Copper – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Available","type":"VALUE CHANGED","old":"31,728.188029","new":"31,739.288029"},
   {"at":"2026-12-15T08:56:52.002Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,404.880458","new":"33,441.120458"},
-  {"at":"2026-12-15T08:56:52.002Z","section":"Producer","name":"KURIN TECH PRIVATE LIMITED","state":"Karnataka","city":"Bangalore","key":"REG|Producer|98626","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
+  {"at":"2026-12-15T08:56:52.002Z","section":"Producer","name":"KURIN TECH PRIVATE LIMITED","state":"Karnataka","city":"Bangalore","key":"REG|Producer|98626","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
+  {"at":"2026-12-15T10:07:34.091Z","section":"Dashboard","name":"Producer – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Applications Received","type":"VALUE CHANGED","old":"17,232","new":"17,235"},
+  {"at":"2026-12-15T10:07:34.091Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"582","new":"585"},
+  {"at":"2026-12-15T10:07:34.091Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,54,767.438848","new":"2,54,878.338848"},
+  {"at":"2026-12-15T10:07:34.091Z","section":"Dashboard","name":"Copper – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Generated","type":"VALUE CHANGED","old":"26,855.238493","new":"26,873.322633"},
+  {"at":"2026-12-15T10:07:34.091Z","section":"Dashboard","name":"Aluminium – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Generated","type":"VALUE CHANGED","old":"32,582.950035","new":"32,611.355035"},
+  {"at":"2026-12-15T10:07:34.091Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"2,98,713.204283","new":"2,98,824.104283"},
+  {"at":"2026-12-15T10:07:34.091Z","section":"Dashboard","name":"Copper – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Available","type":"VALUE CHANGED","old":"31,739.288029","new":"31,757.372169"},
+  {"at":"2026-12-15T10:07:34.091Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,441.120458","new":"33,469.525458"},
+  {"at":"2026-12-15T10:07:34.091Z","section":"Producer","name":"K.K BANSAL & SONS","state":"Haryana","city":"Faridabad","key":"REG|Producer|98627","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
+  {"at":"2026-12-15T10:07:34.091Z","section":"Producer","name":"MUKUND ENTERPRISES","state":"Maharashtra","city":"Mumbai","key":"REG|Producer|98628","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
+  {"at":"2026-12-15T10:07:34.091Z","section":"Producer","name":"uniservice solutions","state":"Uttar Pradesh","city":"Ghaziabad","key":"REG|Producer|98611","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
  ]
 }

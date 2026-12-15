@@ -4,7 +4,8 @@
   {"at":"2026-12-14T19:22:52.856Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-15T05:47:15.014Z","count":11,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-15T07:10:01.006Z","count":24,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-15T08:18:56.897Z","count":18,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-15T08:18:56.897Z","count":18,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-15T10:07:34.088Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-15T05:47:15.014Z","section":"Dashboard","name":"Producer – In Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In Process","type":"VALUE CHANGED","old":"56","new":"59"},
@@ -59,6 +60,8 @@
   {"at":"2026-12-15T08:18:56.897Z","section":"Producer","name":"TYROX RECYCLING PRIVATE LIMITED","state":"Gujarat","city":"","key":"REG|Producer|13458","type":"STATUS CHANGED","old":"Status: Incomplete | Received 05-11-2026 | Imported (P6)","new":"Status: Registration Granted | Issued 15-12-2026 | Imported (P6)","oldStatus":"Incomplete","status":"Registration Granted"},
   {"at":"2026-12-15T08:18:56.897Z","section":"Recycler","name":"ASIAN HI-TECH INTERNATIONAL","state":"Punjab","city":"","key":"REG|Recycler|13471","type":"NEW ENTRY","old":"","new":"Status: Incomplete | Received 15-12-2026","status":"Incomplete"},
   {"at":"2026-12-15T08:18:56.897Z","section":"Recycler","name":"KASHI WASTE MANAGEMENT","state":"Uttar Pradesh","city":"","key":"REG|Recycler|12810","type":"REMOVED","old":"Status: Incomplete | Received 27-10-2026","new":""},
-  {"at":"2026-12-15T08:18:56.897Z","section":"Recycler","name":"AI WASTE RECYCLERS","state":"Uttar Pradesh","city":"","key":"REG|Recycler|12912","type":"REMOVED","old":"Status: Incomplete | Received 11-11-2026","new":""}
+  {"at":"2026-12-15T08:18:56.897Z","section":"Recycler","name":"AI WASTE RECYCLERS","state":"Uttar Pradesh","city":"","key":"REG|Recycler|12912","type":"REMOVED","old":"Status: Incomplete | Received 11-11-2026","new":""},
+  {"at":"2026-12-15T10:07:34.088Z","section":"Dashboard","name":"FY 2026-2027 – Generated – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – domestic","type":"VALUE CHANGED","old":"1581298.928","new":"1582357.503"},
+  {"at":"2026-12-15T10:07:34.088Z","section":"Dashboard","name":"FY 2026-2027 – Available – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – domestic","type":"VALUE CHANGED","old":"878651.923","new":"879710.498"}
  ]
 }
