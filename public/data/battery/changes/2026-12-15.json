@@ -6,7 +6,8 @@
   {"at":"2026-12-15T07:10:01.006Z","count":32,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-15T08:18:56.896Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-15T10:07:34.087Z","count":6,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-15T11:17:12.963Z","count":17,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-15T11:17:12.963Z","count":17,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-15T12:31:49.018Z","count":16,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-15T05:47:15.013Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"212","new":"213"},
@@ -71,6 +72,22 @@
   {"at":"2026-12-15T11:17:12.963Z","section":"Producer","name":"NIPHA LIMITED","state":"West Bengal","city":"","key":"REG|Producer|8640","type":"NEW REGISTRATION","old":"","new":"Issued 15-12-2026 | Labelling: No","status":""},
   {"at":"2026-12-15T11:17:12.963Z","section":"Producer","name":"LUXABODE HOME PRODUCTS PRIVATE LIMITED","state":"Delhi","city":"","key":"REG|Producer|8547","type":"NEW REGISTRATION","old":"","new":"Issued 15-12-2026 | Labelling: No","status":""},
   {"at":"2026-12-15T11:17:12.963Z","section":"Producer","name":"JW BRANDS PRIVATE LIMITED","state":"Karnataka","city":"","key":"REG|Producer|8651","type":"NEW REGISTRATION","old":"","new":"Issued 15-12-2026 | Labelling: No","status":""},
-  {"at":"2026-12-15T11:17:12.963Z","section":"Producer","name":"BGAUSS AUTO PRIVATE LIMITED","state":"Maharashtra","city":"","key":"REG|Producer|7476","type":"NEW REGISTRATION","old":"","new":"Issued 15-12-2026 | Labelling: No","status":""}
+  {"at":"2026-12-15T11:17:12.963Z","section":"Producer","name":"BGAUSS AUTO PRIVATE LIMITED","state":"Maharashtra","city":"","key":"REG|Producer|7476","type":"NEW REGISTRATION","old":"","new":"Issued 15-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-15T12:31:49.018Z","section":"Dashboard","name":"Lead – Credits Procured (t)","state":"EPR Targets","city":"","key":"METRIC|EPR Targets|Lead|Credits Procured (t)","type":"VALUE CHANGED","old":"1646068.149","new":"1646399.459"},
+  {"at":"2026-12-15T12:31:49.018Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"210","new":"211"},
+  {"at":"2026-12-15T12:31:49.018Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1308","new":"1307"},
+  {"at":"2026-12-15T12:31:49.018Z","section":"Dashboard","name":"Recycler – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Recycler|In-Process","type":"VALUE CHANGED","old":"79","new":"78"},
+  {"at":"2026-12-15T12:31:49.018Z","section":"Dashboard","name":"Recycler – Registration Issued","state":"Application Status","city":"","key":"METRIC|Application Status|Recycler|Registration Issued","type":"VALUE CHANGED","old":"602","new":"603"},
+  {"at":"2026-12-15T12:31:49.018Z","section":"Dashboard","name":"Lead – Credits Generated (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lead|Credits Generated (t)","type":"VALUE CHANGED","old":"2493831.033","new":"2494162.343"},
+  {"at":"2026-12-15T12:31:49.018Z","section":"Dashboard","name":"Lead – Credits Transferred (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lead|Credits Transferred (t)","type":"VALUE CHANGED","old":"1646068.149","new":"1646399.459"},
+  {"at":"2026-12-15T12:31:49.018Z","section":"Producer","name":"M/s Action Batteries Pvt Ltd","state":"Punjab","city":"","key":"REG|Producer|2678","type":"DETAILS CHANGED","old":"Issued 27-06-2024 | Labelling: No","new":"Issued 27-06-2024 | Labelling: Yes"},
+  {"at":"2026-12-15T12:31:49.018Z","section":"Producer","name":"Lava International Limited","state":"Uttar Pradesh","city":"","key":"REG|Producer|815","type":"DETAILS CHANGED","old":"Issued 12-09-2023 | Labelling: No","new":"Issued 12-09-2023 | Labelling: Yes"},
+  {"at":"2026-12-15T12:31:49.018Z","section":"Producer","name":"JCB India Limited","state":"Rajasthan","city":"","key":"REG|Producer|2034","type":"DETAILS CHANGED","old":"Issued 18-03-2024 | Labelling: No","new":"Issued 18-03-2024 | Labelling: Yes"},
+  {"at":"2026-12-15T12:31:49.018Z","section":"Producer","name":"FUTURE HI TECH BATTERIES LIMITED","state":"Punjab","city":"","key":"REG|Producer|2050","type":"DETAILS CHANGED","old":"Issued 13-12-2023 | Labelling: No","new":"Issued 13-12-2023 | Labelling: Yes"},
+  {"at":"2026-12-15T12:31:49.018Z","section":"Producer","name":"FREEWILL SPORTS PRIVATE LIMITED","state":"Punjab","city":"","key":"REG|Producer|1376","type":"DETAILS CHANGED","old":"Issued 04-07-2023 | Labelling: No","new":"Issued 04-07-2023 | Labelling: Yes"},
+  {"at":"2026-12-15T12:31:49.018Z","section":"Producer","name":"EARTHION ENERGY PRIVATE LIMITED","state":"Uttar Pradesh","city":"","key":"REG|Producer|5979","type":"DETAILS CHANGED","old":"Issued 16-09-2026 | Labelling: No","new":"Issued 16-09-2026 | Labelling: Yes"},
+  {"at":"2026-12-15T12:31:49.018Z","section":"Producer","name":"DYNAMIC CONGLOMERATE PRIVATE LIMITED","state":"Gujrat","city":"","key":"REG|Producer|784","type":"DETAILS CHANGED","old":"Issued 08-08-2023 | Labelling: No","new":"Issued 08-08-2023 | Labelling: Yes"},
+  {"at":"2026-12-15T12:31:49.018Z","section":"Producer","name":"DSS IMAGETECH PRIVATE LIMITED","state":"Delhi","city":"","key":"REG|Producer|2768","type":"DETAILS CHANGED","old":"Issued 01-03-2024 | Labelling: No","new":"Issued 01-03-2024 | Labelling: Yes"},
+  {"at":"2026-12-15T12:31:49.018Z","section":"Recycler","name":"RAPID METALLOYS","state":"Haryana","city":"","key":"REG|Recycler|1020","type":"NEW REGISTRATION","old":"","new":"Issued 15-12-2026","status":""}
  ]
 }
