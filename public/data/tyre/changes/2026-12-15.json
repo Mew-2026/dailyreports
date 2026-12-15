@@ -3,7 +3,8 @@
  "runs": [
   {"at":"2026-12-14T19:22:52.856Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-15T05:47:15.014Z","count":11,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-15T07:10:01.006Z","count":24,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-15T07:10:01.006Z","count":24,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-15T08:18:56.897Z","count":18,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-15T05:47:15.014Z","section":"Dashboard","name":"Producer – In Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In Process","type":"VALUE CHANGED","old":"56","new":"59"},
@@ -40,6 +41,24 @@
   {"at":"2026-12-15T07:10:01.006Z","section":"Recycler","name":"Crescent Waste and Recycling Industries LLP","state":"Maharashtra","city":"","key":"REG|Recycler|13416","type":"STATUS CHANGED","old":"Status: Incomplete | Received 30-10-2026","new":"Status: In Process | Received 30-10-2026","oldStatus":"Incomplete","status":"In Process"},
   {"at":"2026-12-15T07:10:01.006Z","section":"Recycler","name":"ROYAL MELTS CO","state":"Gujarat","city":"","key":"REG|Recycler|13461","type":"STATUS CHANGED","old":"Status: Incomplete | Received 05-11-2026","new":"Status: In Process | Received 05-11-2026","oldStatus":"Incomplete","status":"In Process"},
   {"at":"2026-12-15T07:10:01.006Z","section":"Recycler","name":"M V Industries","state":"Maharashtra","city":"","key":"REG|Recycler|13320","type":"STATUS CHANGED","old":"Status: Incomplete | Received 18-11-2026","new":"Status: In Process | Received 18-11-2026","oldStatus":"Incomplete","status":"In Process"},
-  {"at":"2026-12-15T07:10:01.006Z","section":"Retreader","name":"M/S BABA TYRE RETREADING","state":"Himachal Pradesh","city":"","key":"REG|Retreader|12907","type":"DETAILS CHANGED","old":"Status: Incomplete | Received 28-11-2026","new":"Status: Incomplete | Received 15-12-2026"}
+  {"at":"2026-12-15T07:10:01.006Z","section":"Retreader","name":"M/S BABA TYRE RETREADING","state":"Himachal Pradesh","city":"","key":"REG|Retreader|12907","type":"DETAILS CHANGED","old":"Status: Incomplete | Received 28-11-2026","new":"Status: Incomplete | Received 15-12-2026"},
+  {"at":"2026-12-15T08:18:56.897Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"36","new":"33"},
+  {"at":"2026-12-15T08:18:56.897Z","section":"Dashboard","name":"Producer – domestic (P1–P5) – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer – domestic (P1–P5)|Incomplete","type":"VALUE CHANGED","old":"15","new":"13"},
+  {"at":"2026-12-15T08:18:56.897Z","section":"Dashboard","name":"Producer – imported (P6) – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer – imported (P6)|Incomplete","type":"VALUE CHANGED","old":"21","new":"20"},
+  {"at":"2026-12-15T08:18:56.897Z","section":"Dashboard","name":"Producer – Registration Granted","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Registration Granted","type":"VALUE CHANGED","old":"359","new":"362"},
+  {"at":"2026-12-15T08:18:56.897Z","section":"Dashboard","name":"Producer – domestic (P1–P5) – Registration Granted","state":"Application Status","city":"","key":"METRIC|Application Status|Producer – domestic (P1–P5)|Registration Granted","type":"VALUE CHANGED","old":"129","new":"131"},
+  {"at":"2026-12-15T08:18:56.897Z","section":"Dashboard","name":"Producer – imported (P6) – Registration Granted","state":"Application Status","city":"","key":"METRIC|Application Status|Producer – imported (P6)|Registration Granted","type":"VALUE CHANGED","old":"230","new":"231"},
+  {"at":"2026-12-15T08:18:56.897Z","section":"Dashboard","name":"Recycler – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Recycler|Applications Received","type":"VALUE CHANGED","old":"879","new":"880"},
+  {"at":"2026-12-15T08:18:56.897Z","section":"Dashboard","name":"Recycler – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Recycler|Incomplete","type":"VALUE CHANGED","old":"37","new":"36"},
+  {"at":"2026-12-15T08:18:56.897Z","section":"Dashboard","name":"FY 2027-2028 – P3","state":"EPR Obligation (MT)","city":"","key":"METRIC|EPR Obligation (MT)|FY 2027-2028|P3","type":"VALUE CHANGED","old":"6505.904","new":"8063.504"},
+  {"at":"2026-12-15T08:18:56.897Z","section":"Dashboard","name":"FY 2027-2028 – Total","state":"EPR Obligation (MT)","city":"","key":"METRIC|EPR Obligation (MT)|FY 2027-2028|Total","type":"VALUE CHANGED","old":"1134822.486","new":"1136380.086"},
+  {"at":"2026-12-15T08:18:56.897Z","section":"Dashboard","name":"FY 2028-2029 – P3","state":"EPR Obligation (MT)","city":"","key":"METRIC|EPR Obligation (MT)|FY 2028-2029|P3","type":"VALUE CHANGED","old":"22.238","new":"340.638"},
+  {"at":"2026-12-15T08:18:56.897Z","section":"Dashboard","name":"FY 2028-2029 – Total","state":"EPR Obligation (MT)","city":"","key":"METRIC|EPR Obligation (MT)|FY 2028-2029|Total","type":"VALUE CHANGED","old":"1621.071","new":"1939.471"},
+  {"at":"2026-12-15T08:18:56.897Z","section":"Producer","name":"AGGARWAL TYRES","state":"Delhi","city":"","key":"REG|Producer|13285","type":"STATUS CHANGED","old":"Status: Incomplete | Received 01-09-2026 | Domestic (P1–P5)","new":"Status: Registration Granted | Issued 15-12-2026 | Domestic (P1–P5)","oldStatus":"Incomplete","status":"Registration Granted"},
+  {"at":"2026-12-15T08:18:56.897Z","section":"Producer","name":"INNOVATIVE INFRA and MINING SOLUTIONS LIMITED","state":"West Bengal","city":"","key":"REG|Producer|13391","type":"STATUS CHANGED","old":"Status: Incomplete | Received 12-11-2026 | Domestic (P1–P5)","new":"Status: Registration Granted | Issued 15-12-2026 | Domestic (P1–P5)","oldStatus":"Incomplete","status":"Registration Granted"},
+  {"at":"2026-12-15T08:18:56.897Z","section":"Producer","name":"TYROX RECYCLING PRIVATE LIMITED","state":"Gujarat","city":"","key":"REG|Producer|13458","type":"STATUS CHANGED","old":"Status: Incomplete | Received 05-11-2026 | Imported (P6)","new":"Status: Registration Granted | Issued 15-12-2026 | Imported (P6)","oldStatus":"Incomplete","status":"Registration Granted"},
+  {"at":"2026-12-15T08:18:56.897Z","section":"Recycler","name":"ASIAN HI-TECH INTERNATIONAL","state":"Punjab","city":"","key":"REG|Recycler|13471","type":"NEW ENTRY","old":"","new":"Status: Incomplete | Received 15-12-2026","status":"Incomplete"},
+  {"at":"2026-12-15T08:18:56.897Z","section":"Recycler","name":"KASHI WASTE MANAGEMENT","state":"Uttar Pradesh","city":"","key":"REG|Recycler|12810","type":"REMOVED","old":"Status: Incomplete | Received 27-10-2026","new":""},
+  {"at":"2026-12-15T08:18:56.897Z","section":"Recycler","name":"AI WASTE RECYCLERS","state":"Uttar Pradesh","city":"","key":"REG|Recycler|12912","type":"REMOVED","old":"Status: Incomplete | Received 11-11-2026","new":""}
  ]
 }
