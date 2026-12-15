@@ -2,7 +2,8 @@
  "date": "2026-12-15",
  "runs": [
   {"at":"2026-12-14T19:22:52.859Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-14T21:42:21.998Z","count":7,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-14T21:42:21.998Z","count":7,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-15T02:46:36.761Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-14T21:42:21.998Z","section":"Dashboard","name":"Gold – EPR Target","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Gold|EPR Target","type":"VALUE CHANGED","old":"0.456931","new":"0.456934"},
@@ -11,6 +12,9 @@
   {"at":"2026-12-14T21:42:21.998Z","section":"Dashboard","name":"Iron – Target Achieved","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Target Achieved","type":"VALUE CHANGED","old":"2,34,361.458239","new":"2,35,703.381513"},
   {"at":"2026-12-14T21:42:21.998Z","section":"Dashboard","name":"Gold – Target Achieved","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Gold|Target Achieved","type":"VALUE CHANGED","old":"0.10326","new":"0.103297"},
   {"at":"2026-12-14T21:42:21.998Z","section":"Dashboard","name":"Copper – Target Achieved","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Target Achieved","type":"VALUE CHANGED","old":"24,693.1034","new":"24,822.285157"},
-  {"at":"2026-12-14T21:42:21.998Z","section":"Dashboard","name":"Aluminium – Target Achieved","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Target Achieved","type":"VALUE CHANGED","old":"31,605.90224","new":"31,816.15088"}
+  {"at":"2026-12-14T21:42:21.998Z","section":"Dashboard","name":"Aluminium – Target Achieved","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Target Achieved","type":"VALUE CHANGED","old":"31,605.90224","new":"31,816.15088"},
+  {"at":"2026-12-15T02:46:36.761Z","section":"Dashboard","name":"Producer – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Applications Received","type":"VALUE CHANGED","old":"17,226","new":"17,227"},
+  {"at":"2026-12-15T02:46:36.761Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"570","new":"571"},
+  {"at":"2026-12-15T02:46:36.761Z","section":"Producer","name":"CREATEC PACKING SOLUTIONS","state":"Tamil Nadu","city":"Coimbatore","key":"REG|Producer|98562","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
  ]
 }
