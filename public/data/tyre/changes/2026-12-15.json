@@ -1,7 +1,20 @@
 {
  "date": "2026-12-15",
  "runs": [
-  {"at":"2026-12-14T19:22:52.856Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-14T19:22:52.856Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-15T05:47:15.014Z","count":11,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
- "changes": []
+ "changes": [
+  {"at":"2026-12-15T05:47:15.014Z","section":"Dashboard","name":"Producer – In Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In Process","type":"VALUE CHANGED","old":"56","new":"59"},
+  {"at":"2026-12-15T05:47:15.014Z","section":"Dashboard","name":"Producer – domestic (P1–P5) – In Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer – domestic (P1–P5)|In Process","type":"VALUE CHANGED","old":"31","new":"32"},
+  {"at":"2026-12-15T05:47:15.014Z","section":"Dashboard","name":"Producer – imported (P6) – In Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer – imported (P6)|In Process","type":"VALUE CHANGED","old":"25","new":"27"},
+  {"at":"2026-12-15T05:47:15.014Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"41","new":"38"},
+  {"at":"2026-12-15T05:47:15.014Z","section":"Dashboard","name":"Producer – domestic (P1–P5) – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer – domestic (P1–P5)|Incomplete","type":"VALUE CHANGED","old":"18","new":"17"},
+  {"at":"2026-12-15T05:47:15.014Z","section":"Dashboard","name":"Producer – imported (P6) – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer – imported (P6)|Incomplete","type":"VALUE CHANGED","old":"23","new":"21"},
+  {"at":"2026-12-15T05:47:15.014Z","section":"Dashboard","name":"FY 2026-2027 – Generated – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – domestic","type":"VALUE CHANGED","old":"1578544.539","new":"1579651.941"},
+  {"at":"2026-12-15T05:47:15.014Z","section":"Dashboard","name":"FY 2026-2027 – Available – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – domestic","type":"VALUE CHANGED","old":"875897.534","new":"877004.936"},
+  {"at":"2026-12-15T05:47:15.014Z","section":"Producer","name":"ONE AUTO PVT. LTD","state":"West Bengal","city":"","key":"REG|Producer|13439","type":"STATUS CHANGED","old":"Status: Incomplete | Received 29-10-2026 | Domestic (P1–P5)","new":"Status: In Process | Received 29-10-2026 | Domestic (P1–P5)","oldStatus":"Incomplete","status":"In Process"},
+  {"at":"2026-12-15T05:47:15.014Z","section":"Producer","name":"KABIR GREEN ENERGY","state":"Maharashtra","city":"","key":"REG|Producer|13426","type":"STATUS CHANGED","old":"Status: Incomplete | Received 02-11-2026 | Imported (P6)","new":"Status: In Process | Received 02-11-2026 | Imported (P6)","oldStatus":"Incomplete","status":"In Process"},
+  {"at":"2026-12-15T05:47:15.014Z","section":"Producer","name":"TEZZ SUPPLIER SERVICE","state":"Gujarat","city":"","key":"REG|Producer|13455","type":"STATUS CHANGED","old":"Status: Incomplete | Received 05-11-2026 | Imported (P6)","new":"Status: In Process | Received 05-11-2026 | Imported (P6)","oldStatus":"Incomplete","status":"In Process"}
+ ]
 }

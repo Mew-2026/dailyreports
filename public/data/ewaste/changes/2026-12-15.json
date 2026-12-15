@@ -3,7 +3,8 @@
  "runs": [
   {"at":"2026-12-14T19:22:52.859Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-14T21:42:21.998Z","count":7,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-15T02:46:36.761Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-15T02:46:36.761Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-15T05:47:15.022Z","count":7,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-14T21:42:21.998Z","section":"Dashboard","name":"Gold – EPR Target","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Gold|EPR Target","type":"VALUE CHANGED","old":"0.456931","new":"0.456934"},
@@ -15,6 +16,13 @@
   {"at":"2026-12-14T21:42:21.998Z","section":"Dashboard","name":"Aluminium – Target Achieved","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Target Achieved","type":"VALUE CHANGED","old":"31,605.90224","new":"31,816.15088"},
   {"at":"2026-12-15T02:46:36.761Z","section":"Dashboard","name":"Producer – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Applications Received","type":"VALUE CHANGED","old":"17,226","new":"17,227"},
   {"at":"2026-12-15T02:46:36.761Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"570","new":"571"},
-  {"at":"2026-12-15T02:46:36.761Z","section":"Producer","name":"CREATEC PACKING SOLUTIONS","state":"Tamil Nadu","city":"Coimbatore","key":"REG|Producer|98562","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
+  {"at":"2026-12-15T02:46:36.761Z","section":"Producer","name":"CREATEC PACKING SOLUTIONS","state":"Tamil Nadu","city":"Coimbatore","key":"REG|Producer|98562","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
+  {"at":"2026-12-15T05:47:15.022Z","section":"Dashboard","name":"Producer – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Applications Received","type":"VALUE CHANGED","old":"17,227","new":"17,228"},
+  {"at":"2026-12-15T05:47:15.022Z","section":"Dashboard","name":"Producer – Pending at Applicant","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Pending at Applicant","type":"VALUE CHANGED","old":"1,123","new":"1,120"},
+  {"at":"2026-12-15T05:47:15.022Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"571","new":"575"},
+  {"at":"2026-12-15T05:47:15.022Z","section":"Producer","name":"3S VACTEC LLP","state":"Karnataka","city":"Bangalore","key":"REG|Producer|98614","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
+  {"at":"2026-12-15T05:47:15.022Z","section":"Producer","name":"ANORA INSTRUMENTATION PRIVATE LIMITED","state":"Tamil Nadu","city":"Chennai","key":"REG|Producer|98172","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB"},
+  {"at":"2026-12-15T05:47:15.022Z","section":"Producer","name":"Kohler India Corporation Pvt. Ltd","state":"Haryana","city":"Gurgaon","key":"REG|Producer|94845","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB"},
+  {"at":"2026-12-15T05:47:15.022Z","section":"Producer","name":"ZAMORIN WORLD","state":"Kerala","city":"Kozhikode","key":"REG|Producer|92733","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB"}
  ]
 }

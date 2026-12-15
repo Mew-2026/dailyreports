@@ -1,7 +1,14 @@
 {
  "date": "2026-12-15",
  "runs": [
-  {"at":"2026-12-14T19:22:52.855Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-14T19:22:52.855Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-15T05:47:15.013Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
- "changes": []
+ "changes": [
+  {"at":"2026-12-15T05:47:15.013Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"212","new":"213"},
+  {"at":"2026-12-15T05:47:15.013Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1310","new":"1309"},
+  {"at":"2026-12-15T05:47:15.013Z","section":"Dashboard","name":"Recycler – Total Received","state":"Application Status","city":"","key":"METRIC|Application Status|Recycler|Total Received","type":"VALUE CHANGED","old":"828","new":"829"},
+  {"at":"2026-12-15T05:47:15.013Z","section":"Dashboard","name":"Recycler – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Recycler|In-Process","type":"VALUE CHANGED","old":"76","new":"78"},
+  {"at":"2026-12-15T05:47:15.013Z","section":"Dashboard","name":"Recycler – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Recycler|Incomplete","type":"VALUE CHANGED","old":"150","new":"149"}
+ ]
 }
