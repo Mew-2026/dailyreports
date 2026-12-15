@@ -2,7 +2,8 @@
  "date": "2026-12-15",
  "runs": [
   {"at":"2026-12-14T19:22:52.861Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-15T07:10:01.011Z","count":21,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-15T07:10:01.011Z","count":21,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-15T08:56:52.011Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-15T07:10:01.011Z","section":"Battery – credits bought (producers)","type":"CREDITS","key":"BAT|lithium|205","name":"Dell International Services India Private Limited","gst":"29AAACH1925Q1Z6","state":"Karnataka","city":"Varthur Hobli","item":"Lithium","old":2.1,"new":2.175,"delta":0.075,"target":10.575615,"from":{"key":"BATR|lithium|4690","name":"RUBAMIN PRIVATE LIMITED","state":"Gujarat","city":"Bidc","gst":"","avail":0.502102}},
@@ -27,5 +28,8 @@
   {"at":"2026-12-15T07:10:01.011Z","section":"Battery – credits transferred (recyclers)","type":"CREDITS","key":"BATR|copper|4690","name":"RUBAMIN PRIVATE LIMITED","gst":"","state":"Gujarat","city":"Bidc","item":"Copper","old":0.000315,"new":0.990315,"delta":0.99,"avail":0,"to":{"key":"BAT|copper|205","name":"Dell International Services India Private Limited","state":"Karnataka","city":"Varthur Hobli","gst":"29AAACH1925Q1Z6","target":139.598205}},
   {"at":"2026-12-15T07:10:01.011Z","section":"Battery – credits generated (recyclers)","type":"CREDITS","key":"BATG|copper|4690","name":"RUBAMIN PRIVATE LIMITED","gst":"","state":"Gujarat","city":"Bidc","item":"Copper","old":0.001315,"new":0.990315,"delta":0.989,"avail":0}
  ],
- "national": {"Lithium":0.075,"Nickel":0.225,"Cobalt":0.54,"Manganese":0.45,"Iron":0.45,"Aluminium":0.72,"Copper":0.99}
+ "national": {"Lithium":0.075,"Nickel":0.225,"Cobalt":0.54,"Manganese":0.45,"Iron":0.45,"Aluminium":0.72,"Copper":0.99},
+ "decreases": [
+  {"at":"2026-12-15T08:56:52.011Z","section":"Battery – credits bought (producers)","key":"BAT|zinc|101","name":"Sony India Private Limited","item":"Zinc","old":0.5,"new":0.49,"delta":-0.01}
+ ]
 }
