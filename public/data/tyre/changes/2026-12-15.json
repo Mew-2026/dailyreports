@@ -5,7 +5,8 @@
   {"at":"2026-12-15T05:47:15.014Z","count":11,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-15T07:10:01.006Z","count":24,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-15T08:18:56.897Z","count":18,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-15T10:07:34.088Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-15T10:07:34.088Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-15T11:17:12.964Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-15T05:47:15.014Z","section":"Dashboard","name":"Producer – In Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In Process","type":"VALUE CHANGED","old":"56","new":"59"},
@@ -62,6 +63,8 @@
   {"at":"2026-12-15T08:18:56.897Z","section":"Recycler","name":"KASHI WASTE MANAGEMENT","state":"Uttar Pradesh","city":"","key":"REG|Recycler|12810","type":"REMOVED","old":"Status: Incomplete | Received 27-10-2026","new":""},
   {"at":"2026-12-15T08:18:56.897Z","section":"Recycler","name":"AI WASTE RECYCLERS","state":"Uttar Pradesh","city":"","key":"REG|Recycler|12912","type":"REMOVED","old":"Status: Incomplete | Received 11-11-2026","new":""},
   {"at":"2026-12-15T10:07:34.088Z","section":"Dashboard","name":"FY 2026-2027 – Generated – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – domestic","type":"VALUE CHANGED","old":"1581298.928","new":"1582357.503"},
-  {"at":"2026-12-15T10:07:34.088Z","section":"Dashboard","name":"FY 2026-2027 – Available – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – domestic","type":"VALUE CHANGED","old":"878651.923","new":"879710.498"}
+  {"at":"2026-12-15T10:07:34.088Z","section":"Dashboard","name":"FY 2026-2027 – Available – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – domestic","type":"VALUE CHANGED","old":"878651.923","new":"879710.498"},
+  {"at":"2026-12-15T11:17:12.964Z","section":"Dashboard","name":"FY 2026-2027 – Generated – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – domestic","type":"VALUE CHANGED","old":"1582357.503","new":"1582785.392"},
+  {"at":"2026-12-15T11:17:12.964Z","section":"Dashboard","name":"FY 2026-2027 – Available – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – domestic","type":"VALUE CHANGED","old":"879710.498","new":"880138.387"}
  ]
 }
