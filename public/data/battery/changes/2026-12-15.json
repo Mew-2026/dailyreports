@@ -8,7 +8,8 @@
   {"at":"2026-12-15T10:07:34.087Z","count":6,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-15T11:17:12.963Z","count":17,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-15T12:31:49.018Z","count":16,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-15T13:26:38.800Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-15T13:26:38.800Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-15T16:29:20.035Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-15T05:47:15.013Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"212","new":"213"},
@@ -91,6 +92,8 @@
   {"at":"2026-12-15T12:31:49.018Z","section":"Producer","name":"DSS IMAGETECH PRIVATE LIMITED","state":"Delhi","city":"","key":"REG|Producer|2768","type":"DETAILS CHANGED","old":"Issued 01-03-2024 | Labelling: No","new":"Issued 01-03-2024 | Labelling: Yes"},
   {"at":"2026-12-15T12:31:49.018Z","section":"Recycler","name":"RAPID METALLOYS","state":"Haryana","city":"","key":"REG|Recycler|1020","type":"NEW REGISTRATION","old":"","new":"Issued 15-12-2026","status":""},
   {"at":"2026-12-15T13:26:38.800Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"211","new":"213"},
-  {"at":"2026-12-15T13:26:38.800Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1307","new":"1305"}
+  {"at":"2026-12-15T13:26:38.800Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1307","new":"1305"},
+  {"at":"2026-12-15T16:29:20.035Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"213","new":"214"},
+  {"at":"2026-12-15T16:29:20.035Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1305","new":"1304"}
  ]
 }
