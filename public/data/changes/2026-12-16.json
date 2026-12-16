@@ -1,7 +1,12 @@
 {
  "date": "2026-12-16",
  "runs": [
-  {"at":"2026-12-15T19:22:52.995Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-15T19:22:52.995Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-16T08:56:52.110Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
- "changes": []
+ "changes": [
+  {"at":"2026-12-16T08:56:52.110Z","section":"Summary","type":"COUNT CHANGED","name":"Under Process","state":"Recyclers","city":"","old":"59","new":"60","key":"SUMMARY|Recyclers|Under Process"},
+  {"at":"2026-12-16T08:56:52.110Z","section":"Summary","type":"COUNT CHANGED","name":"Incomplete","state":"Recyclers","city":"","old":"85","new":"84","key":"SUMMARY|Recyclers|Incomplete"},
+  {"at":"2026-12-16T08:56:52.110Z","section":"Recycler","type":"STATUS CHANGED","name":"OILTECH PETROCHEM PRIVATE LIMITED","state":"Gujarat","city":"Rajkot","old":"Incomplete","new":"Under Process","key":"APP|Recycler|OILTECH PETROCHEM PRIVATE LIMITED|RS NO 70, PLOT NO 7, ARJUN INDUSTRIAL ZONE, PADAVALA-NARANKA ROAD, PADAVALA, RAJKOT|28-07-2026"}
+ ]
 }
