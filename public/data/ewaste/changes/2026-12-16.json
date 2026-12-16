@@ -6,7 +6,8 @@
   {"at":"2026-12-15T21:42:21.908Z","count":7,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-16T04:40:12.142Z","count":71,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-16T05:47:15.425Z","count":96,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-16T07:10:00.850Z","count":21,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-16T07:10:00.850Z","count":21,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-16T08:18:56.989Z","count":9,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-15T19:22:52.999Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,56,262.903848","new":"2,56,393.053848"},
@@ -208,6 +209,15 @@
   {"at":"2026-12-16T07:10:00.850Z","section":"Producer","name":"HANSEM ENGINEERING AND CLEANROOM SYSTEMS PRIVATE LIMITED","state":"Tamil Nadu","city":"Coimbatore","key":"REG|Producer|98624","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
   {"at":"2026-12-16T07:10:00.850Z","section":"Producer","name":"INDUSTRIAL WELD HOUSE","state":"Punjab","city":"Ludhiana","key":"REG|Producer|98366","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
   {"at":"2026-12-16T07:10:00.850Z","section":"Producer","name":"MH FLUID","state":"Maharashtra","city":"Pune","key":"REG|Producer|98619","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
-  {"at":"2026-12-16T07:10:00.850Z","section":"Producer","name":"ONETAIL BRANDS TECHNOLOGIES LIMITED","state":"Delhi","city":"North West Delhi","key":"REG|Producer|98640","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
+  {"at":"2026-12-16T07:10:00.850Z","section":"Producer","name":"ONETAIL BRANDS TECHNOLOGIES LIMITED","state":"Delhi","city":"North West Delhi","key":"REG|Producer|98640","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
+  {"at":"2026-12-16T08:18:56.989Z","section":"Dashboard","name":"Producer – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Applications Received","type":"VALUE CHANGED","old":"17,256","new":"17,259"},
+  {"at":"2026-12-16T08:18:56.989Z","section":"Dashboard","name":"Producer – Pending at Applicant","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Pending at Applicant","type":"VALUE CHANGED","old":"1,156","new":"1,155"},
+  {"at":"2026-12-16T08:18:56.989Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"560","new":"564"},
+  {"at":"2026-12-16T08:18:56.989Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,58,751.050848","new":"2,59,210.725848"},
+  {"at":"2026-12-16T08:18:56.989Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"3,02,191.914508","new":"3,02,651.589508"},
+  {"at":"2026-12-16T08:18:56.989Z","section":"Producer","name":"DEEKAY MARINE SERVICES PRIVATE LIMITED","state":"Maharashtra","city":"Mumbai","key":"REG|Producer|98659","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
+  {"at":"2026-12-16T08:18:56.989Z","section":"Producer","name":"M/S AVEXUM GLOBALBRIDGE LLP","state":"Maharashtra","city":"Raigarh(MH)","key":"REG|Producer|98662","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
+  {"at":"2026-12-16T08:18:56.989Z","section":"Producer","name":"Remedix Health Care","state":"Uttar Pradesh","city":"Gautam Buddha Nagar","key":"REG|Producer|98437","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
+  {"at":"2026-12-16T08:18:56.989Z","section":"Producer","name":"SYNERGY ENERTEK PRIVATE LIMITED","state":"Maharashtra","city":"Pune","key":"REG|Producer|98126","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB"}
  ]
 }

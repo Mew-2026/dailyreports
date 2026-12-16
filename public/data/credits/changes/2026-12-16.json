@@ -2,10 +2,15 @@
  "date": "2026-12-16",
  "runs": [
   {"at":"2026-12-15T19:22:53.003Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-16T07:10:00.861Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-16T07:10:00.861Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-16T08:18:56.992Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
- "changes": [],
- "national": {},
+ "changes": [
+  {"at":"2026-12-16T08:18:56.992Z","section":"Battery – credits bought (producers)","type":"CREDITS","key":"BAT|lead|648","name":"AMARA RAJA ENERGY & MOBILITY LIMITED","gst":"37AABCA9264E1ZO","state":"Andhra Pradesh","city":"Tirupati","item":"Lead","old":29673.49,"new":37473.49,"delta":7800,"target":544253.457895,"from":{"key":"BATR|lead|3263","name":"Pilot Industries Limited","state":"Rajasthan","city":"Bhiwadi (Rajasthan)","gst":"","avail":0}},
+  {"at":"2026-12-16T08:18:56.992Z","section":"Battery – credits transferred (recyclers)","type":"CREDITS","key":"BATR|lead|3263","name":"Pilot Industries Limited","gst":"","state":"Rajasthan","city":"Bhiwadi (Rajasthan)","item":"Lead","old":45596,"new":53396,"delta":7800,"avail":0,"to":{"key":"BAT|lead|648","name":"AMARA RAJA ENERGY & MOBILITY LIMITED","state":"Andhra Pradesh","city":"Tirupati","gst":"37AABCA9264E1ZO","target":544253.457895}},
+  {"at":"2026-12-16T08:18:56.992Z","section":"Battery – credits generated (recyclers)","type":"CREDITS","key":"BATG|lead|3263","name":"Pilot Industries Limited","gst":"","state":"Rajasthan","city":"Bhiwadi (Rajasthan)","item":"Lead","old":45596,"new":53396,"delta":7800,"avail":0}
+ ],
+ "national": {"Lead":7800},
  "decreases": [
   {"at":"2026-12-16T07:10:00.861Z","section":"Battery – credits bought (producers)","key":"BAT|lithium|150","name":"RAPIPAY FINTECH PRIVATE LIMITED","item":"Lithium","old":0.15642,"new":null,"delta":-0.15642,"gone":true}
  ]
