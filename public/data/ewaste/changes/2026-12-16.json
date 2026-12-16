@@ -16,7 +16,8 @@
   {"at":"2026-12-16T13:26:38.999Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-16T14:38:47.047Z","count":8,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-16T14:46:11.855Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-16T16:29:19.959Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-16T16:29:19.959Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-16T16:59:32.927Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-15T19:22:52.999Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,56,262.903848","new":"2,56,393.053848"},
@@ -307,6 +308,11 @@
   {"at":"2026-12-16T14:46:11.855Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,61,782.888348","new":"2,61,819.113348"},
   {"at":"2026-12-16T14:46:11.855Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"3,02,870.494986","new":"3,02,906.719986"},
   {"at":"2026-12-16T16:29:19.959Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,61,819.113348","new":"2,62,140.963348"},
-  {"at":"2026-12-16T16:29:19.959Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"3,02,906.719986","new":"3,03,228.569986"}
+  {"at":"2026-12-16T16:29:19.959Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"3,02,906.719986","new":"3,03,228.569986"},
+  {"at":"2026-12-16T16:59:32.927Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"496","new":"495"},
+  {"at":"2026-12-16T16:59:32.927Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,62,140.963348","new":"2,62,316.823348"},
+  {"at":"2026-12-16T16:59:32.927Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"3,03,228.569986","new":"3,03,404.429986"},
+  {"at":"2026-12-16T16:59:32.927Z","section":"Recycler","name":"Cynosure Recycling Private Limited","state":"Uttar Pradesh","city":"Meerut","key":"REG|Recycler|114","type":"DETAILS CHANGED","old":"Status: Authorized | Authorization | Capacity 9,000 MTA","new":"Status: Authorized | Authorization | Capacity 23,520 MTA"},
+  {"at":"2026-12-16T16:59:32.927Z","section":"Recycler","name":"GREENHOLICS RECYCLERS PRIVATE LIMITED","state":"Uttar Pradesh","city":"Bagpat","key":"REG|Recycler|13756","type":"DETAILS CHANGED","old":"Status: Authorized | Authorization | Capacity 3,150 MTA","new":"Status: Authorized | Authorization | Capacity 16,500 MTA"}
  ]
 }
