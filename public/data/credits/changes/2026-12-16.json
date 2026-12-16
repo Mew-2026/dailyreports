@@ -3,15 +3,23 @@
  "runs": [
   {"at":"2026-12-15T19:22:53.003Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-16T07:10:00.861Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-16T08:18:56.992Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-16T08:18:56.992Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-16T10:07:34.156Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-16T08:18:56.992Z","section":"Battery – credits bought (producers)","type":"CREDITS","key":"BAT|lead|648","name":"AMARA RAJA ENERGY & MOBILITY LIMITED","gst":"37AABCA9264E1ZO","state":"Andhra Pradesh","city":"Tirupati","item":"Lead","old":29673.49,"new":37473.49,"delta":7800,"target":544253.457895,"from":{"key":"BATR|lead|3263","name":"Pilot Industries Limited","state":"Rajasthan","city":"Bhiwadi (Rajasthan)","gst":"","avail":0}},
   {"at":"2026-12-16T08:18:56.992Z","section":"Battery – credits transferred (recyclers)","type":"CREDITS","key":"BATR|lead|3263","name":"Pilot Industries Limited","gst":"","state":"Rajasthan","city":"Bhiwadi (Rajasthan)","item":"Lead","old":45596,"new":53396,"delta":7800,"avail":0,"to":{"key":"BAT|lead|648","name":"AMARA RAJA ENERGY & MOBILITY LIMITED","state":"Andhra Pradesh","city":"Tirupati","gst":"37AABCA9264E1ZO","target":544253.457895}},
-  {"at":"2026-12-16T08:18:56.992Z","section":"Battery – credits generated (recyclers)","type":"CREDITS","key":"BATG|lead|3263","name":"Pilot Industries Limited","gst":"","state":"Rajasthan","city":"Bhiwadi (Rajasthan)","item":"Lead","old":45596,"new":53396,"delta":7800,"avail":0}
+  {"at":"2026-12-16T08:18:56.992Z","section":"Battery – credits generated (recyclers)","type":"CREDITS","key":"BATG|lead|3263","name":"Pilot Industries Limited","gst":"","state":"Rajasthan","city":"Bhiwadi (Rajasthan)","item":"Lead","old":45596,"new":53396,"delta":7800,"avail":0},
+  {"at":"2026-12-16T10:07:34.156Z","section":"Battery – credits bought (producers)","type":"CREDITS","key":"BAT|iron|3175","name":"JAGUAR LAND ROVER INDIA LIMITED","gst":"27AADCJ0039Q1ZA","state":"Maharashtra","city":"Mumbai – 400 013","item":"Iron","old":0,"new":5.826375,"delta":5.826375,"target":5.826375,"from":{"key":"BATR|iron|6631","name":"CLEANWASTE RECYCLING INDIA PRIVATE LIMITED","state":"Uttar Pradesh","city":"Bulandshahr","gst":"","avail":2575.451406}},
+  {"at":"2026-12-16T10:07:34.156Z","section":"Battery – credits transferred (recyclers)","type":"CREDITS","key":"BATR|iron|6631","name":"CLEANWASTE RECYCLING INDIA PRIVATE LIMITED","gst":"","state":"Uttar Pradesh","city":"Bulandshahr","item":"Iron","old":819.74393,"new":825.570305,"delta":5.826375,"avail":2575.451406,"to":{"key":"BAT|iron|3175","name":"JAGUAR LAND ROVER INDIA LIMITED","state":"Maharashtra","city":"Mumbai – 400 013","gst":"27AADCJ0039Q1ZA","target":5.826375}},
+  {"at":"2026-12-16T10:07:34.156Z","section":"Battery – credits generated (recyclers)","type":"CREDITS","key":"BATG|iron|6631","name":"CLEANWASTE RECYCLING INDIA PRIVATE LIMITED","gst":"","state":"Uttar Pradesh","city":"Bulandshahr","item":"Iron","old":3395.195336,"new":3401.021711,"delta":5.826375,"avail":2575.451406}
  ],
- "national": {"Lead":7800},
+ "national": {"Lead":7800,"Iron":5.826},
  "decreases": [
-  {"at":"2026-12-16T07:10:00.861Z","section":"Battery – credits bought (producers)","key":"BAT|lithium|150","name":"RAPIPAY FINTECH PRIVATE LIMITED","item":"Lithium","old":0.15642,"new":null,"delta":-0.15642,"gone":true}
+  {"at":"2026-12-16T07:10:00.861Z","section":"Battery – credits bought (producers)","key":"BAT|lithium|150","name":"RAPIPAY FINTECH PRIVATE LIMITED","item":"Lithium","old":0.15642,"new":null,"delta":-0.15642,"gone":true},
+  {"at":"2026-12-16T10:07:34.156Z","section":"Battery – credits bought (producers)","key":"BAT|copper|105","name":"Canon India Private Limited","item":"Copper","old":0.1563,"new":0.065,"delta":-0.0913},
+  {"at":"2026-12-16T10:07:34.156Z","section":"Battery – credits bought (producers)","key":"BAT|lithium|105","name":"Canon India Private Limited","item":"Lithium","old":0.041,"new":null,"delta":-0.041,"gone":true},
+  {"at":"2026-12-16T10:07:34.156Z","section":"Battery – credits bought (producers)","key":"BAT|nickel|105","name":"Canon India Private Limited","item":"Nickel","old":0.526,"new":null,"delta":-0.526,"gone":true},
+  {"at":"2026-12-16T10:07:34.156Z","section":"Battery – credits bought (producers)","key":"BAT|cobalt|105","name":"Canon India Private Limited","item":"Cobalt","old":0.108,"new":null,"delta":-0.108,"gone":true}
  ]
 }
