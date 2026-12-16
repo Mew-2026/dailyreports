@@ -11,7 +11,8 @@
   {"at":"2026-12-16T08:56:52.115Z","count":12,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-16T10:07:34.144Z","count":17,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-16T11:17:12.983Z","count":12,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-16T12:31:49.138Z","count":19,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-16T12:31:49.138Z","count":19,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-16T12:46:36.034Z","count":3,"baseline":false,"warnings":[],"source":"manual"}
  ],
  "changes": [
   {"at":"2026-12-15T19:22:52.999Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,56,262.903848","new":"2,56,393.053848"},
@@ -282,6 +283,9 @@
   {"at":"2026-12-16T12:31:49.138Z","section":"Producer","name":"ALTO-SHAAM INDIA PRIVATE LIMITED","state":"Maharashtra","city":"Pune","key":"REG|Producer|98572","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
   {"at":"2026-12-16T12:31:49.138Z","section":"Producer","name":"CLASSIC INTERNATIONAL CORPORATION","state":"Maharashtra","city":"Ahmed Nagar","key":"REG|Producer|98272","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB"},
   {"at":"2026-12-16T12:31:49.138Z","section":"Producer","name":"PCI ANALYTICS PRIVATE LIMITED","state":"Maharashtra","city":"Mumbai","key":"REG|Producer|98514","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
-  {"at":"2026-12-16T12:31:49.138Z","section":"Producer","name":"STERLING INFOWAYS PRIVATE LIMITED","state":"Delhi","city":"South Delhi","key":"REG|Producer|3858","type":"NEW ENTRY","old":"","new":"Status: Authorized | Authorization","status":"Authorized"}
+  {"at":"2026-12-16T12:31:49.138Z","section":"Producer","name":"STERLING INFOWAYS PRIVATE LIMITED","state":"Delhi","city":"South Delhi","key":"REG|Producer|3858","type":"NEW ENTRY","old":"","new":"Status: Authorized | Authorization","status":"Authorized"},
+  {"at":"2026-12-16T12:46:36.034Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"497","new":"494"},
+  {"at":"2026-12-16T12:46:36.034Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,61,364.358348","new":"2,61,425.813348"},
+  {"at":"2026-12-16T12:46:36.034Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"3,04,451.964986","new":"3,04,513.419986"}
  ]
 }

@@ -9,7 +9,8 @@
   {"at":"2026-12-16T08:56:52.111Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-16T10:07:34.142Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-16T11:17:12.976Z","count":9,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-16T12:31:49.135Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-16T12:31:49.135Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-16T12:46:36.032Z","count":5,"baseline":false,"warnings":[],"source":"manual"}
  ],
  "changes": [
   {"at":"2026-12-15T19:22:52.996Z","section":"Dashboard","name":"FY 2026-2027 – Generated – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – domestic","type":"VALUE CHANGED","old":"1585199.258","new":"1585822.859"},
@@ -51,6 +52,11 @@
   {"at":"2026-12-16T12:31:49.135Z","section":"Dashboard","name":"FY 2026-2027 – Generated – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – domestic","type":"VALUE CHANGED","old":"1596054.052","new":"1597863.976"},
   {"at":"2026-12-16T12:31:49.135Z","section":"Dashboard","name":"FY 2026-2027 – Generated – imported","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – imported","type":"VALUE CHANGED","old":"490919.049","new":"491615.184"},
   {"at":"2026-12-16T12:31:49.135Z","section":"Dashboard","name":"FY 2026-2027 – Available – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – domestic","type":"VALUE CHANGED","old":"893407.047","new":"895216.971"},
-  {"at":"2026-12-16T12:31:49.135Z","section":"Dashboard","name":"FY 2026-2027 – Available – imported","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – imported","type":"VALUE CHANGED","old":"412008.809","new":"412704.944"}
+  {"at":"2026-12-16T12:31:49.135Z","section":"Dashboard","name":"FY 2026-2027 – Available – imported","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – imported","type":"VALUE CHANGED","old":"412008.809","new":"412704.944"},
+  {"at":"2026-12-16T12:46:36.032Z","section":"Dashboard","name":"Recycler – In Process","state":"Application Status","city":"","key":"METRIC|Application Status|Recycler|In Process","type":"VALUE CHANGED","old":"223","new":"222"},
+  {"at":"2026-12-16T12:46:36.032Z","section":"Dashboard","name":"Recycler – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Recycler|Incomplete","type":"VALUE CHANGED","old":"38","new":"39"},
+  {"at":"2026-12-16T12:46:36.032Z","section":"Dashboard","name":"FY 2026-2027 – Generated – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – domestic","type":"VALUE CHANGED","old":"1597863.976","new":"1597904.473"},
+  {"at":"2026-12-16T12:46:36.032Z","section":"Dashboard","name":"FY 2026-2027 – Available – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – domestic","type":"VALUE CHANGED","old":"895216.971","new":"895257.468"},
+  {"at":"2026-12-16T12:46:36.032Z","section":"Recycler","name":"THANUJA SRIKESH OILS","state":"Andhra Pradesh","city":"","key":"REG|Recycler|13036","type":"STATUS CHANGED","old":"Status: In Process | Received 14-06-2026","new":"Status: Incomplete | Received 16-12-2026","oldStatus":"In Process","status":"Incomplete"}
  ]
 }
