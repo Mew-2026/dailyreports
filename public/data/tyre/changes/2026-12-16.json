@@ -12,7 +12,8 @@
   {"at":"2026-12-16T12:31:49.135Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-16T12:46:36.032Z","count":5,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-16T13:26:38.997Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-16T16:29:19.948Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-16T16:29:19.948Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-16T17:56:20.965Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-15T19:22:52.996Z","section":"Dashboard","name":"FY 2026-2027 – Generated – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – domestic","type":"VALUE CHANGED","old":"1585199.258","new":"1585822.859"},
@@ -63,6 +64,8 @@
   {"at":"2026-12-16T13:26:38.997Z","section":"Dashboard","name":"FY 2026-2027 – Generated – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – domestic","type":"VALUE CHANGED","old":"1597904.473","new":"1598206.855"},
   {"at":"2026-12-16T13:26:38.997Z","section":"Dashboard","name":"FY 2026-2027 – Available – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – domestic","type":"VALUE CHANGED","old":"895257.468","new":"895559.85"},
   {"at":"2026-12-16T16:29:19.948Z","section":"Dashboard","name":"FY 2026-2027 – Generated – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – domestic","type":"VALUE CHANGED","old":"1598206.855","new":"1598924.772"},
-  {"at":"2026-12-16T16:29:19.948Z","section":"Dashboard","name":"FY 2026-2027 – Available – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – domestic","type":"VALUE CHANGED","old":"895559.85","new":"896277.767"}
+  {"at":"2026-12-16T16:29:19.948Z","section":"Dashboard","name":"FY 2026-2027 – Available – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – domestic","type":"VALUE CHANGED","old":"895559.85","new":"896277.767"},
+  {"at":"2026-12-16T17:56:20.965Z","section":"Dashboard","name":"FY 2026-2027 – Generated – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – domestic","type":"VALUE CHANGED","old":"1598924.772","new":"1599498.067"},
+  {"at":"2026-12-16T17:56:20.965Z","section":"Dashboard","name":"FY 2026-2027 – Available – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – domestic","type":"VALUE CHANGED","old":"896277.767","new":"896851.062"}
  ]
 }

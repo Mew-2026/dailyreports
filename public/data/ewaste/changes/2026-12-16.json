@@ -17,7 +17,8 @@
   {"at":"2026-12-16T14:38:47.047Z","count":8,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-16T14:46:11.855Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-16T16:29:19.959Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-16T16:59:32.927Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-16T16:59:32.927Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-16T17:56:20.973Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-15T19:22:52.999Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,56,262.903848","new":"2,56,393.053848"},
@@ -313,6 +314,8 @@
   {"at":"2026-12-16T16:59:32.927Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,62,140.963348","new":"2,62,316.823348"},
   {"at":"2026-12-16T16:59:32.927Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"3,03,228.569986","new":"3,03,404.429986"},
   {"at":"2026-12-16T16:59:32.927Z","section":"Recycler","name":"Cynosure Recycling Private Limited","state":"Uttar Pradesh","city":"Meerut","key":"REG|Recycler|114","type":"DETAILS CHANGED","old":"Status: Authorized | Authorization | Capacity 9,000 MTA","new":"Status: Authorized | Authorization | Capacity 23,520 MTA"},
-  {"at":"2026-12-16T16:59:32.927Z","section":"Recycler","name":"GREENHOLICS RECYCLERS PRIVATE LIMITED","state":"Uttar Pradesh","city":"Bagpat","key":"REG|Recycler|13756","type":"DETAILS CHANGED","old":"Status: Authorized | Authorization | Capacity 3,150 MTA","new":"Status: Authorized | Authorization | Capacity 16,500 MTA"}
+  {"at":"2026-12-16T16:59:32.927Z","section":"Recycler","name":"GREENHOLICS RECYCLERS PRIVATE LIMITED","state":"Uttar Pradesh","city":"Bagpat","key":"REG|Recycler|13756","type":"DETAILS CHANGED","old":"Status: Authorized | Authorization | Capacity 3,150 MTA","new":"Status: Authorized | Authorization | Capacity 16,500 MTA"},
+  {"at":"2026-12-16T17:56:20.973Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,62,316.823348","new":"2,62,624.433348"},
+  {"at":"2026-12-16T17:56:20.973Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"3,03,404.429986","new":"3,03,712.039986"}
  ]
 }
