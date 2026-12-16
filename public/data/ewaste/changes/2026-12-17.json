@@ -1,0 +1,10 @@
+{
+ "date": "2026-12-17",
+ "runs": [
+  {"at":"2026-12-16T19:22:53.487Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"}
+ ],
+ "changes": [
+  {"at":"2026-12-16T19:22:53.487Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,62,624.433348","new":"2,62,675.593348"},
+  {"at":"2026-12-16T19:22:53.487Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"3,03,712.039986","new":"3,03,763.199986"}
+ ]
+}
