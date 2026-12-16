@@ -13,7 +13,8 @@
   {"at":"2026-12-16T11:17:12.983Z","count":12,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-16T12:31:49.138Z","count":19,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-16T12:46:36.034Z","count":3,"baseline":false,"warnings":[],"source":"manual"},
-  {"at":"2026-12-16T13:26:38.999Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-16T13:26:38.999Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-16T14:38:47.047Z","count":8,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-15T19:22:52.999Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,56,262.903848","new":"2,56,393.053848"},
@@ -292,6 +293,14 @@
   {"at":"2026-12-16T13:26:38.999Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"494","new":"495"},
   {"at":"2026-12-16T13:26:38.999Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,61,425.813348","new":"2,61,546.928348"},
   {"at":"2026-12-16T13:26:38.999Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"3,04,513.419986","new":"3,04,634.534986"},
-  {"at":"2026-12-16T13:26:38.999Z","section":"Producer","name":"AANJNEY INTERNATIONAL","state":"Uttar Pradesh","city":"Ghaziabad","key":"REG|Producer|98672","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
+  {"at":"2026-12-16T13:26:38.999Z","section":"Producer","name":"AANJNEY INTERNATIONAL","state":"Uttar Pradesh","city":"Ghaziabad","key":"REG|Producer|98672","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
+  {"at":"2026-12-16T14:38:47.047Z","section":"Dashboard","name":"Producer – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Applications Received","type":"VALUE CHANGED","old":"17,267","new":"17,268"},
+  {"at":"2026-12-16T14:38:47.047Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"495","new":"496"},
+  {"at":"2026-12-16T14:38:47.047Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,61,546.928348","new":"2,61,782.888348"},
+  {"at":"2026-12-16T14:38:47.047Z","section":"Dashboard","name":"Copper – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Generated","type":"VALUE CHANGED","old":"27,055.706383","new":"27,074.836383"},
+  {"at":"2026-12-16T14:38:47.047Z","section":"Dashboard","name":"Iron – Credits Transferred","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Transferred","type":"VALUE CHANGED","old":"2,37,125.347928","new":"2,39,125.347928"},
+  {"at":"2026-12-16T14:38:47.047Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"3,04,634.534986","new":"3,02,870.494986"},
+  {"at":"2026-12-16T14:38:47.047Z","section":"Dashboard","name":"Copper – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Available","type":"VALUE CHANGED","old":"31,911.792161","new":"31,930.922161"},
+  {"at":"2026-12-16T14:38:47.047Z","section":"Producer","name":"SURYA GRANITES","state":"Tamil Nadu","city":"Dharmapuri","key":"REG|Producer|98675","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
  ]
 }
