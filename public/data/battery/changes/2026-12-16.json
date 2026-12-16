@@ -5,7 +5,8 @@
   {"at":"2026-12-16T07:10:00.847Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-16T08:18:56.981Z","count":6,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-16T08:56:52.111Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-16T10:07:34.141Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-16T10:07:34.141Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-16T11:17:12.975Z","count":9,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-16T07:10:00.847Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"214","new":"216"},
@@ -22,6 +23,15 @@
   {"at":"2026-12-16T10:07:34.141Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"220","new":"218"},
   {"at":"2026-12-16T10:07:34.141Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1299","new":"1301"},
   {"at":"2026-12-16T10:07:34.141Z","section":"Dashboard","name":"Iron – Credits Generated (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Iron|Credits Generated (t)","type":"VALUE CHANGED","old":"5291.512","new":"5297.339"},
-  {"at":"2026-12-16T10:07:34.141Z","section":"Dashboard","name":"Iron – Credits Transferred (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Iron|Credits Transferred (t)","type":"VALUE CHANGED","old":"2480.637","new":"2486.463"}
+  {"at":"2026-12-16T10:07:34.141Z","section":"Dashboard","name":"Iron – Credits Transferred (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Iron|Credits Transferred (t)","type":"VALUE CHANGED","old":"2480.637","new":"2486.463"},
+  {"at":"2026-12-16T11:17:12.975Z","section":"Dashboard","name":"Lead – Credits Procured (t)","state":"EPR Targets","city":"","key":"METRIC|EPR Targets|Lead|Credits Procured (t)","type":"VALUE CHANGED","old":"1654199.459","new":"1654259.459"},
+  {"at":"2026-12-16T11:17:12.975Z","section":"Dashboard","name":"Producer – Total Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Total Received","type":"VALUE CHANGED","old":"7005","new":"7006"},
+  {"at":"2026-12-16T11:17:12.975Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1301","new":"1302"},
+  {"at":"2026-12-16T11:17:12.975Z","section":"Dashboard","name":"Recycler – Total Received","state":"Application Status","city":"","key":"METRIC|Application Status|Recycler|Total Received","type":"VALUE CHANGED","old":"829","new":"830"},
+  {"at":"2026-12-16T11:17:12.975Z","section":"Dashboard","name":"Recycler – Registration Issued","state":"Application Status","city":"","key":"METRIC|Application Status|Recycler|Registration Issued","type":"VALUE CHANGED","old":"603","new":"604"},
+  {"at":"2026-12-16T11:17:12.975Z","section":"Dashboard","name":"Lead – Credits Generated (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lead|Credits Generated (t)","type":"VALUE CHANGED","old":"2501962.343","new":"2501972.343"},
+  {"at":"2026-12-16T11:17:12.975Z","section":"Dashboard","name":"Lead – Credits Transferred (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lead|Credits Transferred (t)","type":"VALUE CHANGED","old":"1654199.459","new":"1654259.459"},
+  {"at":"2026-12-16T11:17:12.975Z","section":"Dashboard","name":"Lead – Credits Available (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lead|Credits Available (t)","type":"VALUE CHANGED","old":"847762.884","new":"847712.884"},
+  {"at":"2026-12-16T11:17:12.975Z","section":"Recycler","name":"NIVA METALS PRIVATE LIMITED","state":"Haryana","city":"","key":"REG|Recycler|568","type":"NEW REGISTRATION","old":"","new":"Issued 16-12-2026","status":""}
  ]
 }
