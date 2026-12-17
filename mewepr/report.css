@@ -299,3 +299,12 @@ body.solo .tabbar, body.solo .day { display: none; }
 .co-filters input:focus, .co-filters select:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
 .co-clear { font: 500 .82rem Inter, sans-serif; padding: .4rem .9rem; border-radius: .6rem; border: 1px solid #d6d5cf; background: var(--sheet); cursor: pointer; }
 @media print { .co-filters, .co-foot button { display: none; } }
+
+/* page numbers under the company list */
+.pager { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .3rem; margin: .9rem 0 .25rem; }
+.pager button { font: 500 .85rem Inter, sans-serif; min-width: 2.25rem; height: 2.25rem; padding: 0 .5rem; border: 1px solid #d6d5cf; border-radius: .6rem; background: var(--sheet); color: var(--ink); cursor: pointer; }
+.pager button:hover:not(:disabled) { border-color: var(--ink); }
+.pager button[aria-current] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.pager button:disabled { opacity: .4; cursor: default; }
+.pager .gap { color: var(--muted); }
+@media print { .pager { display: none; } }

@@ -628,7 +628,8 @@
   const STATE_FIX = { Gujrat: 'Gujarat', Chattisgarh: 'Chhattisgarh', Orissa: 'Odisha', Pondichery: 'Puducherry', Uttaranchal: 'Uttarakhand', 'Jammu And Kashmir': 'Jammu & Kashmir', 'Dadra & Nagar': 'Dadra & Nagar Haveli' };
   async function coList(idx) {
     const none = { name: '', contact: '', stream: '', role: '', state: '' };
-    let st = { ...none }, shown = 50;
+    let st = { ...none }, pg = 1;
+    const PER = 50;
     const all = idx.map((e) => ({ e, streams: streamsOf(e), roles: [...new Set(rolesOf(e).map((x) => x.replace(/\d+$/, '')))], states: [...new Set([...e.regs, ...e.credits].map((r) => STATE_FIX[r.state] || r.state).filter(Boolean))] }))
       .sort((x, y) => /^\d/.test(x.e.key) - /^\d/.test(y.e.key) || x.e.key.localeCompare(y.e.key));
     const values = (k) => [...new Set(all.flatMap((r) => r[k]))].sort();
@@ -650,7 +651,7 @@
     ];
     const byContact = { yes: (c) => !!c, mobile: (c) => !!c?.mobile, no: (c) => !c };
     const draw = (reset) => {
-      if (reset != null) shown = 50;
+      if (reset != null) pg = 1;
       const box = $('colist'); if (!box) return;
       const typed = nkey($('coq').value), words = typed.split(' ').filter(Boolean), nameW = nkey(st.name).split(' ').filter(Boolean);
       const hit = (r) => { const hay = C(r) ? `${r.e.key} ${nkey(C(r).person)}` : r.e.key; return words.every((w) => hay.includes(w)); };
@@ -658,8 +659,9 @@
         && (!st.contact || !CTS || byContact[st.contact](C(r))) && nameW.every((w) => r.e.key.includes(w)) && hit(r));
       // best name match first, then companies with a contact, then A to Z
       list.sort((x, y) => (typed ? y.e.key.startsWith(typed) - x.e.key.startsWith(typed) : 0) || !!C(y) - !!C(x));
+      const pages = Math.max(1, Math.ceil(list.length / PER)), from = ((pg = Math.min(Math.max(1, pg), pages)) - 1) * PER;
       const t = document.createElement('template');
-      t.innerHTML = table(cols, list.slice(0, shown), { empty: 'No company matches these filters' });
+      t.innerHTML = table(cols, list.slice(from, from + PER), { empty: 'No company matches these filters' });
       if (!box.querySelector('table')) {
         // the headings and filters are built once, so typing in a filter keeps its place
         box.append(t.content);
@@ -673,13 +675,19 @@
         let tq;
         box.querySelectorAll('[data-f]').forEach((i) => { i.oninput = () => { st[i.dataset.f] = i.value; clearTimeout(tq); tq = setTimeout(() => draw(''), i.tagName === 'INPUT' ? 150 : 0); }; });
         box.addEventListener('click', (ev) => {
-          if (ev.target.closest('.dir-more')) { shown += 50; draw(); }
+          const go = ev.target.closest('[data-pg]');
+          if (go) { pg = +go.dataset.pg; draw(); $('coq').scrollIntoView({ block: 'center' }); (box.querySelector('.pager [aria-current]') || box).focus?.({ preventScroll: true }); return; }
           if (ev.target.closest('.co-clear')) { st = { ...none }; $('coq').value = ''; box.querySelectorAll('[data-f]').forEach((i) => { i.value = ''; }); draw(''); }
         });
       } else box.querySelector('tbody').replaceWith(t.content.querySelector('tbody'));
       box.querySelector('[data-f="contact"]').disabled = !CTS;
       const on = typed || Object.values(st).some(Boolean);
-      box.querySelector('.co-foot').innerHTML = `<div class="dir-foot"><span class="muted">Showing ${num(Math.min(shown, list.length), 0)} of ${num(list.length, 0)} companies</span><span>${on ? '<button type="button" class="co-clear">Clear filters</button> ' : ''}${list.length > shown ? '<button type="button" class="dir-more">Show 50 more</button>' : ''}</span></div>`;
+      // first, last and the pages around the current one
+      const near = [...new Set([1, pg - 1, pg, pg + 1, pages])].filter((p) => p >= 1 && p <= pages).sort((x, y) => x - y);
+      const btn = (p, label, aria) => `<button type="button" data-pg="${p}" aria-label="${aria}"${p < 1 || p > pages ? ' disabled' : ''}>${label}</button>`;
+      const nums = near.map((p, k) => (k && p - near[k - 1] > 1 ? '<span class="gap">…</span>' : '') + (p === pg ? `<button type="button" data-pg="${p}" aria-current="page" aria-label="Page ${p}">${num(p, 0)}</button>` : btn(p, num(p, 0), `Page ${p}`))).join('');
+      box.querySelector('.co-foot').innerHTML = `<div class="dir-foot"><span class="muted">${list.length ? `${num(from + 1, 0)}–${num(Math.min(from + PER, list.length), 0)} of ${num(list.length, 0)} companies` : '0 companies'}</span>${on ? '<button type="button" class="co-clear">Clear filters</button>' : ''}</div>`
+        + (pages > 1 ? `<nav class="pager" aria-label="Pages">${btn(pg - 1, '‹', 'Previous page')}${nums}${btn(pg + 1, '›', 'Next page')}</nav>` : '');
     };
     coListDraw = draw;
     const lockBar = () => {
