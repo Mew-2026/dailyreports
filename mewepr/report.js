@@ -656,8 +656,11 @@
       const box = $('colist'); if (!box) return;
       const typed = nkey($('coq').value), words = typed.split(' ').filter(Boolean), nameW = nkey(st.name).split(' ').filter(Boolean);
       const hit = (r) => { const hay = C(r) ? `${r.e.key} ${nkey(C(r).person)}` : r.e.key; return words.every((w) => hay.includes(w)); };
-      const list = all.filter((r) => (!st.stream || r.streams.includes(st.stream)) && (!st.role || r.roles.includes(st.role)) && (!st.state || r.states.includes(st.state))
-        && (!st.contact || !CTS || byContact[st.contact](C(r))) && nameW.every((w) => r.e.key.includes(w)) && hit(r));
+      const named = all.filter((r) => nameW.every((w) => r.e.key.includes(w)) && hit(r));
+      // skip: the filter left out, so each option can show how many companies choosing it would give
+      const pass = (r, skip) => (skip === 'stream' || !st.stream || r.streams.includes(st.stream)) && (skip === 'role' || !st.role || r.roles.includes(st.role))
+        && (skip === 'state' || !st.state || r.states.includes(st.state)) && (skip === 'contact' || !st.contact || !CTS || byContact[st.contact](C(r)));
+      const list = named.filter((r) => pass(r));
       // best name match first, then companies with a contact, then A to Z
       list.sort((x, y) => (typed ? y.e.key.startsWith(typed) - x.e.key.startsWith(typed) : 0) || !!C(y) - !!C(x));
       const pages = Math.max(1, Math.ceil(list.length / PER)), from = ((pg = Math.min(Math.max(1, pg), pages)) - 1) * PER;
@@ -689,6 +692,14 @@
         });
       } else box.querySelector('tbody').replaceWith(t.content.querySelector('tbody'));
       box.querySelector('[data-f="contact"]').disabled = !CTS;
+      const has = { contact: (r, v) => byContact[v](C(r)), stream: (r, v) => r.streams.includes(v), role: (r, v) => r.roles.includes(v), state: (r, v) => r.states.includes(v) };
+      box.querySelectorAll('select[data-f]').forEach((el) => {
+        const k = el.dataset.f, rows = named.filter((r) => pass(r, k));
+        [...el.options].forEach((o) => {
+          o.dataset.t ??= o.textContent;
+          o.textContent = k === 'contact' && !CTS ? o.dataset.t : `${o.dataset.t} (${num(o.value ? rows.filter((r) => has[k](r, o.value)).length : rows.length, 0)})`;
+        });
+      });
       const on = typed || Object.values(st).some(Boolean);
       // first, last and the pages around the current one
       const near = [...new Set([1, pg - 1, pg, pg + 1, pages])].filter((p) => p >= 1 && p <= pages).sort((x, y) => x - y);
