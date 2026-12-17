@@ -134,6 +134,8 @@
   {"at":"2026-12-17T10:21:37.184Z","stream":"Battery","side":"rec","key":"BATR|lithium|3047","name":"ATTERO RECYCLING PRIVATE LIMITED","state":"Uttarakhand","city":"Bhagwanpur","gst":"","item":"Lithium","old":102.302101,"new":102.504188,"delta":0.202087},
   {"at":"2026-12-17T10:21:37.184Z","stream":"Battery","side":"rec","key":"BATR|nickel|3047","name":"ATTERO RECYCLING PRIVATE LIMITED","state":"Uttarakhand","city":"Bhagwanpur","gst":"","item":"Nickel","old":232.489251,"new":237.94414,"delta":5.454889},
   {"at":"2026-12-17T10:21:37.184Z","stream":"Battery","side":"rec","key":"BATR|manganese|3047","name":"ATTERO RECYCLING PRIVATE LIMITED","state":"Uttarakhand","city":"Bhagwanpur","gst":"","item":"Manganese","old":170.48123,"new":180.428551,"delta":9.947321},
-  {"at":"2026-12-17T10:21:37.184Z","stream":"Battery","side":"rec","key":"BATR|cobalt|3047","name":"ATTERO RECYCLING PRIVATE LIMITED","state":"Uttarakhand","city":"Bhagwanpur","gst":"","item":"Cobalt","old":495.852937,"new":496.814778,"delta":0.961841}
+  {"at":"2026-12-17T10:21:37.184Z","stream":"Battery","side":"rec","key":"BATR|cobalt|3047","name":"ATTERO RECYCLING PRIVATE LIMITED","state":"Uttarakhand","city":"Bhagwanpur","gst":"","item":"Cobalt","old":495.852937,"new":496.814778,"delta":0.961841},
+  {"at":"2026-12-17T11:17:13.142Z","stream":"Battery","side":"prod","key":"BAT|iron|77","name":"HALONIX TECHNOLOGIES PVT LTD","state":"Uttaranchal","city":"Hariwar","gst":"05AACCH1914R1ZF","item":"Iron","old":0,"new":7.539894,"delta":7.539894},
+  {"at":"2026-12-17T11:17:13.142Z","stream":"Battery","side":"rec","key":"BATR|iron|3047","name":"ATTERO RECYCLING PRIVATE LIMITED","state":"Uttarakhand","city":"Bhagwanpur","gst":"","item":"Iron","old":221.731994,"new":229.271888,"delta":7.539894}
  ]
 }

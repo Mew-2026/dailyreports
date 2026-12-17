@@ -6,7 +6,8 @@
   {"at":"2026-12-17T08:18:56.886Z","count":8,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-17T08:56:51.965Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-17T10:07:34.122Z","count":33,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-17T10:21:37.172Z","count":16,"baseline":false,"warnings":[],"source":"manual"}
+  {"at":"2026-12-17T10:21:37.172Z","count":16,"baseline":false,"warnings":[],"source":"manual"},
+  {"at":"2026-12-17T11:17:13.135Z","count":6,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-17T05:47:14.937Z","section":"Dashboard","name":"Lead – EPR Target (t)","state":"EPR Targets","city":"","key":"METRIC|EPR Targets|Lead|EPR Target (t)","type":"VALUE CHANGED","old":"2822578.835","new":"2822578.865"},
@@ -71,6 +72,12 @@
   {"at":"2026-12-17T10:21:37.172Z","section":"Dashboard","name":"Manganese – Credits Available (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Manganese|Credits Available (t)","type":"VALUE CHANGED","old":"2304.352","new":"2294.404"},
   {"at":"2026-12-17T10:21:37.172Z","section":"Dashboard","name":"Cobalt – Credits Transferred (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Cobalt|Credits Transferred (t)","type":"VALUE CHANGED","old":"4360.593","new":"4361.555"},
   {"at":"2026-12-17T10:21:37.172Z","section":"Dashboard","name":"Cobalt – Credits Available (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Cobalt|Credits Available (t)","type":"VALUE CHANGED","old":"941.822","new":"940.86"},
-  {"at":"2026-12-17T10:21:37.172Z","section":"Producer","name":"LIVEFIBRE CONNECT PRIVATE LIMITED","state":"Uttar Pradesh","city":"","key":"REG|Producer|6585","type":"NEW REGISTRATION","old":"","new":"Issued 17-12-2026 | Labelling: No","status":""}
+  {"at":"2026-12-17T10:21:37.172Z","section":"Producer","name":"LIVEFIBRE CONNECT PRIVATE LIMITED","state":"Uttar Pradesh","city":"","key":"REG|Producer|6585","type":"NEW REGISTRATION","old":"","new":"Issued 17-12-2026 | Labelling: No","status":""},
+  {"at":"2026-12-17T11:17:13.135Z","section":"Dashboard","name":"Iron – Credits Procured (t)","state":"EPR Targets","city":"","key":"METRIC|EPR Targets|Iron|Credits Procured (t)","type":"VALUE CHANGED","old":"2492.763","new":"2500.303"},
+  {"at":"2026-12-17T11:17:13.135Z","section":"Dashboard","name":"Producer – Total Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Total Received","type":"VALUE CHANGED","old":"7016","new":"7018"},
+  {"at":"2026-12-17T11:17:13.135Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1291","new":"1293"},
+  {"at":"2026-12-17T11:17:13.135Z","section":"Dashboard","name":"Iron – Credits Generated (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Iron|Credits Generated (t)","type":"VALUE CHANGED","old":"5304.09","new":"5304.092"},
+  {"at":"2026-12-17T11:17:13.135Z","section":"Dashboard","name":"Iron – Credits Transferred (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Iron|Credits Transferred (t)","type":"VALUE CHANGED","old":"2492.763","new":"2500.303"},
+  {"at":"2026-12-17T11:17:13.135Z","section":"Dashboard","name":"Iron – Credits Available (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Iron|Credits Available (t)","type":"VALUE CHANGED","old":"2811.327","new":"2803.788"}
  ]
 }
