@@ -308,6 +308,7 @@ export function buildUpdate({ at, cur, empty = [], errors = [] }, state, { sourc
     // with them, which is not a transfer: compare with the last total on record, or, for a company never seen before
     // that comes with certificates already received, only keep the figure (relisted).
     if (!cur.uoListed && prev.uoListed) cur.uoListed = prev.uoListed;
+    if ([...(cur.uoListed || [])].sort().join() !== [...(prev.uoListed || [])].sort().join()) moved = true;   // keep the list itself up to date
     const was = prev.uoListed && new Set(prev.uoListed), now = cur.uoListed && new Set(cur.uoListed);
     const coOf = (r) => (/^UO[BT]\|/.test(r.key) ? r.key.split('|').pop() : r.key.replace(/^UOG\|/, 'UO|'));
     const isUO = (r) => r.key.startsWith('UO');
