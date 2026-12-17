@@ -755,7 +755,7 @@
     if (!box || coKey !== key || !(ctsFile || CTS)) return;
     if (!CTS) { box.innerHTML = G('Contact') + LOCK_FORM; wireLock(box, () => coContact(coKey)); return; }
     const c = CTS[key];
-    const link = (u) => (/^https:\/\//.test(u || '') ? `<a class="colink" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Filing</a>` : '–');
+    const link = (u) => (/^https:\/\//.test(u || '') ? `<a class="colink" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Open</a>` : '–');
     box.innerHTML = G('Contact') + (c ? table([
       { h: 'Person', v: (r) => r.person, cls: 'co' },
       { h: 'Designation', v: (r) => r.title || '–' },
@@ -763,7 +763,7 @@
       { h: 'Office phone', v: (r) => r.phone || '–' },
       { h: 'Email', html: true, v: (r) => (r.email ? `<a class="colink" href="mailto:${esc(r.email)}">${esc(r.email)}</a>` : '–') },
       { h: 'Source', html: true, v: (r) => link(r.source) },
-    ], [c]) + hint(`The person the company names for questions on its sustainability report. Ask them who handles EPR.${c.asof ? ` Source: ${esc(c.asof)}.` : ''}`) : '<div class="na">No named contact found for this company</div>')
+    ], [c]) + hint(`${/^BRSR|annual report/i.test(c.asof || '') ? 'The person the company names for questions on its sustainability report. Ask them who handles EPR.' : 'The contact person given in an official pollution control board list.'}${c.asof ? ` Source: ${esc(c.asof)}.` : ''}`) : '<div class="na">No named contact found for this company</div>')
       + (ctsOpen ? '' : '<p class="co-back"><button type="button" class="co-relock">Lock contacts</button></p>');
     if (!ctsOpen) box.querySelector('.co-relock').onclick = () => { lockContacts(); coContact(coKey); };
   }
