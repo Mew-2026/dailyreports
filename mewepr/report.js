@@ -459,8 +459,52 @@
   let dirObs = null;
   function initDirs() {
     dirObs?.disconnect();
-    dirObs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { dirObs.unobserve(e.target); fillDir(e.target); } }), { rootMargin: '400px' });
+    dirObs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { dirObs.unobserve(e.target); (e.target.dataset.top ? fillTop : fillDir)(e.target); } }), { rootMargin: '400px' });
     document.querySelectorAll('.dir:not([data-ready])').forEach((el) => dirObs.observe(el));
+  }
+  // Battery: the 100 producers with the most credits still to buy (target minus credits received, metal by metal, all registrations of a company together)
+  const topBlock = () => G('Top buyers') + blk(`${h3('≡', 'Most credits still to buy', metal === 'All' ? 'top 100 producers, all metals, figures now' : `top 100 producers, ${metal}, figures now`)}<div class="dir" data-top="${esc(metal)}"><div class="na">Loading the list…</div></div>`);
+  function topBuyers(all, m) {
+    const tight = (n) => nkey(n).replace(/ /g, '');
+    // one GST number under two company names: only the one with the larger target counts
+    const byGst = new Map(), tot = new Map();
+    for (const r of all) tot.set(tight(r.name), (tot.get(tight(r.name)) || 0) + (r.value || 0));
+    for (const r of all) if (r.gst) { const k = tight(r.name), b = byGst.get(r.gst); if (!b || tot.get(k) > tot.get(b)) byGst.set(r.gst, k); }
+    const skipped = new Set(), by = new Map();
+    for (const r of all) {
+      if (m !== 'All' && r.item !== m) continue;
+      const k = tight(r.name);
+      if (r.gst && byGst.get(r.gst) !== k) { skipped.add(k); continue; }
+      if (!by.has(k)) by.set(k, { name: r.name, states: new Set(), target: 0, got: 0, need: 0 });
+      const e = by.get(k), left = (r.value || 0) - (r.credits || 0);
+      if (r.state) e.states.add(r.state);
+      e.target += r.value || 0; e.got += r.credits || 0; if (left > 0) e.need += left;
+    }
+    const list = [...by.values()].filter((e) => e.need > 0).sort((a, b) => b.need - a.need);
+    return { list, skipped: skipped.size };
+  }
+  async function fillTop(el) {
+    el.dataset.ready = '1';
+    const data = await get('/data/credits/latest.json');
+    const src = (data?.rows || []).filter((r) => r.section === 'batteryTarget');
+    if (!src.length) { el.innerHTML = '<div class="na">The list could not be loaded.</div>'; return; }
+    const { list, skipped } = topBuyers(src, el.dataset.top);
+    const top = list.slice(0, 100).map((e, i) => ({ ...e, n: i + 1 }));
+    let shown = 25;
+    const draw = () => {
+      el.innerHTML = table([
+        { h: '#', num: true, v: (r) => r.n },
+        { h: 'Company', html: true, v: (r) => coLink(r.name), cls: 'co' },
+        { h: 'State', v: (r) => (r.states.size > 2 ? `${r.states.size} states` : [...r.states].join(', ') || '–') },
+        { h: 'Still to buy', num: true, v: (r) => num(r.need, 3) },
+        { h: 'Target', num: true, v: (r) => num(r.target, 3) },
+        { h: 'Received', num: true, v: (r) => num(r.got, 3) },
+      ], top.slice(0, shown), { empty: 'No company still has credits to buy' })
+        + `<div class="dir-foot"><span class="muted">Showing ${num(Math.min(shown, top.length), 0)} of ${num(top.length, 0)} · ${num(list.length, 0)} producers still have credits to buy</span>${top.length > shown ? '<button type="button" class="dir-more">Show 25 more</button>' : ''}</div>`
+        + hint(`Tonnes, current year${data.updatedAt ? `, as of ${atDate(data.updatedAt)} ${atTime(data.updatedAt)} IST` : ''}, whichever day is selected above. Still to buy is the target minus credits received, counted for each metal and registration, so extra credits in one do not reduce another.${skipped ? ` ${skipped === 1 ? 'One entry is' : `${skipped} entries are`} left out: the portal lists the same GST number under another company name.` : ''}`);
+    };
+    el.addEventListener('click', (e) => { if (e.target.closest('.dir-more')) { shown += 25; draw(); } });
+    draw();
   }
   async function fillDir(el) {
     el.dataset.ready = '1';
@@ -663,7 +707,17 @@
       { h: 'Status', html: true, v: (r) => stagePill(r.status) },
     ], e.regs, { empty: 'Not on the registration lists (credits only)' });
     // battery credits
-    const B = (s) => e.credits.filter((c) => c.section === s);
+    const B = (s) => {
+      const list = e.credits.filter((c) => c.section === s);
+      if (!s.startsWith('battery')) return list;
+      const by = new Map();                           // one company can hold several registrations: add them up per metal
+      for (const c of list) {
+        const m = by.get(c.item);
+        if (!m) by.set(c.item, { ...c });
+        else for (const f of ['value', 'target', 'credits', 'avail']) if (c[f] != null) m[f] = Math.round(((m[f] || 0) + c[f]) * 1e6) / 1e6;
+      }
+      return [...by.values()];
+    };
     const metalsOf = (...lists) => [...new Set(lists.flat().map((c) => c.item))];
     const bt = B('batteryTarget'), bb = B('battery'), bg = B('batteryGenerated'), br = B('batteryRecycler');
     DP = [6, 6];
@@ -744,10 +798,11 @@
     $('battery-body').innerHTML = panes({
       recycler: G('Credits') + C.recycler + G('Registrations') + regReport(rc, [['Recycler', 'Recyclers'], ['Refurbisher', 'Refurbishers']])
         + G('Dashboard figures') + dashTables(hist, d, (g, r) => g === 'Recycler Credits' || (g === 'Application Status' && r !== 'Producer')),
-      producer: G('Targets') + C.producer + G('Registrations') + regReport(rc, [['Producer', 'Producers']])
+      producer: G('Targets') + C.producer + topBlock() + G('Registrations') + regReport(rc, [['Producer', 'Producers']])
         + G('Dashboard figures') + dashTables(hist, d, (g, r) => g === 'EPR Targets' || (g === 'Application Status' && r === 'Producer')),
       transfer: G('Credit transfers') + C.transfer,
     });
+    initDirs();
   }
 
   // Battery annual-return (AR) notices: the portal does not publish who has filed, only deadlines and extensions
