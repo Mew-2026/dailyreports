@@ -771,8 +771,8 @@
         { h: 'Generated', num: true, html: true, v: (r) => signed(+(pick(r.new, 'Generated') - (pick(r.old, 'Generated') || 0)).toFixed(3), 2) },
         { h: 'Available before transfer', num: true, v: (r) => num(pick(r.old, 'Available'), 2) },
         { h: 'Transferred', num: true, html: true, v: (r) => { const n = +(pick(r.new, 'Transferred') - (pick(r.old, 'Transferred') || 0)).toFixed(3); return n < 0 ? `<span class="down" style="white-space:nowrap">${num(-n, 2)} cancelled</span>` : signed(n, 2); } },
-        { h: 'Transferred to', html: true, v: (r) => buyers(r, +(pick(r.new, 'Transferred') - (pick(r.old, 'Transferred') || 0)).toFixed(3)), cls: 'co' },
         { h: 'Available now', num: true, v: (r) => num(pick(r.new, 'Available'), 2) },
+        { h: 'Transferred to', html: true, v: (r) => buyers(r, +(pick(r.new, 'Transferred') - (pick(r.old, 'Transferred') || 0)).toFixed(3)), cls: 'co' },
       ], certs);
       h += hint('“Transferred to” is matched by equal amounts: CPCB does not publish who sold to whom.');
       if (certs.some((r) => pick(r.new, 'Transferred') < pick(r.old, 'Transferred'))) h += hint('“Cancelled”: an earlier transfer was taken back on the portal, so the amount returns to the recycler’s available balance.');
