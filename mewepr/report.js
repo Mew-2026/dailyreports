@@ -326,7 +326,7 @@
     const lostRec = merge(recLeft, who);
     const lostProd = merge(prodLeft, who);
     const u = K.unit;
-    const T = { transfer: '', producer: '', recycler: '' };
+    const T = { transfer: '', producer: '', recycler: '', pairs };
     T.transfer += blk(h3(1, `${K.word} transfer`, 'between companies') +
       table([...co('Recycler'), ...co('Producer', (r) => r.to), ...(K.transferCol ? [K.transferCol] : ic),
         { h: 'Recycler net available', num: true, v: (r) => t3(r.avail) },
@@ -359,6 +359,7 @@
       for (const p of s) undone.push({ ...r, delta: p.delta, to: party(p) });
       prodFalls = prodFalls.filter((p) => !s.includes(p));
     }
+    T.undone = undone.filter((r) => r.to);
     if (undone.length) {
       const w = K.word.toLowerCase();
       T.transfer += blk(h3(4, 'Cancelled transfer', `${u} taken back by the portal`) +
@@ -724,6 +725,26 @@
     const [data, hist, cr] = await Promise.all([get(`/data/changes/${d}.json`), get('/data/cards-history.json'), get(`/data/credits/changes/${d}.json`), loadGone('/data', d)]);
     const ch = data?.changes || [];
 
+    const C = creditReport((cr?.changes || []).filter((c) => c.section.startsWith('Used Oil')), cr?.runs || [], {
+      sec: UO_SEC, from: UO_FROM, word: 'Certificate', unit: 'certificates', dp: [0, 6],
+      falls: await fallsOf((cr?.decreases || []).filter((c) => c.section.startsWith('Used Oil')), UO_SEC.used),
+      yearCol: { h: 'Year', v: (r) => String(r.item).replace(/^Used oil /, ''), cls: 'sm' },
+      fromNote: 'Producers’ certificates received are read from 8 Dec 2026 (about 4 pm IST) onwards; recycler sales before that cannot be matched to a buyer.',
+      pairNote: 'CPCB does not publish who sold to whom: a pair is shown when a recycler’s certificates transferred and a producer’s certificates received rose by exactly the same amount on the same day.',
+      upNote: '',
+    });
+    // the producer(s) on the other side of one recycler row: same recycler, same check; else any of its pairs that day
+    const buyers = (r, n) => {
+      if (!n) return '<span class="muted">–</span>';
+      const own = (n < 0 ? C.undone : C.pairs).filter((p) => p.key === String(r.key).replace(/^CERT[|]/, 'UO|'));
+      const same = own.filter((p) => Math.abs(Date.parse(p.at) - Date.parse(r.at)) < 120000);
+      const list = same.length ? same : own;
+      if (!list.length) return '<span class="muted">not matched</span>';
+      const by = new Map();
+      for (const p of list) by.set(p.to.name, (by.get(p.to.name) || 0) + (+p.delta || 0));
+      return [...by].map(([name, q]) => `<div>${coLink(name)}${by.size > 1 ? ` <span class="muted">${num(q, 2)}</span>` : ''}</div>`).join('');
+    };
+
     let h = '';
     // 1. change in certificate: end of previous tracked day vs end of this day
     const pd = prevDay(hist, d);
@@ -750,20 +771,14 @@
         { h: 'Generated', num: true, html: true, v: (r) => signed(+(pick(r.new, 'Generated') - (pick(r.old, 'Generated') || 0)).toFixed(3), 2) },
         { h: 'Available before transfer', num: true, v: (r) => num(pick(r.old, 'Available'), 2) },
         { h: 'Transferred', num: true, html: true, v: (r) => { const n = +(pick(r.new, 'Transferred') - (pick(r.old, 'Transferred') || 0)).toFixed(3); return n < 0 ? `<span class="down" style="white-space:nowrap">${num(-n, 2)} cancelled</span>` : signed(n, 2); } },
+        { h: 'Transferred to', html: true, v: (r) => buyers(r, +(pick(r.new, 'Transferred') - (pick(r.old, 'Transferred') || 0)).toFixed(3)), cls: 'co' },
         { h: 'Available now', num: true, v: (r) => num(pick(r.new, 'Available'), 2) },
       ], certs);
+      h += hint('“Transferred to” is matched by equal amounts: CPCB does not publish who sold to whom.');
       if (certs.some((r) => pick(r.new, 'Transferred') < pick(r.old, 'Transferred'))) h += hint('“Cancelled”: an earlier transfer was taken back on the portal, so the amount returns to the recycler’s available balance.');
     }
     const recHead = h;
 
-    const C = creditReport((cr?.changes || []).filter((c) => c.section.startsWith('Used Oil')), cr?.runs || [], {
-      sec: UO_SEC, from: UO_FROM, word: 'Certificate', unit: 'certificates', dp: [0, 6],
-      falls: await fallsOf((cr?.decreases || []).filter((c) => c.section.startsWith('Used Oil')), UO_SEC.used),
-      yearCol: { h: 'Year', v: (r) => String(r.item).replace(/^Used oil /, ''), cls: 'sm' },
-      fromNote: 'Producers’ certificates received are read from 8 Dec 2026 (about 4 pm IST) onwards; recycler sales before that cannot be matched to a buyer.',
-      pairNote: 'CPCB does not publish who sold to whom: a pair is shown when a recycler’s certificates transferred and a producer’s certificates received rose by exactly the same amount on the same day.',
-      upNote: '',
-    });
 
     $('oil-body').innerHTML = panes({
       recycler: G('Certificates') + recHead + C.recycler.replace('<span class="n">1</span>', '<span class="n">2</span>')
