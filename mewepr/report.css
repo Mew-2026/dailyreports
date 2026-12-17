@@ -272,3 +272,14 @@ body.solo .tabbar, body.solo .day { display: none; }
 #checks ul { list-style: none; margin: .5rem 0 0; padding: .6rem .8rem; max-height: 15rem; overflow: auto; background: #fff; border: 1px solid var(--rule); border-radius: .6rem; max-width: 34rem; }
 #checks li { padding: .15rem 0; }
 @media print { #checks { display: none; } }
+
+/* locked contacts on the company page */
+.co-lock { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 0 20px; }
+.co-lock input { font: inherit; padding: 9px 12px; border: 1px solid #d9d7d0; border-radius: 10px; background: #fff; min-width: 220px; }
+.co-lock button, .co-relock { font: inherit; padding: 9px 16px; border: 1px solid #d9d7d0; border-radius: 10px; background: #fff; cursor: pointer; }
+.co-lock button:disabled { opacity: .6; cursor: default; }
+.co-relock { font-size: 13px; padding: 6px 12px; }
+.co-lock-msg { color: #b42318; font-size: 14px; }
+@media print { .co-lock, .co-relock { display: none; } }
+#cocontact .group { margin: 18px 0 12px; padding: 0; border: 0; }
+#cocontact td { white-space: normal; }

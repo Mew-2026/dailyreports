@@ -593,6 +593,55 @@
       : '<div class="na">No company matches</div>';
   }
 
+  // ---- contacts: encrypted file, opened in the browser with the owner's password (see scripts/lock-contacts.mjs) ----
+  let CTS = null, ctsFile = null;                    // CTS: opened contacts, only in this tab's memory
+  const b64 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
+  const CK = 'mewepr-contacts-key';
+  async function openContacts(raw) {
+    const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+    const out = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(ctsFile.iv) }, key, b64(ctsFile.ct));
+    CTS = JSON.parse(new TextDecoder().decode(out)).companies;
+  }
+  async function contactKey(password) {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password.normalize('NFKC')), 'PBKDF2', false, ['deriveBits']);
+    return new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: b64(ctsFile.salt), iterations: ctsFile.iter }, base, 256));
+  }
+  async function coContact(key) {
+    if (!ctsFile) { try { const r = await fetch('/contacts.enc.json', { cache: 'no-cache' }); if (r.ok) ctsFile = await r.json(); } catch { /* no contacts file */ } }
+    if (ctsFile && !CTS) {                            // already unlocked earlier in this tab
+      let k = ''; try { k = sessionStorage.getItem(CK) || ''; } catch { /* storage blocked */ }
+      if (k) try { await openContacts(b64(k)); } catch { try { sessionStorage.removeItem(CK); } catch { /* */ } }
+    }
+    const box = $('cocontact');
+    if (!box || coKey !== key || !ctsFile) return;
+    if (!CTS) {
+      box.innerHTML = G('Contact') + `<form class="co-lock"><label for="copw">Contacts are locked</label><input id="copw" type="password" autocomplete="current-password" placeholder="Password" required><button type="submit">Unlock</button><span class="co-lock-msg" role="status"></span></form>`;
+      box.querySelector('form').onsubmit = async (ev) => {
+        ev.preventDefault();
+        const msg = box.querySelector('.co-lock-msg'), btn = box.querySelector('button');
+        btn.disabled = true; msg.textContent = 'Checking…';
+        try {
+          const raw = await contactKey($('copw').value);
+          await openContacts(raw);
+          try { sessionStorage.setItem(CK, btoa(String.fromCharCode(...raw))); } catch { /* asks again next time */ }
+          coContact(coKey);
+        } catch { msg.textContent = 'Wrong password'; btn.disabled = false; $('copw').select(); }
+      };
+      return;
+    }
+    const c = CTS[key];
+    const link = (u) => (/^https:\/\//.test(u || '') ? `<a class="colink" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Filing</a>` : '–');
+    box.innerHTML = G('Contact') + (c ? table([
+      { h: 'Person', v: (r) => r.person, cls: 'co' },
+      { h: 'Job title', v: (r) => r.title || '–' },
+      { h: 'Phone', v: (r) => r.phone || '–' },
+      { h: 'Email', html: true, v: (r) => (r.email ? `<a class="colink" href="mailto:${esc(r.email)}">${esc(r.email)}</a>` : '–') },
+      { h: 'Source', html: true, v: (r) => link(r.source) },
+    ], [c]) + hint(`The person the company names for questions on its sustainability report. Ask them who handles EPR.${c.asof ? ` Source: ${esc(c.asof)}.` : ''}`) : '<div class="na">No named contact found for this company</div>')
+      + '<p class="co-back"><button type="button" class="co-relock">Lock contacts</button></p>';
+    box.querySelector('.co-relock').onclick = () => { CTS = null; try { sessionStorage.removeItem(CK); } catch { /* */ } coContact(coKey); };
+  }
+
   async function coProfile(key) {
     const e = COIDX.find((x) => x.key === key);
     $('cores').innerHTML = '';
@@ -644,7 +693,8 @@
       ], [...ut, ...ub]);
     }
     h += G('History') + `<div id="cohist"><div class="na">Loading the change history…</div></div>`;
-    $('coprof').innerHTML = `<p class="co-back"><a href="/company" data-nav>← Search another company</a></p>` + h;
+    $('coprof').innerHTML = `<p class="co-back"><a href="/company" data-nav>← Search another company</a></p><div id="cocontact"></div>` + h;
+    coContact(key);
     const hist = await companyHistory(key);
     if (COIDX.find((x) => x.key === coKey) !== e) return;   // another company was opened meanwhile
     const what = (c) => {
