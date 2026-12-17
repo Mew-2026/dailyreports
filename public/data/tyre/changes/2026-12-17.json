@@ -2,11 +2,19 @@
  "date": "2026-12-17",
  "runs": [
   {"at":"2026-12-16T19:22:53.484Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-17T04:40:12.004Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-17T04:40:12.004Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-17T05:47:14.937Z","count":7,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-17T04:40:12.004Z","section":"Dashboard","name":"Recycler – In Process","state":"Application Status","city":"","key":"METRIC|Application Status|Recycler|In Process","type":"VALUE CHANGED","old":"222","new":"221"},
   {"at":"2026-12-17T04:40:12.004Z","section":"Dashboard","name":"Recycler – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Recycler|Incomplete","type":"VALUE CHANGED","old":"39","new":"40"},
-  {"at":"2026-12-17T04:40:12.004Z","section":"Recycler","name":"ECORUBIX INDUSTRIES","state":"Gujarat","city":"","key":"REG|Recycler|13231","type":"STATUS CHANGED","old":"Status: In Process | Received 02-11-2026","new":"Status: Incomplete | Received 17-12-2026","oldStatus":"In Process","status":"Incomplete"}
+  {"at":"2026-12-17T04:40:12.004Z","section":"Recycler","name":"ECORUBIX INDUSTRIES","state":"Gujarat","city":"","key":"REG|Recycler|13231","type":"STATUS CHANGED","old":"Status: In Process | Received 02-11-2026","new":"Status: Incomplete | Received 17-12-2026","oldStatus":"In Process","status":"Incomplete"},
+  {"at":"2026-12-17T05:47:14.937Z","section":"Dashboard","name":"FY 2025-2026 – Transferred – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2025-2026|Transferred – domestic","type":"VALUE CHANGED","old":"2130051.782","new":"2131829.782"},
+  {"at":"2026-12-17T05:47:14.937Z","section":"Dashboard","name":"FY 2025-2026 – Available – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2025-2026|Available – domestic","type":"VALUE CHANGED","old":"937268.352","new":"935490.352"},
+  {"at":"2026-12-17T05:47:14.937Z","section":"Dashboard","name":"FY 2026-2027 – Generated – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – domestic","type":"VALUE CHANGED","old":"1599498.067","new":"1601486.751"},
+  {"at":"2026-12-17T05:47:14.937Z","section":"Dashboard","name":"FY 2026-2027 – Generated – imported","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – imported","type":"VALUE CHANGED","old":"491615.184","new":"492169.956"},
+  {"at":"2026-12-17T05:47:14.937Z","section":"Dashboard","name":"FY 2026-2027 – Transferred – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Transferred – domestic","type":"VALUE CHANGED","old":"702647.005","new":"703867.005"},
+  {"at":"2026-12-17T05:47:14.937Z","section":"Dashboard","name":"FY 2026-2027 – Available – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – domestic","type":"VALUE CHANGED","old":"896851.062","new":"897619.746"},
+  {"at":"2026-12-17T05:47:14.937Z","section":"Dashboard","name":"FY 2026-2027 – Available – imported","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – imported","type":"VALUE CHANGED","old":"412704.944","new":"413259.716"}
  ]
 }

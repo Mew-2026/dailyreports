@@ -2,9 +2,12 @@
  "date": "2026-12-17",
  "runs": [
   {"at":"2026-12-16T19:22:53.495Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-17T04:40:12.011Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-17T04:40:12.011Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-17T05:47:14.949Z","count":1,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
- "changes": [],
+ "changes": [
+  {"at":"2026-12-17T05:47:14.949Z","section":"Battery – EPR targets generated (producers)","type":"CREDITS","key":"BATT|lead|4525","name":"BALAJI STORAGE BATTERIES LIMITED","gst":"02AACCB9845R1Z5","state":"Himachal Pradesh","city":"P.O Batamandi","item":"Lead","old":40.283936,"new":40.313708,"delta":0.029772}
+ ],
  "national": {},
  "decreases": [
   {"at":"2026-12-17T04:40:12.011Z","section":"Battery – credits bought (producers)","key":"BAT|copper|105","name":"Canon India Private Limited","item":"Copper","old":0.065,"new":0.002,"delta":-0.063}
