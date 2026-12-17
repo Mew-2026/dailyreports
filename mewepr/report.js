@@ -625,47 +625,72 @@
   let coListDraw = null;
   const streamsOf = (e) => [...new Set([...e.regs.map((r) => r.stream), ...e.credits.map((c) => (c.section.startsWith('battery') ? 'Battery' : 'Used Oil'))])];
   const rolesOf = (e) => [...new Set([...e.regs.map((r) => r.role), ...(e.regs.length ? [] : e.credits.map((c) => (/^(batteryRecycler|batteryGenerated|usedOil|usedOilGenerated)$/.test(c.section) ? 'Recycler' : 'Producer')))])].filter(Boolean);
+  const STATE_FIX = { Gujrat: 'Gujarat', Chattisgarh: 'Chhattisgarh', Orissa: 'Odisha', Pondichery: 'Puducherry', Uttaranchal: 'Uttarakhand', 'Jammu And Kashmir': 'Jammu & Kashmir', 'Dadra & Nagar': 'Dadra & Nagar Haveli' };
   async function coList(idx) {
-    const st = { stream: '', only: false, shown: 50 };
-    const all = idx.map((e) => ({ e, streams: streamsOf(e), roles: rolesOf(e), states: [...new Set([...e.regs, ...e.credits].map((r) => r.state).filter(Boolean))] }))
+    const none = { name: '', contact: '', stream: '', role: '', state: '' };
+    let st = { ...none }, shown = 50;
+    const all = idx.map((e) => ({ e, streams: streamsOf(e), roles: [...new Set(rolesOf(e).map((x) => x.replace(/\d+$/, '')))], states: [...new Set([...e.regs, ...e.credits].map((r) => STATE_FIX[r.state] || r.state).filter(Boolean))] }))
       .sort((x, y) => /^\d/.test(x.e.key) - /^\d/.test(y.e.key) || x.e.key.localeCompare(y.e.key));
-    $('coprof').innerHTML = `<div id="colock"></div><div class="dir-bar"><select id="costream" aria-label="Portal"><option value="">All portals</option>${Object.keys(STREAM_DOT).map((x) => `<option>${x}</option>`).join('')}</select><label class="co-only" hidden><input type="checkbox" id="coonly"> Only with a contact</label></div><div id="colist"></div>`;
+    const values = (k) => [...new Set(all.flatMap((r) => r[k]))].sort();
+    const opts = (first, list) => `<option value="">${first}</option>` + list.map((x) => { const [v, t] = Array.isArray(x) ? x : [x, x]; return `<option value="${esc(v)}">${esc(t)}</option>`; }).join('');
+    $('coprof').innerHTML = '<div id="colock"></div><div id="colist"></div>';
+    const C = (r) => CTS?.[r.e.key];
     const contact = (r) => {
-      const c = CTS?.[r.e.key];
-      if (!CTS) return `<span class="muted">${ctsFile ? 'Locked' : 'Not added yet'}</span>`;
+      const c = C(r);
+      if (!CTS) return `<span class="muted">${ctsFile ? 'Locked' : '–'}</span>`;
       if (!c) return '<span class="muted">–</span>';
       return `<div class="cc-n">${esc(c.person)}</div>${c.title ? `<div class="muted">${esc(c.title)}</div>` : ''}${c.mobile ? `<div>Mobile: ${esc(c.mobile)}</div>` : ''}${c.phone ? `<div>Office: ${esc(c.phone)}</div>` : ''}${c.email ? `<div><a class="colink" href="mailto:${esc(c.email)}">${esc(c.email)}</a></div>` : ''}`;
     };
-    const draw = (q) => {
-      if (q != null) st.shown = 50;
+    const cols = [
+      { h: 'Company', html: true, v: (r) => coLink(r.e.name), cls: 'co' },
+      { h: 'Contact', html: true, v: contact, cls: 'cc' },
+      { h: 'Portals', html: true, v: (r) => r.streams.map(streamTag).join(' ') },
+      { h: 'Role', v: (r) => r.roles.join(', ') || '–' },
+      { h: 'State', v: (r) => (r.states.length > 2 && !st.state ? `${r.states.length} states` : r.states.join(', ') || '–') },
+    ];
+    const byContact = { yes: (c) => !!c, mobile: (c) => !!c?.mobile, no: (c) => !c };
+    const draw = (reset) => {
+      if (reset != null) shown = 50;
       const box = $('colist'); if (!box) return;
-      const words = nkey($('coq').value).split(' ').filter(Boolean);
-      const list = all.filter((r) => (!st.stream || r.streams.includes(st.stream)) && (!st.only || CTS?.[r.e.key]) && words.every((w) => r.e.key.includes(w)));
-      if (words.length) { const k = words.join(' '); list.sort((x, y) => y.e.key.startsWith(k) - x.e.key.startsWith(k)); }
-      box.innerHTML = table([
-        { h: 'Company', html: true, v: (r) => coLink(r.e.name), cls: 'co' },
-        { h: 'Contact', html: true, v: contact, cls: 'cc' },
-        { h: 'Portals', html: true, v: (r) => r.streams.map(streamTag).join(' ') },
-        { h: 'Role', v: (r) => r.roles.join(', ') || '–' },
-        { h: 'State', v: (r) => (r.states.length > 2 ? `${r.states.length} states` : r.states.join(', ') || '–') },
-      ], list.slice(0, st.shown), { empty: 'No company matches' })
-        + `<div class="dir-foot"><span class="muted">Showing ${num(Math.min(st.shown, list.length), 0)} of ${num(list.length, 0)} companies</span>${list.length > st.shown ? '<button type="button" class="dir-more">Show 50 more</button>' : ''}</div>`;
-      box.querySelector('.dir-more')?.addEventListener('click', () => { st.shown += 50; draw(); });
+      const typed = nkey($('coq').value), words = typed.split(' ').filter(Boolean), nameW = nkey(st.name).split(' ').filter(Boolean);
+      const hit = (r) => { const hay = C(r) ? `${r.e.key} ${nkey(C(r).person)}` : r.e.key; return words.every((w) => hay.includes(w)); };
+      const list = all.filter((r) => (!st.stream || r.streams.includes(st.stream)) && (!st.role || r.roles.includes(st.role)) && (!st.state || r.states.includes(st.state))
+        && (!st.contact || !CTS || byContact[st.contact](C(r))) && nameW.every((w) => r.e.key.includes(w)) && hit(r));
+      // best name match first, then companies with a contact, then A to Z
+      list.sort((x, y) => (typed ? y.e.key.startsWith(typed) - x.e.key.startsWith(typed) : 0) || !!C(y) - !!C(x));
+      const t = document.createElement('template');
+      t.innerHTML = table(cols, list.slice(0, shown), { empty: 'No company matches these filters' });
+      if (!box.querySelector('table')) {
+        // the headings and filters are built once, so typing in a filter keeps its place
+        box.append(t.content);
+        box.querySelector('thead').insertAdjacentHTML('beforeend', `<tr class="co-filters">
+          <th><input type="search" data-f="name" placeholder="Filter…" aria-label="Filter by company"></th>
+          <th><select data-f="contact" aria-label="Filter by contact">${opts('All', [['yes', 'With a contact'], ['mobile', 'With a mobile'], ['no', 'No contact']])}</select></th>
+          <th><select data-f="stream" aria-label="Filter by portal">${opts('All', Object.keys(STREAM_DOT))}</select></th>
+          <th><select data-f="role" aria-label="Filter by role">${opts('All', values('roles'))}</select></th>
+          <th><select data-f="state" aria-label="Filter by state">${opts('All', values('states'))}</select></th></tr>`);
+        box.insertAdjacentHTML('beforeend', '<div class="co-foot"></div>');
+        let tq;
+        box.querySelectorAll('[data-f]').forEach((i) => { i.oninput = () => { st[i.dataset.f] = i.value; clearTimeout(tq); tq = setTimeout(() => draw(''), i.tagName === 'INPUT' ? 150 : 0); }; });
+        box.addEventListener('click', (ev) => {
+          if (ev.target.closest('.dir-more')) { shown += 50; draw(); }
+          if (ev.target.closest('.co-clear')) { st = { ...none }; $('coq').value = ''; box.querySelectorAll('[data-f]').forEach((i) => { i.value = ''; }); draw(''); }
+        });
+      } else box.querySelector('tbody').replaceWith(t.content.querySelector('tbody'));
+      box.querySelector('[data-f="contact"]').disabled = !CTS;
+      const on = typed || Object.values(st).some(Boolean);
+      box.querySelector('.co-foot').innerHTML = `<div class="dir-foot"><span class="muted">Showing ${num(Math.min(shown, list.length), 0)} of ${num(list.length, 0)} companies</span><span>${on ? '<button type="button" class="co-clear">Clear filters</button> ' : ''}${list.length > shown ? '<button type="button" class="dir-more">Show 50 more</button>' : ''}</span></div>`;
     };
     coListDraw = draw;
     const lockBar = () => {
       const box = $('colock'); if (!box) return;
-      document.querySelector('.co-only').hidden = !CTS;
-      if (!CTS) { st.only = false; $('coonly').checked = false; }
-      if (!ctsFile) box.innerHTML = '<p class="hint">Contacts are private and have not been added yet.</p>';
+      if (ctsOpen || !ctsFile) box.innerHTML = '';
       else if (!CTS) { box.innerHTML = LOCK_FORM; wireLock(box, () => { lockBar(); draw(''); }); }
       else { box.innerHTML = '<p class="co-back"><button type="button" class="co-relock">Lock contacts</button></p>'; box.querySelector('button').onclick = () => { lockContacts(); lockBar(); draw(''); }; }
     };
-    $('costream').onchange = (ev) => { st.stream = ev.target.value; draw(''); };
-    $('coonly').onchange = (ev) => { st.only = ev.target.checked; draw(''); };
-    draw();
     await loadContacts();
-    if (!coKey && $('colist')) { lockBar(); draw(); }
+    if (coKey || !$('colist')) return;
+    lockBar(); draw();
   }
 
   function coSuggest(q) {
@@ -685,7 +710,7 @@
   }
 
   // ---- contacts: encrypted file, opened in the browser with the owner's password (see scripts/lock-contacts.mjs) ----
-  let CTS = null, ctsFile = null;                    // CTS: opened contacts, only in this tab's memory
+  let CTS = null, ctsFile = null, ctsOpen = false;                    // CTS: opened contacts, only in this tab's memory
   const b64 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
   const CK = 'mewepr-contacts-key';
   async function openContacts(raw) {
@@ -699,6 +724,10 @@
   }
   // reads the encrypted file and, if this tab was unlocked before, opens it
   async function loadContacts() {
+    if (ctsOpen) return;
+    if (!CTS && !ctsFile) {
+      try { const r = await fetch('/contacts.json', { cache: 'no-cache' }); if (r.ok) { CTS = (await r.json()).companies; ctsOpen = true; return; } } catch { /* not published openly */ }
+    }
     if (!ctsFile) { try { const r = await fetch('/contacts.enc.json', { cache: 'no-cache' }); if (r.ok) ctsFile = await r.json(); } catch { /* no contacts file */ } }
     if (ctsFile && !CTS) {
       let k = ''; try { k = sessionStorage.getItem(CK) || ''; } catch { /* storage blocked */ }
@@ -723,7 +752,7 @@
   async function coContact(key) {
     await loadContacts();
     const box = $('cocontact');
-    if (!box || coKey !== key || !ctsFile) return;
+    if (!box || coKey !== key || !(ctsFile || CTS)) return;
     if (!CTS) { box.innerHTML = G('Contact') + LOCK_FORM; wireLock(box, () => coContact(coKey)); return; }
     const c = CTS[key];
     const link = (u) => (/^https:\/\//.test(u || '') ? `<a class="colink" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Filing</a>` : '–');
@@ -735,8 +764,8 @@
       { h: 'Email', html: true, v: (r) => (r.email ? `<a class="colink" href="mailto:${esc(r.email)}">${esc(r.email)}</a>` : '–') },
       { h: 'Source', html: true, v: (r) => link(r.source) },
     ], [c]) + hint(`The person the company names for questions on its sustainability report. Ask them who handles EPR.${c.asof ? ` Source: ${esc(c.asof)}.` : ''}`) : '<div class="na">No named contact found for this company</div>')
-      + '<p class="co-back"><button type="button" class="co-relock">Lock contacts</button></p>';
-    box.querySelector('.co-relock').onclick = () => { lockContacts(); coContact(coKey); };
+      + (ctsOpen ? '' : '<p class="co-back"><button type="button" class="co-relock">Lock contacts</button></p>');
+    if (!ctsOpen) box.querySelector('.co-relock').onclick = () => { lockContacts(); coContact(coKey); };
   }
 
   async function coProfile(key) {

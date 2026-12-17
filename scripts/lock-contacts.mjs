@@ -44,6 +44,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url).toLowerCase() === fs.realp
     if (a.length < MIN) throw new Error(`Too short: use at least ${MIN} characters. Nothing was changed.`);
     if (a !== await ask('Type it again: ')) throw new Error('The two did not match. Nothing was changed.');
     fs.writeFileSync(OUT, JSON.stringify(lock(a, data)));
+    fs.rmSync(fileURLToPath(new URL('../mewepr/contacts.json', import.meta.url)), { force: true });   // the open copy
     console.log('Done: the contacts are encrypted. Keep the password safe, it cannot be recovered.');
   } catch (e) { console.error(e.message); process.exitCode = 1; }
 }

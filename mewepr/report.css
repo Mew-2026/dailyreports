@@ -288,8 +288,14 @@ body.solo .tabbar, body.solo .day { display: none; }
 .dir[data-top] th:first-child, .dir[data-top] td:first-child { width: 2.6rem; min-width: 0; max-width: 2.6rem; padding-left: .5rem; padding-right: .5rem; text-align: center; }
 
 /* company list with the contact column */
-.co-only { display: inline-flex; align-items: center; gap: .4rem; font-size: .85rem; }
-.co-only[hidden] { display: none; }
-.dir-bar .co-only input { flex: none; min-width: 0; width: auto; height: auto; }
 #colist td.cc { white-space: normal; min-width: 13rem; font-size: .85rem; line-height: 1.45; }
 #colist .cc-n { font-weight: 600; }
+.co-filters th { padding-top: 0; font-weight: 400; }
+.co-filters input, .co-filters select { font: 500 .82rem Inter, sans-serif; width: 0; min-width: 100%; height: 2rem; box-sizing: border-box; border: 1px solid #d6d5cf; border-radius: .5rem; background: var(--sheet); color: var(--ink); padding: 0 .5rem; }
+.co-filters th { min-width: 5.5rem; }
+.co-filters th:first-child { min-width: 9rem; }
+#colist { overflow-x: auto; }
+#colist .co-foot { position: sticky; left: 0; }
+.co-filters input:focus, .co-filters select:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
+.co-clear { font: 500 .82rem Inter, sans-serif; padding: .4rem .9rem; border-radius: .6rem; border: 1px solid #d6d5cf; background: var(--sheet); cursor: pointer; }
+@media print { .co-filters, .co-foot button { display: none; } }
