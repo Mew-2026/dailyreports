@@ -171,13 +171,13 @@ async function usedoil(day) {
   const row = (c, extra) => `<tr><td class="mono">${d(c)}</td><td>${esc(c.name)}</td><td>${esc(c.state)}</td><td>${esc(c.city)}</td>${extra}</tr>`;
   const news = recs.filter((c) => c.type === 'NEW ENTRY');
   const granted = recs.filter((c) => (c.type === 'STATUS CHANGED' || c.type === 'NEW ENTRY') && /^granted/i.test(stage(c.new)));
-  const stages = recs.filter((c) => c.type === 'STATUS CHANGED' && !/^granted/i.test(stage(c.new)));
+  const stages = recs.filter((c) => (c.type === 'STATUS CHANGED' && !/^granted/i.test(stage(c.new))) || c.type === 'BACK ON LIST');
   const removed = recs.filter((c) => c.type === 'REMOVED');
   return head(`RECYCLERS (Used Oil) – ${dmy(day)}`, `Latest: ${dmy(day)} vs Previous: ${prev ? dmy(prev) : '–'} · Source: CPCB Used Oil EPR national dashboard`)
     + table('Oil Recyclers - Changes in Certificate', ['Credit Details', prev ? dmy(prev) : 'Previous', dmy(day), 'Diff'], cur ? certs : empty(4, 'No figures saved for this day'), { numCols: [1, 2, 3] })
     + table('Oil Recyclers - New Registration', ['Date', 'Recycler Names', 'State', 'City', 'Stage'], news.length ? news.map((c) => row(c, `<td>${esc(stage(c.new))}</td>`)).join('') : empty(5, 'No New Registration'))
     + table('Oil Recyclers - New Granted', ['Date', 'Recycler Names', 'State', 'City', 'Stage'], granted.length ? granted.map((c) => row(c, `<td>${esc(stage(c.new))}</td>`)).join('') : empty(5, 'No New Granted'))
-    + table('Oil Recyclers - Stage Changes', ['Date', 'Recycler Names', 'State', 'City', 'Previous Stage', 'Current Stage'], stages.length ? stages.map((c) => row(c, `<td>${esc(stage(c.old))}</td><td>${esc(stage(c.new))}</td>`)).join('') : empty(6, 'No Stage Changes'))
+    + table('Oil Recyclers - Stage Changes', ['Date', 'Recycler Names', 'State', 'City', 'Previous Stage', 'Current Stage'], stages.length ? stages.map((c) => row(c, `<td>${c.type === 'BACK ON LIST' ? 'Not listed' : esc(stage(c.old))}</td><td>${esc(stage(c.new))}</td>`)).join('') : empty(6, 'No Stage Changes'))
     + (removed.length ? table('Oil Recyclers - Removed from the portal list', ['Date', 'Recycler Names', 'State', 'City', 'Last Stage'], removed.map((c) => row(c, `<td>${esc(stage(c.old))}</td>`)).join('')) : '');
 }
 
@@ -243,7 +243,7 @@ async function streamReport(sid, day, { dash = true, title = true, cats: fixed, 
     const all = changes.filter((c) => c.section === sec);
     const news = all.filter((c) => c.type === 'NEW ENTRY');   // Battery's list holds issued registrations only: those count as granted
     const granted = all.filter((c) => c.type === 'NEW REGISTRATION' || ((c.type === 'STATUS CHANGED' || c.type === 'NEW ENTRY') && isGranted(statusOf(c, 'new'))));
-    const moved = all.filter((c) => c.type === 'STATUS CHANGED' && !isGranted(statusOf(c, 'new')));
+    const moved = all.filter((c) => (c.type === 'STATUS CHANGED' && !isGranted(statusOf(c, 'new'))) || c.type === 'BACK ON LIST');   // back on the list = an earlier application the portal had dropped, never new
     const removed = all.filter((c) => c.type === 'REMOVED');
     const z = (n) => `<td class="text-end mono${n ? ' fw-bold' : ' text-secondary'}">${n}</td>`;
     counts.push(`<tr><td>${esc(plural)}</td>${z(news.length)}${z(granted.length)}${z(moved.length)}${z(removed.length)}</tr>`);
@@ -255,7 +255,7 @@ async function streamReport(sid, day, { dash = true, title = true, cats: fixed, 
       <div class="card-body">`
       + (granted.length ? list('New Granted', granted, ['Status'], (c) => `<td>${badge(statusOf(c, 'new') || 'Registration issued')}</td>`) : '')
       + (news.length ? list('New Registration', news, ['Status'], (c) => `<td>${badge(statusOf(c, 'new') || 'Registered')}</td>`) : '')
-      + (moved.length ? list('Status Changes', moved, ['Previous → Current'], (c) => `<td class="text-nowrap">${badge(statusOf(c, 'old'))}<i class="ti ti-arrow-right text-secondary mx-2"></i>${badge(statusOf(c, 'new'))}</td>`) : '')
+      + (moved.length ? list('Status Changes', moved, ['Previous → Current'], (c) => `<td class="text-nowrap">${c.type === 'BACK ON LIST' ? badge('Not listed') : badge(statusOf(c, 'old'))}<i class="ti ti-arrow-right text-secondary mx-2"></i>${badge(statusOf(c, 'new'))}</td>`) : '')
       + (removed.length ? list('Removed from the portal list', removed, ['Last Status'], (c) => `<td>${badge(statusOf(c, 'old'))}</td>`) : '')
       + (none ? `<div class="small text-secondary">${esc(none[0].toUpperCase() + none.slice(1))}.</div>` : '')
       + '</div></div>';

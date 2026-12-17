@@ -59,11 +59,11 @@ async function checkNews(head) {
 async function checkPortal(p, head, source = 'manual') {
   const fetched = await p.mod.fetchCurrent();
   const day = istDay(new Date(fetched.at));
-  const [latest, dayData, hist, idx] = await Promise.all([
+  const [latest, dayData, hist, idx, archive] = await Promise.all([
     repoFile(`${p.dir}/latest.json`, head), repoFile(`${p.dir}/changes/${day}.json`, head),
-    repoFile(`${p.dir}/cards-history.json`, head), repoFile(`${p.dir}/index.json`, head),
+    repoFile(`${p.dir}/cards-history.json`, head), repoFile(`${p.dir}/index.json`, head), repoFile(`${p.dir}/archive.json`, head),
   ]);
-  const r = p.mod.buildUpdate(fetched, { latest, dayData, hist, idx }, { source });
+  const r = p.mod.buildUpdate(fetched, { latest, dayData, hist, idx, archive }, { source });
   return { at: fetched.at, r };
 }
 

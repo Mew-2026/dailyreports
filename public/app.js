@@ -107,7 +107,7 @@ function catPopup(c) {
   html += mine.length
     ? `<div class="table-responsive mb-3"><table class="table table-sm pop-table"><thead><tr><th>Time</th><th>${esc(c.who)} name</th><th>State</th><th>City</th><th>Stage</th></tr></thead><tbody>${mine.slice(0, 100).map((x) =>
       `<tr><td class="text-nowrap small">${new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', timeStyle: 'short' }).format(new Date(x.at))}</td><td>${esc(x.name)}</td><td>${esc(x.state)}</td><td>${esc(x.city)}</td>
-        <td class="small">${x.type === 'STATUS CHANGED' ? `${statusBadge(x.old)} → ${statusBadge(x.new)}` : x.type === 'NEW ENTRY' ? `<span class="badge bg-green-lt">new</span> ${statusBadge(x.new)}` : esc(x.type)}</td></tr>`).join('')}</tbody></table></div>`
+        <td class="small">${x.type === 'STATUS CHANGED' ? `${statusBadge(x.old)} → ${statusBadge(x.new)}` : x.type === 'NEW ENTRY' ? `<span class="badge bg-green-lt">new</span> ${statusBadge(x.new)}` : x.type === 'BACK ON LIST' ? `<span class="badge bg-secondary-lt">back on the list</span> ${statusBadge(x.new)}` : esc(x.type)}</td></tr>`).join('')}</tbody></table></div>`
     : '<div class="text-secondary small mb-3">No changes in this list on this day.</div>';
   html += Popup.breakdown('By stage', Popup.countBy(apps, (a) => a.status).map(([k, n]) => [statusBadge(k), n]), apps.length);
   html += Popup.breakdown('By state', Popup.countBy(apps, (a) => a.state).map(([k, n]) => [esc(k), n]), apps.length, 10);
@@ -136,7 +136,7 @@ async function renderReport() {
     const d = (x) => ddmmyyyy(istDay(x.at));
     const reg = mine.filter((x) => x.type === 'NEW ENTRY').map((x) => [d(x), esc(x.name), esc(x.state), esc(x.city), statusBadge(x.new)]);
     const gr = mine.filter((x) => (x.type === 'NEW ENTRY' || x.type === 'STATUS CHANGED') && x.new === 'Granted').map((x) => [d(x), esc(x.name), esc(x.state), esc(x.city), statusBadge(x.new)]);
-    const st = mine.filter((x) => x.type === 'STATUS CHANGED' && x.new !== 'Granted').map((x) => [d(x), esc(x.name), esc(x.state), esc(x.city), statusBadge(x.old), statusBadge(x.new)]);
+    const st = mine.filter((x) => (x.type === 'STATUS CHANGED' && x.new !== 'Granted') || x.type === 'BACK ON LIST').map((x) => [d(x), esc(x.name), esc(x.state), esc(x.city), x.type === 'BACK ON LIST' ? '<span class="badge bg-secondary-lt">Not listed</span>' : statusBadge(x.old), statusBadge(x.new)]);
     html += `<div class="card cat-card g-${c.g} mb-3">
       <div class="card-header"><h3 class="card-title d-flex align-items-center gap-2"><i class="ti ${c.icon} cat-icon fs-2"></i>${esc(c.label)}</h3>
         <div class="card-actions">${mine.length ? badge(`${mine.length} change(s)`, 'bg-red-lt') : badge('No changes', 'bg-secondary-lt')}</div></div>

@@ -2,7 +2,7 @@
 // Used by scripts/update.mjs (office PC, hourly) and api/run.mjs (the website's "Check portal now" button).
 // No dependencies; Node 20+.
 import '../public/gst-match.js';             // sets globalThis.GSTMatch (name keys)
-import { cleanGst, assignIds } from './stream-core.mjs';
+import { settleReturns, cleanGst, assignIds } from './stream-core.mjs';
 const BASE = 'https://eprusedoil.cpcb.gov.in';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36';
 
@@ -213,7 +213,7 @@ export function buildUpdate({ at, cur, empty }, state, { source = 'hourly' } = {
     if (!cur.certs.length && prev.certs.length) { cur.certs = prev.certs; warnings.push('no certificate table returned (kept previous)'); }
   }
 
-  const changes = baseline ? [] : compare(prev, cur, at);
+  const { changes, archive, archiveChanged } = settleReturns(baseline ? [] : compare(prev, cur, at), state.archive, prev?.updatedAt || at, prev?.apps);
 
   // only publish when something changed, or on the first check of a new day
   // a GST number appearing for the first time is worth saving even when nothing else changed
@@ -245,6 +245,7 @@ export function buildUpdate({ at, cur, empty }, state, { source = 'hourly' } = {
       'cards-history.json': hist,
       'index.json': idx,
       'latest.json': cur,
+      ...(archiveChanged ? { 'archive.json': archive } : {}),
     },
   };
 }

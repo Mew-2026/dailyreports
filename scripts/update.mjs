@@ -29,6 +29,7 @@ async function runPortal({ name, mod, dir }, source) {
     dayData: await readJson(path.join(dir, 'changes', `${day}.json`)),
     hist: await readJson(path.join(dir, 'cards-history.json')),
     idx: await readJson(path.join(dir, 'index.json')),
+    archive: await readJson(path.join(dir, 'archive.json')),
   };
   const r = mod.buildUpdate(fetched, state, { source });
   if (!r.files) { console.log(`${name}: no changes on ${day} - nothing to publish`); return 0; }

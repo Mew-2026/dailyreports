@@ -15,7 +15,7 @@
   {"at":"2026-12-11T12:31:49.059Z","section":"Summary","type":"COUNT CHANGED","name":"Applications Received (Total)","state":"Producers","city":"","old":"259","new":"260","key":"SUMMARY|Producers|Applications Received (Total)"},
   {"at":"2026-12-11T12:31:49.059Z","section":"Summary","type":"COUNT CHANGED","name":"Under Process","state":"Producers","city":"","old":"28","new":"30","key":"SUMMARY|Producers|Under Process"},
   {"at":"2026-12-11T12:31:49.059Z","section":"Summary","type":"COUNT CHANGED","name":"Incomplete","state":"Producers","city":"","old":"107","new":"106","key":"SUMMARY|Producers|Incomplete"},
-  {"at":"2026-12-11T12:31:49.059Z","section":"Producer","type":"NEW ENTRY","name":"SUN OIL COMPANY PRIVATE LIMITED","state":"West Bengal","city":"Kolkata","old":"","new":"Under Process","key":"APP|Producer|SUN OIL COMPANY PRIVATE LIMITED|10-B , BRITISH INDIAN STREET|30-06-2026"},
+  {"at":"2026-12-11T12:31:49.059Z","section":"Producer","type":"BACK ON LIST","name":"SUN OIL COMPANY PRIVATE LIMITED","state":"West Bengal","city":"Kolkata","old":"Under Process","new":"Under Process","key":"APP|Producer|SUN OIL COMPANY PRIVATE LIMITED|10-B , BRITISH INDIAN STREET|30-06-2026","goneAt":"2026-12-11T10:07:34.011Z"},
   {"at":"2026-12-11T12:31:49.059Z","section":"Producer","type":"STATUS CHANGED","name":"VIKAS GOEL","state":"Delhi","city":"North West","old":"Incomplete","new":"Under Process","key":"APP|Producer|VIKAS GOEL|FLAT NO 805, FIRST FLOOR ANMOL APARTMENT PKT B1 DDA LIG FLATS LOKNAYAK PURAM DELHI|27-01-2026"}
  ]
 }

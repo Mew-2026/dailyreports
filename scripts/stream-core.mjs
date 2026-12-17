@@ -93,6 +93,66 @@ export function compare(prevSnap, curSnap, at) {
   return changes;
 }
 
+// ---------- our own company database ----------
+// The portals drop companies from their lists for hours, days or longer and then list them again, so the portal's list
+// alone is not a record. Every company ever seen is kept here and nothing is ever deleted:
+//   latest.json    every company listed now, full details
+//   archive.json   every company that has ever left the list: full last details, stage, and when it left and returned
+//   changes/       every change, by day
+// Before an entry is reported as new it is compared with that record:
+//   archive   it was seen before and left the list
+//   its date  submitted/issued more than a week before the previous check: it existed, the portal just was not listing it
+//   its stage already granted the first time it is seen, with no recent date: it was approved earlier
+// Such an entry becomes 'BACK ON LIST' (old = last known stage, '' if unknown), or 'STATUS CHANGED' when its stage moved
+// while it was away. An application that only got a new submission date (Used Oil) is 'DETAILS CHANGED', not removed + new.
+const GRANTED = /^(registration\s+)?(granted|issued)|^approved|^authori[sz]ed|^registered/i;
+const REG_NEW = /^NEW (ENTRY|REGISTRATION)$/;
+const stageOf = (c, side) => String((side === 'old' ? c.oldStatus || c.old : c.status || c.new) || '').replace(/^Status:\s*/, '').split(' | ')[0].trim();
+const dateIn = (c) => {                                                  // submitted / issued / received date, as yyyy-mm-dd
+  const m = (c.key.startsWith('APP|') ? c.key.replace(/#\d+$/, '') : '').match(/\|(\d{2})-(\d{2})-(\d{4})$/) || String(c.new || '').match(/\b(?:Issued|Submitted|Received) (\d{2})-(\d{2})-(\d{4})/);
+  return m ? `${m[3]}-${m[2]}-${m[1]}` : '';
+};
+export function settleReturns(changes, archiveBefore, prevAt, prevRows = []) {
+  const archive = structuredClone(archiveBefore || {});
+  const isReg = (c) => c.section !== 'Dashboard' && c.section !== 'Summary' && c.section !== 'Recycler Certificates';
+  const who = (c) => `${c.section}|${globalThis.GSTMatch.exactKey(c.name)}|${c.state}`;
+  const cutoff = istDate(new Date(new Date(prevAt).getTime() - 7 * 864e5));
+  const rowOf = new Map(prevRows.map((r) => [r.key, r]));
+  const keep = (c) => {                                                  // c: a REMOVED change
+    const a = (archive[c.key] ??= { section: c.section, name: c.name, state: c.state, left: [], back: [] });
+    Object.assign(a, { listed: false, stage: stageOf(c, 'old'), old: c.old, row: rowOf.get(c.key) || rowOf.get(c.key.replace(/#\d+$/, '')) || a.row || null });
+    a.left.push(c.at);
+  };
+  const dropped = new Set();
+  const out = changes.map((c) => {
+    if (!isReg(c) || !REG_NEW.test(c.type)) return c;
+    const now = stageOf(c, 'new'), date = dateIn(c);
+    if (c.key.startsWith('APP|')) {                                      // same application, new submission date
+      const twin = changes.find((x) => x.type === 'REMOVED' && !dropped.has(x) && isReg(x) && who(x) === who(c));
+      if (twin) {
+        dropped.add(twin); keep(twin); archive[twin.key].nowKey = c.key;
+        const was = stageOf(twin, 'old'), sub = (x) => (x.key.replace(/#\d+$/, '').match(/\|(\d{2}-\d{2}-\d{4})$/) || [])[1];
+        const text = (st, x) => [st, sub(x) && `Submitted ${sub(x)}`].filter(Boolean).join(' | ');
+        return was !== now ? { ...c, type: 'STATUS CHANGED', old: was } : { ...c, type: 'DETAILS CHANGED', old: text(was, twin), new: text(now, c) };
+      }
+    }
+    const old = !!date && date < cutoff;
+    const away = (k) => archive[k] && !archive[k].listed && !archive[k].nowKey;
+    const key = away(c.key) ? c.key : old || !date ? Object.keys(archive).find((k) => away(k) && who(archive[k]) === who(c)) : '';
+    if (key) {
+      const a = archive[key];
+      a.listed = true; a.back.push(c.at); if (key !== c.key) a.nowKey = c.key;
+      const seen = a.left.length ? { goneAt: a.left[a.left.length - 1] } : {};
+      if (a.stage && now && a.stage !== now) return { ...c, type: 'STATUS CHANGED', old: a.old, oldStatus: a.stage, ...seen };
+      return { ...c, type: 'BACK ON LIST', old: a.old, ...seen };
+    }
+    if (old || (!date && GRANTED.test(now))) return { ...c, type: 'BACK ON LIST' };
+    return c;
+  }).filter((c) => !dropped.has(c));
+  for (const c of out) if (isReg(c) && c.type === 'REMOVED') keep(c);
+  return { changes: out, archive, archiveChanged: JSON.stringify(archive) !== JSON.stringify(archiveBefore || {}) };
+}
+
 // ---------- which files change (paths relative to the stream's data folder) ----------
 export function buildUpdate({ at, cur, empty = [], errors = [] }, state, { source = 'hourly' } = {}) {
   const day = istDate(new Date(at));
@@ -111,7 +171,7 @@ export function buildUpdate({ at, cur, empty = [], errors = [] }, state, { sourc
     for (const t of lostTables) { cur.metrics.push(...prev.metrics.filter((m) => m.table === t)); warnings.push(`no "${t}" figures returned (kept previous)`); }
   }
 
-  const changes = baseline ? [] : compare(prev, cur, at);
+  const { changes, archive, archiveChanged } = settleReturns(baseline ? [] : compare(prev, cur, at), state.archive, prev?.updatedAt || at, prev?.regs);
   // a GST number appearing for the first time is worth saving even when nothing else changed
   const gstKeys = (snap) => new Set(snap.regs.filter((r) => r.gst).map((r) => `${r.key}|${r.gst}`));
   const prevGst = prev ? gstKeys(prev) : new Set();
@@ -133,7 +193,7 @@ export function buildUpdate({ at, cur, empty = [], errors = [] }, state, { sourc
 
   return {
     day, changes, warnings, baseline,
-    files: { [`changes/${day}.json`]: dayData, 'cards-history.json': hist, 'index.json': idx, 'latest.json': cur },
+    files: { [`changes/${day}.json`]: dayData, 'cards-history.json': hist, 'index.json': idx, 'latest.json': cur, ...(archiveChanged ? { 'archive.json': archive } : {}) },
   };
 }
 

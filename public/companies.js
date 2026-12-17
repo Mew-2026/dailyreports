@@ -133,7 +133,7 @@ async function tabStatus() {
   const [from, to] = range();
   const [ents, ch] = await Promise.all([CD.allLatest(sids()), CD.allChanges(from, to, sids())]);
   const byKey = new Map(ents.map((e) => [e.sid + '|' + e.key, e]));
-  const rows = ch.filter((c) => c.type === 'STATUS CHANGED' || c.type === 'REMOVED').map((c) => ({ ...c, gst: byKey.get(c.sid + '|' + c.key)?.gst || '', to: c.type === 'REMOVED' ? 'Removed from the portal list' : c.to }));
+  const rows = ch.filter((c) => c.type === 'STATUS CHANGED' || c.type === 'REMOVED' || c.type === 'BACK ON LIST').map((c) => ({ ...c, from: c.type === 'BACK ON LIST' ? 'Not listed' : c.from, gst: byKey.get(c.sid + '|' + c.key)?.gst || '', to: c.type === 'REMOVED' ? 'Removed from the portal list' : c.to }));
   $('#note').textContent = `Every status change the hourly checks saw between ${dmy(from)} and ${dmy(to)} (tracking began on ${dmy(await CD.firstTracked())}).`;
   grid($('#report'), {
     file: 'status-changes', rows, sortKey: 'at',
