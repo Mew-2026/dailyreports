@@ -719,6 +719,7 @@
       h += table([
         dateCol, ...co('Recycler behind the change'),
         { h: 'Generated', num: true, html: true, v: (r) => signed(+(pick(r.new, 'Generated') - (pick(r.old, 'Generated') || 0)).toFixed(3), 2) },
+        { h: 'Available before transfer', num: true, v: (r) => num(pick(r.old, 'Available'), 2) },
         { h: 'Transferred', num: true, html: true, v: (r) => signed(+(pick(r.new, 'Transferred') - (pick(r.old, 'Transferred') || 0)).toFixed(3), 2) },
         { h: 'Available now', num: true, v: (r) => num(pick(r.new, 'Available'), 2) },
       ], certs);
