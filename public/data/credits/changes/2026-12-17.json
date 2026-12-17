@@ -7,7 +7,8 @@
   {"at":"2026-12-17T08:18:56.900Z","count":1,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-17T10:07:34.129Z","count":15,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-17T10:21:37.184Z","count":8,"baseline":false,"warnings":[],"source":"manual"},
-  {"at":"2026-12-17T11:17:13.142Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-17T11:17:13.142Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-17T12:31:49.041Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-17T05:47:14.949Z","section":"Battery – EPR targets generated (producers)","type":"CREDITS","key":"BATT|lead|4525","name":"BALAJI STORAGE BATTERIES LIMITED","gst":"02AACCB9845R1Z5","state":"Himachal Pradesh","city":"P.O Batamandi","item":"Lead","old":40.283936,"new":40.313708,"delta":0.029772},
@@ -37,10 +38,16 @@
   {"at":"2026-12-17T10:21:37.184Z","section":"Battery – credits transferred (recyclers)","type":"CREDITS","key":"BATR|cobalt|3047","name":"ATTERO RECYCLING PRIVATE LIMITED","gst":"","state":"Uttarakhand","city":"Bhagwanpur","item":"Cobalt","old":495.852937,"new":496.814778,"delta":0.961841,"avail":0.014001,"to":{"key":"BAT|cobalt|77","name":"HALONIX TECHNOLOGIES PVT LTD","state":"Uttaranchal","city":"Hariwar","gst":"05AACCH1914R1ZF","target":3.115935}},
   {"at":"2026-12-17T11:17:13.142Z","section":"Battery – credits bought (producers)","type":"CREDITS","key":"BAT|iron|77","name":"HALONIX TECHNOLOGIES PVT LTD","gst":"05AACCH1914R1ZF","state":"Uttaranchal","city":"Hariwar","item":"Iron","old":0,"new":7.539894,"delta":7.539894,"target":24.46695,"from":{"key":"BATR|iron|3047","name":"ATTERO RECYCLING PRIVATE LIMITED","state":"Uttarakhand","city":"Bhagwanpur","gst":"","avail":0.856513}},
   {"at":"2026-12-17T11:17:13.142Z","section":"Battery – credits transferred (recyclers)","type":"CREDITS","key":"BATR|iron|3047","name":"ATTERO RECYCLING PRIVATE LIMITED","gst":"","state":"Uttarakhand","city":"Bhagwanpur","item":"Iron","old":221.731994,"new":229.271888,"delta":7.539894,"avail":0.856513,"to":{"key":"BAT|iron|77","name":"HALONIX TECHNOLOGIES PVT LTD","state":"Uttaranchal","city":"Hariwar","gst":"05AACCH1914R1ZF","target":24.46695}},
-  {"at":"2026-12-17T11:17:13.142Z","section":"Battery – credits generated (recyclers)","type":"CREDITS","key":"BATG|iron|3047","name":"ATTERO RECYCLING PRIVATE LIMITED","gst":"","state":"Uttarakhand","city":"Bhagwanpur","item":"Iron","old":230.126988,"new":230.128401,"delta":0.001413,"avail":0.856513}
+  {"at":"2026-12-17T11:17:13.142Z","section":"Battery – credits generated (recyclers)","type":"CREDITS","key":"BATG|iron|3047","name":"ATTERO RECYCLING PRIVATE LIMITED","gst":"","state":"Uttarakhand","city":"Bhagwanpur","item":"Iron","old":230.126988,"new":230.128401,"delta":0.001413,"avail":0.856513},
+  {"at":"2026-12-17T12:31:49.041Z","section":"Battery – credits bought (producers)","type":"CREDITS","key":"BAT|zinc|3175","name":"JAGUAR LAND ROVER INDIA LIMITED","gst":"27AADCJ0039Q1ZA","state":"Maharashtra","city":"Mumbai – 400 013","item":"Zinc","old":0,"new":5.826375,"delta":5.826375,"target":5.826375,"from":{"key":"BATR|zinc|6631","name":"CLEANWASTE RECYCLING INDIA PRIVATE LIMITED","state":"Uttar Pradesh","city":"Bulandshahr","gst":"","avail":1347.20732}},
+  {"at":"2026-12-17T12:31:49.041Z","section":"Battery – credits transferred (recyclers)","type":"CREDITS","key":"BATR|zinc|6631","name":"CLEANWASTE RECYCLING INDIA PRIVATE LIMITED","gst":"","state":"Uttar Pradesh","city":"Bulandshahr","item":"Zinc","old":871.445609,"new":877.271984,"delta":5.826375,"avail":1347.20732,"to":{"key":"BAT|zinc|3175","name":"JAGUAR LAND ROVER INDIA LIMITED","state":"Maharashtra","city":"Mumbai – 400 013","gst":"27AADCJ0039Q1ZA","target":5.826375}},
+  {"at":"2026-12-17T12:31:49.041Z","section":"Battery – credits generated (recyclers)","type":"CREDITS","key":"BATG|zinc|6631","name":"CLEANWASTE RECYCLING INDIA PRIVATE LIMITED","gst":"","state":"Uttar Pradesh","city":"Bulandshahr","item":"Zinc","old":2219.452929,"new":2224.479304,"delta":5.026375,"avail":1347.20732}
  ],
- "national": {"Lithium":9.202,"Iron":13.84,"Aluminium":20,"Nickel":5.455,"Cobalt":0.962,"Manganese":9.947},
+ "national": {"Lithium":9.202,"Iron":13.84,"Aluminium":20,"Nickel":5.455,"Cobalt":0.962,"Manganese":9.947,"Zinc":5.826},
  "decreases": [
-  {"at":"2026-12-17T04:40:12.011Z","section":"Battery – credits bought (producers)","key":"BAT|copper|105","name":"Canon India Private Limited","item":"Copper","old":0.065,"new":0.002,"delta":-0.063}
+  {"at":"2026-12-17T04:40:12.011Z","section":"Battery – credits bought (producers)","key":"BAT|copper|105","name":"Canon India Private Limited","item":"Copper","old":0.065,"new":0.002,"delta":-0.063},
+  {"at":"2026-12-17T12:31:49.041Z","section":"Battery – credits bought (producers)","key":"BAT|lithium|77","name":"HALONIX TECHNOLOGIES PVT LTD","item":"Lithium","old":0.202607,"new":null,"delta":-0.202607,"gone":true},
+  {"at":"2026-12-17T12:31:49.041Z","section":"Battery – credits bought (producers)","key":"BAT|nickel|77","name":"HALONIX TECHNOLOGIES PVT LTD","item":"Nickel","old":5.454889,"new":null,"delta":-5.454889,"gone":true},
+  {"at":"2026-12-17T12:31:49.041Z","section":"Battery – credits bought (producers)","key":"BAT|cobalt|77","name":"HALONIX TECHNOLOGIES PVT LTD","item":"Cobalt","old":0.961841,"new":null,"delta":-0.961841,"gone":true}
  ]
 }
