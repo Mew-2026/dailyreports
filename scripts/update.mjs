@@ -30,6 +30,8 @@ async function runPortal({ name, mod, dir }, source) {
     hist: await readJson(path.join(dir, 'cards-history.json')),
     idx: await readJson(path.join(dir, 'index.json')),
     archive: await readJson(path.join(dir, 'archive.json')),
+    ledger: await readJson(path.join(dir, 'ledger.json')),                // credits: every transfer movement
+    cancelled: await readJson(path.join(dir, 'cancelled.json')),          // credits: every cancelled transfer
   };
   const r = mod.buildUpdate(fetched, state, { source });
   if (!r.files) { console.log(`${name}: no changes on ${day} - nothing to publish`); return 0; }

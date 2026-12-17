@@ -59,11 +59,13 @@ async function checkNews(head) {
 async function checkPortal(p, head, source = 'manual') {
   const fetched = await p.mod.fetchCurrent();
   const day = istDay(new Date(fetched.at));
-  const [latest, dayData, hist, idx, archive] = await Promise.all([
+  const credits = p.id === 'credits';                                   // the transfer record exists for credits only
+  const [latest, dayData, hist, idx, archive, ledger, cancelled] = await Promise.all([
     repoFile(`${p.dir}/latest.json`, head), repoFile(`${p.dir}/changes/${day}.json`, head),
-    repoFile(`${p.dir}/cards-history.json`, head), repoFile(`${p.dir}/index.json`, head), repoFile(`${p.dir}/archive.json`, head),
+    repoFile(`${p.dir}/cards-history.json`, head), repoFile(`${p.dir}/index.json`, head), credits ? null : repoFile(`${p.dir}/archive.json`, head),
+    credits ? repoFile(`${p.dir}/ledger.json`, head) : null, credits ? repoFile(`${p.dir}/cancelled.json`, head) : null,
   ]);
-  const r = p.mod.buildUpdate(fetched, { latest, dayData, hist, idx, archive }, { source });
+  const r = p.mod.buildUpdate(fetched, { latest, dayData, hist, idx, archive, ledger, cancelled }, { source });
   return { at: fetched.at, r };
 }
 

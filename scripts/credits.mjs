@@ -240,6 +240,48 @@ function pairOne(recs, prods) {
   }
 }
 
+// ---------- transfer record (kept for good, nothing is ever deleted) ----------
+//   ledger.json     every rise and fall of a recycler's "transferred" and a producer's "received" figure
+//   cancelled.json  every cancelled transfer: who, how much, when it was made and when it was taken back
+// A cancelled transfer = a recycler's transferred total went down; the producers are those whose received total fell by
+// the same amount in the same check. The portal publishes no transfer dates, so:
+//   cancelled  between the previous check (cancelAfter) and the check that saw it (at)
+//   made       madeAt: the check that saw the same amount go from this recycler to this producer; when neither side
+//              ever rose since tracking began, it was already on the portal by then (madeBy); otherwise not known
+const SIDE = { batteryRecycler: ['Battery', 'rec'], battery: ['Battery', 'prod'], usedOil: ['Used Oil', 'rec'], usedOilBought: ['Used Oil', 'prod'] };
+const SIDE_OF = Object.fromEntries(Object.entries(SIDE).map(([k, v]) => [SECTIONS[k], v]));
+export const TRACKED_FROM = { 'Battery|rec': '2026-12-08T06:15:39.873Z', 'Used Oil|rec': '2026-12-05T07:44:26.241Z' };   // first check that read the recyclers' transferred totals
+const near = (a, b) => Math.abs(a - b) < 0.0015;
+function sameSum(pool, target) {                                          // the one set of falls that adds up to the recycler's fall
+  const one = pool.filter((p) => near(-p.delta, target));
+  if (one.length) return [one[0]];
+  const xs = pool.slice(0, 14), hits = [];
+  for (let m = 1; m < 1 << xs.length && hits.length < 2; m++) { const s = xs.filter((_, i) => m & (1 << i)); if (s.length > 1 && near(s.reduce((n, p) => n - p.delta, 0), target)) hits.push(s); }
+  return hits.length === 1 ? hits[0] : [];
+}
+export function recordTransfers(ledgerBefore, cancelledBefore, changes, drops, prevAt, rowOf) {
+  const moves = [...(ledgerBefore?.moves || [])], list = [...(cancelledBefore?.cancelled || [])];
+  const fresh = [...changes, ...drops].filter((c) => SIDE_OF[c.section]).map((c) => {
+    const [stream, side] = SIDE_OF[c.section], r = rowOf(c.key) || {};
+    return { at: c.at, stream, side, key: c.key, name: c.name, state: c.state || r.state || '', city: c.city || r.city || '', gst: c.gst || r.gst || '', item: c.item, old: c.old, new: c.new ?? 0, delta: c.delta };
+  });
+  let pool = fresh.filter((m) => m.side === 'prod' && m.delta < 0);
+  for (const r of fresh.filter((m) => m.side === 'rec' && m.delta < 0)) {
+    const ps = sameSum(pool.filter((p) => p.stream === r.stream && p.item === r.item), -r.delta);
+    pool = pool.filter((p) => !ps.includes(p));
+    for (const p of ps.length ? ps : [null]) {
+      const qty = Math.round(-(p || r).delta * 1e6) / 1e6, who = (m) => ({ key: m.key, name: m.name, state: m.state, city: m.city, gst: m.gst });
+      const ups = (m) => moves.filter((x) => x.key === m.key && x.item === m.item && x.delta > 0);
+      const rUps = ups(r), pUps = p ? ups(p) : [], used = new Set(list.filter((x) => x.recycler.key === r.key && x.item === r.item && x.madeAt).map((x) => x.madeAt));
+      const made = rUps.filter((x) => near(x.delta, qty) && !used.has(x.at) && (!p || pUps.some((y) => near(y.delta, qty) && Math.abs(Date.parse(y.at) - Date.parse(x.at)) < 864e5))).pop();
+      const start = TRACKED_FROM[`${r.stream}|rec`];
+      list.push({ id: `${r.at}|${r.key}|${r.item}|${p ? p.key : ''}`, stream: r.stream, item: r.item, qty, recycler: { ...who(r), before: r.old, after: r.new, balanceBefore: rowOf(r.key, true)?.avail ?? null, balanceAfter: rowOf(r.key)?.avail ?? null }, producer: p && { ...who(p), before: p.old, after: p.new },
+        at: r.at, cancelAfter: prevAt || null, madeAt: made ? made.at : null, madeBy: made ? null : !rUps.length ? start : null });
+    }
+  }
+  return { ledger: { moves: [...moves, ...fresh] }, cancelled: { cancelled: list }, moved: fresh.length > 0, cancels: list.length > (cancelledBefore?.cancelled || []).length };
+}
+
 // ---------- compare + which files change ----------
 export function buildUpdate({ at, cur, empty = [], errors = [] }, state, { source = 'hourly' } = {}) {
   const day = istDate(new Date(at));
@@ -287,10 +329,14 @@ export function buildUpdate({ at, cur, empty = [], errors = [] }, state, { sourc
   dayData.national = dayData.national || {};                                  // Battery credits procured nationally today, per metal
   for (const [m, d] of Object.entries(rise)) dayData.national[m] = Math.round(((dayData.national[m] || 0) + d) * 1000) / 1000;
   const idx = state.idx || { days: [] };
+  const idxBefore = idx.lastRun?.at;                                          // previous saved check
   idx.days = [...idx.days.filter((d) => d.date !== day), { date: day, count: dayData.changes.length }].sort((a, b) => b.date.localeCompare(a.date));
   idx.updatedAt = at;
   idx.lastRun = { at, date: day, count: changes.length, baseline, warnings, source };
   // end-of-day snapshot of every figure (latest check of the day): lets any day's report be rebuilt or checked later
   const snap = { date: day, at, national: cur.national || null, rows: Object.fromEntries(cur.rows.map((r) => [r.key, r.avail != null ? [r.value, r.avail] : r.value])) };
-  return { day, changes, warnings, baseline, files: { [`changes/${day}.json`]: dayData, 'index.json': idx, 'latest.json': cur, [`snapshots/${day}.json`]: snap } };
+  const rowsNow = new Map([...(prev?.rows || []), ...cur.rows].map((r) => [r.key, r])), rowsPrev = new Map((prev?.rows || []).map((r) => [r.key, r]));
+  const T = recordTransfers(state.ledger, state.cancelled, changes, drops, state.checkedAt || idxBefore || prev?.updatedAt, (k, before) => (before ? rowsPrev : rowsNow).get(k));
+  return { day, changes, warnings, baseline, files: { [`changes/${day}.json`]: dayData, 'index.json': idx, 'latest.json': cur, [`snapshots/${day}.json`]: snap,
+    ...(T.moved ? { 'ledger.json': T.ledger } : {}), ...(T.cancels ? { 'cancelled.json': T.cancelled } : {}) } };
 }

@@ -210,12 +210,23 @@
 
   // ---- credit report (same rules as the main site's Credit Transfers page) ----
   // K: sec {bought, used, target, gen}, from (first check with both sides read), itemCol (column for c.item), notes
-  // falls saved for the day, with state and city looked up from the current list (only needed when a recycler's total fell)
-  async function fallsOf(list, usedSec) {
-    if (!(list || []).some((c) => c.section === usedSec)) return [];
-    const rows = (await get('/data/credits/latest.json'))?.rows || [];
-    const byKey = new Map(rows.map((r) => [r.key, r])), byName = new Map(rows.map((r) => [r.name, r]));
-    return list.map((c) => { const r = byKey.get(c.key) || byName.get(c.name); return { ...c, state: r?.state || '', city: r?.city || '' }; });
+  // ---- cancelled transfers: our own permanent record (data/credits/cancelled.json, written by scripts/credits.mjs) ----
+  const cancelledOf = async (stream) => ((await get('/data/credits/cancelled.json'))?.cancelled || []).filter((c) => !stream || c.stream === stream)
+    .map((c) => ({ ...c, key: c.recycler.key, name: c.recycler.name, state: c.recycler.state, city: c.recycler.city, delta: c.qty, to: c.producer }))
+    .sort((a, b) => String(b.at).localeCompare(String(a.at)));
+  const when = (at) => `<span class="nw">${atDate(at)} <span class="muted">${atTime(at)}</span></span>`;
+  const madeCell = (c) => (c.madeAt ? when(c.madeAt) : c.madeBy ? `<span class="nw">On or before ${atDate(c.madeBy)}</span><div class="muted">exact date not known</div>` : '<span class="muted">Not known</span>');
+  const cancelCell = (c) => `${when(c.at)}${c.cancelAfter ? `<div class="muted nw">after ${atDate(c.cancelAfter) === atDate(c.at) ? '' : atDate(c.cancelAfter) + ' '}${atTime(c.cancelAfter)}</div>` : ''}`;
+  function cancelTable(list, { metal = false, portal = false, empty } = {}) {
+    return table([
+      { h: 'Transfer made', html: true, v: madeCell, cls: 'sm' }, { h: 'Cancelled on', html: true, v: cancelCell, cls: 'sm' },
+      ...(portal ? [{ h: 'Portal', html: true, v: (r) => streamTag(r.stream) }] : []),
+      { h: 'Recycler (seller)', html: true, v: (r) => `${coLink(r.name)}<div class="muted">${esc([place(r.city), r.state].filter((x) => x && x !== '–').join(', '))}</div>`, cls: 'co' },
+      { h: 'Producer (buyer)', html: true, v: (r) => (r.to ? `${coLink(r.to.name)}<div class="muted">${esc([place(r.to.city), r.to.state].filter((x) => x && x !== '–').join(', '))}</div>` : '<span class="muted">not matched</span>'), cls: 'co' },
+      ...(metal ? [{ h: 'Metal', v: (r) => r.item, cls: 'sm' }] : []),
+      { h: 'Recycler balance', num: true, html: true, v: (r) => (r.recycler.balanceBefore == null ? '–' : `<span class="nw">${t3(r.recycler.balanceBefore)} → ${t3(r.recycler.balanceAfter)}</span>`) },
+      { h: 'Quantity cancelled', num: true, html: true, v: (r) => `<b class="down">${t3(r.qty)}</b>` },
+    ], list, { empty, ...(list.length ? { total: { label: 'Total cancelled', value: t3(Math.round(list.reduce((n, r) => n + r.qty, 0) * 1e6) / 1e6) } } : {}) });
   }
   function creditReport(changes, runs, K) {
     DP = K.dp || [6, 6];
@@ -326,13 +337,15 @@
     const lostRec = merge(recLeft, who);
     const lostProd = merge(prodLeft, who);
     const u = K.unit;
+    const later = (r) => (K.cancelled || []).find((c) => c.madeAt && c.name === r.name && c.to?.name === r.to?.name && (r.parts || [r]).some((p) => p.item === c.item && Math.abs(Date.parse(p.at) - Date.parse(c.madeAt)) < 864e5 && Math.abs(p.delta - c.qty) < 0.0015));
     const T = { transfer: '', producer: '', recycler: '', pairs };
     T.transfer += blk(h3(1, `${K.word} transfer`, 'between companies') +
       table([...co('Recycler'), ...co('Producer', (r) => r.to), ...(K.transferCol ? [K.transferCol] : ic),
         { h: 'Recycler net available', num: true, v: (r) => t3(r.avail) },
         { h: 'Producer target', num: true, v: (r) => t3(r.to?.target) },
         credit(`${K.word}s transferred`),
-        ...(byDay.length ? [{ h: 'Matched by', html: true, v: (r) => (r.byDay ? '<span class="pill y nw">Adds up</span>' : '<span class="pill g nw">Exact</span>') }] : [])], pairs,
+        ...(byDay.length ? [{ h: 'Matched by', html: true, v: (r) => (r.byDay ? '<span class="pill y nw">Adds up</span>' : '<span class="pill g nw">Exact</span>') }] : []),
+        ...(pairs.some(later) ? [{ h: 'Cancelled later', html: true, v: (r) => { const c = later(r); return c ? `<span class="pill r nw">Cancelled ${atDate(c.at)}</span>` : '–'; } }] : [])], pairs,
       { total: { label: `Total ${K.word.toLowerCase()} transfer`, value: creditTotal(pairs) }, empty: `No ${K.word.toLowerCase()} transfers`, group: { key: (r) => r.name + '|' + r.to?.name, cols: 6 } }) +
       hint((recNote ? recNote + ' ' : '') + K.pairNote + (byDay.length ? ' “Adds up”: the sale was split between several buyers (or one buyer bought from several sellers), so no single figure matches, but these purchases add up exactly to that sale, and no other combination does.' : '') + (gaps.length ? ' ' + gaps.join(' ') : '')));
     T.producer += blk(H3(tg, 1, 'Target generated', 'producer companies') +
@@ -348,27 +361,13 @@
       table([...co('Producer'), ...ic, { h: 'Target', num: true, v: (r) => t3(r.target) }, credit('Received')], lostProd,
         { total: { label: 'Total', value: creditTotal(lostProd) }, empty: 'No untraceable purchases', group: { key: (r) => r.name + '|' + r.state, cols: 3 }, expand: xo(3) }) +
       hint(K.upNote && lostProd.some((c) => c.at < K.from) ? K.upNote : ''));
-    // Cancelled transfers: a recycler's transferred total went down, paired with the producers whose received totals fell
-    // by the same amount in the same check. A producer falling alone is not listed: the portal gives no sign of a cancelled sale.
-    const falls = (K.falls || []).map((c) => ({ ...c, delta: Math.abs(c.delta) }));
-    let prodFalls = falls.filter((c) => c.section === K.sec.bought);
-    const undone = [];
-    for (const r of falls.filter((c) => c.section === K.sec.used)) {
-      const s = subsetSum(prodFalls.filter((p) => p.item === r.item && p.at === r.at), r.delta, false, 1);
-      if (!s) { undone.push({ ...r, to: null }); continue; }
-      for (const p of s) undone.push({ ...r, delta: p.delta, to: party(p) });
-      prodFalls = prodFalls.filter((p) => !s.includes(p));
-    }
-    T.undone = undone.filter((r) => r.to);
-    if (undone.length) {
-      const w = K.word.toLowerCase();
-      T.transfer += blk(h3(4, 'Cancelled transfer', `${u} taken back by the portal`) +
-        table([dateCol, ...co('Recycler'),
-          { h: 'Producer', html: true, v: (r) => (r.to ? coLink(r.to.name) : '<span class="muted">not matched</span>'), cls: 'co' },
-          { h: 'State', v: (r) => r.to?.state || '–' }, { h: 'City', v: (r) => place(r.to?.city) },
-          ...(K.transferCol ? [K.transferCol] : ic), credit(`${K.word}s cancelled`)], undone,
-        { total: { label: 'Total cancelled', value: creditTotal(undone) } }) +
-        hint(`The recycler’s transferred total went down on the portal. The producer shown is the one whose ${w}s received fell by exactly the same amount in the same check; CPCB does not publish the pairs or the reason. These are not taken off the totals above.`));
+    // Cancelled transfers: this day's, then every one on record (always shown, so an old one can be looked up any day)
+    const reg = K.cancelled || [], today = reg.filter((c) => atDate(c.at) === dmy(K.day));
+    T.undone = today.filter((r) => r.to);
+    T.transfer += blk(h3(4, 'Cancelled transfers', 'taken back on the portal on this day') + cancelTable(today, { metal: !!K.transferCol, empty: 'No cancelled transfers on this day' }));
+    if (reg.length) {
+      T.transfer += blk(h3(5, 'All cancelled transfers on record', `${reg.length} since tracking began`) + cancelTable(reg, { metal: !!K.transferCol }) +
+        hint('CPCB publishes no dates for transfers. “Transfer made” is the hourly check that saw the same quantity move; “On or before” means it was already on the portal when our tracking began. “Cancelled on” is the check that saw it taken back, and “after” is the check before it. Recycler and producer are matched because both totals fell by exactly the same quantity in the same check. A balance below zero means the recycler had transferred more than it had generated.'));
     }
     return T;
   }
@@ -848,6 +847,9 @@
         { h: 'Item', v: (r) => r.item }, { h: 'Target', num: true, v: (r) => t3(r.section === 'usedOilTarget' ? r.value : r.target) }, { h: 'Certificates received', num: true, v: (r) => (r.section === 'usedOilBought' ? t3(r.value) : '–') },
       ], [...ut, ...ub]);
     }
+    const can = (await cancelledOf()).filter((c) => nkey(c.name) === key || (c.to && nkey(c.to.name) === key));
+    if (COIDX.find((x) => x.key === coKey) !== e) return;   // another company was opened meanwhile
+    if (can.length) h += G('Cancelled transfers') + h3(n++, 'Cancelled transfers', 'as seller or buyer') + cancelTable(can, { metal: can.some((c) => c.stream === 'Battery'), portal: true });
     h += G('History') + `<div id="cohist"><div class="na">Loading the change history…</div></div>`;
     $('coprof').innerHTML = `<p class="co-back"><a href="/company" data-nav>← Search another company</a></p><div id="cocontact"></div>` + h;
     coContact(key);
@@ -891,7 +893,7 @@
 
     const C = creditReport(rows, data?.runs || [], {
       sec: BAT_SEC, from: REC_FROM, word: 'Credit', unit: 'credits', dp: batDp(d),
-      combine: true, falls: await fallsOf((data?.decreases || []).filter((c) => c.section.startsWith('Battery') && (metal === 'All' || c.item === metal)), BAT_SEC.used),
+      combine: true, day: d, cancelled: (await cancelledOf('Battery')).filter((c) => metal === 'All' || c.item === metal),
       transferCol: { h: 'Metal', v: (r) => r.item, cls: 'sm' },
       fromNote: 'Recycler figures are saved from 8 Dec 2026 (after 11:45 am IST) onwards, so recycler-side rows start from then.',
       pairNote: 'CPCB does not publish who sold to whom: a pair is shown when a recycler’s credits used and a producer’s credits received rose by exactly the same amount of the same metal on the same day.',
@@ -935,7 +937,7 @@
 
     const C = creditReport((cr?.changes || []).filter((c) => c.section.startsWith('Used Oil')), cr?.runs || [], {
       sec: UO_SEC, from: UO_FROM, word: 'Certificate', unit: 'certificates', dp: [0, 6],
-      falls: await fallsOf((cr?.decreases || []).filter((c) => c.section.startsWith('Used Oil')), UO_SEC.used),
+      day: d, cancelled: await cancelledOf('Used Oil'),
       yearCol: { h: 'Year', v: (r) => String(r.item).replace(/^Used oil /, ''), cls: 'sm' },
       fromNote: 'Producers’ certificates received are read from 8 Dec 2026 (about 4 pm IST) onwards; recycler sales before that cannot be matched to a buyer.',
       pairNote: 'CPCB does not publish who sold to whom: a pair is shown when a recycler’s certificates transferred and a producer’s certificates received rose by exactly the same amount on the same day.',
