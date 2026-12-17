@@ -308,3 +308,7 @@ body.solo .tabbar, body.solo .day { display: none; }
 .pager button:disabled { opacity: .4; cursor: default; }
 .pager .gap { color: var(--muted); }
 @media print { .pager { display: none; } }
+.co-tools { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: .6rem; }
+.co-rows { display: inline-flex; align-items: center; gap: .4rem; color: var(--muted); white-space: nowrap; }
+.co-rows select { font: 500 .82rem Inter, sans-serif; height: 2rem; border: 1px solid #d6d5cf; border-radius: .5rem; background: var(--sheet); color: var(--ink); padding: 0 .4rem; }
+@media print { .co-rows { display: none; } }

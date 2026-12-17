@@ -629,7 +629,8 @@
   async function coList(idx) {
     const none = { name: '', contact: '', stream: '', role: '', state: '' };
     let st = { ...none }, pg = 1;
-    const PER = 50;
+    const SIZES = [10, 20, 30, 50];
+    let PER = 50; try { const v = +localStorage.getItem('mewepr-rows'); if (SIZES.includes(v)) PER = v; } catch { /* storage blocked */ }
     const all = idx.map((e) => ({ e, streams: streamsOf(e), roles: [...new Set(rolesOf(e).map((x) => x.replace(/\d+$/, '')))], states: [...new Set([...e.regs, ...e.credits].map((r) => STATE_FIX[r.state] || r.state).filter(Boolean))] }))
       .sort((x, y) => /^\d/.test(x.e.key) - /^\d/.test(y.e.key) || x.e.key.localeCompare(y.e.key));
     const values = (k) => [...new Set(all.flatMap((r) => r[k]))].sort();
@@ -674,6 +675,13 @@
         box.insertAdjacentHTML('beforeend', '<div class="co-foot"></div>');
         let tq;
         box.querySelectorAll('[data-f]').forEach((i) => { i.oninput = () => { st[i.dataset.f] = i.value; clearTimeout(tq); tq = setTimeout(() => draw(''), i.tagName === 'INPUT' ? 150 : 0); }; });
+        box.addEventListener('change', (ev) => {
+          if (!ev.target.matches('.co-rows select')) return;
+          const first = (pg - 1) * PER;                 // stay at the same companies
+          PER = +ev.target.value; pg = Math.floor(first / PER) + 1;
+          try { localStorage.setItem('mewepr-rows', PER); } catch { /* not remembered */ }
+          draw(); box.querySelector('.co-rows select').focus({ preventScroll: true });
+        });
         box.addEventListener('click', (ev) => {
           const go = ev.target.closest('[data-pg]');
           if (go) { pg = +go.dataset.pg; draw(); $('coq').scrollIntoView({ block: 'center' }); (box.querySelector('.pager [aria-current]') || box).focus?.({ preventScroll: true }); return; }
@@ -686,7 +694,7 @@
       const near = [...new Set([1, pg - 1, pg, pg + 1, pages])].filter((p) => p >= 1 && p <= pages).sort((x, y) => x - y);
       const btn = (p, label, aria) => `<button type="button" data-pg="${p}" aria-label="${aria}"${p < 1 || p > pages ? ' disabled' : ''}>${label}</button>`;
       const nums = near.map((p, k) => (k && p - near[k - 1] > 1 ? '<span class="gap">…</span>' : '') + (p === pg ? `<button type="button" data-pg="${p}" aria-current="page" aria-label="Page ${p}">${num(p, 0)}</button>` : btn(p, num(p, 0), `Page ${p}`))).join('');
-      box.querySelector('.co-foot').innerHTML = `<div class="dir-foot"><span class="muted">${list.length ? `${num(from + 1, 0)}–${num(Math.min(from + PER, list.length), 0)} of ${num(list.length, 0)} companies` : '0 companies'}</span>${on ? '<button type="button" class="co-clear">Clear filters</button>' : ''}</div>`
+      box.querySelector('.co-foot').innerHTML = `<div class="dir-foot"><span class="muted">${list.length ? `${num(from + 1, 0)}–${num(Math.min(from + PER, list.length), 0)} of ${num(list.length, 0)} companies` : '0 companies'}</span><span class="co-tools">${on ? '<button type="button" class="co-clear">Clear filters</button>' : ''}<label class="co-rows">Show rows <select>${SIZES.map((n) => `<option${n === PER ? ' selected' : ''}>${n}</option>`).join('')}</select></label></span></div>`
         + (pages > 1 ? `<nav class="pager" aria-label="Pages">${btn(pg - 1, '‹', 'Previous page')}${nums}${btn(pg + 1, '›', 'Next page')}</nav>` : '');
     };
     coListDraw = draw;
