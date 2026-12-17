@@ -641,7 +641,7 @@
       const c = C(r);
       if (!CTS) return `<span class="muted">${ctsFile ? 'Locked' : '–'}</span>`;
       if (!c) return '<span class="muted">–</span>';
-      return `<div class="cc-n">${esc(c.person)}</div>${c.title ? `<div class="muted">${esc(c.title)}</div>` : ''}${c.mobile ? `<div>Mobile: ${esc(c.mobile)}</div>` : ''}${c.phone ? `<div>Office: ${esc(c.phone)}</div>` : ''}${c.email ? `<div><a class="colink" href="mailto:${esc(c.email)}">${esc(c.email)}</a></div>` : ''}`;
+      return `<div class="${c.person ? 'cc-n' : 'muted'}">${c.person ? esc(c.person) : 'No person named'}</div>${c.title ? `<div class="muted">${esc(c.title)}</div>` : ''}${c.mobile ? `<div>Mobile: ${esc(c.mobile)}</div>` : ''}${c.phone ? `<div>Office: ${esc(c.phone)}</div>` : ''}${c.email ? `<div><a class="colink" href="mailto:${esc(c.email)}">${esc(c.email)}</a></div>` : ''}`;
     };
     const cols = [
       { h: 'Company', html: true, v: (r) => coLink(r.e.name), cls: 'co' },
@@ -650,7 +650,7 @@
       { h: 'Role', v: (r) => r.roles.join(', ') || '–' },
       { h: 'State', v: (r) => (r.states.length > 2 && !st.state ? `${r.states.length} states` : r.states.join(', ') || '–') },
     ];
-    const byContact = { yes: (c) => !!c, mobile: (c) => !!c?.mobile, no: (c) => !c };
+    const byContact = { yes: (c) => !!c, named: (c) => !!c?.person, mobile: (c) => !!c?.mobile, no: (c) => !c };
     const draw = (reset) => {
       if (reset != null) pg = 1;
       const box = $('colist'); if (!box) return;
@@ -668,7 +668,7 @@
         box.append(t.content);
         box.querySelector('thead').insertAdjacentHTML('beforeend', `<tr class="co-filters">
           <th><input type="search" data-f="name" placeholder="Filter…" aria-label="Filter by company"></th>
-          <th><select data-f="contact" aria-label="Filter by contact">${opts('All', [['yes', 'With a contact'], ['mobile', 'With a mobile'], ['no', 'No contact']])}</select></th>
+          <th><select data-f="contact" aria-label="Filter by contact">${opts('All', [['yes', 'With a contact'], ['named', 'With a named person'], ['mobile', 'With a mobile'], ['no', 'No contact']])}</select></th>
           <th><select data-f="stream" aria-label="Filter by portal">${opts('All', Object.keys(STREAM_DOT))}</select></th>
           <th><select data-f="role" aria-label="Filter by role">${opts('All', values('roles'))}</select></th>
           <th><select data-f="state" aria-label="Filter by state">${opts('All', values('states'))}</select></th></tr>`);
@@ -773,13 +773,13 @@
     const c = CTS[key];
     const link = (u) => (/^https:\/\//.test(u || '') ? `<a class="colink" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Open</a>` : '–');
     box.innerHTML = G('Contact') + (c ? table([
-      { h: 'Person', v: (r) => r.person, cls: 'co' },
+      { h: 'Person', v: (r) => r.person || 'Not named', cls: 'co' },
       { h: 'Designation', v: (r) => r.title || '–' },
       { h: 'Mobile', v: (r) => r.mobile || '–' },
       { h: 'Office phone', v: (r) => r.phone || '–' },
       { h: 'Email', html: true, v: (r) => (r.email ? `<a class="colink" href="mailto:${esc(r.email)}">${esc(r.email)}</a>` : '–') },
       { h: 'Source', html: true, v: (r) => link(r.source) },
-    ], [c]) + hint(`${/^BRSR|annual report/i.test(c.asof || '') ? 'The person the company names for questions on its sustainability report. Ask them who handles EPR.' : 'The contact person given in an official pollution control board list.'}${c.asof ? ` Source: ${esc(c.asof)}.` : ''}`) : '<div class="na">No named contact found for this company</div>')
+    ], [c]) + hint(`${/^BRSR|annual report/i.test(c.asof || '') ? 'The person the company names for questions on its sustainability report. Ask them who handles EPR.' : c.person ? 'The contact person given in a pollution control board list.' : 'The number and email given for the company in a pollution control board list. The list does not name a person.'}${c.asof ? ` Source: ${esc(c.asof)}.` : ''}`) : '<div class="na">No named contact found for this company</div>')
       + (ctsOpen ? '' : '<p class="co-back"><button type="button" class="co-relock">Lock contacts</button></p>');
     if (!ctsOpen) box.querySelector('.co-relock').onclick = () => { lockContacts(); coContact(coKey); };
   }
