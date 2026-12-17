@@ -13,7 +13,8 @@
   {"at":"2026-12-17T10:21:37.176Z","count":6,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-17T11:17:13.139Z","count":16,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-17T12:31:49.038Z","count":47,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-17T13:15:21.339Z","count":16,"baseline":false,"warnings":[],"source":"manual"}
+  {"at":"2026-12-17T13:15:21.339Z","count":16,"baseline":false,"warnings":[],"source":"manual"},
+  {"at":"2026-12-17T13:26:38.932Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-16T19:22:53.487Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,62,624.433348","new":"2,62,675.593348"},
@@ -176,6 +177,11 @@
   {"at":"2026-12-17T13:15:21.339Z","section":"Producer","name":"Purvah Renewable Power Private Limited","state":"Delhi","city":"South Delhi","key":"REG|Producer|98247","type":"STATUS CHANGED","old":"Status: Pending at CPCB | Authorization","new":"Status: Pending at Applicant | Authorization","oldStatus":"Pending at CPCB","status":"Pending at Applicant"},
   {"at":"2026-12-17T13:15:21.339Z","section":"Producer","name":"SERUM ELECTROGREEN PRIVATE LIMITED","state":"West Bengal","city":"North 24 Parganas","key":"REG|Producer|96252","type":"STATUS CHANGED","old":"Status: Pending at CPCB | Authorization","new":"Status: Pending at Applicant | Authorization","oldStatus":"Pending at CPCB","status":"Pending at Applicant"},
   {"at":"2026-12-17T13:15:21.339Z","section":"Producer","name":"TRIDENT AUTOMATION SYSTEMS PRIVATE LIMITED","state":"Karnataka","city":"Bangalore","key":"REG|Producer|98331","type":"STATUS CHANGED","old":"Status: Pending at CPCB | Authorization","new":"Status: Pending for approval at CPCB Authority | Authorization","oldStatus":"Pending at CPCB","status":"Pending for approval at CPCB Authority"},
-  {"at":"2026-12-17T13:15:21.339Z","section":"Recycler","name":"DREAMWORLD E-WASTE RECYCLING INDIA","state":"Uttar Pradesh","city":"Hapur","key":"REG|Recycler|5038532","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB"}
+  {"at":"2026-12-17T13:15:21.339Z","section":"Recycler","name":"DREAMWORLD E-WASTE RECYCLING INDIA","state":"Uttar Pradesh","city":"Hapur","key":"REG|Recycler|5038532","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB"},
+  {"at":"2026-12-17T13:26:38.932Z","section":"Dashboard","name":"Producer – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Applications Received","type":"VALUE CHANGED","old":"17,283","new":"17,284"},
+  {"at":"2026-12-17T13:26:38.932Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,65,781.958718","new":"2,65,792.228718"},
+  {"at":"2026-12-17T13:26:38.932Z","section":"Dashboard","name":"Aluminium – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Generated","type":"VALUE CHANGED","old":"33,000.269865","new":"33,014.859865"},
+  {"at":"2026-12-17T13:26:38.932Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"3,05,626.315606","new":"3,05,636.585606"},
+  {"at":"2026-12-17T13:26:38.932Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,590.074758","new":"33,604.664758"}
  ]
 }
