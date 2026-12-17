@@ -611,14 +611,61 @@
     if (!body.querySelector('.co-search')) {
       body.innerHTML = `<div class="co-search"><input id="coq" type="search" autocomplete="off" placeholder="Type a company name, e.g. Attero, Exide, Kirloskar" aria-label="Search companies"><div id="cores" class="co-res" role="listbox"></div></div><div id="coprof"></div>`;
       let tq;
-      $('coq').oninput = (e) => { clearTimeout(tq); tq = setTimeout(() => coSuggest(e.target.value), 120); };
-      $('coq').onkeydown = (e) => { if (e.key === 'Enter') { const a = $('cores').querySelector('a'); if (a) { e.preventDefault(); a.click(); } } };
+      $('coq').oninput = (e) => { clearTimeout(tq); tq = setTimeout(() => (coKey ? coSuggest(e.target.value) : coListDraw?.(e.target.value)), 120); };
+      $('coq').onkeydown = (e) => { if (e.key === 'Enter') { const a = $('cores').querySelector('a') || (!coKey && $('coprof').querySelector('tbody a')); if (a) { e.preventDefault(); a.click(); } } };
     }
     $('cores').innerHTML = '<div class="na">Loading the company lists…</div>';
     const idx = await companyIndex();
     $('cores').innerHTML = '';
     if (coKey) await coProfile(coKey);
-    else { $('coprof').innerHTML = `<p class="muted co-hint">${num(idx.length, 0)} companies across the E-Waste, Battery and Used Oil portals. Start typing to find one.</p>`; $('coq').focus(); }
+    else { coList(idx); $('coq').focus({ preventScroll: true }); }
+  }
+
+  // every company in one table; the search box above filters it
+  let coListDraw = null;
+  const streamsOf = (e) => [...new Set([...e.regs.map((r) => r.stream), ...e.credits.map((c) => (c.section.startsWith('battery') ? 'Battery' : 'Used Oil'))])];
+  const rolesOf = (e) => [...new Set([...e.regs.map((r) => r.role), ...(e.regs.length ? [] : e.credits.map((c) => (/^(batteryRecycler|batteryGenerated|usedOil|usedOilGenerated)$/.test(c.section) ? 'Recycler' : 'Producer')))])].filter(Boolean);
+  async function coList(idx) {
+    const st = { stream: '', only: false, shown: 50 };
+    const all = idx.map((e) => ({ e, streams: streamsOf(e), roles: rolesOf(e), states: [...new Set([...e.regs, ...e.credits].map((r) => r.state).filter(Boolean))] }))
+      .sort((x, y) => /^\d/.test(x.e.key) - /^\d/.test(y.e.key) || x.e.key.localeCompare(y.e.key));
+    $('coprof').innerHTML = `<div id="colock"></div><div class="dir-bar"><select id="costream" aria-label="Portal"><option value="">All portals</option>${Object.keys(STREAM_DOT).map((x) => `<option>${x}</option>`).join('')}</select><label class="co-only" hidden><input type="checkbox" id="coonly"> Only with a contact</label></div><div id="colist"></div>`;
+    const contact = (r) => {
+      const c = CTS?.[r.e.key];
+      if (!CTS) return `<span class="muted">${ctsFile ? 'Locked' : 'Not added yet'}</span>`;
+      if (!c) return '<span class="muted">–</span>';
+      return `<div class="cc-n">${esc(c.person)}</div>${c.title ? `<div class="muted">${esc(c.title)}</div>` : ''}${c.mobile ? `<div>Mobile: ${esc(c.mobile)}</div>` : ''}${c.phone ? `<div>Office: ${esc(c.phone)}</div>` : ''}${c.email ? `<div><a class="colink" href="mailto:${esc(c.email)}">${esc(c.email)}</a></div>` : ''}`;
+    };
+    const draw = (q) => {
+      if (q != null) st.shown = 50;
+      const box = $('colist'); if (!box) return;
+      const words = nkey($('coq').value).split(' ').filter(Boolean);
+      const list = all.filter((r) => (!st.stream || r.streams.includes(st.stream)) && (!st.only || CTS?.[r.e.key]) && words.every((w) => r.e.key.includes(w)));
+      if (words.length) { const k = words.join(' '); list.sort((x, y) => y.e.key.startsWith(k) - x.e.key.startsWith(k)); }
+      box.innerHTML = table([
+        { h: 'Company', html: true, v: (r) => coLink(r.e.name), cls: 'co' },
+        { h: 'Contact', html: true, v: contact, cls: 'cc' },
+        { h: 'Portals', html: true, v: (r) => r.streams.map(streamTag).join(' ') },
+        { h: 'Role', v: (r) => r.roles.join(', ') || '–' },
+        { h: 'State', v: (r) => (r.states.length > 2 ? `${r.states.length} states` : r.states.join(', ') || '–') },
+      ], list.slice(0, st.shown), { empty: 'No company matches' })
+        + `<div class="dir-foot"><span class="muted">Showing ${num(Math.min(st.shown, list.length), 0)} of ${num(list.length, 0)} companies</span>${list.length > st.shown ? '<button type="button" class="dir-more">Show 50 more</button>' : ''}</div>`;
+      box.querySelector('.dir-more')?.addEventListener('click', () => { st.shown += 50; draw(); });
+    };
+    coListDraw = draw;
+    const lockBar = () => {
+      const box = $('colock'); if (!box) return;
+      document.querySelector('.co-only').hidden = !CTS;
+      if (!CTS) { st.only = false; $('coonly').checked = false; }
+      if (!ctsFile) box.innerHTML = '<p class="hint">Contacts are private and have not been added yet.</p>';
+      else if (!CTS) { box.innerHTML = LOCK_FORM; wireLock(box, () => { lockBar(); draw(''); }); }
+      else { box.innerHTML = '<p class="co-back"><button type="button" class="co-relock">Lock contacts</button></p>'; box.querySelector('button').onclick = () => { lockContacts(); lockBar(); draw(''); }; }
+    };
+    $('costream').onchange = (ev) => { st.stream = ev.target.value; draw(''); };
+    $('coonly').onchange = (ev) => { st.only = ev.target.checked; draw(''); };
+    draw();
+    await loadContacts();
+    if (!coKey && $('colist')) { lockBar(); draw(); }
   }
 
   function coSuggest(q) {
@@ -650,40 +697,46 @@
     const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password.normalize('NFKC')), 'PBKDF2', false, ['deriveBits']);
     return new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: b64(ctsFile.salt), iterations: ctsFile.iter }, base, 256));
   }
-  async function coContact(key) {
+  // reads the encrypted file and, if this tab was unlocked before, opens it
+  async function loadContacts() {
     if (!ctsFile) { try { const r = await fetch('/contacts.enc.json', { cache: 'no-cache' }); if (r.ok) ctsFile = await r.json(); } catch { /* no contacts file */ } }
-    if (ctsFile && !CTS) {                            // already unlocked earlier in this tab
+    if (ctsFile && !CTS) {
       let k = ''; try { k = sessionStorage.getItem(CK) || ''; } catch { /* storage blocked */ }
       if (k) try { await openContacts(b64(k)); } catch { try { sessionStorage.removeItem(CK); } catch { /* */ } }
     }
+  }
+  const LOCK_FORM = `<form class="co-lock"><label for="copw">Contacts are locked</label><input id="copw" type="password" autocomplete="current-password" placeholder="Password" required><button type="submit">Unlock</button><span class="co-lock-msg" role="status"></span></form>`;
+  function wireLock(box, done) {
+    box.querySelector('form').onsubmit = async (ev) => {
+      ev.preventDefault();
+      const msg = box.querySelector('.co-lock-msg'), btn = box.querySelector('button'), pw = box.querySelector('input');
+      btn.disabled = true; msg.textContent = 'Checking…';
+      try {
+        const raw = await contactKey(pw.value);
+        await openContacts(raw);
+        try { sessionStorage.setItem(CK, btoa(String.fromCharCode(...raw))); } catch { /* asks again next time */ }
+      } catch { msg.textContent = 'Wrong password'; btn.disabled = false; pw.select(); return; }
+      done();
+    };
+  }
+  const lockContacts = () => { CTS = null; try { sessionStorage.removeItem(CK); } catch { /* */ } };
+  async function coContact(key) {
+    await loadContacts();
     const box = $('cocontact');
     if (!box || coKey !== key || !ctsFile) return;
-    if (!CTS) {
-      box.innerHTML = G('Contact') + `<form class="co-lock"><label for="copw">Contacts are locked</label><input id="copw" type="password" autocomplete="current-password" placeholder="Password" required><button type="submit">Unlock</button><span class="co-lock-msg" role="status"></span></form>`;
-      box.querySelector('form').onsubmit = async (ev) => {
-        ev.preventDefault();
-        const msg = box.querySelector('.co-lock-msg'), btn = box.querySelector('button');
-        btn.disabled = true; msg.textContent = 'Checking…';
-        try {
-          const raw = await contactKey($('copw').value);
-          await openContacts(raw);
-          try { sessionStorage.setItem(CK, btoa(String.fromCharCode(...raw))); } catch { /* asks again next time */ }
-          coContact(coKey);
-        } catch { msg.textContent = 'Wrong password'; btn.disabled = false; $('copw').select(); }
-      };
-      return;
-    }
+    if (!CTS) { box.innerHTML = G('Contact') + LOCK_FORM; wireLock(box, () => coContact(coKey)); return; }
     const c = CTS[key];
     const link = (u) => (/^https:\/\//.test(u || '') ? `<a class="colink" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Filing</a>` : '–');
     box.innerHTML = G('Contact') + (c ? table([
       { h: 'Person', v: (r) => r.person, cls: 'co' },
-      { h: 'Job title', v: (r) => r.title || '–' },
-      { h: 'Phone', v: (r) => r.phone || '–' },
+      { h: 'Designation', v: (r) => r.title || '–' },
+      { h: 'Mobile', v: (r) => r.mobile || '–' },
+      { h: 'Office phone', v: (r) => r.phone || '–' },
       { h: 'Email', html: true, v: (r) => (r.email ? `<a class="colink" href="mailto:${esc(r.email)}">${esc(r.email)}</a>` : '–') },
       { h: 'Source', html: true, v: (r) => link(r.source) },
     ], [c]) + hint(`The person the company names for questions on its sustainability report. Ask them who handles EPR.${c.asof ? ` Source: ${esc(c.asof)}.` : ''}`) : '<div class="na">No named contact found for this company</div>')
       + '<p class="co-back"><button type="button" class="co-relock">Lock contacts</button></p>';
-    box.querySelector('.co-relock').onclick = () => { CTS = null; try { sessionStorage.removeItem(CK); } catch { /* */ } coContact(coKey); };
+    box.querySelector('.co-relock').onclick = () => { lockContacts(); coContact(coKey); };
   }
 
   async function coProfile(key) {

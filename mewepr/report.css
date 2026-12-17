@@ -286,3 +286,10 @@ body.solo .tabbar, body.solo .day { display: none; }
 
 /* top buyers: narrow rank column */
 .dir[data-top] th:first-child, .dir[data-top] td:first-child { width: 2.6rem; min-width: 0; max-width: 2.6rem; padding-left: .5rem; padding-right: .5rem; text-align: center; }
+
+/* company list with the contact column */
+.co-only { display: inline-flex; align-items: center; gap: .4rem; font-size: .85rem; }
+.co-only[hidden] { display: none; }
+.dir-bar .co-only input { flex: none; min-width: 0; width: auto; height: auto; }
+#colist td.cc { white-space: normal; min-width: 13rem; font-size: .85rem; line-height: 1.45; }
+#colist .cc-n { font-weight: 600; }
