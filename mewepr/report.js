@@ -210,6 +210,13 @@
 
   // ---- credit report (same rules as the main site's Credit Transfers page) ----
   // K: sec {bought, used, target, gen}, from (first check with both sides read), itemCol (column for c.item), notes
+  // falls saved for the day, with state and city looked up from the current list (only needed when a recycler's total fell)
+  async function fallsOf(list, usedSec) {
+    if (!(list || []).some((c) => c.section === usedSec)) return [];
+    const rows = (await get('/data/credits/latest.json'))?.rows || [];
+    const byKey = new Map(rows.map((r) => [r.key, r])), byName = new Map(rows.map((r) => [r.name, r]));
+    return list.map((c) => { const r = byKey.get(c.key) || byName.get(c.name); return { ...c, state: r?.state || '', city: r?.city || '' }; });
+  }
   function creditReport(changes, runs, K) {
     DP = K.dp || [6, 6];
     const of = (sec) => changes.filter((c) => c.section === sec);
@@ -255,18 +262,19 @@
       const tol = (n) => (coarse ? 0.0005 * (n + own) : 0.000002);
       const rest = xs.map((_, i) => sumD(xs.slice(i)));
       let best = null, bestD = Infinity, ties = 0, steps = 0;
-      const go = (i, acc, pick) => {
+      // a set is judged once, right after its last item is picked (not again when later items are skipped)
+      const go = (i, acc, pick, added) => {
         if (++steps > 200000) return;
-        if (pick.length) {
+        if (added) {
           const d = Math.abs(acc - target);
           if (d <= tol(pick.length)) {
             if (d < bestD - 1e-9) { best = [...pick]; bestD = d; ties = 0; } else if (Math.abs(d - bestD) <= 1e-9) ties++;
           }
         }
         if (i >= xs.length || acc - tol(xs.length) > target || acc + rest[i] + tol(xs.length) < target) return;
-        pick.push(xs[i]); go(i + 1, acc + +xs[i].delta, pick); pick.pop(); go(i + 1, acc, pick);
+        pick.push(xs[i]); go(i + 1, acc + +xs[i].delta, pick, true); pick.pop(); go(i + 1, acc, pick, false);
       };
-      go(0, 0, []);
+      go(0, 0, [], false);
       return best && !ties && steps <= 200000 ? best : null;
     };
     const party = (p) => ({ name: p.name, state: p.state, city: p.city, target: p.target });
@@ -340,6 +348,27 @@
       table([...co('Producer'), ...ic, { h: 'Target', num: true, v: (r) => t3(r.target) }, credit('Received')], lostProd,
         { total: { label: 'Total', value: creditTotal(lostProd) }, empty: 'No untraceable purchases', group: { key: (r) => r.name + '|' + r.state, cols: 3 }, expand: xo(3) }) +
       hint(K.upNote && lostProd.some((c) => c.at < K.from) ? K.upNote : ''));
+    // Cancelled transfers: a recycler's transferred total went down, paired with the producers whose received totals fell
+    // by the same amount in the same check. A producer falling alone is not listed: the portal gives no sign of a cancelled sale.
+    const falls = (K.falls || []).map((c) => ({ ...c, delta: Math.abs(c.delta) }));
+    let prodFalls = falls.filter((c) => c.section === K.sec.bought);
+    const undone = [];
+    for (const r of falls.filter((c) => c.section === K.sec.used)) {
+      const s = subsetSum(prodFalls.filter((p) => p.item === r.item && p.at === r.at), r.delta, false, 1);
+      if (!s) { undone.push({ ...r, to: null }); continue; }
+      for (const p of s) undone.push({ ...r, delta: p.delta, to: party(p) });
+      prodFalls = prodFalls.filter((p) => !s.includes(p));
+    }
+    if (undone.length) {
+      const w = K.word.toLowerCase();
+      T.transfer += blk(h3(4, 'Cancelled transfer', `${u} taken back by the portal`) +
+        table([dateCol, ...co('Recycler'),
+          { h: 'Producer', html: true, v: (r) => (r.to ? coLink(r.to.name) : '<span class="muted">not matched</span>'), cls: 'co' },
+          { h: 'State', v: (r) => r.to?.state || '–' }, { h: 'City', v: (r) => place(r.to?.city) },
+          ...(K.transferCol ? [K.transferCol] : ic), credit(`${K.word}s cancelled`)], undone,
+        { total: { label: 'Total cancelled', value: creditTotal(undone) } }) +
+        hint(`The recycler’s transferred total went down on the portal. The producer shown is the one whose ${w}s received fell by exactly the same amount in the same check; CPCB does not publish the pairs or the reason. These are not taken off the totals above.`));
+    }
     return T;
   }
 
@@ -654,7 +683,7 @@
 
     const C = creditReport(rows, data?.runs || [], {
       sec: BAT_SEC, from: REC_FROM, word: 'Credit', unit: 'credits', dp: batDp(d),
-      combine: true,
+      combine: true, falls: await fallsOf((data?.decreases || []).filter((c) => c.section.startsWith('Battery') && (metal === 'All' || c.item === metal)), BAT_SEC.used),
       transferCol: { h: 'Metal', v: (r) => r.item, cls: 'sm' },
       fromNote: 'Recycler figures are saved from 8 Dec 2026 (after 11:45 am IST) onwards, so recycler-side rows start from then.',
       pairNote: 'CPCB does not publish who sold to whom: a pair is shown when a recycler’s credits used and a producer’s credits received rose by exactly the same amount of the same metal on the same day.',
@@ -728,6 +757,7 @@
 
     const C = creditReport((cr?.changes || []).filter((c) => c.section.startsWith('Used Oil')), cr?.runs || [], {
       sec: UO_SEC, from: UO_FROM, word: 'Certificate', unit: 'certificates', dp: [0, 6],
+      falls: await fallsOf((cr?.decreases || []).filter((c) => c.section.startsWith('Used Oil')), UO_SEC.used),
       yearCol: { h: 'Year', v: (r) => String(r.item).replace(/^Used oil /, ''), cls: 'sm' },
       fromNote: 'Producers’ certificates received are read from 8 Dec 2026 (about 4 pm IST) onwards; recycler sales before that cannot be matched to a buyer.',
       pairNote: 'CPCB does not publish who sold to whom: a pair is shown when a recycler’s certificates transferred and a producer’s certificates received rose by exactly the same amount on the same day.',
