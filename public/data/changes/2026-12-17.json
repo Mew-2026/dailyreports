@@ -1,7 +1,16 @@
 {
  "date": "2026-12-17",
  "runs": [
-  {"at":"2026-12-16T19:22:53.483Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-16T19:22:53.483Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-17T08:18:56.886Z","count":7,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
- "changes": []
+ "changes": [
+  {"at":"2026-12-17T08:18:56.886Z","section":"Summary","type":"COUNT CHANGED","name":"Applications Received (Total)","state":"Producers","city":"","old":"279","new":"278","key":"SUMMARY|Producers|Applications Received (Total)"},
+  {"at":"2026-12-17T08:18:56.886Z","section":"Summary","type":"COUNT CHANGED","name":"Under Process","state":"Producers","city":"","old":"37","new":"36","key":"SUMMARY|Producers|Under Process"},
+  {"at":"2026-12-17T08:18:56.886Z","section":"Summary","type":"COUNT CHANGED","name":"Under Process","state":"Recyclers","city":"","old":"61","new":"63","key":"SUMMARY|Recyclers|Under Process"},
+  {"at":"2026-12-17T08:18:56.886Z","section":"Summary","type":"COUNT CHANGED","name":"Incomplete","state":"Recyclers","city":"","old":"83","new":"81","key":"SUMMARY|Recyclers|Incomplete"},
+  {"at":"2026-12-17T08:18:56.886Z","section":"Recycler","type":"STATUS CHANGED","name":"SEBI JOSEPH","state":"Kerala","city":"Kasaragod","old":"Incomplete","new":"Under Process","key":"APP|Recycler|SEBI JOSEPH|INDUSTRIAL DEVELOPMENT PLOT, ANANTHAPURAM, KUMBALA VIA, KANNUR (P.O), KASARAGOD, KERALA|16-05-2026"},
+  {"at":"2026-12-17T08:18:56.886Z","section":"Recycler","type":"STATUS CHANGED","name":"SUDHEER KAITHAKKAT SUDHAKARAN","state":"Kerala","city":"Ernakulam","old":"Incomplete","new":"Under Process","key":"APP|Recycler|SUDHEER KAITHAKKAT SUDHAKARAN|IDA, EDAYAR, MUPPATHADAM, ALUVA|27-02-2026"},
+  {"at":"2026-12-17T08:18:56.886Z","section":"Producer","type":"REMOVED","name":"MARK SPECIALITY INDIA PRIVATE LIMITED","state":"Maharashtra","city":"Raigad","old":"Under Process","new":"","key":"APP|Producer|MARK SPECIALITY INDIA PRIVATE LIMITED|UNIT NO 503 AND 504, CHIRAG INFOTECH, WAGLE INDUSTRIAL ESTATE, THANE|06-03-2026"}
+ ]
 }
