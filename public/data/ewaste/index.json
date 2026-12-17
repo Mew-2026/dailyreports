@@ -1,6 +1,6 @@
 {
  "days": [
-  {"date":"2026-12-17","count":55},
+  {"date":"2026-12-17","count":76},
   {"date":"2026-12-16","count":296},
   {"date":"2026-12-15","count":344},
   {"date":"2026-12-14","count":100},
@@ -12,6 +12,6 @@
   {"date":"2026-12-08","count":211},
   {"date":"2026-12-07","count":141}
  ],
- "updatedAt": "2026-12-17T08:56:51.969Z",
- "lastRun": {"at":"2026-12-17T08:56:51.969Z","date":"2026-12-17","count":7,"baseline":false,"warnings":[],"source":"scheduled"}
+ "updatedAt": "2026-12-17T10:07:34.126Z",
+ "lastRun": {"at":"2026-12-17T10:07:34.126Z","date":"2026-12-17","count":21,"baseline":false,"warnings":[],"source":"scheduled"}
 }
