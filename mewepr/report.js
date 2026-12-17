@@ -25,7 +25,7 @@
   // group: { key: (row) => string, cols: n } - rows with the same key are kept together and share their first n cells
   function table(cols, rows, { total, empty = 'Nothing today', group, expand } = {}) {
     const head = cols.map((c) => `<th class="${c.num ? 'num' : ''}">${esc(c.h)}</th>`).join('');
-    const cell = (c, r, extra = '') => `<td class="${c.cls || (c.num ? 'num' : '')}"${extra}>${c.html ? c.v(r) : esc(c.v(r))}</td>`;
+    const cell = (c, r, extra = '') => `<td class="${c.cls || (c.num ? 'num' : '')}" data-h="${esc(c.h)}"${extra}>${c.html ? c.v(r) : esc(c.v(r))}</td>`;
     let list = rows;
     const span = new Map();
     if (group && rows.length) {
@@ -42,7 +42,7 @@
             // company row (metals added up) + hidden metal-wise rows under it
             const id = 'x' + (++xid);
             const main = `<tr class="xrow" data-x="${id}">${cols.map((c, i) => (i === 0
-              ? `<td class="${c.cls || ''}"><button type="button" class="xt" aria-expanded="false" aria-label="Show metal-wise">▸</button>${c.html ? c.v(r) : esc(c.v(r))}</td>`
+              ? `<td class="${c.cls || ''}" data-h="${esc(c.h)}"><button type="button" class="xt" aria-expanded="false" aria-label="Show metal-wise">▸</button>${c.html ? c.v(r) : esc(c.v(r))}</td>`
               : cell(c, r))).join('')}</tr>`;
             const subs = r.parts.map((p) => `<tr class="xsub" data-of="${id}" hidden>${cols.map((c, i) => (i === 0
               ? `<td class="xm">↳ ${esc(p.item)}</td>`
@@ -90,7 +90,7 @@
     const box = document.createElement('div');
     box.className = 'cap-box';
     // full width of the widest table, also when it scrolls sideways on screen (phones)
-    const wide = Math.max(...parts.map((p) => p.scrollWidth), ...parts.flatMap((p) => [...(p.matches('table') ? [p] : p.querySelectorAll('table'))].map((t) => t.scrollWidth)), 360);
+    const wide = Math.max(...parts.map((p) => p.scrollWidth), ...parts.flatMap((p) => [...(p.matches('table') ? [p] : p.querySelectorAll('table'))].map((t) => t.scrollWidth)), innerWidth <= 720 ? 1000 : 360);   // phones show rows as cards: the picture keeps the full table
     box.style.width = Math.ceil(wide + 42) + 'px';
     box.innerHTML = `<div class="cap-top">${esc(stream)} · ${esc(dmy(day))}</div>`;
     for (const p of parts) { const c = p.cloneNode(true); c.querySelectorAll('.cap, .mw, .xt').forEach((x) => x.remove()); c.querySelectorAll('.dir').forEach((x) => { const b = x.closest('.blk'); const g = b?.previousElementSibling; if (g?.matches('.group')) g.remove(); b?.remove(); }); c.hidden = false; box.appendChild(c); }
@@ -662,11 +662,11 @@
         // the headings and filters are built once, so typing in a filter keeps its place
         box.append(t.content);
         box.querySelector('thead').insertAdjacentHTML('beforeend', `<tr class="co-filters">
-          <th><input type="search" data-f="name" placeholder="Filter…" aria-label="Filter by company"></th>
-          <th><select data-f="contact" aria-label="Filter by contact">${opts('All', [['yes', 'With a contact'], ['named', 'With a named person'], ['mobile', 'With a mobile'], ['no', 'No contact']])}</select></th>
-          <th><select data-f="stream" aria-label="Filter by portal">${opts('All', Object.keys(STREAM_DOT))}</select></th>
-          <th><select data-f="role" aria-label="Filter by role">${opts('All', values('roles'))}</select></th>
-          <th><select data-f="state" aria-label="Filter by state">${opts('All', values('states'))}</select></th></tr>`);
+          <th data-h="Company"><input type="search" data-f="name" placeholder="Filter…" aria-label="Filter by company"></th>
+          <th data-h="Contact"><select data-f="contact" aria-label="Filter by contact">${opts('All', [['yes', 'With a contact'], ['named', 'With a named person'], ['mobile', 'With a mobile'], ['no', 'No contact']])}</select></th>
+          <th data-h="Portal"><select data-f="stream" aria-label="Filter by portal">${opts('All', Object.keys(STREAM_DOT))}</select></th>
+          <th data-h="Role"><select data-f="role" aria-label="Filter by role">${opts('All', values('roles'))}</select></th>
+          <th data-h="State"><select data-f="state" aria-label="Filter by state">${opts('All', values('states'))}</select></th></tr>`);
         box.insertAdjacentHTML('beforeend', '<div class="co-foot"></div>');
         let tq;
         box.querySelectorAll('[data-f]').forEach((i) => { i.oninput = () => { st[i.dataset.f] = i.value; clearTimeout(tq); tq = setTimeout(() => draw(''), i.tagName === 'INPUT' ? 150 : 0); }; });
@@ -1039,7 +1039,7 @@
       });
       const dp = cOld || cCur ? 2 : 6;
       let t = table([{ h: 'End product', v: (r) => r.label, cls: 'co' }, ...dayCols((r, k) => r[k]), { h: 'Difference', num: true, html: true, v: (r) => r.d }], cur ? rows : [], { empty: 'No figures for this day' });
-      if (cur) t = t.replace('</tbody>', `<tr class="total"><td>Total (MT)</td><td class="num">${okA ? num(ta, cOld ? 2 : 6) : '–'}</td><td class="num">${okB ? num(tb, cCur ? 2 : 6) : '–'}</td><td class="num">${okA && okB ? signed(+(tb - ta).toFixed(dp), dp) : '–'}</td></tr></tbody>`);
+      if (cur) t = t.replace('</tbody>', `<tr class="total tm"><td data-h="">Total (MT)</td><td class="num" data-h="${pd ? dmy(pd) : 'Previous'}">${okA ? num(ta, cOld ? 2 : 6) : '–'}</td><td class="num" data-h="${dmy(d)}">${okB ? num(tb, cCur ? 2 : 6) : '–'}</td><td class="num" data-h="Difference">${okA && okB ? signed(+(tb - ta).toFixed(dp), dp) : '–'}</td></tr></tbody>`);
       return t + hint(cOld || cCur ? '* Saved to 2 decimals (tonnes) before 8 Dec 2026; exact figures (to the gram) from then on.' : '');
     };
     const fyNote = [fy && `FY ${fy}`, span].filter(Boolean).join(' · ');
