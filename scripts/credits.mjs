@@ -137,7 +137,7 @@ async function usedOil() {
   const { html, cookie } = await getPage(`${URL0}/national-dashboard`, { timeout: 120_000 });
   const at = html.indexOf('id="recyclerDetailsTable"');
   if (at < 0) throw new Error('recycler certificate table not found');
-  const rows = [], empty = [], errors = [];
+  const rows = [], empty = [], errors = [], listed = new Set();                 // listed: every company on the portal today, also those with no certificates
   // recyclers: certificates generated / transferred / available so far (the person's "User Name" column is not kept)
   for (const tr of html.slice(at, html.indexOf('</table>', at)).matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)) {
     const td = [...tr[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => clean(m[1]));
@@ -154,6 +154,7 @@ async function usedOil() {
     const token = (html.match(/_token:\s*["']([^"']+)/) || [])[1];
     const years = [...html.matchAll(/data-id="(\d+)"\s+data-year="(\d{4}-\d{4})"/g)].map((m) => ({ id: m[1], fy: m[2] }));
     if (!token || !years.length) throw new Error('target tiles not found');
+    for (const r of rows) if (r.section === 'usedOil') listed.add(r.key);
     const bought = new Map();   // producer -> certificates received so far (total_denomination, kg; the same lifetime figure appears in every year's list)
     for (const y of years) {
       const res = await fetch(`${URL0}/eprdashboardtab`, {
@@ -166,6 +167,7 @@ async function usedOil() {
         const t = num(p.metrics?.eprTargetSum) || 0;
         const gst = cleanGstLocal(p.gst_number);
         const kg = num(p.total_denomination) || 0;
+        listed.add(gst || clean(p.company_name).toUpperCase());
         if (kg > 0) {
           const bk = gst || clean(p.company_name).toUpperCase(), b = bought.get(bk);
           const v = Math.round(kg * 1000) / 1e6;   // kg -> tonnes, every decimal the portal gives
@@ -179,7 +181,7 @@ async function usedOil() {
     }
     rows.push(...bought.values());
   } catch (e) { empty.push('usedOilTarget', 'usedOilBought'); errors.push(`${SECTIONS.usedOilTarget}: ${e.message}`); }
-  return { rows, empty, errors };
+  return { rows, empty, errors, listed: empty.length ? null : [...listed] };
 }
 const cleanGstLocal = (v) => { const g = String(v ?? '').replace(/\s+/g, '').toUpperCase(); return /^\d{2}[A-Z0-9]{10}[A-Z0-9]Z[A-Z0-9]$/.test(g) ? g : ''; };
 
@@ -190,7 +192,7 @@ const SOURCES = { battery, usedOil };
 export async function fetchCurrent() {
   const at = new Date().toISOString();
   const errors = [], empty = [], rows = [];
-  let national = null;
+  let national = null, uoListed = null;
   const res = await Promise.allSettled(Object.values(SOURCES).map((f) => f()));
   const OWN = { battery: ['battery', 'batteryRecycler', 'batteryTarget', 'batteryGenerated'], usedOil: ['usedOil', 'usedOilGenerated', 'usedOilTarget', 'usedOilBought'] };   // sections each source fills
   Object.keys(SOURCES).forEach((id, i) => {
@@ -199,10 +201,11 @@ export async function fetchCurrent() {
     rows.push(...(Array.isArray(v) ? v : v.rows));
     if (v.empty) empty.push(...v.empty);
     if (v.errors) errors.push(...v.errors);
+    if (v.listed) uoListed = v.listed;
     if (v.national && Object.keys(v.national).length) national = v.national;
   });
   if (!rows.length) throw new Error(`no credit data (${errors.join('; ')})`);
-  return { at, cur: { updatedAt: at, rows, national }, empty, errors };
+  return { at, cur: { updatedAt: at, rows, national, ...(uoListed ? { uoListed } : {}) }, empty, errors };
 }
 
 // Battery coverage: how much the national "credits procured" total rose between two checks, per metal.
@@ -294,15 +297,29 @@ export function buildUpdate({ at, cur, empty = [], errors = [] }, state, { sourc
   }
   // 6-decimal Battery figures from now on (older files held 3); kept-over rows from a failed run stay as they were
   cur.precision = !empty.some((e) => String(e).startsWith('battery')) ? 6 : prev?.precision;
-  const changes = [], drops = [];
+  const changes = [], drops = [], relisted = [], gone = { ...(state.ledger?.gone || {}) };
+  let goneChanged = false;
   let moved = false;                                   // any figure changed at all (rises, falls, rows added / gone)
   if (prev) {
     const pm = new Map(prev.rows.map((r) => [r.key, r]));
     // a section that is new in this file (added later) starts as a baseline, not as a flood of "transfers"
     const known = new Set(prev.rows.map((r) => r.section));
+    // Used Oil: the portal drops whole companies from its list and lists them again later. Their old totals come back
+    // with them, which is not a transfer: compare with the last total on record, or, for a company never seen before
+    // that comes with certificates already received, only keep the figure (relisted).
+    if (!cur.uoListed && prev.uoListed) cur.uoListed = prev.uoListed;
+    const was = prev.uoListed && new Set(prev.uoListed), now = cur.uoListed && new Set(cur.uoListed);
+    const coOf = (r) => (/^UO[BT]\|/.test(r.key) ? r.key.split('|').pop() : r.key.replace(/^UOG\|/, 'UO|'));
+    const isUO = (r) => r.key.startsWith('UO');
     for (const r of cur.rows) {
       if (!known.has(r.section)) { moved = true; continue; }   // saved now, compared from the next check on
-      const old = pm.get(r.key)?.value ?? 0;
+      let old = pm.get(r.key)?.value ?? 0;
+      if (!pm.has(r.key) && isUO(r)) {
+        const g = gone[r.key];
+        if (g) { old = g.value; delete gone[r.key]; goneChanged = true; }
+        else if (r.section === 'usedOilBought' && was && !was.has(coOf(r))) old = r.value;
+        if (g || old === r.value) relisted.push({ at, section: SECTIONS[r.section], key: r.key, name: r.name, state: r.state || '', city: r.city || '', value: r.value, last: g ? g.value : null });
+      }
       // files saved before 6-decimal figures held 3 decimals: compare like with like once, so rounding is not a transfer
       const cmp = prev.precision === 6 ? r.value : Math.round(r.value * 1000) / 1000;
       const delta = Math.round((cmp - old) * 1e6) / 1e6;
@@ -313,7 +330,9 @@ export function buildUpdate({ at, cur, empty = [], errors = [] }, state, { sourc
       else if (r.avail != null && pm.get(r.key)?.avail !== r.avail) moved = true;      // net available changed
     }
     const curKeys = new Set(cur.rows.map((r) => r.key));
-    for (const p of prev.rows) if (!curKeys.has(p.key)) { moved = true; drops.push({ at, section: SECTIONS[p.section], key: p.key, name: p.name, item: p.item, old: p.value, new: null, delta: -p.value, gone: true }); }
+    for (const p of prev.rows) if (!curKeys.has(p.key)) { moved = true;
+      if (isUO(p) && now && !now.has(coOf(p))) { gone[p.key] = { value: p.value, name: p.name, at }; goneChanged = true; continue; }   // the company left the list: its transfers were not cancelled
+      drops.push({ at, section: SECTIONS[p.section], key: p.key, name: p.name, item: p.item, old: p.value, new: null, delta: -p.value, gone: true }); }
   }
   if (!cur.national && prev?.national) cur.national = prev.national;          // Battery failed this time: keep the totals
   const rise = nationalRise(prev?.national, cur.national);
@@ -325,6 +344,7 @@ export function buildUpdate({ at, cur, empty = [], errors = [] }, state, { sourc
   dayData.runs.push({ at, count: changes.length, baseline, warnings, source });
   dayData.changes.push(...changes);
   if (drops.length) dayData.decreases = [...(dayData.decreases || []), ...drops];   // falls / rows gone: kept for the record, not reported as leads
+  if (relisted.length) dayData.relisted = [...(dayData.relisted || []), ...relisted];
   pairTransfers(dayData.changes);
   dayData.national = dayData.national || {};                                  // Battery credits procured nationally today, per metal
   for (const [m, d] of Object.entries(rise)) dayData.national[m] = Math.round(((dayData.national[m] || 0) + d) * 1000) / 1000;
@@ -338,5 +358,5 @@ export function buildUpdate({ at, cur, empty = [], errors = [] }, state, { sourc
   const rowsNow = new Map([...(prev?.rows || []), ...cur.rows].map((r) => [r.key, r])), rowsPrev = new Map((prev?.rows || []).map((r) => [r.key, r]));
   const T = recordTransfers(state.ledger, state.cancelled, changes, drops, state.checkedAt || idxBefore || prev?.updatedAt, (k, before) => (before ? rowsPrev : rowsNow).get(k));
   return { day, changes, warnings, baseline, files: { [`changes/${day}.json`]: dayData, 'index.json': idx, 'latest.json': cur, [`snapshots/${day}.json`]: snap,
-    ...(T.moved ? { 'ledger.json': T.ledger } : {}), ...(T.cancels ? { 'cancelled.json': T.cancelled } : {}) } };
+    ...(T.moved || goneChanged ? { 'ledger.json': { ...T.ledger, gone } } : {}), ...(T.cancels ? { 'cancelled.json': T.cancelled } : {}) } };
 }

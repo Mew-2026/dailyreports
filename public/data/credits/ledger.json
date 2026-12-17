@@ -112,7 +112,6 @@
   {"at":"2026-12-16T10:07:34.156Z","stream":"Battery","side":"prod","key":"BAT|cobalt|105","name":"Canon India Private Limited","state":"Delhi","city":"Haryana","gst":"07AAACC4175D1Z0","item":"Cobalt","old":0.108,"new":0,"delta":-0.108},
   {"at":"2026-12-16T11:17:12.986Z","stream":"Battery","side":"prod","key":"BAT|lead|648","name":"AMARA RAJA ENERGY & MOBILITY LIMITED","state":"Andhra Pradesh","city":"Tirupati","gst":"37AABCA9264E1ZO","item":"Lead","old":37473.49,"new":37533.49,"delta":60},
   {"at":"2026-12-16T11:17:12.986Z","stream":"Battery","side":"rec","key":"BATR|lead|2365","name":"PSR METALS PRIVATE LIMITED","state":"Uttar Pradesh","city":"Begrajpur Industrial Area","gst":"","item":"Lead","old":12128.467,"new":12188.467,"delta":60},
-  {"at":"2026-12-16T12:31:49.142Z","stream":"Used Oil","side":"prod","key":"UOB|07ALDPB2831L1ZC","name":"SHARAD BANSAL","state":"Gujarat","city":"Noida Sector -238","gst":"07ALDPB2831L1ZC","item":"Used oil","old":0,"new":1.6,"delta":1.6},
   {"at":"2026-12-16T12:31:49.142Z","stream":"Used Oil","side":"rec","key":"UO|UNISON GLOBAL INDUSTRIES|PLOT NO.4-2, SECTOR 3 , INDUSTRIAL AREA PITHAMPUR DHAR","name":"UNISON GLOBAL INDUSTRIES","state":"Madhya Pradesh","city":"Dhar","gst":"","item":"Used oil","old":3161.9,"new":3089.9,"delta":-72},
   {"at":"2026-12-16T12:31:49.142Z","stream":"Used Oil","side":"rec","key":"UO|GOLDEN PETRO|PLOT NO C-45 INDUSTRIAL FOCAL POINT CHANALON DIST SAS NAGAR PUNJAB","name":"GOLDEN PETRO","state":"Punjab","city":"S.A.S Nagar","gst":"","item":"Used oil","old":1439.2,"new":1239.2,"delta":-200},
   {"at":"2026-12-16T12:31:49.142Z","stream":"Used Oil","side":"rec","key":"UO|VARINDER KUMAR KAPOOR|D-51,SPORTS AND SURGICAL COMPLEX, KAPURTHALA ROAD,","name":"VARINDER KUMAR KAPOOR","state":"Punjab","city":"Jalandhar","gst":"","item":"Used oil","old":551,"new":548,"delta":-3},
@@ -142,5 +141,6 @@
   {"at":"2026-12-17T12:31:49.041Z","stream":"Battery","side":"prod","key":"BAT|lithium|77","name":"HALONIX TECHNOLOGIES PVT LTD","state":"Uttaranchal","city":"Hariwar","gst":"05AACCH1914R1ZF","item":"Lithium","old":0.202607,"new":0,"delta":-0.202607},
   {"at":"2026-12-17T12:31:49.041Z","stream":"Battery","side":"prod","key":"BAT|nickel|77","name":"HALONIX TECHNOLOGIES PVT LTD","state":"Uttaranchal","city":"Hariwar","gst":"05AACCH1914R1ZF","item":"Nickel","old":5.454889,"new":0,"delta":-5.454889},
   {"at":"2026-12-17T12:31:49.041Z","stream":"Battery","side":"prod","key":"BAT|cobalt|77","name":"HALONIX TECHNOLOGIES PVT LTD","state":"Uttaranchal","city":"Hariwar","gst":"05AACCH1914R1ZF","item":"Cobalt","old":0.961841,"new":0,"delta":-0.961841}
- ]
+ ],
+ "gone": {}
 }

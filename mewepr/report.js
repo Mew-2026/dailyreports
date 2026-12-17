@@ -336,13 +336,13 @@
     const tg = merge(of(K.sec.target), who);
     const lostRec = merge(recLeft, who);
     const lostProd = merge(prodLeft, who);
-    const u = K.unit;
+    const u = K.unit, tgt = (v) => (v == null && K.noTarget ? K.noTarget : t3(v));
     const later = (r) => (K.cancelled || []).find((c) => c.madeAt && c.name === r.name && c.to?.name === r.to?.name && (r.parts || [r]).some((p) => p.item === c.item && Math.abs(Date.parse(p.at) - Date.parse(c.madeAt)) < 864e5 && Math.abs(p.delta - c.qty) < 0.0015));
     const T = { transfer: '', producer: '', recycler: '', pairs };
     T.transfer += blk(h3(1, `${K.word} transfer`, 'between companies') +
       table([...co('Recycler'), ...co('Producer', (r) => r.to), ...(K.transferCol ? [K.transferCol] : ic),
         { h: 'Recycler net available', num: true, v: (r) => t3(r.avail) },
-        { h: 'Producer target', num: true, v: (r) => t3(r.to?.target) },
+        { h: 'Producer target', num: true, v: (r) => (r.to ? tgt(r.to.target) : '–') },
         credit(`${K.word}s transferred`),
         ...(byDay.length ? [{ h: 'Matched by', html: true, v: (r) => (r.byDay ? '<span class="pill y nw">Adds up</span>' : '<span class="pill g nw">Exact</span>') }] : []),
         ...(pairs.some(later) ? [{ h: 'Cancelled later', html: true, v: (r) => { const c = later(r); return c ? `<span class="pill r nw">Cancelled ${atDate(c.at)}</span>` : '–'; } }] : [])], pairs,
@@ -358,8 +358,10 @@
       table([...co('Recycler'), ...ic, { h: 'Net available', num: true, v: (r) => t3(r.avail) }, credit('Transferred')], lostRec,
         { total: { label: 'Total', value: creditTotal(lostRec) }, empty: 'No untraceable transfers', group: { key: (r) => r.name + '|' + r.state, cols: 3 }, expand: xo(3) }) + hint(recNote));
     T.transfer += blk(H3(lostProd, 3, 'Untraceable transfer – producers', `${u} received, seller not matched`) +
-      table([...co('Producer'), ...ic, { h: 'Target', num: true, v: (r) => t3(r.target) }, credit('Received')], lostProd,
+      table([...co('Producer'), ...ic, { h: 'Target', num: true, v: (r) => tgt(r.target) }, credit('Received')], lostProd,
         { total: { label: 'Total', value: creditTotal(lostProd) }, empty: 'No untraceable purchases', group: { key: (r) => r.name + '|' + r.state, cols: 3 }, expand: xo(3) }) +
+      hint(K.noTarget && [...lostProd, ...pairs.map((p) => p.to)].some((p) => p && p.target == null) ? `“${K.noTarget}”: CPCB lists this producer with a target of 0.` : '') +
+      hint((K.relisted || []).map((c) => `${esc(c.name)} is back on the portal list with ${t3(c.value)} certificates received earlier. The date of that purchase is not known, so it is not counted as a transfer of this day.`).join(' ')) +
       hint(K.upNote && lostProd.some((c) => c.at < K.from) ? K.upNote : ''));
     // Cancelled transfers: this day's, then every one on record (always shown, so an old one can be looked up any day)
     const reg = K.cancelled || [], today = reg.filter((c) => atDate(c.at) === dmy(K.day));
@@ -937,7 +939,7 @@
 
     const C = creditReport((cr?.changes || []).filter((c) => c.section.startsWith('Used Oil')), cr?.runs || [], {
       sec: UO_SEC, from: UO_FROM, word: 'Certificate', unit: 'certificates', dp: [0, 6],
-      day: d, cancelled: await cancelledOf('Used Oil'),
+      day: d, cancelled: await cancelledOf('Used Oil'), noTarget: 'Not set', relisted: (cr?.relisted || []).filter((c) => c.section === UO_SEC.bought && c.value && (c.last == null || c.last === c.value)),
       yearCol: { h: 'Year', v: (r) => String(r.item).replace(/^Used oil /, ''), cls: 'sm' },
       fromNote: 'Producers’ certificates received are read from 8 Dec 2026 (about 4 pm IST) onwards; recycler sales before that cannot be matched to a buyer.',
       pairNote: 'CPCB does not publish who sold to whom: a pair is shown when a recycler’s certificates transferred and a producer’s certificates received rose by exactly the same amount on the same day.',
