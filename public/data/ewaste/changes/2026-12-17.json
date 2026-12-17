@@ -2,7 +2,8 @@
  "date": "2026-12-17",
  "runs": [
   {"at":"2026-12-16T19:22:53.487Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-16T21:42:22.323Z","count":8,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-16T21:42:22.323Z","count":8,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-17T04:40:12.007Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-16T19:22:53.487Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,62,624.433348","new":"2,62,675.593348"},
@@ -14,6 +15,11 @@
   {"at":"2026-12-16T21:42:22.323Z","section":"Dashboard","name":"Iron – Target Achieved","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Target Achieved","type":"VALUE CHANGED","old":"2,35,944.857409","new":"2,38,733.016206"},
   {"at":"2026-12-16T21:42:22.323Z","section":"Dashboard","name":"Gold – Target Achieved","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Gold|Target Achieved","type":"VALUE CHANGED","old":"0.103335","new":"0.105506"},
   {"at":"2026-12-16T21:42:22.323Z","section":"Dashboard","name":"Copper – Target Achieved","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Target Achieved","type":"VALUE CHANGED","old":"24,833.422439","new":"24,861.386197"},
-  {"at":"2026-12-16T21:42:22.323Z","section":"Dashboard","name":"Aluminium – Target Achieved","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Target Achieved","type":"VALUE CHANGED","old":"31,842.07671","new":"31,986.40064"}
+  {"at":"2026-12-16T21:42:22.323Z","section":"Dashboard","name":"Aluminium – Target Achieved","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Target Achieved","type":"VALUE CHANGED","old":"31,842.07671","new":"31,986.40064"},
+  {"at":"2026-12-17T04:40:12.007Z","section":"Dashboard","name":"Producer – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Applications Received","type":"VALUE CHANGED","old":"17,268","new":"17,269"},
+  {"at":"2026-12-17T04:40:12.007Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"495","new":"496"},
+  {"at":"2026-12-17T04:40:12.007Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,62,675.593348","new":"2,62,726.608348"},
+  {"at":"2026-12-17T04:40:12.007Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"3,03,763.199986","new":"3,03,814.214986"},
+  {"at":"2026-12-17T04:40:12.007Z","section":"Producer","name":"AMPHENOL FCI INDIA PRIVATE LIMITED","state":"Karnataka","city":"Bangalore","key":"REG|Producer|98666","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
  ]
 }

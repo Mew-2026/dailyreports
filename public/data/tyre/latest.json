@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-16T19:22:53.484Z",
+ "updatedAt": "2026-12-17T04:40:12.004Z",
  "metrics": [
   {"table":"Application Status","row":"Producer","col":"Applications Received","display":"456","value":456},
   {"table":"Application Status","row":"Producer – domestic (P1–P5)","col":"Applications Received","display":"178","value":178},
@@ -14,8 +14,8 @@
   {"table":"Application Status","row":"Producer – domestic (P1–P5)","col":"Registration Granted","display":"131","value":131},
   {"table":"Application Status","row":"Producer – imported (P6)","col":"Registration Granted","display":"231","value":231},
   {"table":"Application Status","row":"Recycler","col":"Applications Received","display":"881","value":881},
-  {"table":"Application Status","row":"Recycler","col":"In Process","display":"222","value":222},
-  {"table":"Application Status","row":"Recycler","col":"Incomplete","display":"39","value":39},
+  {"table":"Application Status","row":"Recycler","col":"In Process","display":"221","value":221},
+  {"table":"Application Status","row":"Recycler","col":"Incomplete","display":"40","value":40},
   {"table":"Application Status","row":"Recycler","col":"Registration Granted","display":"617","value":617},
   {"table":"Application Status","row":"Retreader","col":"Applications Received","display":"19","value":19},
   {"table":"Application Status","row":"Retreader","col":"In Process","display":"14","value":14},
@@ -762,7 +762,6 @@
   {"key":"REG|Recycler|13209","category":"Recycler","name":"SHIELDEDSTOCK CUSTOM WAREHOUSE PRIVATE LIMITED","address":"Survey No 49 4/B, 47, 49 4/A, 49/6 and 49/7, Takai Adoshi Road,Honad Khalapur Industrial Area , Tal","state":"Maharashtra","status":"In Process","date":"29-09-2026","dateLabel":"Received","cid":"CYE2J291V"},
   {"key":"REG|Recycler|13248","category":"Recycler","name":"SAI BABA ENTERPRISES","address":"3 KM Mil Stone, Indachhoi Road, Village Lehrian","state":"Haryana","status":"In Process","date":"17-11-2026","dateLabel":"Received","cid":"CR8KR7C30"},
   {"key":"REG|Recycler|13223","category":"Recycler","name":"SHREE RAM RUBBER INDUSTRIES","address":"C-4andC-5 INDUSTRIAL AREA BANMORE","state":"Madhya Pradesh","status":"In Process","date":"10-08-2026","dateLabel":"Received","cid":"CC5TCFM54"},
-  {"key":"REG|Recycler|13231","category":"Recycler","name":"ECORUBIX INDUSTRIES","address":"Plot No 8 C, Block No.66, Pipodara, Tal- Mangrol, District- Surat, Gujarat.","state":"Gujarat","status":"In Process","date":"02-11-2026","dateLabel":"Received","cid":"C6QS6EPQM"},
   {"key":"REG|Recycler|13257","category":"Recycler","name":"R N RUBBER INDUSTRIES","address":"D 32, UPSIDA, SIKANDARABAD INDUSTRIAL AREA, BULANDSHAHR, UTTAR PRADESH 203206","state":"Uttar Pradesh","status":"In Process","date":"01-08-2026","dateLabel":"Received","cid":"CHVHQD57C"},
   {"key":"REG|Recycler|13263","category":"Recycler","name":"INFINITY FUELS INDUSTRIES","address":"Gat No 231, Village Vadavali, Post Uchat, Tal Wada, Dist Palghar 421312","state":"Maharashtra","status":"In Process","date":"24-10-2026","dateLabel":"Received","cid":"C8AW01J7C"},
   {"key":"REG|Recycler|13253","category":"Recycler","name":"AMAZING INDUSTRIES","address":"Gut No. 250/251, Vadavali T. Poulbar, Post - Uchat","state":"Maharashtra","status":"In Process","date":"28-10-2026","dateLabel":"Received","cid":"CK3ZZ66D8"},
@@ -799,6 +798,7 @@
   {"key":"REG|Recycler|13227","category":"Recycler","name":"Balaji Green Energy / Mukesh Sundaram Devar","address":"Servery No 173 1 F and G Post Sapane Bk Palghar Wada Palghar","state":"Maharashtra","status":"Incomplete","date":"21-11-2026","dateLabel":"Received","cid":"C6169DNPE"},
   {"key":"REG|Recycler|13220","category":"Recycler","name":"MANAV GREEN ENERGY","address":"A 2/5, Manav Green Energy, Supa Pamer Industrial Park, Amber Enterprises India Ltd, Supa Pamer Indus","state":"Maharashtra","status":"Incomplete","date":"24-11-2026","dateLabel":"Received","cid":"CSY7ZAESF"},
   {"key":"REG|Recycler|13249","category":"Recycler","name":"ALLSCRAP 1 RECYCLE","address":"PLOT NO. 31, SARDAR IND PARK 3,, VEHLAL, Kadadara, Kadadara, Gandhinagar, GANDHINAGAR","state":"Gujarat","status":"Incomplete","date":"18-11-2026","dateLabel":"Received","cid":"CK65NQ8RK"},
+  {"key":"REG|Recycler|13231","category":"Recycler","name":"ECORUBIX INDUSTRIES","address":"Plot No 8 C, Block No.66, Pipodara, Tal- Mangrol, District- Surat, Gujarat.","state":"Gujarat","status":"Incomplete","date":"17-12-2026","dateLabel":"Received","cid":"C6QS6EPQM"},
   {"key":"REG|Recycler|13258","category":"Recycler","name":"SHRIKRUSHNA INDUSTRIES","address":"Gut No. 369, Village Ladsawangi, Tq. and Dist. Chh. Sambhajinagar, Maharashtra, 431001","state":"Maharashtra","status":"Incomplete","date":"20-11-2026","dateLabel":"Received","cid":"CTGGMCBRN"},
   {"key":"REG|Recycler|13288","category":"Recycler","name":"GATEWAY GREEN RESOURCES LLP","address":"Plot No.B-48 (E), Sinthalakuppam, Gummidipoondi Industrial Park, Gummidipoondi, Tiruvallur","state":"Tamil Nadu","status":"Incomplete","date":"18-11-2026","dateLabel":"Received","cid":"C4A1JF872"},
   {"key":"REG|Recycler|13240","category":"Recycler","name":"AEGIOS CERA LLP","address":"S.NO. 115/P2, N-H-8/A, VILLAGE - VAGHPAR","state":"Gujarat","status":"Incomplete","date":"23-11-2026","dateLabel":"Received","cid":"CHZ7GRECC"},
