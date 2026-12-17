@@ -265,3 +265,10 @@ body.solo .tabbar, body.solo .day { display: none; }
 .co-hint { margin: 1rem .2rem; }
 #company { padding-top: 1rem; }
 .stag, td.sm { white-space: nowrap !important; }
+
+/* record of portal checks */
+#checks { font-size: .82rem; margin-top: .35rem; }
+#checks summary { cursor: pointer; width: max-content; max-width: 100%; color: var(--muted); }
+#checks ul { list-style: none; margin: .5rem 0 0; padding: .6rem .8rem; max-height: 15rem; overflow: auto; background: #fff; border: 1px solid var(--rule); border-radius: .6rem; max-width: 34rem; }
+#checks li { padding: .15rem 0; }
+@media print { #checks { display: none; } }

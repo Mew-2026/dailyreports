@@ -12,9 +12,11 @@ const COOLDOWN_MS = 60_000;
 const PORTALS = STREAMS;
 let lastStart = 0;                                   // per instance; enough to stop accidental double clicks
 
+const istStamp = (at) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', dateStyle: 'short', timeStyle: 'short', hourCycle: 'h23' }).format(new Date(at));
 const istDay = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(d);
 import { toJson } from '../scripts/stream-core.mjs';
 import { buildGstIndex, GST_SOURCES, INDEX_PATH } from '../scripts/gst-index.mjs';
+import { CHECKS_PATH, checkRecord, addCheck, logText } from '../scripts/check-log.mjs';
 import { fetchNews, buildNewsUpdate, NEWS_DIR } from '../scripts/news.mjs';
 const SUMMARIES_PATH = `${NEWS_DIR}/summaries.json`;
 
@@ -39,6 +41,15 @@ async function gh(pathPart, { method = 'GET', body, raw = false } = {}) {
   return raw ? JSON.parse(await res.text()) : res.json();
 }
 const repoFile = (p, sha) => gh(`contents/${p}?ref=${sha}`, { raw: true });
+
+// a check that failed completely still leaves a record (nothing else is written)
+async function recordFailure(rec) {
+  const head = (await gh(`git/ref/heads/${BRANCH}`)).object.sha;
+  const content = logText(addCheck(await repoFile(CHECKS_PATH, head), rec));
+  const tree = await gh('git/trees', { method: 'POST', body: { base_tree: (await gh(`git/commits/${head}`)).tree.sha, tree: [{ path: CHECKS_PATH, mode: '100644', type: 'blob', content }] } });
+  const commit = await gh('git/commits', { method: 'POST', body: { message: `Portal check failed ${istStamp(rec.at)} IST`, tree: tree.sha, parents: [head] } });
+  await gh(`git/refs/heads/${BRANCH}`, { method: 'PATCH', body: { sha: commit.sha, force: false } });
+}
 
 async function checkNews(head) {
   const [fetched, posts, seen] = await Promise.all([fetchNews(), repoFile(`${NEWS_DIR}/posts.json`, head), repoFile(`${NEWS_DIR}/seen.json`, head)]);
@@ -66,14 +77,18 @@ export default async function handler(req, res) {
   if (!TOKEN) return res.status(500).json({ ok: false, error: 'GITHUB_TOKEN is not set in Vercel' });
   if (Date.now() - lastStart < COOLDOWN_MS) return res.status(429).json({ ok: false, error: 'A check just ran - try again in a minute' });
   lastStart = Date.now();
+  const startedAt = new Date().toISOString();
+  // who started it: Vercel's timer, GitHub's backup timer (curl) or the button on the site
+  const source = cron ? 'timer' : /^curl/i.test(req.headers['user-agent'] || '') ? 'backup' : 'button';
+  const portals = {};
 
   try {
     const head = (await gh(`git/ref/heads/${BRANCH}`)).object.sha;
     const newsJob = checkNews(head).catch((e) => ({ error: e.message }));   // EPR updates blog, alongside the portals
     const results = await Promise.all(PORTALS.map((p) => checkPortal(p, head, cron ? 'scheduled' : 'manual').then((x) => ({ p, ...x }), (e) => ({ p, error: e.message }))));
+    for (const x of results) if (x.error) portals[x.p.id] = { ok: false, error: x.error };
     if (results.every((x) => x.error)) throw new Error(results.map((x) => `${x.p.name}: ${x.error}`).join('; '));
 
-    const portals = {};
     const tree = [];
     let changes = 0, checkedAt = '', publishedAt = '';
     for (const x of results) {
@@ -133,6 +148,12 @@ export default async function handler(req, res) {
       }
     } catch (e) { portals.plasticCapacity = { ok: false, error: e.message }; }
     const summary ={ ok: true, checkedAt, changes, newsAdded, portals };
+    // every check is written down, also when nothing changed; "published" still means new data
+    const published = tree.length > 0;
+    try {
+      const log = await repoFile(CHECKS_PATH, head);
+      tree.push({ path: CHECKS_PATH, mode: '100644', type: 'blob', content: logText(addCheck(log, checkRecord({ at: checkedAt, source, portals, changes }))) });
+    } catch (e) { portals.checkLog = { ok: false, error: e.message }; }        // never lose new data over the log
     if (!tree.length) return res.status(200).json({ ...summary, published: false });
 
     // one commit with all changed files
@@ -144,10 +165,9 @@ export default async function handler(req, res) {
     }));
     const baseTree = (await gh(`git/commits/${head}`)).tree.sha;
     const newTree = await gh('git/trees', { method: 'POST', body: { base_tree: baseTree, tree } });
-    const stamp = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', dateStyle: 'short', timeStyle: 'short', hourCycle: 'h23' }).format(new Date(checkedAt));
     const commit = await gh('git/commits', {
       method: 'POST',
-      body: { message: `Portal data refresh ${stamp} IST (${cron ? 'scheduled, Vercel' : 'manual, from website'})${newsAdded ? `, ${newsAdded} new EPR update(s)` : ''}`, tree: newTree.sha, parents: [head] },
+      body: { message: `${published ? 'Portal data refresh' : 'Portal check, nothing new'} ${istStamp(checkedAt)} IST (${{ timer: 'scheduled, Vercel', backup: 'backup timer, GitHub', button: 'manual, from website' }[source]})${newsAdded ? `, ${newsAdded} new EPR update(s)` : ''}`, tree: newTree.sha, parents: [head] },
     });
     try {
       await gh(`git/refs/heads/${BRANCH}`, { method: 'PATCH', body: { sha: commit.sha, force: false } });
@@ -155,9 +175,10 @@ export default async function handler(req, res) {
       if (e.status === 422) return res.status(409).json({ ok: false, error: 'The data was updated by another check at the same moment - try again' });
       throw e;
     }
-    return res.status(200).json({ ...summary, published: true, publishedAt });
+    return res.status(200).json({ ...summary, published, publishedAt });
   } catch (e) {
     lastStart = 0;
+    await recordFailure(checkRecord({ at: startedAt, source, portals, error: e.message })).catch(() => {});
     return res.status(502).json({ ok: false, error: e.message });
   }
 }

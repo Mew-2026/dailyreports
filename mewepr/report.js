@@ -139,6 +139,32 @@
 
   // ---- state ----
   let days = [];
+  // ---- record of every portal check (newest first), including quiet and failed ones ----
+  let CHECKS = [];
+  const PAGE_PORTALS = { battery: ['battery', 'credits'], oil: ['usedOil', 'credits'], ewaste: ['ewaste'] };
+  // what went wrong for one page in a check ('' = all its portals were read)
+  const checkFault = (c, pg) => {
+    const ids = PAGE_PORTALS[pg] || [];
+    const bad = ids.map((id) => c.errors?.[id]).filter(Boolean);
+    if (!c.ok) return bad[0] || c.error || 'the check failed';
+    const own = pg === 'oil' ? 'Used Oil' : 'Battery';      // the credits check reads both; only this page's part counts
+    if (ids.includes('credits')) bad.push(...(c.warnings?.credits || []).filter((w) => w.startsWith(own)));
+    return bad.join('; ');
+  };
+  const lastGood = () => CHECKS.find((c) => !checkFault(c, page))?.at || last;
+  function checksLine() {
+    const P = PAGE_PORTALS[page], el = $('checks');
+    const list = P ? CHECKS.filter((c) => dmy(day) === atDate(c.at)) : [];
+    el.hidden = !list.length;
+    if (!list.length) { el.innerHTML = ''; return; }
+    const bad = list.filter((c) => checkFault(c, page)).length;
+    const was = el.querySelector('details')?.open;
+    const BY = { timer: 'automatic', backup: 'backup timer', button: 'button on the site' };
+    el.innerHTML = `<details${was ? ' open' : ''}><summary>${list.length} portal check${list.length > 1 ? 's' : ''} recorded this day${bad ? ` · <b class="down">${bad} with a problem</b>` : ''}</summary><ul>${list.map((c) => {
+      const f = checkFault(c, page);
+      return `<li><b>${atTime(c.at)}</b> ${f ? `<span class="down">not read: ${esc(f)}</span>` : c.changes ? `${c.changes} change${c.changes > 1 ? 's' : ''} across all portals` : 'nothing new'} <span class="muted">${BY[c.source] || ''}</span></li>`;
+    }).join('')}</ul></details>`;
+  }
   let day = null;
   let metal = 'All';
 
@@ -155,6 +181,7 @@
     }
     for (const h of hists) for (const d of Object.keys(h || {})) set.add(d);
     days = [...set].sort().reverse();
+    CHECKS = (await get('/data/checks.json'))?.checks || [];
     return last;
   }
 
@@ -790,7 +817,7 @@
   let last = null;
   let ticket = 0;
 
-  const sub = () => `${longDay(day)}${last ? ` · last portal check ${atTime(last)} IST${atDate(last) !== dmy(day) ? ` on ${atDate(last)}` : ''}` : ''}`;
+  const sub = () => { const g = lastGood(); return `${longDay(day)}${g ? ` · last portal check ${atTime(g)} IST${atDate(g) !== dmy(day) ? ` on ${atDate(g)}` : ''}` : ''}`; };
   async function show() {
     const my = ++ticket;
     const i = days.indexOf(day);
@@ -805,6 +832,7 @@
     $('title').textContent = P.solo ? 'Company search' : `${P.label} · ${dmy(day)}`;
     $('crumb').textContent = P.solo ? P.label : `${P.label} · ${TL}`;
     $('sub').textContent = P.solo ? 'One company across the E-Waste, Battery and Used Oil portals' : sub();
+    checksLine();
     for (const k of Object.keys(PAGES)) $(k).hidden = k !== page;
     document.querySelectorAll('#tabs a').forEach((a) => { a.href = `${P.path}/${a.dataset.tab}#${day}`; a.setAttribute('aria-selected', String(a.dataset.tab === tab)); });
     document.querySelectorAll('.side-nav a').forEach((a) => a.setAttribute('aria-current', a.dataset.page === page ? 'page' : 'false'));
@@ -940,7 +968,12 @@
         const idx = await Promise.all(['/data/credits/index.json', '/data/index.json', '/data/ewaste/index.json', '/data/battery/index.json']
           .map((u) => fetch(u, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null)));
         const latest = idx.reduce((m, i) => (i?.lastRun?.at && (!m || i.lastRun.at > m) ? i.lastRun.at : m), null);
-        if (!latest || (last && latest <= last)) return;
+        if (!latest || (last && latest <= last)) {
+          // no new data: only the time of the last check moves
+          const log = await fetch('/data/checks.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+          if (log?.checks) { CHECKS = log.checks; if (!PAGES[page].solo) { $('sub').textContent = sub(); checksLine(); } }
+          return;
+        }
         // keep what the reader has open: scroll, metal-wise toggles, expanded companies
         const y = scrollY;
         const onNewest = day === days[0];
