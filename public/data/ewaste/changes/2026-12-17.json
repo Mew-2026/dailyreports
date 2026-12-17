@@ -4,7 +4,8 @@
   {"at":"2026-12-16T19:22:53.487Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-16T21:42:22.323Z","count":8,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-17T04:40:12.007Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-17T05:47:14.945Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-17T05:47:14.945Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-17T05:56:24.287Z","count":3,"baseline":false,"warnings":[],"source":"manual"}
  ],
  "changes": [
   {"at":"2026-12-16T19:22:53.487Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,62,624.433348","new":"2,62,675.593348"},
@@ -26,6 +27,9 @@
   {"at":"2026-12-17T05:47:14.945Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"496","new":"470"},
   {"at":"2026-12-17T05:47:14.945Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,62,726.608348","new":"2,63,262.728348"},
   {"at":"2026-12-17T05:47:14.945Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"3,03,814.214986","new":"3,04,350.334986"},
-  {"at":"2026-12-17T05:47:14.945Z","section":"Producer","name":"UPS SCS INDIA PVT LTD","state":"Maharashtra","city":"Mumbai","key":"REG|Producer|98673","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
+  {"at":"2026-12-17T05:47:14.945Z","section":"Producer","name":"UPS SCS INDIA PVT LTD","state":"Maharashtra","city":"Mumbai","key":"REG|Producer|98673","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
+  {"at":"2026-12-17T05:56:24.287Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"470","new":"461"},
+  {"at":"2026-12-17T05:56:24.287Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,63,262.728348","new":"2,63,349.328348"},
+  {"at":"2026-12-17T05:56:24.287Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"3,04,350.334986","new":"3,04,436.934986"}
  ]
 }
