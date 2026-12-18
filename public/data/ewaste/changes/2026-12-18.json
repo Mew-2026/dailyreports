@@ -10,7 +10,8 @@
   {"at":"2026-12-18T08:18:57.011Z","count":10,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-18T08:56:51.991Z","count":14,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-18T10:07:33.996Z","count":21,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-18T11:05:53.976Z","count":16,"baseline":false,"warnings":[],"source":"manual"}
+  {"at":"2026-12-18T11:05:53.976Z","count":16,"baseline":false,"warnings":[],"source":"manual"},
+  {"at":"2026-12-18T12:21:58.271Z","count":5,"baseline":false,"warnings":[],"source":"manual"}
  ],
  "changes": [
   {"at":"2026-12-17T21:42:21.933Z","section":"Dashboard","name":"Producer – Registration Granted","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Registration Granted","type":"VALUE CHANGED","old":"14,631","new":"14,709"},
@@ -110,6 +111,11 @@
   {"at":"2026-12-18T11:05:53.976Z","section":"Producer","name":"JAGDAMBA ENTERPRISES","state":"Delhi","city":"Central Delhi","key":"REG|Producer|95229","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB","address":"4874/316, THIRD, SAI MARKET, PHATAK NAMAK, HAUZ QAZI,DELHI, Central Delhi, Delhi, 110006 Delhi"},
   {"at":"2026-12-18T11:05:53.976Z","section":"Producer","name":"PIECO INDIA ENGINEERING COMPANY PVT LTD","state":"Delhi","city":"West Delhi","key":"REG|Producer|98507","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB","address":"First Floor, 36A, DLF Industrial Area, Najafgarh Road, Kirti Nagar, New Delhi"},
   {"at":"2026-12-18T11:05:53.976Z","section":"Producer","name":"Shoppers Hub PNQ","state":"Maharashtra","city":"Pune","key":"REG|Producer|98685","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB","address":"1st Floor, A2-103, Shree Parshwa Nagar Society, Near VIIT College, Kondhwa Budruk Pune, Pune, Maharashtra, 411048 Pune"},
-  {"at":"2026-12-18T11:05:53.976Z","section":"Producer","name":"SIKORA INDIA PRIVATE LIMITED","state":"Delhi","city":"West Delhi","key":"REG|Producer|97362","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB","address":"4B/27, II FLOOR, TILAK NAGAR NEW DELHI"}
+  {"at":"2026-12-18T11:05:53.976Z","section":"Producer","name":"SIKORA INDIA PRIVATE LIMITED","state":"Delhi","city":"West Delhi","key":"REG|Producer|97362","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB","address":"4B/27, II FLOOR, TILAK NAGAR NEW DELHI"},
+  {"at":"2026-12-18T12:21:58.271Z","section":"Dashboard","name":"Producer – Pending at Applicant","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Pending at Applicant","type":"VALUE CHANGED","old":"1,141","new":"1,140"},
+  {"at":"2026-12-18T12:21:58.271Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"453","new":"454"},
+  {"at":"2026-12-18T12:21:58.271Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,66,200.389968","new":"2,66,369.449968"},
+  {"at":"2026-12-18T12:21:58.271Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"3,05,577.617278","new":"3,05,746.677278"},
+  {"at":"2026-12-18T12:21:58.271Z","section":"Producer","name":"VERSIL PUMPS LLP","state":"Gujarat","city":"Rajkot","key":"REG|Producer|96917","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB","address":"Survey no.51p\\56 (Old Survey no. 26/1 Paiki – 1, Village: Virva, Taluka: Lodhika, District: Rajkot Gujarat – 360311 LODHIKA"}
  ]
 }

@@ -1,4 +1,4 @@
-{"upTo":"2026-12-18T11:05:53.973Z","gaps":[],"from":{"Producer":"2026-12-07T05:53:31.813Z","RVSF":"2026-12-07T05:53:31.813Z","Bulk Consumer":"2026-12-07T05:53:31.813Z"},
+{"upTo":"2026-12-18T12:21:58.268Z","gaps":[],"from":{"Producer":"2026-12-07T05:53:31.813Z","RVSF":"2026-12-07T05:53:31.813Z","Bulk Consumer":"2026-12-07T05:53:31.813Z"},
 "metrics":{
 "Application Status|Producer|Applications Received":[["2026-12-07T05:53:31.813Z",24]],
 "Application Status|Producer|In Process":[["2026-12-07T05:53:31.813Z",7],["2026-12-14T10:07:33.841Z",3]],
@@ -10,8 +10,8 @@
 "Application Status|RVSF|Incomplete":[["2026-12-07T05:53:31.813Z",6],["2026-12-08T10:07:32.887Z",7],["2026-12-08T11:17:11.822Z",8],["2026-12-09T10:07:34.231Z",7],["2026-12-10T08:56:52.150Z",6],["2026-12-16T11:17:12.976Z",5],["2026-12-18T05:47:14.071Z",6],["2026-12-18T11:05:53.973Z",5]],
 "Application Status|RVSF|Granted":[["2026-12-07T05:53:31.813Z",16]],
 "Application Status|RVSF|Rejected":[["2026-12-07T05:53:31.813Z",0]],
-"Application Status|Bulk Consumer|Applications Received":[["2026-12-07T05:53:31.813Z",1],["2026-12-12T04:40:11.941Z",2]],
-"Application Status|Bulk Consumer|In Process":[["2026-12-07T05:53:31.813Z",1],["2026-12-12T04:40:11.941Z",2]],
+"Application Status|Bulk Consumer|Applications Received":[["2026-12-07T05:53:31.813Z",1],["2026-12-12T04:40:11.941Z",2],["2026-12-18T12:21:58.268Z",3]],
+"Application Status|Bulk Consumer|In Process":[["2026-12-07T05:53:31.813Z",1],["2026-12-12T04:40:11.941Z",2],["2026-12-18T12:21:58.268Z",3]],
 "Application Status|Bulk Consumer|Incomplete":[["2026-12-07T05:53:31.813Z",0]],
 "Application Status|Bulk Consumer|Granted":[["2026-12-07T05:53:31.813Z",0]],
 "Application Status|Bulk Consumer|Rejected":[["2026-12-07T05:53:31.813Z",0]]
@@ -27,5 +27,6 @@
 "REG|Producer|TATA MOTORS LIMITED|2ND FLOOR, BOMBAY HOUSE,24 HOMI MODY STREET, FORT, MUMBAI400001, MAHARASHTRA, INDIA":{"s":"Producer","n":"TATA MOTORS LIMITED","st":"Maharashtra","h":[["2026-12-07T05:53:31.813Z",{"stage":"In Process","date":"25-03-2026","name":"TATA MOTORS LIMITED","address":"2nd Floor, Bombay House,24 Homi Mody Street, Fort, Mumbai400001, Maharashtra, India","state":"Maharashtra","gst":"27AAACT2727Q1ZW"}],["2026-12-14T10:07:33.841Z",{"stage":"Granted"}]]},
 "REG|Producer|TATA MOTORS PASSENGER VEHICLES LIMITED|1ST FLOOR, BOMBAY HOUSE, BOMBAY HOUSE, 24, HOMI MODY STREET, MUMBAI, MUMBAI, MAHARASHTRA, 400001":{"s":"Producer","n":"TATA MOTORS PASSENGER VEHICLES LIMITED","st":"Maharashtra","h":[["2026-12-07T05:53:31.813Z",{"stage":"In Process","date":"08-06-2026","name":"TATA MOTORS PASSENGER VEHICLES LIMITED","address":"1st floor, Bombay House, Bombay House, 24, Homi Mody Street, Mumbai, Mumbai, Maharashtra, 400001","state":"Maharashtra"}],["2026-12-14T10:07:33.841Z",{"stage":"Granted"}]]},
 "REG|Producer|HONDA MOTORCYCLE & SCOOTER INDIA PVT. LTD.|PLOT NO 1 AND 2, HONDA MOTORCYCLE AND SCOOTER INDIA PVT LTD,SECTOR 3, IMT MANESAR, GURGAON, HARYANA, 122051":{"s":"Producer","n":"HONDA MOTORCYCLE & SCOOTER INDIA PVT. LTD.","st":"Haryana","h":[["2026-12-07T05:53:31.813Z",{"stage":"In Process","date":"27-07-2026","name":"HONDA MOTORCYCLE & SCOOTER INDIA PVT. LTD.","address":"Plot No 1 and 2, Honda Motorcycle and Scooter India Pvt Ltd,Sector 3, IMT Manesar, Gurgaon, Haryana, 122051","state":"Haryana"}],["2026-12-14T10:07:33.841Z",{"stage":"Granted"}]]},
-"REG|RVSF|WORTECH ENGINEERS PRIVATE LIMITED|SURVEY NO. 4278,4062, VILLAGE GOPAL NAGAR, MADHORAJPURA, JAIPUR":{"s":"RVSF","n":"WORTECH ENGINEERS PRIVATE LIMITED","st":"Rajasthan","h":[["2026-12-07T05:53:31.813Z",{"stage":"Incomplete","date":"10-04-2026","name":"WORTECH ENGINEERS PRIVATE LIMITED","address":"SURVEY NO. 4278,4062, VILLAGE GOPAL NAGAR, MADHORAJPURA, JAIPUR","state":"Rajasthan"}],["2026-12-18T11:05:53.973Z",{"stage":"In Process"}]]}
+"REG|RVSF|WORTECH ENGINEERS PRIVATE LIMITED|SURVEY NO. 4278,4062, VILLAGE GOPAL NAGAR, MADHORAJPURA, JAIPUR":{"s":"RVSF","n":"WORTECH ENGINEERS PRIVATE LIMITED","st":"Rajasthan","h":[["2026-12-07T05:53:31.813Z",{"stage":"Incomplete","date":"10-04-2026","name":"WORTECH ENGINEERS PRIVATE LIMITED","address":"SURVEY NO. 4278,4062, VILLAGE GOPAL NAGAR, MADHORAJPURA, JAIPUR","state":"Rajasthan"}],["2026-12-18T11:05:53.973Z",{"stage":"In Process"}]]},
+"REG|Bulk Consumer|WICKEDRIDE ADVENTURE SERVICES PRIVATE LIMITED|ABHAYA HEIGHTS, NO.11 , SERVICE ROAD, J.P. NAGAR, 3RD PHASE, BANERGHATTA ROAD, JP NAGAR III PHASE, BANGALORE, BANGALORE SOUTH, KARNATAKA, INDIA, 560078":{"s":"Bulk Consumer","n":"WICKEDRIDE ADVENTURE SERVICES PRIVATE LIMITED","st":"Karnataka","h":[["2026-12-18T12:21:58.268Z",{"stage":"In Process","date":"18-12-2026","name":"WICKEDRIDE ADVENTURE SERVICES PRIVATE LIMITED","address":"ABHAYA HEIGHTS, NO.11 , SERVICE ROAD, J.P. NAGAR, 3RD PHASE, BANERGHATTA ROAD, JP NAGAR III PHASE, BANGALORE, BANGALORE SOUTH, KARNATAKA, INDIA, 560078","state":"Karnataka"}]]}
 }}
