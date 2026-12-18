@@ -12,7 +12,8 @@
   {"at":"2026-12-18T11:05:53.973Z","count":4,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-18T11:12:18.424Z","count":2,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-18T11:17:12.913Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-18T11:36:42.894Z","count":4,"baseline":false,"warnings":[],"source":"manual"}
+  {"at":"2026-12-18T11:36:42.894Z","count":4,"baseline":false,"warnings":[],"source":"manual"},
+  {"at":"2026-12-18T11:39:17.737Z","count":7,"baseline":false,"warnings":[],"source":"manual"}
  ],
  "changes": [
   {"at":"2026-12-18T04:40:12.191Z","section":"Dashboard","name":"FY 2026-2027 – Generated – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – domestic","type":"VALUE CHANGED","old":"1614501.71","new":"1614696.795"},
@@ -55,6 +56,13 @@
   {"at":"2026-12-18T11:36:42.894Z","section":"Dashboard","name":"FY 2026-2027 – Generated – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – domestic","type":"VALUE CHANGED","old":"1620897.76","new":"1620935.322"},
   {"at":"2026-12-18T11:36:42.894Z","section":"Dashboard","name":"FY 2026-2027 – Generated – imported","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – imported","type":"VALUE CHANGED","old":"495733.029","new":"495767.98"},
   {"at":"2026-12-18T11:36:42.894Z","section":"Dashboard","name":"FY 2026-2027 – Available – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – domestic","type":"VALUE CHANGED","old":"912444.755","new":"912482.317"},
-  {"at":"2026-12-18T11:36:42.894Z","section":"Dashboard","name":"FY 2026-2027 – Available – imported","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – imported","type":"VALUE CHANGED","old":"416822.789","new":"416857.74"}
+  {"at":"2026-12-18T11:36:42.894Z","section":"Dashboard","name":"FY 2026-2027 – Available – imported","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – imported","type":"VALUE CHANGED","old":"416822.789","new":"416857.74"},
+  {"at":"2026-12-18T11:39:17.737Z","section":"Dashboard","name":"Producer – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Applications Received","type":"VALUE CHANGED","old":"458","new":"459"},
+  {"at":"2026-12-18T11:39:17.737Z","section":"Dashboard","name":"Producer – imported (P6) – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer – imported (P6)|Applications Received","type":"VALUE CHANGED","old":"279","new":"280"},
+  {"at":"2026-12-18T11:39:17.737Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"35","new":"36"},
+  {"at":"2026-12-18T11:39:17.737Z","section":"Dashboard","name":"Producer – imported (P6) – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer – imported (P6)|Incomplete","type":"VALUE CHANGED","old":"21","new":"22"},
+  {"at":"2026-12-18T11:39:17.737Z","section":"Dashboard","name":"FY 2026-2027 – Generated – imported","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – imported","type":"VALUE CHANGED","old":"495767.98","new":"495802.238"},
+  {"at":"2026-12-18T11:39:17.737Z","section":"Dashboard","name":"FY 2026-2027 – Available – imported","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – imported","type":"VALUE CHANGED","old":"416857.74","new":"416891.998"},
+  {"at":"2026-12-18T11:39:17.737Z","section":"Producer","name":"Sumathi Rubbercrafts","state":"Tamil Nadu","city":"","key":"REG|Producer|13554","type":"NEW ENTRY","old":"","new":"Status: Incomplete | Received 18-12-2026 | Imported (P6)","status":"Incomplete"}
  ]
 }
