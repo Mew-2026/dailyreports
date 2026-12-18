@@ -146,7 +146,8 @@
   {"at":"2026-12-18T07:00:32.923Z","stream":"Battery","side":"rec","key":"BATR|lead|2864","name":"SHREE MAHAVEER INDUSTRIES","state":"Rajasthan","city":"Parabatpura Industrial Area","gst":"","item":"Lead","old":3903,"new":4703,"delta":800},
   {"at":"2026-12-18T07:00:32.923Z","stream":"Battery","side":"prod","key":"BAT|manganese|77","name":"HALONIX TECHNOLOGIES PVT LTD","state":"Uttaranchal","city":"Hariwar","gst":"05AACCH1914R1ZF","item":"Manganese","old":5.243311,"new":0.943311,"delta":-4.3},
   {"at":"2026-12-18T08:56:51.998Z","stream":"Battery","side":"prod","key":"BAT|iron|77","name":"HALONIX TECHNOLOGIES PVT LTD","state":"Uttaranchal","city":"Hariwar","gst":"05AACCH1914R1ZF","item":"Iron","old":7.539894,"new":7.534873,"delta":-0.005021},
-  {"at":"2026-12-18T08:56:51.998Z","stream":"Battery","side":"prod","key":"BAT|manganese|77","name":"HALONIX TECHNOLOGIES PVT LTD","state":"Uttaranchal","city":"Hariwar","gst":"05AACCH1914R1ZF","item":"Manganese","old":0.943311,"new":0,"delta":-0.943311}
+  {"at":"2026-12-18T08:56:51.998Z","stream":"Battery","side":"prod","key":"BAT|manganese|77","name":"HALONIX TECHNOLOGIES PVT LTD","state":"Uttaranchal","city":"Hariwar","gst":"05AACCH1914R1ZF","item":"Manganese","old":0.943311,"new":0,"delta":-0.943311},
+  {"at":"2026-12-18T10:07:33.998Z","stream":"Battery","side":"prod","key":"BAT|iron|77","name":"HALONIX TECHNOLOGIES PVT LTD","state":"Uttaranchal","city":"Hariwar","gst":"05AACCH1914R1ZF","item":"Iron","old":7.534873,"new":1.810721,"delta":-5.724152}
  ],
  "gone": {}
 }

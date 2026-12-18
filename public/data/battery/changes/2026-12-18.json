@@ -5,7 +5,8 @@
   {"at":"2026-12-18T07:00:32.916Z","count":3,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-18T07:10:00.907Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-18T08:18:57.008Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-18T08:56:51.987Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-18T08:56:51.987Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-18T10:07:33.993Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-18T07:00:32.916Z","section":"Dashboard","name":"Lead – Credits Procured (t)","state":"EPR Targets","city":"","key":"METRIC|EPR Targets|Lead|Credits Procured (t)","type":"VALUE CHANGED","old":"1654259.459","new":"1655059.459"},
@@ -18,6 +19,9 @@
   {"at":"2026-12-18T08:18:57.008Z","section":"Dashboard","name":"Lead – Credits Generated (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lead|Credits Generated (t)","type":"VALUE CHANGED","old":"2502772.343","new":"2507697.343"},
   {"at":"2026-12-18T08:18:57.008Z","section":"Dashboard","name":"Lead – Credits Available (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lead|Credits Available (t)","type":"VALUE CHANGED","old":"847712.884","new":"852637.884"},
   {"at":"2026-12-18T08:56:51.987Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"228","new":"229"},
-  {"at":"2026-12-18T08:56:51.987Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1295","new":"1294"}
+  {"at":"2026-12-18T08:56:51.987Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1295","new":"1294"},
+  {"at":"2026-12-18T10:07:33.993Z","section":"Dashboard","name":"Producer – Total Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Total Received","type":"VALUE CHANGED","old":"7022","new":"7024"},
+  {"at":"2026-12-18T10:07:33.993Z","section":"Dashboard","name":"Producer – In-Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In-Process","type":"VALUE CHANGED","old":"229","new":"233"},
+  {"at":"2026-12-18T10:07:33.993Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"1294","new":"1292"}
  ]
 }
