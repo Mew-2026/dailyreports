@@ -448,7 +448,7 @@
 
   // ---- E-Waste: full list of registered companies, with search and filters ----
   const capOf = (info) => { const m = String(info || '').match(/Capacity ([0-9][0-9,.]*) MTA/); return m ? +m[1].replace(/,/g, '') : null; };
-  const dirBlock = (cats, title) => blk(`<h3><span class="n">≡</span>${esc(title)}<span class="note">every company on the CPCB portal list, refreshed hourly</span></h3><div class="dir" data-cats="${cats.join(',')}"><div class="na">Loading the list…</div></div>`);
+  const dirBlock = (cats, title) => blk(`<h3><span class="n">≡</span>${esc(title)}<span class="note">every company on the CPCB portal list, refreshed hourly</span></h3><div class="dir" data-cats="${cats.join(',')}"><div class="na ld">Loading the list…</div></div>`);
   const STATUS_ORDER = ['Authorized', 'Pending at CPCB', 'Pending at Applicant'];
   let dirObs = null;
   function initDirs() {
@@ -457,7 +457,7 @@
     document.querySelectorAll('.dir:not([data-ready])').forEach((el) => dirObs.observe(el));
   }
   // Battery: the 100 producers with the most credits still to buy (target minus credits received, metal by metal, all registrations of a company together)
-  const topBlock = () => G('Top buyers') + blk(`${h3('≡', 'Most credits still to buy', metal === 'All' ? 'top 100 producers, all metals, figures now' : `top 100 producers, ${metal}, figures now`)}<div class="dir" data-top="${esc(metal)}"><div class="na">Loading the list…</div></div>`);
+  const topBlock = () => G('Top buyers') + blk(`${h3('≡', 'Most credits still to buy', metal === 'All' ? 'top 100 producers, all metals, figures now' : `top 100 producers, ${metal}, figures now`)}<div class="dir" data-top="${esc(metal)}"><div class="na ld">Loading the list…</div></div>`);
   function topBuyers(all, m) {
     const tight = (n) => nkey(n).replace(/ /g, '');
     // one GST number under two company names: only the one with the larger target counts
@@ -621,7 +621,7 @@
       $('coq').oninput = (e) => { clearTimeout(tq); tq = setTimeout(() => (coKey ? coSuggest(e.target.value) : coListDraw?.(e.target.value)), 120); };
       $('coq').onkeydown = (e) => { if (e.key === 'Enter') { const a = $('cores').querySelector('a') || (!coKey && $('coprof').querySelector('tbody a')); if (a) { e.preventDefault(); a.click(); } } };
     }
-    $('cores').innerHTML = '<div class="na">Loading the company lists…</div>';
+    $('cores').innerHTML = '<div class="na ld">Loading the company lists…</div>';
     const idx = await companyIndex();
     $('cores').innerHTML = '';
     if (coKey) await coProfile(coKey);
@@ -865,7 +865,7 @@
     const can = (await cancelledOf()).filter((c) => nkey(c.name) === key || (c.to && nkey(c.to.name) === key));
     if (COIDX.find((x) => x.key === coKey) !== e) return;   // another company was opened meanwhile
     if (can.length) h += G('Cancelled transfers') + h3(n++, 'Cancelled transfers', 'as seller or buyer') + cancelTable(can, { metal: can.some((c) => c.stream === 'Battery'), portal: true });
-    h += G('History') + `<div id="cohist"><div class="na">Loading the change history…</div></div>`;
+    h += G('History') + `<div id="cohist"><div class="na ld">Loading the change history…</div></div>`;
     $('coprof').innerHTML = `<p class="co-back"><a href="/company" data-nav>← Search another company</a></p><div id="cocontact"></div>` + h;
     coContact(key);
     const hist = await companyHistory(key);
@@ -1107,7 +1107,7 @@
     checksLine();
     for (const k of Object.keys(PAGES)) $(k).hidden = k !== page;
     document.querySelectorAll('#tabs a').forEach((a) => { a.href = `${P.path}/${a.dataset.tab}#${day}`; a.setAttribute('aria-selected', String(a.dataset.tab === tab)); });
-    document.querySelectorAll('.side-nav a').forEach((a) => a.setAttribute('aria-current', a.dataset.page === page ? 'page' : 'false'));
+    document.querySelectorAll('.side-nav a, .bnav a').forEach((a) => a.setAttribute('aria-current', a.dataset.page === page ? 'page' : 'false'));
     const want = addr();
     if (location.pathname + location.search + location.hash !== want) history.replaceState(null, '', want);
     document.documentElement.classList.add('busy');
@@ -1142,6 +1142,14 @@
     document.querySelectorAll('#tabs a').forEach((a) => a.setAttribute('aria-selected', String(a.dataset.tab === tab)));
     document.querySelectorAll(`#${page} .pane`).forEach((p) => { p.hidden = p.dataset.tab !== tab; });
   }
+  // back-to-top button (phones and long pages); Esc closes the menu
+  const upBtn = Object.assign(document.createElement('button'), { type: 'button', className: 'to-top', innerHTML: '↑', title: 'Back to top' });
+  upBtn.setAttribute('aria-label', 'Back to top');
+  upBtn.onclick = () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  document.body.append(upBtn);
+  let upT = 0;
+  addEventListener('scroll', () => { if (upT) return; upT = requestAnimationFrame(() => { upT = 0; upBtn.classList.toggle('show', scrollY > innerHeight * 1.2); }); }, { passive: true });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { setMenu(false); $('menu').focus(); } });
   function setMenu(open) {
     document.body.classList.toggle('menu-open', open);
     $('menu').setAttribute('aria-expanded', String(open));
