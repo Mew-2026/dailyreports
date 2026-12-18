@@ -140,6 +140,9 @@
     for (const p of parts) { const c = p.cloneNode(true); c.querySelectorAll('.cap, .mw, .xt, .pgx').forEach((x) => x.remove()); c.querySelectorAll('.pg-off').forEach((x) => x.classList.remove('pg-off')); c.querySelectorAll('.dir').forEach((x) => { const b = x.closest('.blk'); const g = b?.previousElementSibling; if (g?.matches('.group')) g.remove(); b?.remove(); }); c.hidden = false; box.appendChild(c); }
     box.insertAdjacentHTML('beforeend', '<div class="cap-foot">MEW EPR · from the CPCB EPR portals</div>');
     document.body.appendChild(box);
+    // a table that needs more room than that widens the picture, so its last column is never cut off
+    const over = Math.max(0, ...[...box.querySelectorAll('.tw')].map((t) => t.querySelector('table').offsetWidth - t.clientWidth));
+    if (over) box.style.width = box.offsetWidth + over + 2 + 'px';
     try {
       const h2i = await lib();
       // the box sits off-screen; the picture must be taken as if it were at the page's top-left, or it comes out blank
