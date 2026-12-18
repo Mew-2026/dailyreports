@@ -102,19 +102,19 @@ const loading = () => { $('#report').innerHTML = '<div class="text-secondary py-
 
 // ---------- 1. New companies ----------
 async function tabNew() {
-  controls(streamSel() + periodSel() + `<select class="form-select w-auto" id="c-mode"><option value="portal"${ctl.mode === 'portal' ? ' selected' : ''}>By the portal's date</option><option value="seen"${ctl.mode === 'seen' ? ' selected' : ''}>Found by our hourly checks</option></select>`);
+  controls(streamSel() + periodSel() + `<select class="form-select w-auto" id="c-mode"><option value="portal"${ctl.mode === 'portal' ? ' selected' : ''}>By the portal's date</option><option value="seen"${ctl.mode === 'seen' ? ' selected' : ''}>Found by our checks</option></select>`);
   loading();
   const [from, to] = range();
   const ents = await CD.allLatest(sids());
   let rows, note;
   if (ctl.mode === 'portal') {
     rows = ents.filter((e) => { const d = CD.ymd(e.date); return d && d >= from && d <= to; });
-    note = `Companies whose application / registration date on the portal falls between ${dmy(from)} and ${dmy(to)}. The date is the portal's own: Battery = registration issued; E-Waste, Tyre = application received (for E-Waste producers: their latest application, which can be a renewal or amendment); ELV = submitted; Used Oil = applied. Plastic publishes no dates, so it is only covered by “Found by our hourly checks”.`;
+    note = `Companies whose application / registration date on the portal falls between ${dmy(from)} and ${dmy(to)}. The date is the portal's own: Battery = registration issued; E-Waste, Tyre = application received (for E-Waste producers: their latest application, which can be a renewal or amendment); ELV = submitted; Used Oil = applied. Plastic publishes no dates, so it is only covered by “Found by our checks”.`;
   } else {
     const byKey = new Map(ents.map((e) => [e.sid + '|' + e.key, e]));
     const ch = (await CD.allChanges(from, to, sids())).filter((c) => /^NEW/.test(c.type));
     rows = ch.map((c) => ({ ...(byKey.get(c.sid + '|' + c.key) || { sid: c.sid, stream: c.stream, role: c.role, name: c.name, state: c.state, city: c.city, status: c.to, gst: '' }), seen: c.at }));
-    note = `Companies that appeared on a portal list between ${dmy(from)} and ${dmy(to)}, as found by the hourly checks (tracking began on ${dmy(await CD.firstTracked())}).`;
+    note = `Companies that appeared on a portal list between ${dmy(from)} and ${dmy(to)}, as found by the checks (tracking began on ${dmy(await CD.firstTracked())}).`;
   }
   $('#note').textContent = note;
   grid($('#report'), {
@@ -134,7 +134,7 @@ async function tabStatus() {
   const [ents, ch] = await Promise.all([CD.allLatest(sids()), CD.allChanges(from, to, sids())]);
   const byKey = new Map(ents.map((e) => [e.sid + '|' + e.key, e]));
   const rows = ch.filter((c) => c.type === 'STATUS CHANGED' || c.type === 'REMOVED' || c.type === 'BACK ON LIST').map((c) => ({ ...c, from: c.type === 'BACK ON LIST' ? 'Not listed' : c.from, gst: byKey.get(c.sid + '|' + c.key)?.gst || '', to: c.type === 'REMOVED' ? 'Removed from the portal list' : c.to }));
-  $('#note').textContent = `Every status change the hourly checks saw between ${dmy(from)} and ${dmy(to)} (tracking began on ${dmy(await CD.firstTracked())}).`;
+  $('#note').textContent = `Every status change the checks saw between ${dmy(from)} and ${dmy(to)} (tracking began on ${dmy(await CD.firstTracked())}).`;
   grid($('#report'), {
     file: 'status-changes', rows, sortKey: 'at',
     cols: [C.star, { k: 'at', label: 'When', v: (r) => r.at, h: (r) => `<span class="text-nowrap small">${istTime(r.at)}</span>` }, C.stream, C.role, C.name, C.state, C.city, C.gst,

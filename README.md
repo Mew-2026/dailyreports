@@ -11,12 +11,11 @@ Non-ferrous metals has no public data (login only), so it is not tracked.
   and `public/data/<stream>/`.
 - `api/run.mjs` – the site's "Check portal now" button (Vercel function, Mumbai region): checks every portal and
   commits any changes straight to GitHub.
-- **Hourly checks run in two places:**
-  - `.github/workflows/daily.yml` – GitHub Actions presses the button (POST `/api/run`) every hour at :05 IST,
-    so changes are recorded even when the office PC is off. (GitHub's servers can't reach the CPCB portals
-    directly; the Vercel function in Mumbai can.)
-  - The office PC (Windows task *CPCB Used Oil - Daily Refresh* → `DailyRefresh.ps1`) also runs `update.mjs` hourly
-    and pushes `public/data` when something changed.
+- **Automatic checks: every 30 minutes, 10:00 to 19:00 IST (`scripts/schedule.mjs`).** Open pages of mewepr.vercel.app,
+  the Vercel crons and GitHub Actions all ask `/api/run`; it runs one check per half hour:
+  - `.github/workflows/daily.yml` – GitHub Actions asks every 10 minutes (GitHub's servers can't reach the CPCB
+    portals directly; the Vercel function in Mumbai can).
+  - `vercel.json` crons – ask every 7 minutes; on the free plan each one starts up to an hour late.
 - `public/` – static website (Daily Report, Registrations, Change Log), deployed by Vercel on every push.
 
 Data files: `latest.json` (current state), `changes/YYYY-MM-DD.json` (changes found that day),

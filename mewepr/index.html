@@ -22,7 +22,7 @@
   <nav class="side-nav">
     <a href="/company" data-nav data-page="company"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>Company search</a>
   </nav>
-  <p class="side-foot">From the CPCB EPR portals, checked every hour. A day runs 00:00–23:59 IST.</p>
+  <p class="side-foot">From the CPCB EPR portals, checked every 30 minutes from 10:00 to 19:00. A day runs 00:00–23:59 IST.</p>
 </aside>
 <div class="side-backdrop" id="backdrop"></div>
 <nav class="bnav" aria-label="Sections">
@@ -59,6 +59,7 @@
         <div>
           <h1 id="title">Daily report</h1>
           <p id="sub" class="muted">Loading…</p>
+          <p id="updated" class="updated" hidden></p>
         </div>
         <button type="button" id="refresh" class="refresh" title="Read the CPCB portals now"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20.5 5v6h-6"/></svg><span>Refresh data</span></button>
       </div>

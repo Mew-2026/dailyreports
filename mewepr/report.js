@@ -206,7 +206,7 @@
     if (!list.length) { el.innerHTML = ''; return; }
     const bad = list.filter((c) => checkFault(c, page)).length;
     const was = el.querySelector('details')?.open;
-    const BY = { timer: 'automatic', backup: 'backup timer', button: 'button on the site' };
+    const BY = { timer: 'automatic', backup: 'backup timer', auto: 'automatic', button: 'button on the site' };
     el.innerHTML = `<details${was ? ' open' : ''}><summary>${list.length} portal check${list.length > 1 ? 's' : ''} recorded this day${bad ? ` · <b class="down">${bad} with a problem</b>` : ''}</summary><ul>${list.map((c) => {
       const f = checkFault(c, page);
       return `<li><b>${atTime(c.at)}</b> ${f ? `<span class="down">not read: ${esc(f)}</span>` : c.changes ? `${c.changes} change${c.changes > 1 ? 's' : ''} across all portals` : 'nothing new'} <span class="muted">${BY[c.source] || ''}</span></li>`;
@@ -435,7 +435,7 @@
     T.transfer += blk(h3(4, 'Cancelled transfers', 'taken back on the portal on this day') + cancelTable(today, { metal: !!K.transferCol, empty: 'No cancelled transfers on this day' }));
     if (reg.length) {
       T.transfer += blk(h3(5, 'All cancelled transfers on record', `${reg.length} since tracking began`) + cancelTable(reg, { metal: !!K.transferCol }) +
-        hint('CPCB publishes no dates for transfers. “Transfer made” is the hourly check that saw the same quantity move; “On or before” means it was already on the portal when our tracking began. “Cancelled on” is the check that saw it taken back, and “after” is the check before it. Recycler and producer are matched because both totals fell by exactly the same quantity in the same check. A balance below zero means the recycler had transferred more than it had generated.'));
+        hint('CPCB publishes no dates for transfers. “Transfer made” is the check that saw the same quantity move; “On or before” means it was already on the portal when our tracking began. “Cancelled on” is the check that saw it taken back, and “after” is the check before it. Recycler and producer are matched because both totals fell by exactly the same quantity in the same check. A balance below zero means the recycler had transferred more than it had generated.'));
     }
     return T;
   }
@@ -516,7 +516,7 @@
 
   // ---- E-Waste: full list of registered companies, with search and filters ----
   const capOf = (info) => { const m = String(info || '').match(/Capacity ([0-9][0-9,.]*) MTA/); return m ? +m[1].replace(/,/g, '') : null; };
-  const dirBlock = (cats, title) => blk(`<h3><span class="n">≡</span>${esc(title)}<span class="note">every company on the CPCB portal list, refreshed hourly</span></h3><div class="dir" data-cats="${cats.join(',')}"><div class="na ld">Loading the list…</div></div>`);
+  const dirBlock = (cats, title) => blk(`<h3><span class="n">≡</span>${esc(title)}<span class="note">every company on the CPCB portal list, as of the last check</span></h3><div class="dir" data-cats="${cats.join(',')}"><div class="na ld">Loading the list…</div></div>`);
   const STATUS_ORDER = ['Authorized', 'Pending at CPCB', 'Pending at Applicant'];
   let dirObs = null;
   function initDirs() {
@@ -1133,7 +1133,7 @@
     document.title = `${e.name} · MEW EPR`;
     $('title').textContent = e.name;
     const streams = streamsOf(e), off = !listed(e);
-    $('sub').innerHTML = streams.map(streamTag).join('') + `<span class="muted"> · current figures from the latest portal check${last ? ` (${atTime(last)} IST)` : ''}</span>`;
+    $('sub').innerHTML = streams.map(streamTag).join('') + `<span class="muted"> · current figures from the latest portal check</span>`;
     let h = '', n = 1;
     // registrations
     h += G('Registrations') + h3(n++, 'Where it is registered') + table([
@@ -1404,7 +1404,23 @@
   let last = null;
   let ticket = 0;
 
-  const sub = () => { const g = lastGood(); return `${longDay(day)}${g ? ` · last portal check ${atTime(g)} IST${atDate(g) !== dmy(day) ? ` on ${atDate(g)}` : ''}` : ''}`; };
+  const sub = () => longDay(day);
+  // the portals are read every 30 minutes from 10:00 to 19:00 IST; same rules as scripts/schedule.mjs on the server
+  const SLOT = (() => {
+    const MIN = 60_000, DAY = 86_400_000, IST = 330 * MIN;
+    const at = (now) => { const d = Math.floor((now + IST) / DAY) * DAY - IST; return [d, (now - d) / MIN]; };
+    return {
+      now(t) { const [d, m] = at(t); return m < 600 || m >= 1170 ? null : d + Math.floor(m / 30) * 30 * MIN; },
+      next(t) { const [d, m] = at(t); const n = m < 600 ? 600 : (Math.floor(m / 30) + 1) * 30; return n <= 1140 ? d + n * MIN : d + DAY + 600 * MIN; },
+    };
+  })();
+  // "Last updated": the last time this page's portals were read without a problem
+  function updatedLine() {
+    const g = lastGood(), now = Date.now(), next = new Date(SLOT.next(now)).toISOString();
+    const html = g ? `Last updated <b>${atDate(g) === atDate(new Date(now).toISOString()) ? 'today' : atDate(g)}, ${atTime(g)} IST</b> <span class="nw">· next ${atDate(next) === atDate(new Date(now).toISOString()) ? '' : 'on ' + atDate(next) + ', '}${atTime(next)}</span>` : '';
+    const el = $('updated'); el.hidden = !html;
+    if (el.innerHTML !== html) el.innerHTML = html;
+  }
   async function show() {
     const my = ++ticket;
     const i = days.indexOf(day);
@@ -1412,6 +1428,7 @@
     $('datelabel').textContent = shortDay(day);
     $('prev').disabled = i >= days.length - 1;
     $('next').disabled = i <= 0;
+    updatedLine();
     const P = PAGES[page];
     const TL = TABS.find(([k]) => k === tab)[1];
     document.body.classList.toggle('solo', !!P.solo);
@@ -1569,7 +1586,7 @@
         if (!latest || (last && latest <= last)) {
           // no new data: only the time of the last check moves
           const log = await fetch('/data/checks.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-          if (log?.checks) { CHECKS = log.checks; if (!PAGES[page].solo) { $('sub').textContent = sub(); checksLine(); } }
+          if (log?.checks) { CHECKS = log.checks; updatedLine(); if (!PAGES[page].solo) { $('sub').textContent = sub(); checksLine(); } }
           return;
         }
         // keep what the reader has open: scroll, metal-wise toggles, expanded companies
@@ -1595,6 +1612,7 @@
       } finally { checking = false; }
     };
     setInterval(() => checkNew(), 5 * 60 * 1000);
+    setInterval(updatedLine, 20_000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) checkNew(); });
     // ---- live portal check: an animation while it runs, then one ending for new data and another for none ----
     // /live says whether a check is running (written by api/run.mjs at its start and end)
@@ -1657,8 +1675,8 @@
       async function end(s) {
         const found = Object.entries(NAMES).map(([k, t]) => [t, s.found?.[k] || 0]).filter(([, n]) => n);
         const total = found.reduce((a, [, n]) => a + n, 0);
-        if (!s.ok) return finish('fail', 'This check did not finish', 'The next one runs within the hour');
-        if (!total) return finish('quiet', 'Nothing new', `Checked ${atTime(s.finishedAt)} IST · same as the last check`);
+        if (!s.ok) return finish('fail', 'This check did not finish', 'The next one runs by itself');
+        if (!total) { caughtUp(s.startedAt); return finish('quiet', 'Nothing new', `Checked ${atTime(s.finishedAt)} IST · same as the last check`); }
         // the new files take some seconds to reach the site: keep moving until they are on the page
         if (!running) begin(s.startedAt, false);
         text('New data found', 'Adding it to this page');
@@ -1668,6 +1686,22 @@
         await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 60)));
         finish('fresh', `${total} new change${total > 1 ? 's' : ''}`, found.map(([t, n]) => `${t} ${n}`).join(' · '));
       }
+      // nothing new: only the time in "Last updated" moves, once the record of this check has reached the site
+      async function caughtUp(at) {
+        for (let i = 0; i < 20 && !(CHECKS[0]?.at >= at); i++) { await wait(8000); await checkNew(true); }
+      }
+      // at every half hour of the working day an open page asks for the check; the server lets one through and skips the rest
+      let tried = 0;
+      const slotJitter = 2000 + Math.random() * 18_000;
+      setInterval(async () => {
+        const now = Date.now() + offset, slot = SLOT.now(now);
+        if (slot == null || running || now < slot + slotJitter || now - tried < 120_000) return;
+        tried = now;
+        const s = await fetch('/live').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+        if (!s || s.state === 'running' || (Date.parse(s.startedAt) >= slot && s.ok !== false)) return;
+        fetch('/refresh?auto=1', { method: 'POST' }).catch(() => null);
+        if (!document.hidden) { clearTimeout(timer); timer = setTimeout(poll, 4000); }
+      }, 5000);
       async function poll() {
         if (!document.hidden) {
           const s = await fetch('/live').then((r) => (r.ok ? r.json() : null)).catch(() => null);
@@ -1696,7 +1730,7 @@
         const code = res?.status;
         if (code === 409) { asked = 0; next(100); }                                   // one is running already: follow that one
         else if (code === 429) finish('quiet', 'Already up to date', 'A check ended less than a minute ago');
-        else if (code === 403 || code === 404 || code === 405 || code === 500) finish('fail', 'The check could not be started', 'The hourly check still runs by itself');
+        else if (code === 403 || code === 404 || code === 405 || code === 500) finish('fail', 'The check could not be started', 'The automatic check still runs by itself');
         else if (running) next(100);
       };
     })();

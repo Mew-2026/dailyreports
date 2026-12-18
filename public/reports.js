@@ -1,4 +1,4 @@
-// Daily reports in the team's report layout, built from the data the hourly checks save:
+// Daily reports in the team's report layout, built from the data the checks save:
 //   E-Waste producer report  – data/ewaste/cards-history.json (last figures of each day)
 //   Lead report (Battery)    – data/credits/changes/<day>.json (every rise seen during the day)
 //   Used Oil recyclers       – data/cards-history.json + data/changes/<day>.json
@@ -140,7 +140,7 @@ async function creditReport(day, K) {
     : empty(5 + mh.length, 'No Untraceable Transfer');
   const upNote = K.upNote && up.some((c) => c.at < REC_FROM) ? K.upNote : '';
 
-  return head(`${name} – ${dmy(day)}`, `${K.src} · rises seen by the hourly checks on ${dmy(day)} · Source: ${K.portal}`)
+  return head(`${name} – ${dmy(day)}`, `${K.src} · rises seen by the checks on ${dmy(day)} · Source: ${K.portal}`)
     + table('Credit Transfer', ['Recycler Name', 'State', 'City', 'Producer Name', 'State', 'City', ...mh, 'Recycler Net Available', 'Producer Target', 'Credits Transferred'], tr,
       { total: totalRow('Total Credit Transfer', 8 + mh.length, t3(sum(pairs))), numCols: [6 + mh.length, 7 + mh.length, 8 + mh.length],
         note: (recNote ? recNote + ' ' : '') + `CPCB does not publish who sold to whom: a pair is shown when a recycler’s ${K.noItem ? 'certificates transferred' : 'credits used'} and a producer’s ${K.noItem ? 'certificates' : 'credits'} received rose by exactly the same amount${K.noItem ? '' : ' of the same metal'} on the same day.` })
@@ -261,7 +261,7 @@ async function streamReport(sid, day, { dash = true, title = true, cats: fixed, 
       + '</div></div>';
   }
   if (quiet.length) body += `<div class="rep-quiet mb-4"><i class="ti ti-circle-check me-1"></i>No registration changes on ${dmy(day)} for ${esc(label)} ${esc(quiet.join(', ').toLowerCase())}.</div>`;
-  return (title ? head(`${label.toUpperCase()} – DAILY REPORT – ${dmy(day)}`, `Registrations and dashboard figures · changes seen by the hourly checks on ${dmy(day)} · Source: ${esc(S.portalName || `CPCB ${label} EPR portal`)}`) : '')
+  return (title ? head(`${label.toUpperCase()} – DAILY REPORT – ${dmy(day)}`, `Registrations and dashboard figures · changes seen by the checks on ${dmy(day)} · Source: ${esc(S.portalName || `CPCB ${label} EPR portal`)}`) : '')
     + table(title ? 'Summary of the day' : `${label} registrations – summary of the day`, ['Category', 'New Registration', 'New Granted', 'Status Changes', 'Removed'], counts.join('') || empty(5, 'No categories'), { numCols: [1, 2, 3, 4] })
     + (body ? '<h3 class="rep-h mt-4">Registrations</h3>' + body : '')
     + (dash ? `<h3 class="rep-h mt-4">${esc(label)} – Dashboard figures</h3>` + dashTables(hist, day, label) : '');

@@ -48,7 +48,7 @@
       ])}
       ${group('News', [item('news', 'EPR Updates', 'ti-news', 'blog.html')])}
     </nav>
-    <div class="sb-foot"><i class="ti ti-clock me-1"></i>Portals checked every hour</div>`;
+    <div class="sb-foot"><i class="ti ti-clock me-1"></i>Portals checked every 30 minutes, 10:00 to 19:00 IST</div>`;
   const backdrop = document.createElement('div');
   backdrop.className = 'sb-backdrop d-print-none';
   document.body.prepend(aside);

@@ -564,6 +564,7 @@ h2 .dot, .stag .dot { box-shadow: 0 0 0 1px rgb(13 34 38 / .45); }
 #checks ul { color: var(--ink); }
 .refresh { background: var(--ink); color: var(--a); }
 .refresh:disabled { opacity: 1; }
+.hero .updated { margin-top: .4rem; font-size: .9rem; color: var(--ink); } .hero .updated b { font-weight: 600; }
 
 /* cards and tables */
 .stream { border-color: var(--rule); }

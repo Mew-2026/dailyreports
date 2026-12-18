@@ -19,6 +19,7 @@ import { buildGstIndex, GST_SOURCES, INDEX_PATH } from '../scripts/gst-index.mjs
 import { advance, historyText, checksPath, addToMonth } from '../scripts/history.mjs';
 import { CHECKS_PATH, checkRecord, addCheck, logText } from '../scripts/check-log.mjs';
 import { writeLive, readLive } from '../scripts/live-status.mjs';
+import { isDue, nextSlot, MAX_WAIT_MS } from '../scripts/schedule.mjs';
 import { saveCommit } from '../scripts/save-commit.mjs';
 import { fetchNews, buildNewsUpdate, NEWS_DIR } from '../scripts/news.mjs';
 const SUMMARIES_PATH = `${NEWS_DIR}/summaries.json`;
@@ -88,9 +89,19 @@ export default async function handler(req, res) {
   const origin = req.headers.origin;
   if (origin && ![req.headers.host, 'mewepr.vercel.app'].includes(new URL(origin).host)) return res.status(403).json({ ok: false, error: 'Not allowed' });
   if (!TOKEN) return res.status(500).json({ ok: false, error: 'GITHUB_TOKEN is not set in Vercel' });
+  // who started it: Vercel's timer, GitHub's backup timer (curl), an open page at the half hour, or the button on the site
+  const source = cron ? 'timer' : /^curl/i.test(req.headers['user-agent'] || '') ? 'backup' : /[?&]auto=1\b/.test(req.url || '') ? 'auto' : 'button';
+  const manual = source === 'button';
+  // automatic checks: one for every half hour of the working day (scripts/schedule.mjs), whoever asks first
+  let waited = 0;
+  if (!manual) {
+    const early = nextSlot(Date.now()) - Date.now();
+    if (cron && early <= MAX_WAIT_MS) { await new Promise((r) => setTimeout(r, early + 500)); waited = early; }
+    const live = await readLive(gh).catch(() => undefined);
+    if (live === undefined) return res.status(503).json({ ok: false, error: 'The last check could not be looked up' });
+    if (!isDue(Date.now(), live)) return res.status(200).json({ ok: true, skipped: 'no check is due now' });
+  }
   if (Date.now() - lastStart < COOLDOWN_MS) return res.status(429).json({ ok: false, error: 'A check just ran - try again in a minute' });
-  // who started it: Vercel's timer, GitHub's backup timer (curl) or the button on the site
-  const source = cron ? 'timer' : /^curl/i.test(req.headers['user-agent'] || '') ? 'backup' : 'button';
   // never two checks at once, and the button not again within a minute (the memory above is only this one server's)
   const now = await readLive(gh).catch(() => null);
   if (now?.state === 'running') return source === 'button' ? res.status(409).json({ ok: false, error: 'A check is running right now' }) : res.status(200).json({ ok: true, skipped: 'a check is running' });
@@ -105,10 +116,17 @@ export default async function handler(req, res) {
     await writeLive(gh, BRANCH, { state: 'done', startedAt, source, finishedAt: new Date().toISOString(), ok, published, found }).catch((e) => console.warn('live status:', e.message));
   };
 
+  // two automatic starts in the same second: both have written the signal by now, only the one that stands goes on
+  if (!manual) {
+    await begun; await new Promise((r) => setTimeout(r, 2000));
+    const live = await readLive(gh).catch(() => null);
+    if (live?.state === 'running' && live.startedAt !== startedAt) return res.status(200).json({ ok: true, skipped: 'a check is running' });
+  }
+
   try {
     const head = (await gh(`git/ref/heads/${BRANCH}`)).object.sha;
     const newsJob = checkNews(head).catch((e) => ({ error: e.message }));   // EPR updates blog, alongside the portals
-    const results = await Promise.all(PORTALS.map((p) => checkPortal(p, head, cron ? 'scheduled' : 'manual').then((x) => ({ p, ...x }), (e) => ({ p, error: e.message }))));
+    const results = await Promise.all(PORTALS.map((p) => checkPortal(p, head, manual ? 'manual' : 'scheduled').then((x) => ({ p, ...x }), (e) => ({ p, error: e.message }))));
     for (const x of results) if (x.error) portals[x.p.id] = { ok: false, error: x.error };
     if (results.every((x) => x.error)) throw new Error(results.map((x) => `${x.p.name}: ${x.error}`).join('; '));
 
@@ -152,10 +170,10 @@ export default async function handler(req, res) {
       const postsNow = news.files ? JSON.parse(news.files['posts.json']).posts : (await repoFile(`${NEWS_DIR}/posts.json`, head))?.posts || [];
       const sums = (await repoFile(SUMMARIES_PATH, head)) || {};
       const pending = postsNow.some((p) => p.type === 'official' && (!sums[p.id] || (sums[p.id].error && (sums[p.id].tries || 0) < 3)));
-      const left = 250_000 - (Date.now() - lastStart);
+      const left = 250_000 - waited - (Date.now() - lastStart);
       if (pending && left > 45_000) {
         const ns = await import('../scripts/notice-summary.mjs');
-        const r = await ns.summarizePending(postsNow, sums, { budgetMs: Math.min(cron ? 120_000 : 30_000, left - 40_000), max: cron ? 6 : 2 });
+        const r = await ns.summarizePending(postsNow, sums, { budgetMs: Math.min(manual ? 30_000 : 120_000, left - 40_000), max: manual ? 2 : 6 });
         await ns.closeOcr();
         portals.summaries = { ok: true, done: r.done, left: r.left };
         if (r.done) tree.push({ path: SUMMARIES_PATH, mode: '100644', type: 'blob', content: `${JSON.stringify(sums)}\n` });
@@ -163,8 +181,8 @@ export default async function handler(req, res) {
     } catch (e) { portals.summaries = { ok: false, error: e.message }; }
     // Plastic processors' capacity (one request per processor): scheduled runs refresh the ones checked longest ago
     try {
-      const left = 250_000 - (Date.now() - lastStart);
-      if (cron && left > 70_000) {
+      const left = 250_000 - waited - (Date.now() - lastStart);
+      if (!manual && left > 70_000) {
         const pc = await import('../scripts/plastic-capacity.mjs');
         const px = results.find((x) => x.p.id === 'plastic' && !x.error);
         const regs = (px?.r.files?.['latest.json'] || (await repoFile('public/data/plastic/latest.json', head)))?.regs || [];
@@ -191,7 +209,7 @@ export default async function handler(req, res) {
       t.sha = (await gh('git/blobs', { method: 'POST', body: { content: t.content, encoding: 'utf-8' } })).sha;
       delete t.content;
     }));
-    const saved = await saveCommit(gh, BRANCH, { head, tree, message: `${published ? 'Portal data refresh' : 'Portal check, nothing new'} ${istStamp(checkedAt)} IST (${{ timer: 'scheduled, Vercel', backup: 'backup timer, GitHub', button: 'manual, from website' }[source]})${newsAdded ? `, ${newsAdded} new EPR update(s)` : ''}` });
+    const saved = await saveCommit(gh, BRANCH, { head, tree, message: `${published ? 'Portal data refresh' : 'Portal check, nothing new'} ${istStamp(checkedAt)} IST (${{ timer: 'scheduled, Vercel', backup: 'scheduled, GitHub', auto: 'scheduled', button: 'manual, from website' }[source]})${newsAdded ? `, ${newsAdded} new EPR update(s)` : ''}` });
     if (saved.conflict) {
       await finished(false);
       return res.status(409).json({ ok: false, error: 'The data was updated by another check at the same moment - try again' });

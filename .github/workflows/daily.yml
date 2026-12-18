@@ -1,14 +1,14 @@
-name: Hourly portal check (cloud)
+name: Portal check (cloud)
 
-# Runs every hour even when the office PC is off or asleep, so weekend and overnight changes are dated
-# the day they happen. GitHub's servers can't reach the CPCB portals themselves, so this job only presses
+# The portals are read every 30 minutes from 10:00 to 19:00 IST (scripts/schedule.mjs). This job is one of several
+# timers that ask for it; the website itself decides whether a check is due, so asking often is harmless.
+# GitHub's servers can't reach the CPCB portals themselves, so this job only presses
 # the website's "Check portal now" button (POST /api/run). That function runs in Vercel's Mumbai region,
 # checks every portal and commits any changes, exactly like a click on the site.
-# The office PC's hourly task keeps running too; whichever runs first records a change, the other finds nothing new.
 on:
   schedule:
-    - cron: '35 * * * *'      # every hour at :35 UTC (:05 IST); GitHub may start it a few minutes late
-  workflow_dispatch:           # "Run workflow" button on the Actions tab
+    - cron: '*/10 4-13 * * *'  # every 10 minutes, 09:30-19:20 IST; GitHub starts late and leaves many out
+  workflow_dispatch:           # "Run workflow" button on the Actions tab (does nothing when no check is due)
 
 concurrency:
   group: portal-check

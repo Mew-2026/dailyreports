@@ -36,43 +36,243 @@
   "crons": [
     {
       "path": "/api/run",
-      "schedule": "40 0 * * *"
-    },
-    {
-      "path": "/api/run",
-      "schedule": "40 1 * * *"
-    },
-    {
-      "path": "/api/run",
-      "schedule": "40 2 * * *"
-    },
-    {
-      "path": "/api/run",
       "schedule": "40 3 * * *"
     },
     {
       "path": "/api/run",
-      "schedule": "40 4 * * *"
+      "schedule": "47 3 * * *"
     },
     {
       "path": "/api/run",
-      "schedule": "40 5 * * *"
+      "schedule": "54 3 * * *"
     },
     {
       "path": "/api/run",
-      "schedule": "40 6 * * *"
+      "schedule": "1 4 * * *"
     },
     {
       "path": "/api/run",
-      "schedule": "40 7 * * *"
+      "schedule": "8 4 * * *"
     },
     {
       "path": "/api/run",
-      "schedule": "40 8 * * *"
+      "schedule": "15 4 * * *"
     },
     {
       "path": "/api/run",
-      "schedule": "40 9 * * *"
+      "schedule": "22 4 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "29 4 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "36 4 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "43 4 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "50 4 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "57 4 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "4 5 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "11 5 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "18 5 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "25 5 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "32 5 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "39 5 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "46 5 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "53 5 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "0 6 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "7 6 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "14 6 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "21 6 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "28 6 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "35 6 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "42 6 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "49 6 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "56 6 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "3 7 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "10 7 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "17 7 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "24 7 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "31 7 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "38 7 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "45 7 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "52 7 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "59 7 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "6 8 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "13 8 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "20 8 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "27 8 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "34 8 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "41 8 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "48 8 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "55 8 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "2 9 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "9 9 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "16 9 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "23 9 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "30 9 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "37 9 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "44 9 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "51 9 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "58 9 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "5 10 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "12 10 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "19 10 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "26 10 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "33 10 * * *"
     },
     {
       "path": "/api/run",
@@ -80,55 +280,107 @@
     },
     {
       "path": "/api/run",
-      "schedule": "40 11 * * *"
+      "schedule": "47 10 * * *"
     },
     {
       "path": "/api/run",
-      "schedule": "40 12 * * *"
+      "schedule": "54 10 * * *"
     },
     {
       "path": "/api/run",
-      "schedule": "40 13 * * *"
+      "schedule": "1 11 * * *"
     },
     {
       "path": "/api/run",
-      "schedule": "40 14 * * *"
+      "schedule": "8 11 * * *"
     },
     {
       "path": "/api/run",
-      "schedule": "40 15 * * *"
+      "schedule": "15 11 * * *"
     },
     {
       "path": "/api/run",
-      "schedule": "40 16 * * *"
+      "schedule": "22 11 * * *"
     },
     {
       "path": "/api/run",
-      "schedule": "40 17 * * *"
+      "schedule": "29 11 * * *"
     },
     {
       "path": "/api/run",
-      "schedule": "40 18 * * *"
+      "schedule": "36 11 * * *"
     },
     {
       "path": "/api/run",
-      "schedule": "40 19 * * *"
+      "schedule": "43 11 * * *"
     },
     {
       "path": "/api/run",
-      "schedule": "40 20 * * *"
+      "schedule": "50 11 * * *"
     },
     {
       "path": "/api/run",
-      "schedule": "40 21 * * *"
+      "schedule": "57 11 * * *"
     },
     {
       "path": "/api/run",
-      "schedule": "40 22 * * *"
+      "schedule": "4 12 * * *"
     },
     {
       "path": "/api/run",
-      "schedule": "40 23 * * *"
+      "schedule": "11 12 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "18 12 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "25 12 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "32 12 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "39 12 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "46 12 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "53 12 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "0 13 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "7 13 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "14 13 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "21 13 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "28 13 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "35 13 * * *"
+    },
+    {
+      "path": "/api/run",
+      "schedule": "42 13 * * *"
     }
   ]
 }

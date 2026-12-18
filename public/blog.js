@@ -34,7 +34,7 @@ function filtered() {
 const sameText = (a, b) => a.toLowerCase().replace(/[^a-z0-9]/g, '').includes(b.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 40));
 function summaryHtml(p) {
   const s = SUMS[p.id];
-  if (!s) return `<div class="blog-sum text-secondary small fst-italic">Key points will appear here after the next hourly check reads this notice.</div>`;
+  if (!s) return `<div class="blog-sum text-secondary small fst-italic">Key points will appear here after the next check reads this notice.</div>`;
   if (s.error || (!s.subject && !(s.points || []).length)) return '';
   const subject = s.subject && !sameText(p.title, s.subject) ? `<div><span class="text-secondary">Subject:</span> ${esc(s.subject)}</div>` : '';
   const pts = (s.points || []).length ? `<ul class="mb-1 ps-3">${s.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
@@ -109,7 +109,7 @@ function renderKpis() {
     + k(docs.length, 'portal documents tracked', 'ti-files', 'bg-secondary-lt');
   $('#cnt-latest').textContent = live.length;
   $('#cnt-docs').textContent = docs.length;
-  $('#status').textContent = updatedAt ? `Last new update added ${istStamp(updatedAt)} · checked every hour` : '';
+  $('#status').textContent = updatedAt ? `Last new update added ${istStamp(updatedAt)} · checked every 30 minutes, 10:00 to 19:00 IST` : '';
 }
 
 function renderChips() {
