@@ -484,8 +484,14 @@
     if (!src.length) { el.innerHTML = '<div class="na">The list could not be loaded.</div>'; return; }
     const { list, skipped } = topBuyers(src, el.dataset.top);
     const top = list.slice(0, 100).map((e, i) => ({ ...e, n: i + 1 }));
-    let shown = 25;
+    // 5 rows by default, page numbers and a rows-per-page choice (remembered on this device)
+    const SIZES = [5, 10, 20, 50, 100];
+    let PER = 5, pg = 1; try { const v = +localStorage.getItem('mewepr-top-rows'); if (SIZES.includes(v)) PER = v; } catch { /* storage blocked */ }
     const draw = () => {
+      const pages = Math.max(1, Math.ceil(top.length / PER)), from = ((pg = Math.min(Math.max(1, pg), pages)) - 1) * PER;
+      const near = [...new Set([1, pg - 1, pg, pg + 1, pages])].filter((p) => p >= 1 && p <= pages).sort((x, y) => x - y);
+      const btn = (p, label, aria) => `<button type="button" data-pg="${p}" aria-label="${aria}"${p < 1 || p > pages ? ' disabled' : ''}>${label}</button>`;
+      const nums = near.map((p, k) => (k && p - near[k - 1] > 1 ? '<span class="gap">…</span>' : '') + (p === pg ? `<button type="button" data-pg="${p}" aria-current="page" aria-label="Page ${p}">${p}</button>` : btn(p, p, `Page ${p}`))).join('');
       el.innerHTML = table([
         { h: '#', num: true, v: (r) => r.n },
         { h: 'Company', html: true, v: (r) => coLink(r.name), cls: 'co' },
@@ -493,11 +499,18 @@
         { h: 'Still to buy', num: true, v: (r) => num(r.need, 3) },
         { h: 'Target', num: true, v: (r) => num(r.target, 3) },
         { h: 'Received', num: true, v: (r) => num(r.got, 3) },
-      ], top.slice(0, shown), { empty: 'No company still has credits to buy' })
-        + `<div class="dir-foot"><span class="muted">Showing ${num(Math.min(shown, top.length), 0)} of ${num(top.length, 0)} · ${num(list.length, 0)} producers still have credits to buy</span>${top.length > shown ? '<button type="button" class="dir-more">Show 25 more</button>' : ''}</div>`
+      ], top.slice(from, from + PER), { empty: 'No company still has credits to buy' })
+        + `<div class="dir-foot"><span class="muted">${top.length ? `${num(from + 1, 0)}–${num(Math.min(from + PER, top.length), 0)} of ${num(top.length, 0)}` : '0'} · ${num(list.length, 0)} producers still have credits to buy</span><span class="co-tools"><label class="co-rows">Rows per page <select class="top-rows">${SIZES.map((n) => `<option${n === PER ? ' selected' : ''}>${n}</option>`).join('')}</select></label></span></div>`
+        + (pages > 1 ? `<nav class="pager" aria-label="Pages">${btn(pg - 1, '‹', 'Previous page')}${nums}${btn(pg + 1, '›', 'Next page')}</nav>` : '')
         + hint(`Tonnes, current year${data.updatedAt ? `, as of ${atDate(data.updatedAt)} ${atTime(data.updatedAt)} IST` : ''}, whichever day is selected above. Still to buy is the target minus credits received, counted for each metal and registration, so extra credits in one do not reduce another.${skipped ? ` ${skipped === 1 ? 'One entry is' : `${skipped} entries are`} left out: the portal lists the same GST number under another company name.` : ''}`);
     };
-    el.addEventListener('click', (e) => { if (e.target.closest('.dir-more')) { shown += 25; draw(); } });
+    el.addEventListener('click', (e) => { const b = e.target.closest('[data-pg]'); if (b && !b.disabled) { pg = +b.dataset.pg; draw(); el.querySelector('.pager [aria-current]')?.focus({ preventScroll: true }); } });
+    el.addEventListener('change', (e) => {
+      if (!e.target.matches('.top-rows')) return;
+      const first = (pg - 1) * PER; PER = +e.target.value; pg = Math.floor(first / PER) + 1;   // stay at the same companies
+      try { localStorage.setItem('mewepr-top-rows', PER); } catch { /* not remembered */ }
+      draw(); el.querySelector('.top-rows').focus({ preventScroll: true });
+    });
     draw();
   }
   async function fillDir(el) {
