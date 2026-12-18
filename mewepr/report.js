@@ -1577,29 +1577,115 @@
     // ---- live portal check: an animation while it runs, then one ending for new data and another for none ----
     // /live says whether a check is running (written by api/run.mjs at its start and end)
     const LIVE = (() => {
+      // ---- the screen itself reacts: it looks like a failing display while a check starts ----
+      // No words and nothing to click; the page stays usable under it. Off when the device asks for reduced motion.
+      // Only one short blackout, never a repeated full-screen flash.
+      const FX = (() => {
+        const off = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden;
+        const fx = Object.assign(document.createElement('div'), { className: 'fx', hidden: true });
+        fx.setAttribute('aria-hidden', 'true');
+        fx.innerHTML = '<svg class="fx-lcd"></svg><canvas></canvas><div class="fx-black"></div><svg class="fx-crack"></svg><div class="fx-sweep"></div>';
+        document.body.append(fx);
+        const cv = fx.querySelector('canvas'), R = (a, b) => a + Math.random() * (b - a);
+        const PIECES = '.brand, .side-label, .side-nav a, .side-foot, .top-in > *, .bnav a, #title, #sub, #checks, #refresh, .tabs, .cap, main h2, main h3, main .tw tr, main .dir-foot, main .pager, main .dir-bar, main .hint';
+        let jobs = [], pulse = 0, beat = 0, torn = [];
+        const later = (f, ms) => jobs.push(setTimeout(f, ms));
+        const mend = () => { clearInterval(beat); torn.forEach((x) => { x.el.style.translate = x.el.style.textShadow = ''; }); torn = []; cv.getContext('2d').clearRect(0, 0, cv.width, cv.height); document.documentElement.classList.remove('fx-clip'); };
+        const reset = () => { jobs.forEach(clearTimeout); jobs = []; clearInterval(pulse); mend(); fx.className = 'fx'; fx.hidden = true; };
+        // picture tearing: strips of the real page jump sideways and their colours come apart
+        function tear(force, ms) {
+          mend(); fx.hidden = false; document.documentElement.classList.add('fx-clip');
+          const W = cv.width = innerWidth, H = cv.height = innerHeight, g = cv.getContext('2d'), t0 = performance.now();
+          torn = [...document.querySelectorAll(PIECES)].map((el) => ({ el, r: el.getBoundingClientRect() })).filter((x) => x.r.height && x.r.bottom > 0 && x.r.top < H).map((x) => ({ el: x.el, y: (x.r.top + x.r.bottom) / 2 }));
+          const step = () => {
+            const left = 1 - (performance.now() - t0) / ms;
+            if (left <= 0) return mend();
+            const f = force * (.35 + left * .65), bands = Array.from({ length: 5 }, () => ({ y: R(-20, H), h: R(14, H * .2), dx: R(-f, f) })), s = f * .09;
+            for (const p of torn) {
+              const b = bands.find((x) => p.y > x.y && p.y < x.y + x.h);
+              p.el.style.translate = b ? `${b.dx.toFixed(1)}px ${R(-1, 1).toFixed(1)}px` : '';
+              p.el.style.textShadow = `${(s + (b ? 1.5 : .3)).toFixed(1)}px 0 rgb(255 0 60 / .6), ${(-s - (b ? 1.5 : .3)).toFixed(1)}px 0 rgb(0 210 255 / .6)`;
+            }
+            g.clearRect(0, 0, W, H);
+            for (const b of bands) {                                                     // broken pixel rows along the edges of a strip
+              g.fillStyle = `rgb(0 0 0 / ${R(.03, .1)})`; g.fillRect(0, b.y, W, b.h);
+              for (let i = 0; i < 3; i++) for (let x = R(-60, 60); x < W; x += R(8, 130)) { g.fillStyle = `hsl(${[0, 190, 130, 300, 0][i + (Math.random() * 3 | 0)]} ${Math.random() < .5 ? 0 : 90}% ${R(8, 92)}% / ${R(.25, .85)})`; g.fillRect(x, b.y + i * 2 + R(-1, 1), R(4, 80), R(1, 2.4)); }
+            }
+          };
+          step(); beat = setInterval(step, 75);
+        }
+        // a hit on the glass: uneven cracks that thin out and branch, small splinters around the point, and the panel behind it bleeding
+        function hit() {
+          const W = innerWidth, H = innerHeight, cx = W * R(.55, .72), cy = H * R(.26, .4), far = Math.hypot(W, H), n = 13, seg = [[], [], []], arms = [];
+          const P = (p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
+          const grow = (x, y, a, len, w, depth) => {
+            const pts = [[x, y]]; let gone = 0;
+            while (gone < len) {
+              const d = R(14, 34) * (1 + gone / 130); a += R(-.13, .13); const q = [x + Math.cos(a) * d, y + Math.sin(a) * d];
+              seg[Math.min(2, w + (gone > len * .35) + (gone > len * .7))].push(`M${P([x, y])}L${P(q)}`); [x, y] = q; gone += d; pts.push(q);
+              if (depth && gone > 50 && Math.random() < .13) grow(x, y, a + (Math.random() < .5 ? -1 : 1) * R(.35, .8), (len - gone) * R(.2, .6), w + 1, depth - 1);
+            }
+            return pts;
+          };
+          for (let i = 0; i < n; i++) arms.push(grow(cx, cy, (i + R(0, .75)) / n * Math.PI * 2, far * (Math.random() < .45 ? R(.5, .95) : R(.12, .34)), 0, 2));
+          let glass = '';
+          arms.forEach((p, i) => {
+            const q = arms[(i + 1) % n];
+            [1, 2, 4].forEach((k) => { if (p[k] && q[k] && Math.random() < (k < 3 ? .8 : .4)) seg[k < 3 ? 1 : 2].push(`M${P(p[k])}Q${P([(p[k][0] + q[k][0]) / 2 + R(-4, 4), (p[k][1] + q[k][1]) / 2 + R(-4, 4)])} ${P(q[k])}`); });
+            const m = Math.min(p.length, q.length, 9) - 1;
+            glass += `<path d="M${P([cx, cy])}L${p.slice(1, m + 1).map(P).join('L')}L${q.slice(1, m + 1).reverse().map(P).join('L')}Z" fill="${Math.random() < .5 ? '#fff' : '#000'}" opacity="${R(.02, .13).toFixed(2)}"/>`;
+          });
+          for (let i = 0; i < 26; i++) { const a = R(0, 6.28), d = R(0, 20), x = cx + Math.cos(a) * d, y = cy + Math.sin(a) * d; glass += `<path d="M${P([x, y])}l${P([R(-6, 6), R(-6, 6)])}l${P([R(-6, 6), R(-6, 6)])}z" fill="${i % 3 ? '#fff' : '#1a1a1a'}" opacity="${R(.35, .9).toFixed(2)}"/>`; }
+          const line = (k, w) => `<path d="${seg[k].join('')}" stroke="#000" stroke-opacity=".55" stroke-width="${w + 1}" transform="translate(1 1.2)"/><path d="${seg[k].join('')}" stroke="#f4f8fa" stroke-opacity="${[.95, .8, .6][k]}" stroke-width="${w}"/>`;
+          const box = `0 0 ${W} ${H}`, crack = fx.querySelector('.fx-crack'), lcd = fx.querySelector('.fx-lcd');
+          crack.setAttribute('viewBox', box); lcd.setAttribute('viewBox', box);
+          crack.innerHTML = `${glass}<g fill="none" stroke-linecap="round">${line(0, 1.5)}${line(1, .9)}${line(2, .5)}</g>`;
+          // the liquid-crystal damage behind the glass: an ink stain and dead columns
+          const r0 = Math.min(W, H) * .16, w1 = R(0, 6), w2 = R(0, 6), blot = (k) => { const pts = Array.from({ length: 22 }, (_, i) => { const a = i / 22 * 6.283, r = r0 * k * (1 + .2 * Math.sin(a * 2 + w1) + .11 * Math.sin(a * 3 + w2) + R(-.035, .035)); return [cx + Math.cos(a) * r * 1.15, cy + Math.sin(a) * r]; }); const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; return `M${P(mid(pts[21], pts[0]))}${pts.map((p, i) => `Q${P(p)} ${P(mid(p, pts[(i + 1) % 22]))}`).join('')}Z`; };
+          const cols = Array.from({ length: 13 }, (_, i) => { const x = i < 8 ? cx + R(-r0 * 1.2, r0 * 1.2) : R(0, W); return `<rect x="${x.toFixed(1)}" y="0" width="${i % 5 === 0 ? R(5, 16).toFixed(1) : R(.8, 2.4).toFixed(1)}" height="${H}" fill="${['#00ff6a', '#ff2bd6', '#fff', '#12d8ff', '#000', '#ff2a2a'][i % 6]}" opacity="${i % 5 === 0 ? .22 : R(.55, .95).toFixed(2)}"/>`; }).join('');
+          lcd.innerHTML = `<defs><filter id="fxb" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter></defs>${cols}<g class="ink" style="transform-origin:${cx.toFixed(0)}px ${cy.toFixed(0)}px"><path d="${blot(1.22)}" fill="#4a1a8c" opacity=".55" filter="url(#fxb)"/><path d="${blot(1)}" fill="#07040c" opacity=".97"/></g>`;
+        }
+        return {
+          run() {
+            if (off()) return;
+            reset(); hit(); fx.hidden = false; void fx.offsetWidth; fx.className = 'fx broke'; tear(46, 620);
+            later(() => tear(16, 260), 1050);
+            later(() => { fx.classList.add('dark'); }, 1600);                              // the panel goes out, the cracked glass still catches the light
+            later(() => { fx.className = 'fx back'; tear(22, 300); }, 2350);               // power returns, nothing is broken
+            later(() => { fx.className = 'fx'; fx.hidden = true; }, 3000);
+            pulse = setInterval(() => { if (!off()) { tear(9, 230); later(() => { fx.hidden = true; }, 300); } }, 9000);   // a faint glitch now and then while it runs
+          },
+          // new figures: the picture tears apart hard, cuts out for a blink and comes back clean under a pass of light
+          fresh() { reset(); if (off()) return; fx.hidden = false; tear(85, 850); later(() => { fx.className = 'fx dark'; }, 850); later(() => { fx.className = 'fx back sweep'; }, 1080); later(reset, 2400); },
+          // nothing new: no tearing, the picture only dims and wakes again
+          quiet() { reset(); if (off()) return; fx.hidden = false; void fx.offsetWidth; fx.className = 'fx dim'; later(reset, 1900); },
+          fail() { reset(); if (off()) return; fx.hidden = false; tear(14, 400); later(() => { fx.className = 'fx dim'; }, 400); later(reset, 2300); },
+        };
+      })();
       const NAMES = { battery: 'Battery', credits: 'Transfers', usedOil: 'Used Oil', ewaste: 'E-Waste' };   // what this site shows
+      // the words are only for screen readers; on screen the button, the line in the header and FX show the state
       const el = Object.assign(document.createElement('div'), { id: 'live', className: 'live', hidden: true });
-      el.innerHTML = '<span class="live-ic" aria-hidden="true"><i></i><i></i><i></i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d=""/></svg></span><span class="live-tx"><b role="status"></b><small></small></span>';
+      el.innerHTML = '<b role="status"></b><small></small>';
       const bar = Object.assign(document.createElement('div'), { className: 'live-bar', hidden: true });
       bar.setAttribute('aria-hidden', 'true');
       document.querySelector('.top').append(bar); document.body.append(el);
-      const head = el.querySelector('b'), note = el.querySelector('small'), path = el.querySelector('path');
+      const head = el.querySelector('b'), note = el.querySelector('small');
       const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-      const MARK = { fresh: 'M5 12.5l4.5 4.5L19 7.5', quiet: 'M6 12h12', fail: 'M12 6v7M12 17.5v.1' };
       const btn = $('refresh'), btnT = btn.querySelector('span');
       const busy = (on) => { btn.disabled = on; btn.classList.toggle('on', on); btnT.textContent = on ? 'Refreshing…' : 'Refresh data'; };
       let asked = 0;                                  // when this page's button was pressed, until its own check shows up
       let running = '', ended = null, offset = 0, hideT = 0, tick = 0, polls = 0;
       const text = (h, n) => { if (head.textContent !== h) head.textContent = h; note.textContent = n; };
       const clock = () => { const s = Math.max(0, Math.round((Date.now() + offset - Date.parse(running)) / 1000)); note.textContent = `Started ${atTime(running)} IST · ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
-      function begin(at) {
+      function begin(at, loud = true) {
+        if (loud && !running) FX.run();
         clearTimeout(hideT); clearInterval(tick); running = at; busy(true);
         el.hidden = bar.hidden = false; el.dataset.s = bar.dataset.s = 'run';
         text('Checking the CPCB portals', ''); clock(); tick = setInterval(clock, 1000);
       }
       function finish(kind, h, n) {
+        FX[kind]();
         clearInterval(tick); clearTimeout(hideT); running = ''; asked = 0; busy(false);
-        path.setAttribute('d', MARK[kind]);
         el.hidden = bar.hidden = false; el.dataset.s = bar.dataset.s = kind; text(h, n);
         hideT = setTimeout(() => { el.dataset.s += ' out'; hideT = setTimeout(() => { el.hidden = bar.hidden = true; }, 600); }, kind === 'fresh' ? 9000 : 5000);
       }
@@ -1609,7 +1695,7 @@
         if (!s.ok) return finish('fail', 'This check did not finish', 'The next one runs within the hour');
         if (!total) return finish('quiet', 'Nothing new', `Checked ${atTime(s.finishedAt)} IST · same as the last check`);
         // the new files take some seconds to reach the site: keep moving until they are on the page
-        if (!running) begin(s.startedAt);
+        if (!running) begin(s.startedAt, false);
         clearInterval(tick); text('New data found', 'Adding it to this page');
         const until = Date.now() + 180_000;
         while (last < s.startedAt && Date.now() < until) { await checkNew(true); if (last < s.startedAt) await wait(6000); }
