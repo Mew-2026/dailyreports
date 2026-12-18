@@ -1468,7 +1468,7 @@
     const TL = TABS.find(([k]) => k === tab)[1];
     document.body.classList.toggle('solo', !!P.solo);
     document.documentElement.dataset.stream = page;                                     // each stream has its own colours (report.css)
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--a').trim());
+    barColour();
     document.title = P.solo ? `${P.label} · MEW EPR` : `${P.label} · ${TL} · ${dmy(day)} · MEW EPR`;
     $('title').textContent = P.solo ? P.label : `${P.label} · ${dmy(day).replace(/-/g, '\u2011')}`;
     $('crumb').textContent = P.solo ? P.label : `${P.label} · ${TL}`;
@@ -1522,6 +1522,26 @@
   let upT = 0;
   addEventListener('scroll', () => { if (upT) return; upT = requestAnimationFrame(() => { upT = 0; upBtn.classList.toggle('show', scrollY > innerHeight * 1.2); }); }, { passive: true });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { setMenu(false); $('menu').focus(); } });
+  // ---- light / dark: the reader's choice is remembered on this device; until then it follows the device ----
+  const dark = () => document.documentElement.dataset.theme === 'dark';
+  function barColour() { document.querySelector('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue(dark() ? '--ground' : '--a').trim()); }
+  function setTheme(t) {
+    const root = document.documentElement;
+    root.classList.add('theming');                                           // switch at once, not element by element
+    root.dataset.theme = t === 'dark' ? 'dark' : 'light';
+    const say = dark() ? 'Switch to light mode' : 'Switch to dark mode';
+    $('mode').title = say; $('mode').setAttribute('aria-label', say);
+    barColour();
+    void root.offsetWidth; setTimeout(() => root.classList.remove('theming'), 60);
+  }
+  {
+    const saved = () => { try { return localStorage.getItem('mewepr-theme'); } catch { return null; } };
+    const os = matchMedia('(prefers-color-scheme: dark)');
+    $('mode').onclick = () => { const t = dark() ? 'light' : 'dark'; try { localStorage.setItem('mewepr-theme', t); } catch { /* not remembered */ } setTheme(t); };
+    os.addEventListener('change', () => { if (!saved()) setTheme(os.matches ? 'dark' : 'light'); });
+    addEventListener('storage', (e) => { if (e.key === 'mewepr-theme' && e.newValue) setTheme(e.newValue); });   // other open tabs follow
+    setTheme(document.documentElement.dataset.theme);
+  }
   // ---- outline: the sections of the open page, the one being read is marked: lines at the right edge that open into names on hover; on phones behind a button ----
   const OUTLINE = (() => {
     const nav = Object.assign(document.createElement('nav'), { id: 'outline', className: 'outline', hidden: true });
