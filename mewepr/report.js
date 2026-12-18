@@ -1415,8 +1415,9 @@
     };
   })();
   // "Last updated": the last time this page's portals were read without a problem
+  let clock = 0;                                      // how far this device's clock is from the server's (ms)
   function updatedLine() {
-    const g = lastGood(), now = Date.now(), next = new Date(SLOT.next(now)).toISOString();
+    const g = lastGood(), now = Date.now() + clock, next = new Date(SLOT.next(now)).toISOString();
     const html = g ? `Last updated <b>${atDate(g) === atDate(new Date(now).toISOString()) ? 'today' : atDate(g)}, ${atTime(g)} IST</b> <span class="nw">· next ${atDate(next) === atDate(new Date(now).toISOString()) ? '' : 'on ' + atDate(next) + ', '}${atTime(next)}</span>` : '';
     const el = $('updated'); el.hidden = !html;
     if (el.innerHTML !== html) el.innerHTML = html;
@@ -1705,7 +1706,7 @@
       async function poll() {
         if (!document.hidden) {
           const s = await fetch('/live').then((r) => (r.ok ? r.json() : null)).catch(() => null);
-          if (s?.now) offset = Date.parse(s.now) - Date.now();
+          if (s?.now) { offset = clock = Date.parse(s.now) - Date.now(); updatedLine(); }
           if (asked && Date.now() - asked > 340_000) finish('fail', 'This check did not finish', 'Please try again');
           if (asked && s && !(Date.parse(s.startedAt) > asked + offset - 5000)) { /* still the previous check's answer */ }
           else if (s?.state === 'running') { asked = 0; if (running !== s.startedAt && s.startedAt !== ended) begin(s.startedAt); }
