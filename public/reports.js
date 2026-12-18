@@ -194,7 +194,7 @@ const statusOf = (c, side) => {
   const s = side === 'old' ? (c.oldStatus || c.old) : (c.status || c.new);
   return String(s || '').replace(/^Status:\s*/, '').split(' | ')[0].trim();
 };
-const isGranted = (st) => /^(registration\s+)?(granted|issued)|^approved|^registered/i.test(st);
+const isGranted = (st) => /^(registration\s+)?(granted|issued)|^approved|^authori[sz]ed|^registered/i.test(st);
 const num = (n) => (Number.isInteger(n) ? fmt(n, 0) : fmt(n, 3));
 
 // one table per dashboard section: rows = 2nd part of the key, columns = 3rd part, cell = latest value and the change under it

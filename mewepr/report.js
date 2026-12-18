@@ -442,7 +442,7 @@
 
   // ---- registration changes (same rules as the main site's Daily Reports) ----
   const statusOf = (c, side) => String((side === 'old' ? (c.oldStatus || c.old) : (c.status || c.new)) || '').replace(/^Status:\s*/, '').split(' | ')[0].trim();
-  const isGranted = (st) => /^(registration\s+)?(granted|issued)|^approved|^registered/i.test(st);
+  const isGranted = (st) => /^(registration\s+)?(granted|issued)|^approved|^authori[sz]ed|^registered/i.test(st);
   const short = (st) => String(st || '').replace(/\s+\d{2}-\d{2}-\d{4}$/, '');
   const stagePill = (st) => {
     const t = short(st) || '–';
@@ -896,14 +896,15 @@
     const show = (r, v) => (v == null ? '–' : r.reg ? stagePill(v) : num(v, 6, r.stream === 'Battery' ? 3 : 2));
     const fig = (r) => `${esc(r.label)}${r.item ? `<div class="muted">${esc(String(r.item).replace(/^Used oil ?/, '') || 'all years')}</div>` : ''}`;
     const plus = (q) => `<span class="${q > 0 ? 'up' : 'down'} nw">${q > 0 ? '+' : ''}${num(q, 6, 3)}</span>`, plain = (v) => esc(v == null ? '–' : typeof v === 'number' ? num(v, 6, 0) : v);
+    const bat0 = (r) => !r.reg && r.s.startsWith('battery');                      // kept only while above 0: missing = 0, the company is still listed
     const changes = [];
     for (const r of recs) {
       let v = null;
       r.h.forEach(([at, x, p], i) => {
         const now = x === null ? null : { ...(v || {}), ...x }, a = val(r, v), b = val(r, now);
         if (!(i === 0 && at === r.from) && p !== 'p') {
-          if (now === null) changes.push({ at, r, html: `No longer on the portal list${a != null ? ` (was ${show(r, a)})` : ''}` });
-          else if (v === null) changes.push({ at, r, html: `${i ? 'Back on the portal list' : 'First time on the portal list'}: ${show(r, b)}` });
+          if (now === null) changes.push({ at, r, html: `${bat0(r) ? 'Back to 0 on the portal' : 'No longer on the portal list'}${a != null ? ` (was ${show(r, a)})` : ''}` });
+          else if (v === null) changes.push({ at, r, html: `${bat0(r) ? (i ? 'Above 0 again' : 'Up from 0') : i ? 'Back on the portal list' : 'First time on the portal list'}: ${show(r, b)}` });
           else if (a !== b) changes.push({ at, r, html: `${show(r, a)} → ${show(r, b)}${r.reg ? '' : ` ${plus(r6((b ?? 0) - (a ?? 0)))}`}` });
           else if (r.s !== 'Recycler Certificates') {
             const f = Object.keys(x).filter((k) => FIELD[k] && k !== r.f);
@@ -922,11 +923,11 @@
       const end = dayEnd(d), start = new Date(Date.parse(end) - 864e5).toISOString();
       return table([
         { h: 'Portal', html: true, v: (r) => streamTag(r.stream) }, { h: 'Figure', html: true, v: fig, cls: 'co' },
-        { h: 'First recorded', html: true, v: (r) => `${when(r.h[0][0])}<div class="muted">${r.h[0][0] === r.from ? 'already on the portal' : 'new on the portal'}: ${show(r, val(r, r.h[0][1]))}</div>`, cls: 'sm' },
-        { h: `On ${dmy(d)}`, html: true, num: true, v: (r) => { const v = valueAt(r, end); return v === undefined ? `<span class="muted">${r.h[0][0] === r.from ? 'not yet read' : 'not listed'}</span>` : v === null ? '<span class="muted">not listed</span>' : show(r, val(r, v)); } },
+        { h: 'First recorded', html: true, v: (r) => `${when(r.h[0][0])}<div class="muted">${r.h[0][0] === r.from ? 'already on the portal' : bat0(r) ? 'up from 0' : 'new on the portal'}: ${show(r, val(r, r.h[0][1]))}</div>`, cls: 'sm' },
+        { h: `On ${dmy(d)}`, html: true, num: true, v: (r) => { const v = valueAt(r, end); return v === undefined ? `<span class="muted">${r.h[0][0] === r.from ? 'not yet read' : bat0(r) ? '0' : 'not listed'}</span>` : v === null ? bat0(r) ? '0' : '<span class="muted">not listed</span>' : show(r, val(r, v)); } },
         { h: 'Changed that day', html: true, v: (r) => (changes.some((c) => c.r === r && c.at > start && c.at <= end) ? '<b>Yes</b>' : valueAt(r, end) === undefined ? '–' : 'No') },
         { h: 'Last change', html: true, v: (r) => { const l = changes.find((c) => c.r === r); return l ? when(l.at) : '<span class="muted">none recorded</span>'; }, cls: 'sm' },
-        { h: 'Now', html: true, num: true, v: (r) => { const v = valueAt(r, '9'); return v === null ? '<span class="pill r">Not listed</span>' : r.reg ? show(r, val(r, v)) : `<b>${show(r, val(r, v))}</b>`; } },
+        { h: 'Now', html: true, num: true, v: (r) => { const v = valueAt(r, '9'); return v === null ? bat0(r) ? '<b>0</b>' : '<span class="pill r">Not listed</span>' : r.reg ? show(r, val(r, v)) : `<b>${show(r, val(r, v))}</b>`; } },
       ], recs, { empty: 'Nothing recorded by our own checks' });
     };
     const un = (ob?.unlisted || []).find((r) => nkey(r.name) === key && !recs.some((x) => x.s === 'batteryGenerated' && x.item === 'Lead'));
@@ -1394,17 +1395,43 @@
     initDirs();
   }
 
+  // ---- guide: every label and rule explained (guide-content.html), with a search box; /guide#<section> opens at that section ----
+  let gKey = '', gJump = false;
+  async function guidePage() {
+    const body = $('guide-body');
+    if (!body.querySelector('.gg')) {
+      const t = await fetch('/guide-content.html', { cache: 'no-cache' }).then((r) => (r.ok ? r.text() : '')).catch(() => '');
+      if (!t) { body.innerHTML = '<div class="na">The guide could not be loaded. Please try again.</div>'; return; }
+      body.innerHTML = `<div class="co-search"><input id="gq" type="search" autocomplete="off" placeholder="Search a word, e.g. untraceable, not listed, Adds up" aria-label="Search the guide"></div><p class="na" id="gnone" hidden>Nothing in the guide matches. Try a shorter word.</p>${t}`;
+      const items = [...body.querySelectorAll('.ge')].map((e) => [e, e.textContent.toLowerCase()]);
+      let tq;
+      $('gq').oninput = (e) => { clearTimeout(tq); tq = setTimeout(() => {
+        const w = e.target.value.toLowerCase().split(/\s+/).filter(Boolean);
+        let n = 0;
+        for (const [el, text] of items) { el.hidden = !w.every((x) => text.includes(x)); if (!el.hidden) n++; }
+        for (const b of body.querySelectorAll('section, .gg')) b.hidden = !b.querySelector('.ge:not([hidden])');
+        $('gnone').hidden = n > 0;
+      }, 120); };
+    }
+    if (!gJump) return;
+    gJump = false;
+    const to = gKey ? document.getElementById(`g-${gKey}`) : null;
+    if (to?.closest('[hidden]') || (to && $('gq').value)) { $('gq').value = ''; body.querySelectorAll('.gg, section, .ge').forEach((x) => { x.hidden = false; }); $('gnone').hidden = true; }
+    if (to) scrollTo({ top: to.getBoundingClientRect().top + scrollY - document.querySelector('.top').offsetHeight - 16, behavior: 'instant' });
+  }
+
   // ---- pages: one per portal, switched in place (no reload); the day is kept in the address after # ----
   const PAGES = {
     battery: { path: '/battery', label: 'Battery', render: (d) => battery(d) },
     oil: { path: '/used-oil', label: 'Used Oil', render: (d) => oil(d) },
     ewaste: { path: '/e-waste', label: 'E-Waste', render: (d) => ewaste(d) },
-    company: { path: '/company', label: 'Company search', render: () => companyPage(), solo: true },
+    company: { path: '/company', label: 'Company search', render: () => companyPage(), solo: true, sub: 'One company across the E-Waste, Battery and Used Oil portals' },
+    guide: { path: '/guide', label: 'Guide', render: () => guidePage(), solo: true, sub: 'Every page, table, label and note on this site, explained' },
   };
   const seg = (path) => path.replace(/[/]+$/, '').split('/').filter(Boolean);
   const pageOf = (path) => Object.keys(PAGES).find((k) => PAGES[k].path === '/' + (seg(path)[0] || '')) || 'battery';
   const tabOf = (path) => (TABS.some(([k]) => k === seg(path)[1]) ? seg(path)[1] : 'recycler');
-  const addr = () => (PAGES[page].solo ? `/company${coKey ? `?c=${encodeURIComponent(coKey)}` : ''}` : `${PAGES[page].path}/${tab}#${day}`);
+  const addr = () => (page === 'guide' ? `/guide${gKey ? `#${gKey}` : ''}` : PAGES[page].solo ? `/company${coKey ? `?c=${encodeURIComponent(coKey)}` : ''}` : `${PAGES[page].path}/${tab}#${day}`);
   tab = tabOf(location.pathname);
   let page = pageOf(location.pathname);
   document.documentElement.dataset.stream = page;
@@ -1442,14 +1469,15 @@
     document.body.classList.toggle('solo', !!P.solo);
     document.documentElement.dataset.stream = page;                                     // each stream has its own colours (report.css)
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--a').trim());
-    document.title = P.solo ? 'Company search · MEW EPR' : `${P.label} · ${TL} · ${dmy(day)} · MEW EPR`;
-    $('title').textContent = P.solo ? 'Company search' : `${P.label} · ${dmy(day).replace(/-/g, '\u2011')}`;
+    document.title = P.solo ? `${P.label} · MEW EPR` : `${P.label} · ${TL} · ${dmy(day)} · MEW EPR`;
+    $('title').textContent = P.solo ? P.label : `${P.label} · ${dmy(day).replace(/-/g, '\u2011')}`;
     $('crumb').textContent = P.solo ? P.label : `${P.label} · ${TL}`;
-    $('sub').textContent = P.solo ? 'One company across the E-Waste, Battery and Used Oil portals' : sub();
+    $('sub').textContent = P.solo ? P.sub : sub();
     checksLine();
     for (const k of Object.keys(PAGES)) $(k).hidden = k !== page;
     document.querySelectorAll('#tabs a').forEach((a) => { a.href = `${P.path}/${a.dataset.tab}#${day}`; a.setAttribute('aria-selected', String(a.dataset.tab === tab)); });
     document.querySelectorAll('.side-nav a, .bnav a').forEach((a) => a.setAttribute('aria-current', a.dataset.page === page ? 'page' : 'false'));
+    $('ghelp').href = `/guide#${page}-${tab}`;
     const want = addr();
     if (location.pathname + location.search + location.hash !== want) history.replaceState(null, '', want);
     document.documentElement.classList.add('busy');
@@ -1462,6 +1490,7 @@
     setMenu(false);
     if (PAGES[next].solo) {
       coKey = u.searchParams.get('c') || '';
+      if (next === 'guide') { gKey = u.hash.slice(1); gJump = true; }
       page = next;
       if (push) history.pushState(null, '', addr());
       scrollTo(0, 0);
@@ -1481,6 +1510,7 @@
     const P = PAGES[page], TL = TABS.find(([k]) => k === tab)[1];
     document.title = `${P.label} · ${TL} · ${dmy(day)} · MEW EPR`;
     $('crumb').textContent = `${P.label} · ${TL}`;
+    $('ghelp').href = `/guide#${page}-${tab}`;
     document.querySelectorAll('#tabs a').forEach((a) => a.setAttribute('aria-selected', String(a.dataset.tab === tab)));
     document.querySelectorAll(`#${page} .pane`).forEach((p) => { p.hidden = p.dataset.tab !== tab; });
   }
@@ -1610,8 +1640,9 @@
     $('date').innerHTML = days.map((d) => `<option value="${d}">${dmy(d)}</option>`).join('');
     const want = location.hash.slice(1);
     day = days.includes(want) ? want : days[0];
+    if (page === 'guide') { gKey = want; gJump = true; }
     await show();
-    const go = (d) => { if (d && d !== day) { day = d; if (!PAGES[page].solo) show(); } };
+    const go = (d) => { if (days.includes(d) && d !== day) { day = d; if (!PAGES[page].solo) show(); } };
     $('date').onchange = (e) => go(e.target.value);
     $('datebtn').onclick = (e) => { e.stopPropagation(); calOpen($('cal').hidden); };
     $('cal').addEventListener('click', (e) => {
@@ -1632,14 +1663,14 @@
       if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
       const u = new URL(a.href);
-      navigate(a.dataset.page && a.dataset.page !== 'company' && !a.closest('#tabs') ? `${u.pathname}/${tab}` : u.pathname + u.search);
+      navigate(a.dataset.page && !PAGES[a.dataset.page].solo && !a.closest('#tabs') ? `${u.pathname}/${tab}` : u.pathname + u.search + u.hash);
     });
     addEventListener('popstate', () => {
       const d = location.hash.slice(1);
       const p = pageOf(location.pathname);
       tab = tabOf(location.pathname);
       coKey = new URLSearchParams(location.search).get('c') || '';
-      if (PAGES[p].solo) { page = p; show(); return; }
+      if (PAGES[p].solo) { page = p; if (p === 'guide') { gKey = d; gJump = true; } show(); return; }
       if (days.includes(d)) day = d;
       if (p !== page) { page = p; scrollTo(0, 0); }
       show();

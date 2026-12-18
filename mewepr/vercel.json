@@ -28,6 +28,10 @@
     {
       "source": "/company",
       "destination": "/index.html"
+    },
+    {
+      "source": "/guide",
+      "destination": "/index.html"
     }
   ],
   "headers": [
