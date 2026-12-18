@@ -13,7 +13,8 @@
   {"at":"2026-12-18T11:05:53.976Z","count":16,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-18T12:21:58.271Z","count":5,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-18T12:31:14.160Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-18T12:34:32.466Z","count":2,"baseline":false,"warnings":[],"source":"manual"}
+  {"at":"2026-12-18T12:34:32.466Z","count":2,"baseline":false,"warnings":[],"source":"manual"},
+  {"at":"2026-12-18T13:00:38.153Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-17T21:42:21.933Z","section":"Dashboard","name":"Producer – Registration Granted","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Registration Granted","type":"VALUE CHANGED","old":"14,631","new":"14,709"},
@@ -124,6 +125,11 @@
   {"at":"2026-12-18T12:31:14.160Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"3,05,746.677278","new":"3,05,814.187278"},
   {"at":"2026-12-18T12:31:14.160Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,597.750343","new":"33,603.965343"},
   {"at":"2026-12-18T12:34:32.466Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,66,436.959968","new":"2,66,447.279968"},
-  {"at":"2026-12-18T12:34:32.466Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"3,05,814.187278","new":"3,05,824.507278"}
+  {"at":"2026-12-18T12:34:32.466Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"3,05,814.187278","new":"3,05,824.507278"},
+  {"at":"2026-12-18T13:00:38.153Z","section":"Dashboard","name":"Producer – Pending at Applicant","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Pending at Applicant","type":"VALUE CHANGED","old":"1,140","new":"1,139"},
+  {"at":"2026-12-18T13:00:38.153Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"454","new":"455"},
+  {"at":"2026-12-18T13:00:38.153Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,66,447.279968","new":"2,66,467.749968"},
+  {"at":"2026-12-18T13:00:38.153Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"3,05,824.507278","new":"3,05,844.977278"},
+  {"at":"2026-12-18T13:00:38.153Z","section":"Producer","name":"HITARTH & CO","state":"Maharashtra","city":"Mumbai","key":"REG|Producer|89610","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB","address":"A WING 4TH Floor A-401 Neelkanth Dhara Ghatkoper West MUMBAI SUBURBAN"}
  ]
 }
