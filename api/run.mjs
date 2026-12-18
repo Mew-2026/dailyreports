@@ -16,6 +16,7 @@ const istStamp = (at) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolk
 const istDay = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(d);
 import { toJson } from '../scripts/stream-core.mjs';
 import { buildGstIndex, GST_SOURCES, INDEX_PATH } from '../scripts/gst-index.mjs';
+import { advance, historyText, checksPath, addToMonth } from '../scripts/history.mjs';
 import { CHECKS_PATH, checkRecord, addCheck, logText } from '../scripts/check-log.mjs';
 import { fetchNews, buildNewsUpdate, NEWS_DIR } from '../scripts/news.mjs';
 const SUMMARIES_PATH = `${NEWS_DIR}/summaries.json`;
@@ -46,7 +47,8 @@ const repoFile = (p, sha) => gh(`contents/${p}?ref=${sha}`, { raw: true });
 async function recordFailure(rec) {
   const head = (await gh(`git/ref/heads/${BRANCH}`)).object.sha;
   const content = logText(addCheck(await repoFile(CHECKS_PATH, head), rec));
-  const tree = await gh('git/trees', { method: 'POST', body: { base_tree: (await gh(`git/commits/${head}`)).tree.sha, tree: [{ path: CHECKS_PATH, mode: '100644', type: 'blob', content }] } });
+  const month = checksPath(rec.at), kept = addToMonth(await repoFile(month, head), rec);
+  const tree = await gh('git/trees', { method: 'POST', body: { base_tree: (await gh(`git/commits/${head}`)).tree.sha, tree: [{ path: CHECKS_PATH, mode: '100644', type: 'blob', content }, { path: month, mode: '100644', type: 'blob', content: kept }] } });
   const commit = await gh('git/commits', { method: 'POST', body: { message: `Portal check failed ${istStamp(rec.at)} IST`, tree: tree.sha, parents: [head] } });
   await gh(`git/refs/heads/${BRANCH}`, { method: 'PATCH', body: { sha: commit.sha, force: false } });
 }
@@ -66,7 +68,14 @@ async function checkPortal(p, head, source = 'manual') {
     credits ? repoFile(`${p.dir}/ledger.json`, head) : null, credits ? repoFile(`${p.dir}/cancelled.json`, head) : null,
   ]);
   const r = p.mod.buildUpdate(fetched, { latest, dayData, hist, idx, archive, ledger, cancelled }, { source });
-  return { at: fetched.at, r };
+  // the complete record of every value (scripts/history.mjs); a problem here never holds back the day's data
+  let history = null, historyError = '';
+  if (r.files?.['latest.json']) try {
+    const before = await repoFile(`${p.dir}/history.json`, head);
+    if (!before) throw new Error('history.json could not be read');
+    history = historyText(advance(before, latest, r.files['latest.json']));
+  } catch (e) { historyError = e.message; }
+  return { at: fetched.at, r, history, historyError };
 }
 
 export default async function handler(req, res) {
@@ -95,7 +104,8 @@ export default async function handler(req, res) {
     let changes = 0, checkedAt = '', publishedAt = '';
     for (const x of results) {
       if (x.error) { portals[x.p.id] = { ok: false, error: x.error }; continue; }
-      portals[x.p.id] = { ok: true, changes: x.r.changes.length, warnings: x.r.warnings, published: !!x.r.files };
+      portals[x.p.id] = { ok: true, changes: x.r.changes.length, warnings: [...x.r.warnings, ...(x.historyError ? [`full record not updated: ${x.historyError}`] : [])], published: !!x.r.files };
+      if (x.history) tree.push({ path: `${x.p.dir}/history.json`, mode: '100644', type: 'blob', content: x.history });
       changes += x.r.changes.length;
       if (x.at > checkedAt) checkedAt = x.at;
       if (x.r.files && x.at > publishedAt) publishedAt = x.at;
@@ -154,7 +164,9 @@ export default async function handler(req, res) {
     const published = tree.length > 0;
     try {
       const log = await repoFile(CHECKS_PATH, head);
-      tree.push({ path: CHECKS_PATH, mode: '100644', type: 'blob', content: logText(addCheck(log, checkRecord({ at: checkedAt, source, portals, changes }))) });
+      const rec = checkRecord({ at: checkedAt, source, portals, changes }), month = checksPath(checkedAt);
+      tree.push({ path: CHECKS_PATH, mode: '100644', type: 'blob', content: logText(addCheck(log, rec)) });
+      tree.push({ path: month, mode: '100644', type: 'blob', content: addToMonth(await repoFile(month, head), rec) });   // kept for good
     } catch (e) { portals.checkLog = { ok: false, error: e.message }; }        // never lose new data over the log
     if (!tree.length) return res.status(200).json({ ...summary, published: false });
 

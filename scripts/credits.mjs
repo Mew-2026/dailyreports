@@ -5,7 +5,7 @@
 // Every increase since the previous check is a change: { section, name, state, item, old, new, delta }.
 // Decreases (e.g. a new financial year resetting the counters) are stored but not reported.
 // The person names in the Used Oil table ("User Name") and all emails are never kept.
-import { UA, clean, num, title, istDate, retry, getPage } from './stream-core.mjs';
+import { UA, clean, num, title, istDate, retry, getPage, addressOnly } from './stream-core.mjs';
 import { producerGstByUser } from './battery.mjs';
 
 export const SECTIONS = {
@@ -137,6 +137,7 @@ async function usedOil() {
   const { html, cookie } = await getPage(`${URL0}/national-dashboard`, { timeout: 120_000 });
   const at = html.indexOf('id="recyclerDetailsTable"');
   if (at < 0) throw new Error('recycler certificate table not found');
+  const targets = [];                                                           // the portal's target lists in full, also producers with a target of 0
   const rows = [], empty = [], errors = [], listed = new Set();                 // listed: every company on the portal today, also those with no certificates
   // recyclers: certificates generated / transferred / available so far (the person's "User Name" column is not kept)
   for (const tr of html.slice(at, html.indexOf('</table>', at)).matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)) {
@@ -168,6 +169,9 @@ async function usedOil() {
         const gst = cleanGstLocal(p.gst_number);
         const kg = num(p.total_denomination) || 0;
         listed.add(gst || clean(p.company_name).toUpperCase());
+        const r6 = (v) => (v == null || v === '' || Number.isNaN(+v) ? null : Math.round(+v * 1e6) / 1e6 || 0);
+        targets.push({ key: `UOQ|${y.fy}|${gst || clean(p.company_name).toUpperCase()}`, name: clean(p.company_name), gst, state: title(clean(p.state_name)), address: addressOnly(p.registered_address), fy: y.fy,
+          target: r6(t), qual: r6(p.metrics?.qualEpr), adj: r6(p.metrics?.Adjusted_Target) });
         if (kg > 0) {
           const bk = gst || clean(p.company_name).toUpperCase(), b = bought.get(bk);
           const v = Math.round(kg * 1000) / 1e6;   // kg -> tonnes, every decimal the portal gives
@@ -181,7 +185,7 @@ async function usedOil() {
     }
     rows.push(...bought.values());
   } catch (e) { empty.push('usedOilTarget', 'usedOilBought'); errors.push(`${SECTIONS.usedOilTarget}: ${e.message}`); }
-  return { rows, empty, errors, listed: empty.length ? null : [...listed] };
+  return { rows, empty, errors, listed: empty.length ? null : [...listed], targets: empty.length || !targets.length ? null : targets };
 }
 const cleanGstLocal = (v) => { const g = String(v ?? '').replace(/\s+/g, '').toUpperCase(); return /^\d{2}[A-Z0-9]{10}[A-Z0-9]Z[A-Z0-9]$/.test(g) ? g : ''; };
 
@@ -192,7 +196,7 @@ const SOURCES = { battery, usedOil };
 export async function fetchCurrent() {
   const at = new Date().toISOString();
   const errors = [], empty = [], rows = [];
-  let national = null, uoListed = null;
+  let national = null, uoListed = null, uoTargets = null;
   const res = await Promise.allSettled(Object.values(SOURCES).map((f) => f()));
   const OWN = { battery: ['battery', 'batteryRecycler', 'batteryTarget', 'batteryGenerated'], usedOil: ['usedOil', 'usedOilGenerated', 'usedOilTarget', 'usedOilBought'] };   // sections each source fills
   Object.keys(SOURCES).forEach((id, i) => {
@@ -202,10 +206,11 @@ export async function fetchCurrent() {
     if (v.empty) empty.push(...v.empty);
     if (v.errors) errors.push(...v.errors);
     if (v.listed) uoListed = v.listed;
+    if (v.targets) uoTargets = v.targets;
     if (v.national && Object.keys(v.national).length) national = v.national;
   });
   if (!rows.length) throw new Error(`no credit data (${errors.join('; ')})`);
-  return { at, cur: { updatedAt: at, rows, national, ...(uoListed ? { uoListed } : {}) }, empty, errors };
+  return { at, cur: { updatedAt: at, rows, national, ...(uoListed ? { uoListed } : {}), ...(uoTargets ? { uoTargets } : {}) }, empty, errors };
 }
 
 // Battery coverage: how much the national "credits procured" total rose between two checks, per metal.
@@ -307,6 +312,9 @@ export function buildUpdate({ at, cur, empty = [], errors = [] }, state, { sourc
     // Used Oil: the portal drops whole companies from its list and lists them again later. Their old totals come back
     // with them, which is not a transfer: compare with the last total on record, or, for a company never seen before
     // that comes with certificates already received, only keep the figure (relisted).
+    if (!cur.uoTargets && prev.uoTargets) cur.uoTargets = prev.uoTargets;     // not read this time: keep the last one
+    const flat = (l) => (l || []).map((t) => JSON.stringify(t)).sort().join();
+    if (flat(cur.uoTargets) !== flat(prev.uoTargets)) moved = true;
     if (!cur.uoListed && prev.uoListed) cur.uoListed = prev.uoListed;
     if ([...(cur.uoListed || [])].sort().join() !== [...(prev.uoListed || [])].sort().join()) moved = true;   // keep the list itself up to date
     const was = prev.uoListed && new Set(prev.uoListed), now = cur.uoListed && new Set(cur.uoListed);

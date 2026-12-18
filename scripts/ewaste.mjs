@@ -7,9 +7,16 @@
 // GST numbers come encrypted; they are decrypted with the key from the portal's public web app (see aes96.mjs).
 // Contact fields (email, phone, authorised person) and PAN are never kept.
 import crypto from 'node:crypto';
-import { UA, clean, num, title, fmtDate, retry, buildUpdate, cleanGst } from './stream-core.mjs';
+import { UA, clean, num, title, fmtDate, retry, buildUpdate as coreUpdate, cleanGst, addressOnly } from './stream-core.mjs';
 import { makeDecryptor } from './aes96.mjs';
-export { buildUpdate };
+// registered address of every company just read: added to the day's changes (17,000 addresses would make latest.json too big)
+const ADDRESS = new Map();
+export function buildUpdate(fetched, state, opts) {
+  const r = coreUpdate(fetched, state, opts);
+  for (const c of r.changes || []) { const a = ADDRESS.get(c.key.replace(/#\d+$/, '')); if (a) c.address = a; }
+  return r;
+}
+export const addresses = () => ADDRESS;
 
 const API = 'https://eprewaste.cpcb.gov.in/E-Waste/';
 
@@ -104,6 +111,7 @@ async function roleList(r) {
     };
     const gst = gstOf(x.gstNo) || gstById.get(x[r.id]);
     if (gst) reg.gst = gst;
+    if (clean(x.address)) ADDRESS.set(reg.key, addressOnly(x.address));
     if (r.keepAddress) reg.address = clean(x.address);
     if (x.lastReceived) { reg.date = fmtDate(x.lastReceived); reg.dateLabel = 'Received'; }
     else if (recvById.has(x[r.id])) reg.received = recvById.get(x[r.id]);   // producers: for the monthly report (not watched)

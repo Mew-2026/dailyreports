@@ -16,6 +16,7 @@ const PORTALS = STREAMS.map((s) => ({ name: s.name, mod: s.mod, dir: path.join(R
 const readJson = async (f) => (existsSync(f) ? JSON.parse(await readFile(f, 'utf8')) : null);
 const istDay = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(d);
 import { toJson } from './stream-core.mjs';
+import { advance, historyText } from './history.mjs';
 import { buildGstIndex, GST_SOURCES, INDEX_PATH } from './gst-index.mjs';
 import { verify } from './gst-verify.mjs';
 import { refreshEinvoice } from './einvoice-gst.mjs';
@@ -36,6 +37,10 @@ async function runPortal({ name, mod, dir }, source) {
   const r = mod.buildUpdate(fetched, state, { source });
   if (!r.files) { console.log(`${name}: no changes on ${day} - nothing to publish`); return 0; }
   for (const [rel, obj] of Object.entries(r.files)) { await mkdir(path.dirname(path.join(dir, rel)), { recursive: true }); await writeFile(path.join(dir, rel), toJson(obj), 'utf8'); }
+  // the complete record of every value (scripts/history.mjs)
+  const hf = path.join(dir, 'history.json'), before = await readJson(hf);
+  if (before) await writeFile(hf, historyText(advance(before, state.latest, r.files['latest.json'])), 'utf8');
+  else console.log(`${name}: WARNING history.json missing - run scripts/backfill-history.mjs`);
   console.log(`${name}: ${r.baseline ? 'baseline saved' : `${r.changes.length} change(s) on ${day}`}`);
   if (r.warnings.length) console.log(`${name}: WARNING ${r.warnings.join('; ')}`);
   return r.changes.length;

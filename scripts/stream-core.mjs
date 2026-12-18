@@ -210,6 +210,8 @@ export function toJson(v) {
 }
 
 // GSTIN: 15 chars, upper case; anything that doesn't look like one is dropped
+// companies sometimes type a phone number or an email into the address field: those are not kept
+export const addressOnly = (v) => clean(v).replace(/\S+@\S+/g, ' ').replace(/\(?\b(contact|mobile|mob|phone|ph|tel)\b\.?\s*(no|number)?\.?\s*[:\-]?\s*(?=[+\d])/gi, ' ').replace(/(?<!\d)(\+?91[\s-]?|0)?[6-9]\d{4}[\s-]?\d{5}(?!\d)/g, ' ').replace(/\s+([,.])/g, '$1').replace(/\s+/g, ' ').trim();
 export const cleanGst = (v) => { const g = String(v ?? '').replace(/\s+/g, '').toUpperCase(); return /^\d{2}[A-Z0-9]{10}[A-Z0-9]Z[A-Z0-9]$/.test(g) ? g : ''; };
 
 // ---------- company IDs ----------

@@ -195,8 +195,9 @@
   const batDp = (d) => (d < '2026-12-10' ? [3, 3] : d === '2026-12-10' ? [3, 6] : [6, 6]);
   const t3 = (v) => (v == null ? '–' : num(v, DP[1], DP[0]));
   const credit = (h) => ({ h, num: true, v: (r) => t3(r.delta) });
+  const addrLine = (r) => (r.address ? `<div class="muted small">${esc(r.address)}</div>` : '');
   const co = (h, f = (r) => r) => [
-    { h, html: true, v: (r) => coLink(f(r).name), cls: 'co' },
+    { h, html: true, v: (r) => coLink(f(r).name) + addrLine(f(r)), cls: 'co' },
     { h: 'State', v: (r) => f(r).state || '–' },
     { h: 'City', v: (r) => place(f(r).city) },
   ];
@@ -441,13 +442,15 @@
       const G = groups.get(g); if (!G.rows.includes(r)) G.rows.push(r); if (!G.cols.includes(c)) G.cols.push(c);
     }
     const fmtv = (n) => (Number.isInteger(n) ? num(n, 0) : num(n, 3));
+    const PCT = { 'Credits Procured (t)': 'EPR Target (t)', 'Credits Transferred (t)': 'Credits Generated (t)' };
     if (!groups.size) return '';
     let s = '';
     for (const [g, G] of groups) {
       s += `<h4 class="sub">${esc(g)}</h4>` + table([{ h: '', v: (r) => r, cls: 'co' }, ...G.cols.map((c) => ({ h: c, num: true, html: true, v: (r) => {
         const k = `${g}|${r}|${c}`, b = cur[k], a = old?.[k], dd = a != null && b != null ? Math.round((b - a) * 1e6) / 1e6 : null;
-        return `${b == null ? '–' : fmtv(b)}${dd ? `<div class="small ${dd > 0 ? 'up' : 'down'}">${dd > 0 ? '+' : ''}${Number.isInteger(dd) ? num(dd, 0) : num(dd, 3)}</div>` : ''}`;
-      } }))], G.rows);
+        const of = PCT[c] && cur[`${g}|${r}|${PCT[c]}`];
+        return `${b == null ? '–' : fmtv(b)}${of && b != null ? `<div class="small muted">${num((100 * b) / of, 2)}%</div>` : ''}${dd ? `<div class="small ${dd > 0 ? 'up' : 'down'}">${dd > 0 ? '+' : ''}${Number.isInteger(dd) ? num(dd, 0) : num(dd, 3)}</div>` : ''}`;
+      } })), ...(g === 'EPR Targets' ? [{ h: 'Still to buy (t)', num: true, v: (r) => { const t = cur[`${g}|${r}|EPR Target (t)`], p = cur[`${g}|${r}|Credits Procured (t)`]; return t == null || p == null ? '–' : num(r6(t - p), 3); } }] : [])], G.rows);
     }
     return s + hint(`Latest figures on ${dmy(d)}; the small number under a figure is the change since ${pd ? dmy(pd) : 'the previous tracked day'} (none shown when unchanged).`);
   }
@@ -460,7 +463,7 @@
   let dirObs = null;
   function initDirs() {
     dirObs?.disconnect();
-    dirObs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { dirObs.unobserve(e.target); (e.target.dataset.top ? fillTop : fillDir)(e.target); } }), { rootMargin: '400px' });
+    dirObs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { dirObs.unobserve(e.target); (e.target.dataset.list ? fillList : e.target.dataset.top ? fillTop : fillDir)(e.target); } }), { rootMargin: '400px' });
     document.querySelectorAll('.dir:not([data-ready])').forEach((el) => dirObs.observe(el));
   }
   // Battery: the 100 producers with the most credits still to buy (target minus credits received, metal by metal, all registrations of a company together)
@@ -581,7 +584,7 @@
 
   async function companyIndex() {
     if (COIDX) return COIDX;
-    const [ew, bt, cr, uo] = await Promise.all(['/data/ewaste/latest.json', '/data/battery/latest.json', '/data/credits/latest.json', '/data/latest.json'].map(get));
+    const [ew, bt, cr, uo, ...hs] = await Promise.all(['/data/ewaste/latest.json', '/data/battery/latest.json', '/data/credits/latest.json', '/data/latest.json', '/data/ewaste/history.json', '/data/battery/history.json', '/data/credits/history.json', '/data/history.json', '/data/older/battery.json', '/data/older/oil.json'].map(get));
     const idx = new Map();
     const at = (name) => { const k = nkey(name); if (!k) return null; if (!idx.has(k)) idx.set(k, { key: k, name: String(name).trim(), regs: [], credits: [] }); return idx.get(k); };
     for (const r of ew?.regs || []) at(r.name)?.regs.push({ stream: 'E-Waste', role: r.category, state: r.state, place: r.district, status: r.status, cap: capOf(r.info), info: String(r.info || '').split('|')[0].trim() });
@@ -590,31 +593,293 @@
     for (const r of uo?.certs || []) { const e = at(r.company); if (e) e.certs = r; }
     for (const r of cr?.rows || []) at(r.name)?.credits.push(r);
     // a readable display name: prefer the one written in capitals by the portal lists, else the first seen
-    COIDX = [...idx.values()].filter((e) => e.regs.length || e.credits.length);
+    // companies the portal no longer lists stay searchable from our own record
+    const past = (name, p) => { const e = at(name); if (e) (e.past ??= []).push(p); };
+    ['E-Waste', 'Battery', '', 'Used Oil'].forEach((stream, i) => { for (const r of Object.values(hs[i]?.rows || {})) if (r.h.at(-1)[1] === null) past(r.n, { stream: stream || (r.s.startsWith('battery') ? 'Battery' : 'Used Oil'), state: r.st }); });
+    for (const m of [...(hs[4]?.moves || []), ...(hs[4]?.unlisted || [])]) past(m.name, { stream: 'Battery', state: m.state });
+    for (const m of hs[5]?.targets || []) past(m.name, { stream: 'Used Oil', state: m.state });
+    COIDX = [...idx.values()].filter((e) => e.regs.length || e.credits.length || e.certs || e.past);
     return COIDX;
   }
 
-  // every saved change for one company, newest first, from all streams' day files
-  async function companyHistory(key) {
-    const srcs = [
-      ['E-Waste', '/data/ewaste/index.json', (d) => `/data/ewaste/changes/${d}.json`],
-      ['Battery', '/data/battery/index.json', (d) => `/data/battery/changes/${d}.json`],
-      ['Used Oil', '/data/index.json', (d) => `/data/changes/${d}.json`],
-      ['Credits', '/data/credits/index.json', (d) => `/data/credits/changes/${d}.json`],
-    ];
-    const out = [];
-    await Promise.all(srcs.map(async ([stream, ix, file]) => {
-      const i = await get(ix);
-      const files = await Promise.all((i?.days || []).map((d) => get(file(d.date))));
-      for (const f of files) for (const c of f?.changes || []) {
-        if (!c.name || ['Dashboard', 'Summary'].includes(c.section) || nkey(c.name) !== key) continue;
-        const s = stream === 'Credits' ? (String(c.section).startsWith('Battery') ? 'Battery' : 'Used Oil') : stream;
-        out.push({ ...c, stream: s, credit: stream === 'Credits' });
+  // ---- long lists: day-by-day figures, every movement, balances, targets (search, filters, pages) ----
+  // figures from before our own checks began come from data/older/*.json (the daily reports supplied on 18 Dec 2026)
+  const listBlock = (id, title, note = '', arg = '') => blk(`${h3('≡', title, note)}<div class="dir" data-list="${id}" data-arg="${esc(arg)}"><div class="na ld">Loading the list…</div></div>`);
+  const dayEnd = (d) => new Date(Date.parse(`${d}T00:00:00+05:30`) + 864e5 - 1).toISOString();
+  const istDay = (iso) => atDate(iso).split('-').reverse().join('-');
+  const r6 = (v) => Math.round(v * 1e6) / 1e6;
+  // a recorded row at a moment: undefined = before it was first read, null = not on the portal list
+  const valueAt = (rec, iso) => { let v; for (const [at, f] of rec.h) { if (at > iso) break; v = f === null ? null : { ...(v || {}), ...f }; } return v; };
+  // every movement of one figure: [{at, old, new}] (old null = first time on the list, new null = left the list)
+  const stepsOf = (rec, from, f) => {
+    const out = []; let v = null, first = true;
+    for (const [at, x, p] of rec.h) {
+      const nv = x === null ? null : f in x ? x[f] : v;
+      if (!(first && at === from) && p !== 'p' && nv !== v) out.push({ at, old: v, new: nv });
+      v = nv; first = false;
+    }
+    return out;
+  };
+  const MOVE = { battery: 'Received', batteryTarget: 'Target', batteryRecycler: 'Transferred', batteryGenerated: 'Generated', usedOilBought: 'Received', usedOilTarget: 'Target', usedOil: 'Transferred', usedOilGenerated: 'Generated' };
+  const MOVE_OLD = { Procured: 'Received', Denominated: 'Balance changed' };
+  const moveKey = (r) => r.at || `${r.day}T00:00:00Z`;
+  // all movements of a stream, newest first: our hourly record plus the older daily reports
+  async function movesOf(stream) {
+    const bat = stream === 'Battery';
+    const [H, old] = await Promise.all([get('/data/credits/history.json'), get(`/data/older/${bat ? 'battery' : 'oil'}.json`)]);
+    const out = [], rep = (t) => [t, 'Daily report'].filter(Boolean).join(' · ');
+    for (const r of Object.values(H?.rows || {})) {
+      if (!MOVE[r.s] || r.s.startsWith('battery') !== bat) continue;
+      for (const s of stepsOf(r, H.from[r.s], 'value')) out.push({ at: s.at, name: r.n, state: r.st, what: MOVE[r.s], item: bat ? r.i : String(r.i).replace(/^Used oil ?/, ''), q: r6((s.new ?? 0) - (s.old ?? 0)), note: s.new === null ? 'Left the portal list' : s.old === null ? 'First time on the list' : '' });
+    }
+    for (const m of old?.moves || []) out.push({ day: m.at, from: m.from, name: m.name, state: m.state, what: MOVE_OLD[m.what] || m.what, item: 'Lead', q: m.q, note: rep(m.first ? 'First time on the list' : '') });
+    for (const m of old?.targets || []) out.push({ day: m.at, name: m.name, state: m.state, what: 'Target', item: '', q: m.q, note: rep(m.what === 'Generated' ? 'New target' : m.what === 'Increased' ? 'Target raised' : 'Target lowered') });
+    return out.sort((a, b) => moveKey(b).localeCompare(moveKey(a)) || Math.abs(b.q) - Math.abs(a.q));
+  }
+  const whenCell = (r) => (r.at ? when(r.at) : `<span class="nw">${dmy(r.day)}</span>${r.from ? `<div class="muted nw">since ${dmy(r.from)}</div>` : ''}`);
+  const moveCols = (metalCol) => [
+    { h: 'Seen on', html: true, v: whenCell, cls: 'sm' },
+    { h: 'Company', html: true, v: (r) => coLink(r.name), cls: 'co' },
+    { h: 'State', v: (r) => r.state || '–' },
+    { h: 'What', v: (r) => r.what },
+    { h: metalCol, v: (r) => r.item || '–', cls: 'sm' },
+    { h: 'Change', num: true, html: true, v: (r) => `<span class="${r.q > 0 ? 'up' : 'down'} nw">${r.q > 0 ? '+' : ''}${num(r.q, r.day || r.at < SIX_FROM ? 3 : 6, 3)}</span>` },
+    { h: 'Note', v: (r) => r.note || '–', cls: 'sm' },
+  ];
+  // one row per day, newest first; pick(saved figures of a day) -> array of figures
+  function dayRows(old, hist, pick) {
+    const days = new Map(Object.entries(old || {}).map(([d, v]) => [d, { d, v }]));
+    for (const d of Object.keys(hist || {})) { const v = pick(hist[d]); if (v.every((x) => x != null && !Number.isNaN(x))) days.set(d, { d, v }); }
+    const list = [...days.values()].sort((a, b) => a.d.localeCompare(b.d));
+    list.forEach((r, i) => { r.p = list[i - 1]; });
+    return list.reverse();
+  }
+  const dayCol = { h: 'Day', html: true, v: (r) => `<span class="nw">${dmy(r.d)}</span>`, cls: 'sm' };
+  // of: the figure this one is a percentage of
+  const dfig = (h, i, dp, of = -1) => ({ h, num: true, html: true, v: (r) => {
+    const c = r.p && !r.bad && !r.p.bad ? r6(r.v[i] - r.p.v[i]) : 0;
+    return `${num(r.v[i], dp)}${r.bad && i === 0 ? '*' : ''}${of >= 0 && !r.bad ? `<div class="small muted">${num((100 * r.v[i]) / r.v[of], 2)}%</div>` : ''}${Math.abs(c) >= 0.5 * 10 ** -dp ? `<div class="small ${c > 0 ? 'up' : 'down'}">${c > 0 ? '+' : ''}${num(c, dp)}</div>` : ''}`;
+  } });
+  const OLD_NOTE = (d) => `Days before ${d} come from the daily reports supplied on 18 Dec 2026, which read the portal once a day; from then on each day shows our last check of that day. The small coloured figure is the change since the row below it.`;
+  const entries = (o, f) => Object.fromEntries(Object.entries(o || {}).map(([d, v]) => [d, f(v)]));
+
+  const LISTS = {
+    async ewDays(which) {
+      const [old, hist] = await Promise.all([get('/data/older/ewaste.json'), get('/data/ewaste/cards-history.json')]);
+      const sum = (s, c) => { const t = Object.keys(s).map((k) => k.split('|')[0]).find((k) => /^EPR Targets & Credits FY/.test(k)); const v = ['Iron', 'Gold', 'Copper', 'Aluminium'].map((m) => s[`${t}|${m}|${c}`]); return v.some((x) => x == null) ? null : r6(v.reduce((a, b) => a + +b, 0)); };
+      const three = (t, a) => [t, a, t == null || a == null ? null : r6(t - a)];
+      const rows = dayRows(entries(old?.days, (v) => three(v[0], v[1])), hist, (s) => three(sum(s, 'EPR Target'), sum(s, 'Target Achieved')));
+      const T = dfig('Target (MT)', 0, 3), A = dfig('Achieved (MT)', 1, 3, 0);
+      return { rows, cols: [dayCol, ...(which === 'recycler' ? [A, T] : [T, A]), dfig('Still to achieve (MT)', 2, 3)], note: `${OLD_NOTE('7 Dec 2026')} Iron, copper, aluminium and gold added together.` };
+    },
+    async batDays(arg) {
+      const [which, m] = arg.split('|'), prod = which === 'producer';
+      const [old, hist] = await Promise.all([m === 'Lead' ? get('/data/older/battery.json') : null, get('/data/battery/cards-history.json')]);
+      const rows = dayRows(entries(old?.days, (v) => (prod ? [v[0], v[1], r6(v[0] - v[1])] : [v[2], v[1], v[3]])), hist, (s) => {
+        const f = (g, c) => s[`${g}|${m}|${c} (t)`], t = f('EPR Targets', 'EPR Target'), p = f('EPR Targets', 'Credits Procured');
+        return prod ? [t, p, t == null || p == null ? null : r6(t - p)] : ['Generated', 'Transferred', 'Available'].map((c) => f('Recycler Credits', `Credits ${c}`));
+      });
+      for (const r of rows) if (prod && r.d === '2026-09-21') r.bad = true;       // ten times every other day
+      return { rows, cols: prod ? [dayCol, dfig('EPR target (t)', 0, 3), dfig('Credits received (t)', 1, 3, 0), dfig('Still to buy (t)', 2, 3)] : [dayCol, dfig('Generated (t)', 0, 3), dfig('Transferred (t)', 1, 3, 0), dfig('Available (t)', 2, 3)],
+        note: (old ? OLD_NOTE('7 Dec 2026') : 'Our last check of each day, since 7 Dec 2026. The small coloured figure is the change since the row below it.') + (old && prod ? ' * The report of 21-09-2026 gives a target ten times that of every other day, most likely a mistake; it is shown as given.' : '') };
+    },
+    async oilDays() {
+      const [old, hist] = await Promise.all([get('/data/older/oil.json'), get('/data/cards-history.json')]);
+      const rows = dayRows(entries(old?.days, (v) => v.slice(0, 3)), hist, (s) => ['Generated', 'Transferred', 'Available'].map((c) => toNum(s[`Recyclers|Certificate ${c}`])));
+      return { rows, cols: [dayCol, dfig('Generated (MT)', 0, 2), dfig('Transferred (MT)', 1, 2, 0), dfig('Available (MT)', 2, 2)], note: `${OLD_NOTE('5 Dec 2026')} 6 Dec 2026 also comes from those reports.` };
+    },
+    async batMoves(m) {
+      const all = await movesOf('Battery');
+      return { rows: m === 'All' ? all : all.filter((r) => r.item === m), filters: [['All movements', 'what']], cols: moveCols('Metal'), note: 'Tonnes. Every rise and fall seen on the portal for each company: targets, credits received (producers), credits generated and transferred (recyclers). “Daily report” rows (28 Sep to 9 Dec 2026, Lead only) come from the reports supplied on 18 Dec 2026. “Balance changed” is called Denominated in those reports.' };
+    },
+    async oilMoves() {
+      return { rows: await movesOf('Used Oil'), filters: [['All movements', 'what']], cols: moveCols('Year'), note: 'Tonnes. Every rise and fall seen on the portal for each company. “Daily report” rows (target changes from 17 Jan to 28 Nov 2026) come from the reports supplied on 18 Dec 2026.' };
+    },
+    // recyclers' balances on the chosen day, against the day before
+    async batAvail(arg) {
+      const [m, d] = arg.split('|');
+      const [H, L, ix, old, cards] = await Promise.all([get('/data/credits/history.json'), get('/data/credits/latest.json'), get('/data/credits/index.json'), get('/data/older/battery.json'), get('/data/battery/cards-history.json')]);
+      if (!H || !L) return null;
+      const end = dayEnd(d), pd = (ix?.days || []).map((x) => x.date).filter((x) => x < d).sort().pop(), pend = pd && dayEnd(pd), by = new Map();
+      const put = (key, sec, row, rec) => {
+        const at = (iso) => (!iso || H.from[sec] > iso ? undefined : rec ? valueAt(rec, iso) : row), now = at(end), was = at(pend);
+        if (now == null) return;
+        const k = key.replace(/^BAT[GR]\|/, ''), e = by.get(k) || { name: row?.name || rec.n, state: row?.state || rec.st, city: row?.city || rec.c, item: row?.item || rec.i };
+        if (sec === 'batteryGenerated') e.gen = now.value; else e.used = now.value;
+        if (now.avail != null) { e.avail = now.avail; if (was?.avail != null) e.d = r6(now.avail - was.avail); }
+        by.set(k, e);
+      };
+      const done = new Set();
+      for (const r of L.rows) if (/^battery(Generated|Recycler)$/.test(r.section)) { done.add(r.key); put(r.key, r.section, r, H.rows[r.key]); }
+      for (const [k, r] of Object.entries(H.rows)) if (/^battery(Generated|Recycler)$/.test(r.s) && !done.has(k)) put(k, r.s, null, r);
+      // recyclers the report of 18 Dec 2026 lists with a balance, but the portal's list has left out since our first check
+      const extra = d >= '2026-12-18' && /^(All|Lead)$/.test(m) ? (old?.unlisted || []).filter((r) => ![...by.values()].some((e) => e.item === 'Lead' && nkey(e.name) === nkey(r.name))).map((r) => ({ ...r, item: 'Lead', off: true })) : [];
+      const own = [...by.values()].filter((e) => m === 'All' || e.item === m), sumA = (l) => l.reduce((t, r) => t + (r.avail || 0), 0), dash = m === 'All' ? null : cards?.[d]?.[`Recycler Credits|${m}|Credits Available (t)`];
+      const rows = [...own, ...extra].sort((a, b) => Math.abs(b.d || 0) - Math.abs(a.d || 0) || (b.avail || 0) - (a.avail || 0));
+      return { rows, filters: [['All states', 'state'], ...(m === 'All' ? [['All metals', 'item']] : [])], empty: 'Recycler balances are recorded from 8 Dec 2026', cols: [...co('Recycler'), ...(m === 'All' ? [{ h: 'Metal', v: (r) => r.item, cls: 'sm' }] : []),
+        { h: 'Generated', num: true, v: (r) => (r.off ? '–' : num(r.gen, 3)) }, { h: 'Transferred', num: true, v: (r) => (r.off ? '–' : num(r.used ?? 0, 3)) }, { h: 'Available', num: true, html: true, v: (r) => `<b>${num(r.avail, 3)}</b>${r.off ? '<div class="small muted">not on the portal list</div>' : ''}` },
+        { h: pd ? `Since ${dmy(pd)}` : 'Change', num: true, html: true, v: (r) => (r.d == null ? '–' : r.d ? signed(r.d, 3) : '0') }],
+        total: m === 'All' ? null : (l) => `${num(l.reduce((t, r) => t + (r.avail || 0), 0), 3)} t available in this list`, note: `Tonnes, at our last check on ${dmy(d)}. Balances that changed come first, then the largest.${extra.length ? ` ${extra.length} recyclers marked “not on the portal list” (${num(sumA(extra), 3)} t of Lead) come from the daily report of 18 Dec 2026; the portal’s list has left them out in every check of ours since 8 Dec 2026.` : ''}${dash != null && own.length && Math.abs(dash - sumA(own)) > 0.01 ? ` The portal’s dashboard shows ${num(dash, 3)} t available for ${m}, but the recyclers on its own list add up to ${num(sumA(own), 3)} t; it does not say who holds the rest.` : ''}` };
+    },
+    async oilTargets() {
+      const [L, H, old] = await Promise.all([get('/data/credits/latest.json'), get('/data/credits/history.json'), get('/data/older/oil.json')]);
+      if (!L) return null;
+      const by = new Map(), list = L.uoTargets?.length ? L.uoTargets : L.rows.filter((r) => r.section === 'usedOilTarget').map((r) => ({ ...r, fy: String(r.item).slice(-9), target: r.value }));
+      const fys = [...new Set(list.map((t) => t.fy))].sort(), lastFy = fys.at(-1);
+      const got = new Map(L.rows.filter((r) => r.section === 'usedOilBought').map((r) => [r.key.slice(4), r.value]));
+      const change = new Map(), note = (n, d, q) => { const k = nkey(n); if (!change.has(k) || change.get(k).d < d) change.set(k, { d, t: `${q > 0 ? '+' : ''}${num(q, 2)}` }); };
+      for (const m of old?.targets || []) note(m.name, m.at, m.q);
+      for (const r of Object.values(H?.rows || {})) if (r.s === 'usedOilTarget') for (const s of stepsOf(r, H.from[r.s], 'value')) note(r.n, istDay(s.at), r6((s.new ?? 0) - (s.old ?? 0)));
+      for (const t of list) {
+        if (/\btest\b/i.test(t.name)) continue;                                  // the portal's own test entries
+        const k = t.key.split('|').pop(), e = by.get(k) || { name: t.name, state: t.state, address: t.address, y: {}, got: got.get(k) ?? 0, ch: change.get(nkey(t.name)) };
+        e.y[t.fy] = t.target; if (t.fy === lastFy) { e.qual = t.qual; e.adj = t.adj; }
+        by.set(k, e);
       }
+      const two = (v) => (v == null ? '–' : num(v, 2));
+      return { rows: [...by.values()].sort((a, b) => (b.y[lastFy] || 0) - (a.y[lastFy] || 0)), filters: [['All states', 'state']], sorts: [['Largest target first', null], ['Latest change first', (a, b) => String(b.ch?.d || '').localeCompare(String(a.ch?.d || ''))]], cols: [
+        { h: 'Producer', html: true, v: (r) => `${coLink(r.name)}${addrLine(r)}`, cls: 'co' }, { h: 'State', v: (r) => r.state || '–' },
+        ...fys.map((y) => ({ h: `Target ${y.replace(/-20/, '-')}`, num: true, v: (r) => two(r.y[y]) })),
+        { h: 'Qualifying EPR', num: true, v: (r) => two(r.qual) }, { h: 'Adjusted target', num: true, v: (r) => two(r.adj) }, { h: 'Received', num: true, v: (r) => two(r.got) },
+        { h: 'Last target change', html: true, v: (r) => (r.ch ? `<span class="nw">${dmy(r.ch.d)}</span><div class="small muted">${esc(r.ch.t)}</div>` : '–'), cls: 'sm' }],
+        note: `Tonnes, as on the latest check, whichever day is selected above. Qualifying EPR and Adjusted target are the portal’s own figures for ${esc(lastFy || 'the latest year')}. “Received” is the certificates received so far. Target changes are known from 17 Jan 2026.` };
+    },
+    async oilCerts(d) {
+      const [H, L, old, ix] = await Promise.all([get('/data/history.json'), get('/data/latest.json'), get('/data/older/oil.json'), get('/data/index.json')]);
+      if (!H || !L) return null;
+      const end = dayEnd(d), pd = (ix?.days || []).map((x) => x.date).filter((x) => x < d).sort().pop(), pend = pd && dayEnd(pd), from = H.from['Recycler Certificates'];
+      const was = new Map((old?.certs || []).map((c) => [c.key, c])), rows = [], done = new Set();
+      const add = (key, cur, rec) => {
+        const at = (iso) => (!iso || from > iso ? undefined : rec ? valueAt(rec, iso) : cur), now = at(end), p = at(pend);
+        if (!now) return;
+        const moved = (f) => (rec ? stepsOf(rec, from, f).filter((s) => s.at <= end) : []), tr = moved('transferred'), ch = [...tr, ...moved('generated')].map((s) => s.at).sort().pop(), o = was.get(key);
+        const lt = tr.filter((s) => s.old != null && s.new != null).pop();
+        const diff = (f) => (p ? r6((now[f] || 0) - (p[f] || 0)) : 0);
+        rows.push({ name: cur?.company || rec.n, state: cur?.state || rec.st, city: cur?.district || rec.c, address: cur?.address || '', generated: now.generated || 0, transferred: now.transferred || 0, available: now.available || 0, dg: diff('generated'), dt: diff('transferred'),
+          ch: ch ? istDay(ch) : o?.change || '', lt: lt ? { d: istDay(lt.at), q: r6(lt.new - lt.old) } : o?.last ? { d: o.last, q: o.q } : null });
+      };
+      for (const c of L.certs || []) { const k = `CERT|${c.company.toUpperCase()}|${c.address.toUpperCase()}`; done.add(k); add(k, c, H.rows[k]); }
+      for (const [k, r] of Object.entries(H.rows)) if (r.s === 'Recycler Certificates' && !done.has(k)) add(k, null, r);
+      const dd = (v) => (v ? `<div class="small ${v > 0 ? 'up' : 'down'}">${v > 0 ? '+' : ''}${num(v, 1)}</div>` : '');
+      rows.sort((a, b) => b.ch.localeCompare(a.ch) || b.available - a.available);
+      return { rows, filters: [['All states', 'state']], sorts: [['Latest change first', null], ['Most available first', (a, b) => b.available - a.available], ['Most transferred first', (a, b) => b.transferred - a.transferred]], cols: [
+        { h: 'Recycler', html: true, v: (r) => `${coLink(r.name)}${addrLine(r)}`, cls: 'co' }, { h: 'Location', html: true, v: (r) => `${esc(r.state || '–')}<div class="muted">${esc(place(r.city))}</div>` },
+        { h: 'Generated', num: true, html: true, v: (r) => num(r.generated, 1) + dd(r.dg) }, { h: 'Transferred', num: true, html: true, v: (r) => num(r.transferred, 1) + dd(r.dt) }, { h: 'Available', num: true, html: true, v: (r) => `<b>${num(r.available, 1)}</b>` },
+        { h: 'Last change', html: true, v: (r) => (r.ch ? `<span class="nw">${dmy(r.ch)}</span>` : '–'), cls: 'sm' },
+        { h: 'Last transfer', html: true, v: (r) => (r.lt ? `<span class="nw">${dmy(r.lt.d)}</span>${r.lt.q ? `<div class="small muted">${r.lt.q > 0 ? '+' : ''}${num(r.lt.q, 1)}</div>` : ''}` : '–'), cls: 'sm' }],
+        total: (l) => `${num(l.reduce((t, r) => t + r.available, 0), 1)} MT available in this list`,
+        note: `MT, at our last check on ${dmy(d)}${pd ? `; the small coloured figure is the change since ${dmy(pd)}` : ''}. Dates before 5 Dec 2026 come from the daily reports supplied on 18 Dec 2026. A balance below zero is the portal’s own figure.` };
+    },
+  };
+  async function fillList(el) {
+    el.dataset.ready = '1';
+    let D; try { D = await LISTS[el.dataset.list](el.dataset.arg); } catch (e) { console.warn('list', el.dataset.list, e); }
+    if (!D) { el.innerHTML = '<div class="na">The list could not be loaded.</div>'; return; }
+    const SIZES = [10, 20, 50, 100], named = D.cols.some((c) => c.cls === 'co'), fv = {};
+    let per = 10, pg = 1, q = '', sort = 0;
+    const opts = (k) => [...new Set(D.rows.map((r) => r[k]).filter(Boolean))].sort();
+    el.innerHTML = (named ? `<div class="dir-bar">${(D.filters || []).map(([t, k]) => `<select data-k="${k}" aria-label="${t}"><option value="">${t}</option>${opts(k).map((x) => `<option>${esc(x)}</option>`).join('')}</select>`).join('')}${D.sorts ? `<select data-sort aria-label="Sort">${D.sorts.map(([t], i) => `<option value="${i}">${t}</option>`).join('')}</select>` : ''}<input type="search" placeholder="Search company" aria-label="Search company"></div>` : '') + '<div class="dir-out"></div>';
+    const draw = () => {
+      const w = nkey(q).split(' ').filter(Boolean);
+      let list = D.rows.filter((r) => Object.entries(fv).every(([k, v]) => !v || r[k] === v) && (!w.length || w.every((x) => nkey(r.name).includes(x))));
+      if (D.sorts?.[sort]?.[1]) list = list.slice().sort(D.sorts[sort][1]);
+      const pages = Math.max(1, Math.ceil(list.length / per)), from = ((pg = Math.min(Math.max(1, pg), pages)) - 1) * per;
+      const near = [...new Set([1, pg - 1, pg, pg + 1, pages])].filter((p) => p >= 1 && p <= pages).sort((x, y) => x - y);
+      const btn = (p, label, aria) => `<button type="button" data-pg="${p}" aria-label="${aria}"${p < 1 || p > pages ? ' disabled' : ''}>${label}</button>`;
+      const nums = near.map((p, k) => (k && p - near[k - 1] > 1 ? '<span class="gap">…</span>' : '') + (p === pg ? `<button type="button" data-pg="${p}" aria-current="page" aria-label="Page ${p}">${p}</button>` : btn(p, p, `Page ${p}`))).join('');
+      el.querySelector('.dir-out').innerHTML = table(D.cols, list.slice(from, from + per), { empty: D.rows.length ? 'Nothing matches' : D.empty || 'Nothing recorded' })
+        + `<div class="dir-foot"><span class="muted">${list.length ? `${num(from + 1, 0)}–${num(Math.min(from + per, list.length), 0)} of ${num(list.length, 0)}` : '0'}${D.total && list.length ? ` · ${D.total(list)}` : ''}</span><span class="co-tools"><label class="co-rows">Rows per page <select data-per>${SIZES.map((n) => `<option${n === per ? ' selected' : ''}>${n}</option>`).join('')}</select></label></span></div>`
+        + (pages > 1 ? `<nav class="pager" aria-label="Pages">${btn(pg - 1, '‹', 'Previous page')}${nums}${btn(pg + 1, '›', 'Next page')}</nav>` : '') + hint(D.note);
+    };
+    el.addEventListener('click', (e) => { const b = e.target.closest('[data-pg]'); if (b && !b.disabled) { pg = +b.dataset.pg; draw(); el.querySelector('.pager [aria-current]')?.focus({ preventScroll: true }); } });
+    el.addEventListener('change', (e) => {
+      const t = e.target;
+      if (t.matches('[data-per]')) { const f = (pg - 1) * per; per = +t.value; pg = Math.floor(f / per) + 1; }
+      else if (t.matches('[data-k]')) { fv[t.dataset.k] = t.value; pg = 1; }
+      else if (t.matches('[data-sort]')) { sort = +t.value; pg = 1; } else return;
+      draw();
+    });
+    let tq; el.addEventListener('input', (e) => { if (e.target.type === 'search') { clearTimeout(tq); tq = setTimeout(() => { q = e.target.value; pg = 1; draw(); }, 150); } });
+    draw();
+  }
+
+  // ---- the complete record of one company: every figure, when it was first read, every change, its value on any day ----
+  const SEC_NAME = { batteryTarget: 'EPR target', battery: 'Credits received', batteryGenerated: 'Credits generated', batteryRecycler: 'Credits transferred', usedOilTarget: 'EPR target', usedOilBought: 'Certificates received', usedOilQualifying: 'Qualifying EPR' };
+  const FIELD = { stage: 'Stage', date: 'Date', received: 'Received', info: 'Details', name: 'Name', address: 'Address', state: 'State', district: 'District', gst: 'GST number', avail: 'Available', target: 'Target', qual: 'Qualifying EPR', adj: 'Adjusted target' };
+  async function companyRecord(key) {
+    const out = [];
+    await Promise.all([['', 'Used Oil'], ['ewaste/', 'E-Waste'], ['battery/', 'Battery'], ['credits/', '']].map(async ([dir, stream]) => {
+      const [H, L] = await Promise.all([get(`/data/${dir}history.json`), get(`/data/${dir}latest.json`)]);
+      if (!H || !L) return;
+      const seen = new Set();
+      const add = (k, s, n, i, now, rec) => {
+        if (nkey(n) !== key || seen.has(k)) return; seen.add(k);
+        if (s === 'usedOil' || s === 'usedOilGenerated') return;                  // the same certificates are in the Used Oil list, read since 5 Dec
+        const from = H.from[s], h = rec ? rec.h : from && now ? [[from, now]] : null; if (!h) return;
+        const base = { stream: stream || (s.startsWith('battery') ? 'Battery' : 'Used Oil'), s, item: i || '', h, from };
+        if (s === 'Recycler Certificates') for (const f of ['generated', 'transferred', 'available']) out.push({ ...base, f, label: `Certificates ${f}` });
+        else if (dir === 'credits/') out.push({ ...base, f: s === 'usedOilQualifying' ? 'qual' : 'value', label: SEC_NAME[s] || s });
+        else out.push({ ...base, f: 'stage', label: `${s} registration`, reg: true });
+      };
+      const val = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v != null && v !== ''));
+      for (const r of L.rows || []) add(r.key, r.section, r.name, r.item, val({ value: r.value, avail: r.avail }), H.rows[r.key]);
+      for (const r of L.uoTargets || []) add(r.key, 'usedOilQualifying', r.name, `FY ${r.fy}`, val({ target: r.target, qual: r.qual, adj: r.adj }), H.rows[r.key]);
+      for (const r of L.regs || []) add(r.key, r.category, r.name, '', val({ stage: r.status, info: r.info }), H.rows[r.key]);
+      for (const r of L.apps || []) add(r.key, r.category, r.unit, '', val({ stage: r.status }), H.rows[r.key]);
+      for (const r of L.certs || []) { const k = `CERT|${r.company.toUpperCase()}|${r.address.toUpperCase()}`; add(k, 'Recycler Certificates', r.company, '', val({ generated: r.generated, transferred: r.transferred, available: r.available }), H.rows[k]); }
+      for (const [k, r] of Object.entries(H.rows)) add(k, r.s, r.n, r.i, null, r);
     }));
-    const seen = new Set();
-    return out.filter((c) => { const k = c.at + c.section + c.item + c.type + c.new; if (seen.has(k)) return false; seen.add(k); return true; })
-      .sort((a, b) => String(b.at).localeCompare(String(a.at)));
+    const order = ['E-Waste', 'Battery', 'Used Oil'];
+    return out.sort((a, b) => order.indexOf(a.stream) - order.indexOf(b.stream) || !!b.reg - !!a.reg || a.label.localeCompare(b.label) || a.item.localeCompare(b.item));
+  }
+  async function drawRecord(box, key, n) {
+    const [recs, ob, oo] = await Promise.all([companyRecord(key), get('/data/older/battery.json'), get('/data/older/oil.json')]);
+    if (coKey !== key || !box?.isConnected) return;
+    const val = (r, v) => v && (v[r.f] ?? (r.reg ? 'Registered' : null));        // Battery lists only registered companies and gives no stage
+    const show = (r, v) => (v == null ? '–' : r.reg ? stagePill(v) : num(v, 6, r.stream === 'Battery' ? 3 : 2));
+    const fig = (r) => `${esc(r.label)}${r.item ? `<div class="muted">${esc(String(r.item).replace(/^Used oil ?/, '') || 'all years')}</div>` : ''}`;
+    const plus = (q) => `<span class="${q > 0 ? 'up' : 'down'} nw">${q > 0 ? '+' : ''}${num(q, 6, 3)}</span>`, plain = (v) => esc(v == null ? '–' : typeof v === 'number' ? num(v, 6, 0) : v);
+    const changes = [];
+    for (const r of recs) {
+      let v = null;
+      r.h.forEach(([at, x, p], i) => {
+        const now = x === null ? null : { ...(v || {}), ...x }, a = val(r, v), b = val(r, now);
+        if (!(i === 0 && at === r.from) && p !== 'p') {
+          if (now === null) changes.push({ at, r, html: `No longer on the portal list${a != null ? ` (was ${show(r, a)})` : ''}` });
+          else if (v === null) changes.push({ at, r, html: `${i ? 'Back on the portal list' : 'First time on the portal list'}: ${show(r, b)}` });
+          else if (a !== b) changes.push({ at, r, html: `${show(r, a)} → ${show(r, b)}${r.reg ? '' : ` ${plus(r6((b ?? 0) - (a ?? 0)))}`}` });
+          else if (r.s !== 'Recycler Certificates') {
+            const f = Object.keys(x).filter((k) => FIELD[k] && k !== r.f);
+            if (f.length) changes.push({ at, r, html: f.map((k) => `${FIELD[k]}: ${plain(v[k])} → ${plain(now[k])}`).join('<br>') });
+          }
+        }
+        v = now;
+      });
+    }
+    const OLD = { Target: 'EPR target', Procured: 'Credits received', Transferred: 'Credits transferred', Generated: 'Credits generated', Denominated: 'Balance changed' };
+    for (const m of ob?.moves || []) if (nkey(m.name) === key) changes.push({ day: m.at, from: m.from, r: { stream: 'Battery', label: OLD[m.what], item: 'Lead' }, html: `${plus(m.q)} <span class="muted">daily report</span>` });
+    for (const m of oo?.targets || []) if (nkey(m.name) === key) changes.push({ day: m.at, r: { stream: 'Used Oil', label: 'EPR target', item: '' }, html: `${plus(m.q)} <span class="muted">daily report</span>` });
+    changes.sort((a, b) => moveKey(b).localeCompare(moveKey(a)));
+    const max = istDay(new Date().toISOString()), min = '2026-12-05';
+    const figures = (d) => {
+      const end = dayEnd(d), start = new Date(Date.parse(end) - 864e5).toISOString();
+      return table([
+        { h: 'Portal', html: true, v: (r) => streamTag(r.stream) }, { h: 'Figure', html: true, v: fig, cls: 'co' },
+        { h: 'First recorded', html: true, v: (r) => `${when(r.h[0][0])}<div class="muted">${r.h[0][0] === r.from ? 'already on the portal' : 'new on the portal'}: ${show(r, val(r, r.h[0][1]))}</div>`, cls: 'sm' },
+        { h: `On ${dmy(d)}`, html: true, num: true, v: (r) => { const v = valueAt(r, end); return v === undefined ? `<span class="muted">${r.h[0][0] === r.from ? 'not yet read' : 'not listed'}</span>` : v === null ? '<span class="muted">not listed</span>' : show(r, val(r, v)); } },
+        { h: 'Changed that day', html: true, v: (r) => (changes.some((c) => c.r === r && c.at > start && c.at <= end) ? '<b>Yes</b>' : valueAt(r, end) === undefined ? '–' : 'No') },
+        { h: 'Last change', html: true, v: (r) => { const l = changes.find((c) => c.r === r); return l ? when(l.at) : '<span class="muted">none recorded</span>'; }, cls: 'sm' },
+        { h: 'Now', html: true, num: true, v: (r) => { const v = valueAt(r, '9'); return v === null ? '<span class="pill r">Not listed</span>' : r.reg ? show(r, val(r, v)) : `<b>${show(r, val(r, v))}</b>`; } },
+      ], recs, { empty: 'Nothing recorded by our own checks' });
+    };
+    const un = (ob?.unlisted || []).find((r) => nkey(r.name) === key && !recs.some((x) => x.s === 'batteryGenerated' && x.item === 'Lead'));
+    box.innerHTML = h3(n++, 'Every figure on record', 'pick a day to see what it was then') + `<div class="dir-bar"><label class="co-rows">Figures on <input type="date" id="recday" min="${min}" max="${max}" value="${max}"></label></div><div id="recfig">${figures(max)}</div>`
+      + hint('Our own checks began on 5 Dec 2026 (Used Oil), 7 Dec (E-Waste, Battery) and 8 Dec (targets and recycler credits). “Already on the portal” means the figure was there at our first check. CPCB publishes no date for it, so it can be older.')
+      + (un ? hint(`The daily report of 18 Dec 2026 gives this recycler ${num(un.avail, 3)} t of Lead credits available. The portal’s list of recycler balances has not included it in any check of ours since 8 Dec 2026.`) : '')
+      + h3(n++, 'Every recorded change', `${num(changes.length, 0)}, newest first`) + table([
+        { h: 'Seen on', html: true, v: whenCell, cls: 'sm' }, { h: 'Portal', html: true, v: (c) => streamTag(c.r.stream) }, { h: 'Figure', html: true, v: (c) => fig(c.r), cls: 'co' }, { h: 'Change', html: true, v: (c) => c.html },
+      ], changes, { empty: 'No changes recorded for this company since tracking began' });
+    $('recday').onchange = (e) => { const d = e.target.value; if (d >= min && d <= max) $('recfig').innerHTML = figures(d); };
   }
 
   const STREAM_DOT = { 'E-Waste': '#7048e8', Battery: '#f59f00', 'Used Oil': '#0ca678' };
@@ -637,7 +902,8 @@
 
   // every company in one table; the search box above filters it
   let coListDraw = null;
-  const streamsOf = (e) => [...new Set([...e.regs.map((r) => r.stream), ...e.credits.map((c) => (c.section.startsWith('battery') ? 'Battery' : 'Used Oil'))])];
+  const listed = (e) => !!(e.regs.length || e.credits.length || e.certs);
+  const streamsOf = (e) => [...new Set(listed(e) ? [...e.regs.map((r) => r.stream), ...e.credits.map((c) => (c.section.startsWith('battery') ? 'Battery' : 'Used Oil')), ...(e.certs ? ['Used Oil'] : [])] : e.past.map((r) => r.stream))];
   const rolesOf = (e) => [...new Set([...e.regs.map((r) => r.role), ...(e.regs.length ? [] : e.credits.map((c) => (/^(batteryRecycler|batteryGenerated|usedOil|usedOilGenerated)$/.test(c.section) ? 'Recycler' : 'Producer')))])].filter(Boolean);
   const STATE_FIX = { Gujrat: 'Gujarat', Chattisgarh: 'Chhattisgarh', Orissa: 'Odisha', Pondichery: 'Puducherry', Uttaranchal: 'Uttarakhand', 'Jammu And Kashmir': 'Jammu & Kashmir', 'Dadra & Nagar': 'Dadra & Nagar Haveli' };
   async function coList(idx) {
@@ -645,7 +911,7 @@
     let st = { ...none }, pg = 1;
     const SIZES = [10, 20, 30, 50];
     let PER = 50; try { const v = +localStorage.getItem('mewepr-rows'); if (SIZES.includes(v)) PER = v; } catch { /* storage blocked */ }
-    const all = idx.map((e) => ({ e, streams: streamsOf(e), roles: [...new Set(rolesOf(e).map((x) => x.replace(/\d+$/, '')))], states: [...new Set([...e.regs, ...e.credits].map((r) => STATE_FIX[r.state] || r.state).filter(Boolean))] }))
+    const all = idx.map((e) => ({ e, streams: streamsOf(e), roles: [...new Set(rolesOf(e).map((x) => x.replace(/\d+$/, '')))], states: [...new Set((listed(e) ? [...e.regs, ...e.credits] : e.past).map((r) => STATE_FIX[r.state] || r.state).filter(Boolean))] }))
       .sort((x, y) => /^\d/.test(x.e.key) - /^\d/.test(y.e.key) || x.e.key.localeCompare(y.e.key));
     const values = (k) => [...new Set(all.flatMap((r) => r[k]))].sort();
     const opts = (first, list) => `<option value="">${first}</option>` + list.map((x) => { const [v, t] = Array.isArray(x) ? x : [x, x]; return `<option value="${esc(v)}">${esc(t)}</option>`; }).join('');
@@ -743,8 +1009,8 @@
       .slice(0, 12);
     $('cores').innerHTML = hits.length
       ? hits.map((e) => {
-          const streams = [...new Set([...e.regs.map((r) => r.stream), ...e.credits.map((c) => (c.section.startsWith('battery') ? 'Battery' : 'Used Oil'))])];
-          const st = e.regs[0]?.state || e.credits[0]?.state || '';
+          const streams = streamsOf(e);
+          const st = e.regs[0]?.state || e.credits[0]?.state || e.past?.[0]?.state || '';
           return `<a href="/company?c=${encodeURIComponent(e.key)}" data-nav role="option"><span class="co-n">${esc(e.name)}</span><span class="co-m">${streams.map(streamTag).join('')}${st ? `<span class="muted">${esc(st)}</span>` : ''}</span></a>`;
         }).join('')
       : '<div class="na">No company matches</div>';
@@ -812,11 +1078,11 @@
   async function coProfile(key) {
     const e = COIDX.find((x) => x.key === key);
     $('cores').innerHTML = '';
-    if (!e) { $('coprof').innerHTML = '<div class="na">This company is not on the current portal lists.</div>'; return; }
+    if (!e) { $('coprof').innerHTML = '<div class="na">This company is not in our record.</div>'; return; }
     $('coq').value = '';
     document.title = `${e.name} · MEW EPR`;
     $('title').textContent = e.name;
-    const streams = [...new Set([...e.regs.map((r) => r.stream), ...e.credits.map((c) => (c.section.startsWith('battery') ? 'Battery' : 'Used Oil'))])];
+    const streams = streamsOf(e), off = !listed(e);
     $('sub').innerHTML = streams.map(streamTag).join('') + `<span class="muted"> · current figures from the latest portal check${last ? ` (${atTime(last)} IST)` : ''}</span>`;
     let h = '', n = 1;
     // registrations
@@ -828,7 +1094,8 @@
       { h: 'Capacity (MTA)', num: true, v: (r) => (r.cap == null ? '–' : num(r.cap, 0)) },
       { h: 'Since', v: (r) => r.since || '–', cls: 'sm' },
       { h: 'Status', html: true, v: (r) => stagePill(r.status) },
-    ], e.regs, { empty: 'Not on the registration lists (credits only)' });
+    ], e.regs, { empty: off ? 'Not on the portal lists now' : 'Not on the registration lists (credits only)' });
+    if (off) h += hint('The portal does not list this company under this name now. Everything recorded for it is below.');
     // battery credits
     const B = (s) => {
       const list = e.credits.filter((c) => c.section === s);
@@ -872,26 +1139,10 @@
     const can = (await cancelledOf()).filter((c) => nkey(c.name) === key || (c.to && nkey(c.to.name) === key));
     if (COIDX.find((x) => x.key === coKey) !== e) return;   // another company was opened meanwhile
     if (can.length) h += G('Cancelled transfers') + h3(n++, 'Cancelled transfers', 'as seller or buyer') + cancelTable(can, { metal: can.some((c) => c.stream === 'Battery'), portal: true });
-    h += G('History') + `<div id="cohist"><div class="na ld">Loading the change history…</div></div>`;
+    h += G('History') + `<div id="cohist"><div class="na ld">Loading the full record…</div></div>`;
     $('coprof').innerHTML = `<p class="co-back"><a href="/company" data-nav>← Search another company</a></p><div id="cocontact"></div>` + h;
     coContact(key);
-    const hist = await companyHistory(key);
-    if (COIDX.find((x) => x.key === coKey) !== e) return;   // another company was opened meanwhile
-    const what = (c) => {
-      if (c.credit) { DP = c.stream !== 'Battery' ? [0, 6] : c.at < SIX_FROM ? [3, 3] : [6, 6]; return `${esc(c.item)}: ${t3(c.old)} → ${t3(c.new)} <span class="${+c.delta >= 0 ? 'up' : 'down'}">(${+c.delta >= 0 ? '+' : ''}${t3(c.delta)})</span>`; }
-      const so = statusOf(c, 'old'), sn = statusOf(c, 'new');
-      if (c.type === 'STATUS CHANGED' && so && sn) return `${stagePill(so)} → ${stagePill(sn)}`;
-      if (c.type === 'NEW ENTRY' || c.type === 'NEW REGISTRATION') return `Added to the list ${sn ? stagePill(sn) : ''}`;
-      if (isBack(c)) return `Back on the portal list ${sn ? stagePill(sn) : ''}`;
-      if (c.type === 'REMOVED') return `Removed from the list ${so ? `(was ${stagePill(so)})` : ''}`;
-      return `${esc(String(c.old || '').slice(0, 80))} → ${esc(String(c.new || '').slice(0, 80))}`;
-    };
-    $('cohist').innerHTML = h3(n++, 'Every recorded change', 'since tracking began, newest first') + table([
-      dateCol,
-      { h: 'Portal', html: true, v: (r) => streamTag(r.stream) },
-      { h: 'Section', v: (r) => String(r.section).replace(/^(Battery|Used Oil) – /, ''), cls: 'sm' },
-      { h: 'Change', html: true, v: what },
-    ], hist, { empty: 'No changes recorded for this company since tracking began' });
+    await drawRecord($('cohist'), key, n);
   }
 
   // ---- the three tabs of every page ----
@@ -922,12 +1173,15 @@
       upNote: 'Bought before recycler figures were saved (up to 11:45 am IST on 8 Dec 2026), so the seller cannot be identified.',
     });
     const rc = (regs?.changes || []).filter((c) => c.section && !['Dashboard', 'Summary'].includes(c.section));
+    const dm = metal === 'All' ? 'Lead' : metal;                                  // tonnes of different metals are never added up
     $('battery-body').innerHTML = panes({
-      recycler: G('Credits') + C.recycler + G('Registrations') + regReport(rc, [['Recycler', 'Recyclers'], ['Refurbisher', 'Refurbishers']])
-        + G('Dashboard figures') + dashTables(hist, d, (g, r) => g === 'Recycler Credits' || (g === 'Application Status' && r !== 'Producer')),
+      recycler: G('Credits') + C.recycler + G('Balances') + listBlock('batAvail', 'Net available credits with recyclers', metal === 'All' ? 'all metals' : metal, `${metal}|${d}`) + G('Registrations') + regReport(rc, [['Recycler', 'Recyclers'], ['Refurbisher', 'Refurbishers']])
+        + G('Dashboard figures') + dashTables(hist, d, (g, r) => g === 'Recycler Credits' || (g === 'Application Status' && r !== 'Producer'))
+        + G('Day by day') + listBlock('batDays', `${dm} credits, day by day`, 'all recyclers together', `recycler|${dm}`),
       producer: G('Targets') + C.producer + topBlock() + G('Registrations') + regReport(rc, [['Producer', 'Producers']])
-        + G('Dashboard figures') + dashTables(hist, d, (g, r) => g === 'EPR Targets' || (g === 'Application Status' && r === 'Producer')),
-      transfer: G('Credit transfers') + C.transfer,
+        + G('Dashboard figures') + dashTables(hist, d, (g, r) => g === 'EPR Targets' || (g === 'Application Status' && r === 'Producer'))
+        + G('Day by day') + listBlock('batDays', `${dm} target and credits received, day by day`, 'all producers together', `producer|${dm}`),
+      transfer: G('Credit transfers') + C.transfer + G('All movements') + listBlock('batMoves', 'Every movement on record', metal === 'All' ? 'all companies and metals' : `all companies, ${metal}`, metal),
     });
     initDirs();
   }
@@ -1014,12 +1268,15 @@
 
     $('oil-body').innerHTML = panes({
       recycler: G('Certificates') + recHead + C.recycler.replace('<span class="n">1</span>', '<span class="n">2</span>')
+        + G('Balances') + listBlock('oilCerts', 'Certificates with recyclers', 'every recycler', d)
         + G('Registrations') + regTables(regParts(ch, 'Recycler'), 'Recycler', 1)
-        + G('Collection agents') + regReport(ch, [['Collection Agent', 'Collection Agents'], ['Collection Agent1', 'Collection Agent1']]),
-      producer: G('Targets') + C.producer + G('Registrations') + regTables(regParts(ch, 'Producer'), 'Producer', 1)
+        + G('Collection agents') + regReport(ch, [['Collection Agent', 'Collection Agents'], ['Collection Agent1', 'Collection Agent1']])
+        + G('Day by day') + listBlock('oilDays', 'Certificates, day by day', 'all recyclers together'),
+      producer: G('Targets') + C.producer + listBlock('oilTargets', 'Producers’ EPR targets', 'the portal’s full list') + G('Registrations') + regTables(regParts(ch, 'Producer'), 'Producer', 1)
         + G('Importers') + regReport(ch, [['Used Oil Importer', 'Used Oil Importers']]),
-      transfer: G('Certificate transfers') + C.transfer,
+      transfer: G('Certificate transfers') + C.transfer + G('All movements') + listBlock('oilMoves', 'Every movement on record', 'all companies'),
     });
+    initDirs();
   }
 
   // ---- E-Waste ----
@@ -1071,9 +1328,9 @@
     const capByKey = new Map((latest?.regs || []).filter((r) => r.category === 'Recycler').map((r) => [r.key, capOf(r.info)]));
     const capCol = { h: 'Capacity (MTA)', num: true, v: (r) => { const c = capByKey.get(r.key) ?? capOf(r.new); return c == null ? '–' : num(c, 0); } };
     $('ewaste-body').innerHTML = panes({
-      recycler: G('Targets') + h3(1, 'Target achieved', fyNote) + build('Target Achieved')
+      recycler: G('Targets') + h3(1, 'Target achieved', fyNote) + build('Target Achieved') + listBlock('ewDays', 'Target achieved, day by day', 'all producers together', 'recycler')
         + G('Registrations') + granted([['Recyclers', 'Recycler'], ['Refurbishers', 'Refurbisher']]) + regReport(rc, [['Recycler', 'Recyclers'], ['Refurbisher', 'Refurbishers']], { Recycler: [capCol] }),
-      producer: G('Targets') + h3(1, 'Recycling targets', fyNote) + build('EPR Target')
+      producer: G('Targets') + h3(1, 'Recycling targets', fyNote) + build('EPR Target') + listBlock('ewDays', 'Recycling target, day by day', 'all producers together', 'producer')
         + G('Registrations') + granted([['Producers', 'Producer'], ['Manufacturers', 'Manufacturer']]) + regReport(rc, [['Producer', 'Producers'], ['Manufacturer', 'Manufacturers']]),
       transfer: '<div class="na">The E-Waste portal does not publish credit transfers between companies, so there is nothing to show here.</div>',
     });
