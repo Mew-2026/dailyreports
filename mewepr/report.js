@@ -64,15 +64,15 @@
     const head = (numbered ? '<th class="no">#</th>' : '') + cols.map((c) => `<th class="${c.num ? 'num' : ''}">${esc(c.h)}</th>`).join('');
     const cell = (c, r, extra = '') => `<td class="${c.cls || (c.num ? 'num' : '')}" data-h="${esc(c.h)}"${extra}>${c.html ? c.v(r) : esc(c.v(r))}</td>`;
     let list = rows;
-    const span = new Map();
+    const span = new Map(), sums = new Map();   // sums: record -> its rows, where a total row follows them
     if (group && rows.length) {
       const order = [];
       const by = new Map();
       for (const r of rows) { const k = group.key(r); if (!by.has(k)) { by.set(k, []); order.push(k); } by.get(k).push(r); }
       list = order.flatMap((k) => by.get(k));
-      for (const k of order) span.set(by.get(k)[0], by.get(k).length);
+      for (const k of order) { const g = by.get(k); span.set(g[0], g.length); if (group.sum && g.length > 1) sums.set(g[0], g); }
     }
-    let left = 0;
+    let left = 0, own = null;
     const body = list.length
       ? list.map((r) => {
           if (!group || span.has(r)) unit++;
@@ -98,10 +98,13 @@
           }
           if (!group) return `<tr${at()}>${no()}${cols.map((c) => cell(c, r)).join('')}</tr>`;
           const n = span.get(r);
-          if (n) left = n;
+          if (n) { left = n; own = sums.get(r); }
           left--;
-          const cls = [n ? 'g-start' : 'g-cont', left > 0 ? 'g-more' : ''].filter(Boolean).join(' ');
-          return `<tr${at(cls)}>${n ? no(n) : ''}${cols.map((c, i) => (i < group.cols ? (n ? cell(c, r, n > 1 ? ` rowspan="${n}"` : '') : '') : cell(c, r))).join('')}</tr>`;
+          const high = n + (own ? 1 : 0);                    // the shared cells also cover the record's total row
+          const cls = [n ? 'g-start' : 'g-cont', left > 0 || own ? 'g-more' : ''].filter(Boolean).join(' ');
+          const row = `<tr${at(cls)}>${n ? no(high) : ''}${cols.map((c, i) => (i < group.cols ? (n ? cell(c, r, high > 1 ? ` rowspan="${high}"` : '') : '') : cell(c, r))).join('')}</tr>`;
+          if (left || !own) return row;
+          return row + `<tr${at('g-cont g-sum')}>${cols.slice(group.cols).map((c, i) => (i === 0 ? `<td class="${c.cls || ''}" data-h="">Total</td>` : c.sum ? `<td class="num" data-h="${esc(c.h)}">${c.sum(own)}</td>` : '<td></td>')).join('')}</tr>`;
         }).join('')
       : `<tr class="empty"><td colspan="${cols.length + numbered}">${esc(empty)}</td></tr>`;
     const foot = total && rows.length ? `<tr class="total"><td colspan="${Math.max(1, cols.length - 2) + numbered}">${esc(total.label)}</td><td class="num" colspan="${cols.length > 2 ? 2 : 1}">${total.value}</td></tr>` : '';
@@ -283,6 +286,12 @@
     const ic = K.itemCol ? [K.itemCol] : [];
     // all metals together: one row per company (or recycler-producer pair), its metals' figures added up
     const sumN = (x, y) => (x == null && y == null ? null : (+x || 0) + (+y || 0));
+    // balances, targets and totals are states, not movements: per metal only the day's last one counts (the first one for "old")
+    const state = (parts, f, first = false) => {
+      const m = new Map();
+      for (const p of [...parts].sort((a, b) => String(a.at).localeCompare(String(b.at)))) if (f(p) != null && !(first && m.has(p.item))) m.set(p.item, +f(p));
+      return m.size ? Math.round([...m.values()].reduce((t, v) => t + v, 0) * 1e6) / 1e6 : null;
+    };
     const merge = (list, key) => {
       if (!K.combine) return list;
       const by = new Map();
@@ -291,8 +300,10 @@
         const m = by.get(k);
         if (!m) { by.set(k, { ...c, to: c.to ? { ...c.to } : c.to, parts: [c], metals: [c.item] }); continue; }
         m.parts.push(c); if (!m.metals.includes(c.item)) m.metals.push(c.item);
-        for (const f of ['delta', 'new', 'old', 'avail', 'target']) m[f] = sumN(m[f], c[f]);
-        if (m.to && c.to) m.to.target = sumN(m.to.target, c.to.target);
+        m.delta = sumN(m.delta, c.delta);
+        for (const f of ['new', 'avail', 'target']) m[f] = state(m.parts, (p) => p[f]);
+        m.old = state(m.parts, (p) => p.old, true);
+        if (m.to && c.to) m.to.target = state(m.parts, (p) => p.to?.target);
         if (c.at < m.at) m.at = c.at;
       }
       return [...by.values()];
@@ -386,14 +397,19 @@
     const u = K.unit, tgt = (v) => (v == null && K.noTarget ? K.noTarget : t3(v));
     const later = (r) => (K.cancelled || []).find((c) => c.madeAt && c.name === r.name && c.to?.name === r.to?.name && (r.parts || [r]).some((p) => p.item === c.item && Math.abs(Date.parse(p.at) - Date.parse(c.madeAt)) < 864e5 && Math.abs(p.delta - c.qty) < 0.0015));
     const T = { transfer: '', producer: '', recycler: '', pairs };
+    // a figure that belongs to the metal (balance, target) counts once per metal, also when that metal has two rows
+    const perItem = (f) => (g) => {
+      const m = new Map(g.map((r) => [r.item, f(r)])), v = [...m.values()].filter((x) => x != null);
+      return v.length ? t3(Math.round(v.reduce((t, x) => t + x, 0) * 1e6) / 1e6) : '–';
+    };
     T.transfer += blk(h3(1, `${K.word} transfer`, 'between companies') +
       table([...coL('Recycler'), ...coL('Producer', (r) => r.to), ...(K.transferCol ? [K.transferCol] : ic),
-        { h: 'Recycler net available', num: true, v: (r) => t3(r.avail) },
-        { h: 'Producer target', num: true, v: (r) => (r.to ? tgt(r.to.target) : '–') },
-        credit(`${K.word}s transferred`),
+        { h: 'Recycler net available', num: true, v: (r) => t3(r.avail), sum: perItem((r) => r.avail) },
+        { h: 'Producer target', num: true, v: (r) => (r.to ? tgt(r.to.target) : '–'), sum: perItem((r) => r.to?.target) },
+        { ...credit(`${K.word}s transferred`), sum: creditTotal },
         ...(byDay.length ? [{ h: 'Matched by', html: true, v: (r) => (r.byDay ? '<span class="pill y nw">Adds up</span>' : '<span class="pill g nw">Exact</span>') }] : []),
         ...(pairs.some(later) ? [{ h: 'Cancelled later', html: true, v: (r) => { const c = later(r); return c ? `<span class="pill r nw">Cancelled ${atDate(c.at)}</span>` : '–'; } }] : [])], pairs,
-      { total: { label: `Total ${K.word.toLowerCase()} transfer`, value: creditTotal(pairs) }, empty: `No ${K.word.toLowerCase()} transfers`, group: { key: (r) => r.name + '|' + r.to?.name, cols: 4 } }) +
+      { total: { label: `Total ${K.word.toLowerCase()} transfer`, value: creditTotal(pairs) }, empty: `No ${K.word.toLowerCase()} transfers`, group: { key: (r) => r.name + '|' + r.to?.name, cols: 4, sum: K.combine } }) +
       hint((recNote ? recNote + ' ' : '') + K.pairNote + (byDay.length ? ' “Adds up”: the sale was split between several buyers (or one buyer bought from several sellers), so no single figure matches, but these purchases add up exactly to that sale, and no other combination does.' : '') + (gaps.length ? ' ' + gaps.join(' ') : '')));
     T.producer += blk(H3(tg, 1, 'Target generated', 'producer companies') +
       table([...co('Producer'), ...(K.yearCol ? [K.yearCol] : ic), { h: 'Target now', num: true, v: (r) => t3(r.new) }, credit('New target')], tg,

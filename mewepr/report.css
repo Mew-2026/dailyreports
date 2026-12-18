@@ -115,6 +115,7 @@ h4.sub { font: 600 .9rem "Inter Tight", sans-serif; margin: 1.25rem 0 .5rem; col
 /* grouped rows: one company, several metals - the inner lines are faint, the company's block keeps its full border */
 tr.g-more td { border-bottom-color: #e6eeed; }
 td[rowspan] { vertical-align: top; }
+tr.g-sum td { background: var(--soft-y); color: var(--ink); font-weight: 600; }          /* total of one record with several metals */
 tbody tr.g-start:not(:first-child) td { border-top: 1px solid var(--rule); }
 td.co { min-width: 10rem; }
 td[rowspan] { border-bottom-color: var(--rule) !important; }
@@ -320,7 +321,10 @@ body.solo .tabbar, body.solo .day { display: none; }
   main .tw tbody tr:last-child, main .tw tbody tr.g-more { border-bottom: 0; }
   main .tw tbody tr.g-cont { border-top: 1px solid #e6eeed; }
   main .tw tbody td { position: relative; min-width: 0; max-width: none; min-height: 1.9rem; padding: .25rem .8rem .25rem 7.9rem; border: 0; text-align: left; white-space: normal !important; overflow-wrap: anywhere; line-height: 1.4; }
-  main .tw td[data-h]::before { content: attr(data-h); position: absolute; left: .8rem; top: .3rem; width: 6.7rem; font-size: .78rem; font-weight: 500; line-height: 1.35; color: var(--muted); }
+  /* the label floats in the left margin, so a two-line label makes its row taller instead of touching the next one */
+  main .tw td[data-h] { display: flow-root; }
+  main .tw td[data-h=""]::before { content: none; }
+  main .tw td[data-h]:not([data-h=""])::before { content: attr(data-h); float: left; margin: .1rem 0 0 -7.1rem; width: 6.7rem; font-size: .78rem; font-weight: 500; line-height: 1.35; color: var(--muted); }
   main .tw td[data-h=""] { padding-left: .8rem; font-weight: 600; }
   main .tw td:empty { display: none; }
   main .tw tr.empty td { padding: .5rem .8rem; text-align: center; }
@@ -361,7 +365,7 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 2px solid
 .tabs a[aria-selected="true"] { box-shadow: 0 2px 8px rgb(0 0 0 / .18); }
 .day button:hover:not(:disabled), .menu:hover, .tabbar .cap:hover, .chips button:hover { border-color: var(--a-t); }
 tbody tr { transition: background-color .15s var(--ease); }
-@media (hover: hover) { main .tw tbody tr:not(.total):not(.empty):hover td { background: var(--tint); } }
+@media (hover: hover) { main .tw tbody tr:not(.total):not(.empty):hover td:not([rowspan]) { background: var(--tint); } }
 .colink { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .25s var(--ease); }
 .colink:hover { text-decoration: none; background-size: 100% 1px; }
 h3 .n { box-shadow: inset 0 0 0 1px rgb(0 0 0 / .04); }
@@ -428,6 +432,9 @@ h3 .n { box-shadow: inset 0 0 0 1px rgb(0 0 0 / .04); }
   main .tw tbody tr.g-more { border-bottom: 0; border-radius: .85rem .85rem 0 0; }
   main .tw tbody tr.g-cont { margin-top: 0; border-top: 1px dashed var(--rule); border-radius: 0 0 .85rem .85rem; }
   main .tw tbody tr.g-cont.g-more { border-radius: 0; }
+  main .tw tbody tr.g-start td { border-top: 0 !important; }
+  main .tw tbody tr.g-sum { background: var(--soft-y); }
+  main .tw tbody tr.g-sum td { background: none; }
   main .tw tbody tr.xrow.open { border-radius: .85rem .85rem 0 0; }
   main .tw tbody tr.xsub { margin: 0 0 0 .8rem; border-radius: 0 0 .6rem .6rem; border-top: 0; box-shadow: none; background: #f6faf9; }
   main .tw tbody td:first-child { font-weight: 600; }
