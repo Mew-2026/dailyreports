@@ -1,9 +1,9 @@
 {
- "updatedAt": "2026-12-18T08:18:57.007Z",
+ "updatedAt": "2026-12-18T11:05:53.971Z",
  "cards": [
   {"tab":"Producers","card":"Applications Received (Total)","display":"278","value":278},
-  {"tab":"Producers","card":"Under Process","display":"36","value":36},
-  {"tab":"Producers","card":"Incomplete","display":"112","value":112},
+  {"tab":"Producers","card":"Under Process","display":"37","value":37},
+  {"tab":"Producers","card":"Incomplete","display":"111","value":111},
   {"tab":"Producers","card":"Granted (Total)","display":"130","value":130},
   {"tab":"Producers","card":"Rejected (Total)","display":"0","value":0},
   {"tab":"Producers","card":"2024-2025","display":"69795.35 MT","value":69795.35},
@@ -36,7 +36,7 @@
   {"key":"APP|Producer|AMBEROL LUBTECH PRIVATE LIMITED|SILVER SPRING, A-621 , PLOT NO.6, OPP. DENA BANK, TALOJA MIDC, TALOJA, NAVI MUMBAI-410208|14-12-2026","category":"Producer","sno":1,"unit":"AMBEROL LUBTECH PRIVATE LIMITED","address":"Silver Spring, A-621 , Plot No.6, Opp. Dena Bank, Taloja MIDC, Taloja, Navi Mumbai-410208","state":"Maharashtra","district":"Raigad","date":"14-12-2026","status":"Under Process","statusCode":2,"cid":"CPCVWF1QW"},
   {"key":"APP|Producer|AISIN ASK INDIA PRIVATE LIMITED|CCI LOGISTIC PARK, BILASPUR TAURU ROAD, PATHRARI, GURUGRAM, HARYANA 122413|23-11-2026","category":"Producer","sno":2,"unit":"AISIN ASK INDIA PRIVATE LIMITED","address":"CCI Logistic Park, Bilaspur Tauru Road, Pathrari, Gurugram, Haryana 122413","state":"Haryana","district":"Gurugram","date":"23-11-2026","status":"Under Process","statusCode":5,"cid":"C12QHQMG5"},
   {"key":"APP|Producer|SAMEER INDUSTRIES|S NO.482/10 PART II, NEAR DABHEL CHECKPOST, VILLAGE DABHEL, DAMAN, DADRA AND NAGAR HAVELI AND DAMAN AND DIU|04-11-2026","category":"Producer","sno":3,"unit":"SAMEER INDUSTRIES","address":"S NO.482/10 PART II, NEAR DABHEL CHECKPOST, VILLAGE DABHEL, Daman, Dadra and Nagar Haveli and Daman and Diu","state":"The Dadra And Nagar Haveli And Daman And Diu","district":"Daman","date":"04-11-2026","status":"Under Process","statusCode":5,"cid":"C7GRRR10Z"},
-  {"key":"APP|Producer|MOHAMMEDBHAI ABDULMAJID SHAIKH|BIJAL BUSINESS CENTER, FLAT- A-615. NEAR POOJA AVENUE ASLALI CHECK POST CIRCLE, AHMEDABAD, GUJARAT- 382427|27-10-2026","category":"Producer","sno":4,"unit":"MOHAMMEDBHAI ABDULMAJID SHAIKH","address":"BIJAL BUSINESS CENTER, Flat- A-615. NEAR POOJA AVENUE ASLALI CHECK POST CIRCLE, AHMEDABAD, GUJARAT- 382427","state":"Gujarat","district":"Ahmedabad","date":"27-10-2026","status":"Incomplete","statusCode":7,"cid":"C93B9FHD7"},
+  {"key":"APP|Producer|MOHAMMEDBHAI ABDULMAJID SHAIKH|BIJAL BUSINESS CENTER, FLAT- A-615. NEAR POOJA AVENUE ASLALI CHECK POST CIRCLE, AHMEDABAD, GUJARAT- 382427|27-10-2026","category":"Producer","sno":4,"unit":"MOHAMMEDBHAI ABDULMAJID SHAIKH","address":"BIJAL BUSINESS CENTER, Flat- A-615. NEAR POOJA AVENUE ASLALI CHECK POST CIRCLE, AHMEDABAD, GUJARAT- 382427","state":"Gujarat","district":"Ahmedabad","date":"27-10-2026","status":"Under Process","statusCode":5,"cid":"C93B9FHD7"},
   {"key":"APP|Producer|NAVKAR INDUSTRIAL LUBE SERVICES|3, AJANTA NAGAR, DEVALGAON RAJA ROAD, JALNA|26-10-2026","category":"Producer","sno":5,"unit":"NAVKAR INDUSTRIAL LUBE SERVICES","address":"3, AJANTA NAGAR, DEVALGAON RAJA ROAD, JALNA","state":"Maharashtra","district":"Jalna","date":"26-10-2026","status":"Under Process","statusCode":5,"cid":"CT5347T8C"},
   {"key":"APP|Producer|DECATHLON SPORTS INDIA PRIVATE LIMITED|NO - 78/10, A2, DECATHLON ANUBHAVA, CHIKKAJALA VILLAGE, BELLARY ROAD, BANGALORE, BENGALURU URBAN,|22-09-2026","category":"Producer","sno":6,"unit":"DECATHLON SPORTS INDIA PRIVATE LIMITED","address":"No - 78/10, A2, Decathlon Anubhava, Chikkajala Village, Bellary road, Bangalore, Bengaluru Urban,","state":"Karnataka","district":"Bengaluru Urban","date":"22-09-2026","status":"Under Process","statusCode":5,"cid":"CZTVB1829"},
   {"key":"APP|Producer|RAMANDEEP SINGH TAKKAR|A-151, SS HOUSE, MODI NAGAR, AJMER ROAD, JAIPUR|22-09-2026","category":"Producer","sno":7,"unit":"RAMANDEEP SINGH TAKKAR","address":"A-151, SS HOUSE, MODI NAGAR, AJMER ROAD, JAIPUR","state":"Rajasthan","district":"Jaipur","date":"22-09-2026","status":"Incomplete","statusCode":7,"cid":"CQQ1EDN03"},

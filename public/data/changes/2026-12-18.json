@@ -2,11 +2,15 @@
  "date": "2026-12-18",
  "runs": [
   {"at":"2026-12-17T19:22:53.186Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-18T08:18:57.007Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-18T08:18:57.007Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-18T11:05:53.971Z","count":3,"baseline":false,"warnings":[],"source":"manual"}
  ],
  "changes": [
   {"at":"2026-12-18T08:18:57.007Z","section":"Summary","type":"COUNT CHANGED","name":"Under Process","state":"Used Oil Importer","city":"","old":"1","new":"2","key":"SUMMARY|Used Oil Importer|Under Process"},
   {"at":"2026-12-18T08:18:57.007Z","section":"Summary","type":"COUNT CHANGED","name":"Incomplete","state":"Used Oil Importer","city":"","old":"6","new":"5","key":"SUMMARY|Used Oil Importer|Incomplete"},
-  {"at":"2026-12-18T08:18:57.007Z","section":"Used Oil Importer","type":"STATUS CHANGED","name":"MEGHA GARG","state":"Delhi","city":"North West","old":"Incomplete","new":"Under Process","key":"APP|Used Oil Importer|MEGHA GARG|ZP 60, MAURYA ENCLAVE, PITAMPURA|13-02-2026"}
+  {"at":"2026-12-18T08:18:57.007Z","section":"Used Oil Importer","type":"STATUS CHANGED","name":"MEGHA GARG","state":"Delhi","city":"North West","old":"Incomplete","new":"Under Process","key":"APP|Used Oil Importer|MEGHA GARG|ZP 60, MAURYA ENCLAVE, PITAMPURA|13-02-2026"},
+  {"at":"2026-12-18T11:05:53.971Z","section":"Summary","type":"COUNT CHANGED","name":"Under Process","state":"Producers","city":"","old":"36","new":"37","key":"SUMMARY|Producers|Under Process"},
+  {"at":"2026-12-18T11:05:53.971Z","section":"Summary","type":"COUNT CHANGED","name":"Incomplete","state":"Producers","city":"","old":"112","new":"111","key":"SUMMARY|Producers|Incomplete"},
+  {"at":"2026-12-18T11:05:53.971Z","section":"Producer","type":"STATUS CHANGED","name":"MOHAMMEDBHAI ABDULMAJID SHAIKH","state":"Gujarat","city":"Ahmedabad","old":"Incomplete","new":"Under Process","key":"APP|Producer|MOHAMMEDBHAI ABDULMAJID SHAIKH|BIJAL BUSINESS CENTER, FLAT- A-615. NEAR POOJA AVENUE ASLALI CHECK POST CIRCLE, AHMEDABAD, GUJARAT- 382427|27-10-2026"}
  ]
 }
