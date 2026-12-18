@@ -6,7 +6,7 @@
 <title>MEW EPR · Daily report</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<meta name="theme-color" content="#0057ff">
+<meta name="theme-color" content="#24fffd">
 <link rel="stylesheet" href="/report.css">
 </head>
 <body>
@@ -14,9 +14,9 @@
   <a class="brand" href="/battery" data-nav><span class="mark">M</span><span>MEW EPR</span></a>
   <div class="side-label">Daily reports</div>
   <nav class="side-nav">
-    <a href="/battery" data-nav data-page="battery"><span class="dot" style="--c:#0057ff"></span>Battery</a>
-    <a href="/used-oil" data-nav data-page="oil"><span class="dot" style="--c:#f07800"></span>Used Oil</a>
-    <a href="/e-waste" data-nav data-page="ewaste"><span class="dot" style="--c:#00a074"></span>E-Waste</a>
+    <a href="/battery" data-nav data-page="battery"><span class="dot" style="--c:#24fffd"></span>Battery</a>
+    <a href="/used-oil" data-nav data-page="oil"><span class="dot" style="--c:#f9f871"></span>Used Oil</a>
+    <a href="/e-waste" data-nav data-page="ewaste"><span class="dot" style="--c:#a6ffa2"></span>E-Waste</a>
   </nav>
   <div class="side-label">Look up</div>
   <nav class="side-nav">
@@ -26,10 +26,10 @@
 </aside>
 <div class="side-backdrop" id="backdrop"></div>
 <nav class="bnav" aria-label="Sections">
-  <a href="/battery" data-nav data-page="battery" style="--c:#0057ff"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10.5v3M7 10v4M10 12h-0"/></svg><span>Battery</span></a>
-  <a href="/used-oil" data-nav data-page="oil" style="--c:#f07800"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5s-5.5 6.2-5.5 10.2a5.5 5.5 0 0 0 11 0C17.5 9.7 12 3.5 12 3.5z"/></svg><span>Used Oil</span></a>
-  <a href="/e-waste" data-nav data-page="ewaste" style="--c:#00a074"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg><span>E-Waste</span></a>
-  <a href="/company" data-nav data-page="company" style="--c:#00728a"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Search</span></a>
+  <a href="/battery" data-nav data-page="battery" style="--c:#24fffd"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10.5v3M7 10v4M10 12h-0"/></svg><span>Battery</span></a>
+  <a href="/used-oil" data-nav data-page="oil" style="--c:#f9f871"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5s-5.5 6.2-5.5 10.2a5.5 5.5 0 0 0 11 0C17.5 9.7 12 3.5 12 3.5z"/></svg><span>Used Oil</span></a>
+  <a href="/e-waste" data-nav data-page="ewaste" style="--c:#a6ffa2"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg><span>E-Waste</span></a>
+  <a href="/company" data-nav data-page="company" style="--c:#7bffc2"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Search</span></a>
 </nav>
 
 <div class="shell">
@@ -76,14 +76,14 @@
 
     <section id="battery" class="stream" hidden>
       <div class="stream-head">
-        <h2><span class="dot" style="--c:#0057ff"></span>Battery</h2>
+        <h2><span class="dot" style="--c:#24fffd"></span>Battery</h2>
         <div id="metals" class="chips" role="group" aria-label="Metal"></div>
       </div>
       <div id="battery-body"></div>
     </section>
 
     <section id="oil" class="stream" hidden>
-      <div class="stream-head"><h2><span class="dot" style="--c:#f07800"></span>Used Oil</h2></div>
+      <div class="stream-head"><h2><span class="dot" style="--c:#f9f871"></span>Used Oil</h2></div>
       <div id="oil-body"></div>
     </section>
 
@@ -92,7 +92,7 @@
     </section>
 
     <section id="ewaste" class="stream" hidden>
-      <div class="stream-head"><h2><span class="dot" style="--c:#00a074"></span>E-Waste</h2></div>
+      <div class="stream-head"><h2><span class="dot" style="--c:#a6ffa2"></span>E-Waste</h2></div>
       <div id="ewaste-body"></div>
     </section>
   </main>

@@ -913,8 +913,8 @@
     $('recday').onchange = (e) => { const d = e.target.value; if (d >= min && d <= max) $('recfig').innerHTML = figures(d); };
   }
 
-  const STREAM_DOT = { 'E-Waste': '#00a074', Battery: '#0057ff', 'Used Oil': '#f07800' };
-  const streamTag = (s) => `<span class="stag" style="--c:${STREAM_DOT[s] || '#566178'}"><span class="dot"></span>${esc(s)}</span>`;
+  const STREAM_DOT = { 'E-Waste': '#a6ffa2', Battery: '#24fffd', 'Used Oil': '#f9f871' };
+  const streamTag = (s) => `<span class="stag" style="--c:${STREAM_DOT[s] || '#9fb3b3'}"><span class="dot"></span>${esc(s)}</span>`;
 
   async function companyPage() {
     const body = $('company-body');
@@ -1586,7 +1586,7 @@
         const off = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden;
         const fx = Object.assign(document.createElement('div'), { className: 'fx', hidden: true });
         fx.setAttribute('aria-hidden', 'true');
-        fx.innerHTML = '<div class="fx-frame"></div><div class="fx-scan"></div>';
+        fx.innerHTML = '<div class="fx-frame"></div><div class="fx-glow"></div><i class="fx-l t"></i><i class="fx-l r"></i><i class="fx-l b"></i><i class="fx-l l"></i>';
         document.body.append(fx);
         let t = 0;
         const set = (cls, ms) => {
@@ -1596,16 +1596,16 @@
         const stop = () => { clearTimeout(t); fx.className = 'fx'; fx.hidden = true; };
         return {
           run() { if (!off()) set('run'); },
-          // new figures: the light passes once from top to bottom and the updated page settles in gently behind it
+          // new figures: the border lights up once and the updated page brightens softly
           fresh() {
             if (off()) return stop();
             const H = innerHeight;
-            set('fresh', 1000);
+            set('fresh', 1250);
             const seen = [...document.querySelectorAll('.hero, .tabbar, .stream:not([hidden]) .stream-head, .stream:not([hidden]) .pane:not([hidden]) > *')].filter((e) => { const q = e.getBoundingClientRect(); return q.height && q.bottom > 0 && q.top < H; });
-            seen.forEach((e, i) => e.animate([{ opacity: .35, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 500, delay: 120 + Math.min(i, 9) * 45, easing: 'cubic-bezier(.2, .7, .2, 1)', fill: 'backwards' }));
+            seen.forEach((e) => e.animate([{ opacity: .6 }, { opacity: 1 }], { duration: 450, easing: 'cubic-bezier(.2, .7, .2, 1)', fill: 'backwards' }));
           },
           // nothing new: the light comes to rest in the middle, closes to a point and is gone
-          quiet() { if (off()) return stop(); set('quiet', 1000); },
+          quiet() { if (off()) return stop(); set('quiet', 700); },
           fail() { if (off()) return stop(); set('fail', 1700); },
         };
       })();
