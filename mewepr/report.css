@@ -478,5 +478,19 @@ h3 .n { box-shadow: inset 0 0 0 1px rgb(0 0 0 / .04); }
 @keyframes barUp { from { transform: translateY(100%); } to { transform: none; } }
 @media print { .bnav { display: none !important; } }
 
+/* computer: a table that still cannot fit scrolls inside its card instead of spilling out of it */
+@media screen and (min-width: 721px) {
+  main .tw { overflow-x: auto; }
+  /* tables with 9 or more columns: a little tighter so they fit the card */
+  main .tw table:has(thead th:nth-child(9)) { font-size: .84rem; }
+  main .tw table:has(thead th:nth-child(9)) :is(th, td) { padding-left: .5rem; padding-right: .5rem; }
+  main .tw table:has(thead th:nth-child(9)) td.co { min-width: 7.5rem; }
+  main .tw table:has(thead th:nth-child(9)) th.num { min-width: 0; }
+}
+
+/* metals named under a closed company row; hidden once its metal rows are open */
+.mtag.xmt { white-space: normal; max-width: 14rem; margin-left: auto; }
+tr.xrow.open .xmt { display: none; }
+
 /* Copy image: the picture is taken at once, so nothing in it may still be fading in */
 .cap-box, .cap-box * { animation: none !important; transition: none !important; }

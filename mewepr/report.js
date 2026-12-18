@@ -43,7 +43,9 @@
             const id = 'x' + (++xid);
             const main = `<tr class="xrow" data-x="${id}">${cols.map((c, i) => (i === 0
               ? `<td class="${c.cls || ''}" data-h="${esc(c.h)}"><button type="button" class="xt" aria-expanded="false" aria-label="Show metal-wise">▸</button>${c.html ? c.v(r) : esc(c.v(r))}</td>`
-              : cell(c, r))).join('')}</tr>`;
+              : i === cols.length - 1   // name the metals under the total while the row is closed
+                ? cell(c, r).slice(0, -5) + `<span class="mtag xmt">${esc([...new Set(r.parts.map((p) => p.item))].join(' · '))}</span></td>`
+                : cell(c, r))).join('')}</tr>`;
             const subs = r.parts.map((p) => `<tr class="xsub" data-of="${id}" hidden>${cols.map((c, i) => (i === 0
               ? `<td class="xm">↳ ${esc(p.item)}</td>`
               : i < expand.lead ? '<td></td>' : cell(c, p))).join('')}</tr>`).join('');
@@ -198,6 +200,11 @@
     { h: 'State', v: (r) => f(r).state || '–' },
     { h: 'City', v: (r) => place(f(r).city) },
   ];
+  // name + one Location column (state, city below): for the wide transfer table, so it fits the page
+  const coL = (h, f = (r) => r) => [
+    { h, html: true, v: (r) => coLink(f(r).name), cls: 'co' },
+    { h: 'Location', html: true, v: (r) => { const x = f(r) || {}, c = place(x.city); return esc(x.state || '–') + (c !== '–' ? `<div class="muted">${esc(c)}</div>` : ''); } },
+  ];
   // side-by-side tables: state and city share one column so the table fits half the width
   const coS = (h) => [
     { h, v: (r) => r.name, cls: 'co' },
@@ -340,13 +347,13 @@
     const later = (r) => (K.cancelled || []).find((c) => c.madeAt && c.name === r.name && c.to?.name === r.to?.name && (r.parts || [r]).some((p) => p.item === c.item && Math.abs(Date.parse(p.at) - Date.parse(c.madeAt)) < 864e5 && Math.abs(p.delta - c.qty) < 0.0015));
     const T = { transfer: '', producer: '', recycler: '', pairs };
     T.transfer += blk(h3(1, `${K.word} transfer`, 'between companies') +
-      table([...co('Recycler'), ...co('Producer', (r) => r.to), ...(K.transferCol ? [K.transferCol] : ic),
+      table([...coL('Recycler'), ...coL('Producer', (r) => r.to), ...(K.transferCol ? [K.transferCol] : ic),
         { h: 'Recycler net available', num: true, v: (r) => t3(r.avail) },
         { h: 'Producer target', num: true, v: (r) => (r.to ? tgt(r.to.target) : '–') },
         credit(`${K.word}s transferred`),
         ...(byDay.length ? [{ h: 'Matched by', html: true, v: (r) => (r.byDay ? '<span class="pill y nw">Adds up</span>' : '<span class="pill g nw">Exact</span>') }] : []),
         ...(pairs.some(later) ? [{ h: 'Cancelled later', html: true, v: (r) => { const c = later(r); return c ? `<span class="pill r nw">Cancelled ${atDate(c.at)}</span>` : '–'; } }] : [])], pairs,
-      { total: { label: `Total ${K.word.toLowerCase()} transfer`, value: creditTotal(pairs) }, empty: `No ${K.word.toLowerCase()} transfers`, group: { key: (r) => r.name + '|' + r.to?.name, cols: 6 } }) +
+      { total: { label: `Total ${K.word.toLowerCase()} transfer`, value: creditTotal(pairs) }, empty: `No ${K.word.toLowerCase()} transfers`, group: { key: (r) => r.name + '|' + r.to?.name, cols: 4 } }) +
       hint((recNote ? recNote + ' ' : '') + K.pairNote + (byDay.length ? ' “Adds up”: the sale was split between several buyers (or one buyer bought from several sellers), so no single figure matches, but these purchases add up exactly to that sale, and no other combination does.' : '') + (gaps.length ? ' ' + gaps.join(' ') : '')));
     T.producer += blk(H3(tg, 1, 'Target generated', 'producer companies') +
       table([...co('Producer'), ...(K.yearCol ? [K.yearCol] : ic), { h: 'Target now', num: true, v: (r) => t3(r.new) }, credit('New target')], tg,
