@@ -14,7 +14,8 @@
   {"at":"2026-12-18T12:21:58.271Z","count":5,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-18T12:31:14.160Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-18T12:34:32.466Z","count":2,"baseline":false,"warnings":[],"source":"manual"},
-  {"at":"2026-12-18T13:00:38.153Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-18T13:00:38.153Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-18T13:32:50.653Z","count":8,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-17T21:42:21.933Z","section":"Dashboard","name":"Producer – Registration Granted","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Registration Granted","type":"VALUE CHANGED","old":"14,631","new":"14,709"},
@@ -130,6 +131,14 @@
   {"at":"2026-12-18T13:00:38.153Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"454","new":"455"},
   {"at":"2026-12-18T13:00:38.153Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,66,447.279968","new":"2,66,467.749968"},
   {"at":"2026-12-18T13:00:38.153Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"3,05,824.507278","new":"3,05,844.977278"},
-  {"at":"2026-12-18T13:00:38.153Z","section":"Producer","name":"HITARTH & CO","state":"Maharashtra","city":"Mumbai","key":"REG|Producer|89610","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB","address":"A WING 4TH Floor A-401 Neelkanth Dhara Ghatkoper West MUMBAI SUBURBAN"}
+  {"at":"2026-12-18T13:00:38.153Z","section":"Producer","name":"HITARTH & CO","state":"Maharashtra","city":"Mumbai","key":"REG|Producer|89610","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB","address":"A WING 4TH Floor A-401 Neelkanth Dhara Ghatkoper West MUMBAI SUBURBAN"},
+  {"at":"2026-12-18T13:32:50.653Z","section":"Dashboard","name":"Producer – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Applications Received","type":"VALUE CHANGED","old":"17,300","new":"17,302"},
+  {"at":"2026-12-18T13:32:50.653Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"455","new":"457"},
+  {"at":"2026-12-18T13:32:50.653Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,66,467.749968","new":"2,66,641.049968"},
+  {"at":"2026-12-18T13:32:50.653Z","section":"Dashboard","name":"Aluminium – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Generated","type":"VALUE CHANGED","old":"33,062.499865","new":"33,063.119865"},
+  {"at":"2026-12-18T13:32:50.653Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"3,05,844.977278","new":"3,06,018.277278"},
+  {"at":"2026-12-18T13:32:50.653Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,603.965343","new":"33,604.585343"},
+  {"at":"2026-12-18T13:32:50.653Z","section":"Producer","name":"SG MARKETING PVT LTD","state":"Telangana","city":"Hyderabad","key":"REG|Producer|97617","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB","address":"4TH FLOOR, 15, SD ROAD SRINATH COMMERCIAL COMPLEX, SECUNDERABAD, Hyderabad, Telangana, 500003 Hyderabad"},
+  {"at":"2026-12-18T13:32:50.653Z","section":"Producer","name":"SONAVI PLASTOSONIC ELECTRICALS PRIVATE LIMITED","state":"Delhi","city":"West Delhi","key":"REG|Producer|98677","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB","address":"GROUND FLOOR, RZ/A-15, GROUND FLOOR, KHASRA NO 59/9, 59/12, 59/19 & 59/22, Mundka Village, Mundka NEAR TAIL WALI GALI, Mundka, New Delhi, West Delhi, Delhi, 110041 West Delhi"}
  ]
 }
