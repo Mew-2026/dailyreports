@@ -529,7 +529,7 @@ th.no, td.no { width: 2.6rem; min-width: 0; max-width: 2.6rem; padding-left: .5r
 @media (max-width: 420px) { .refresh { padding: 0 .8rem; font-size: .8rem; } }
 
 /* =================== colour themes: one per stream =================== */
-/* --a main, --a2 its partner in gradients, --deep dark side of it, --tint / --tint2 light surfaces, --a-line borders */
+/* --a main, --a2 second colour, --deep dark side, --tint / --tint2 light surfaces, --a-line borders, --lite neon accent */
 :root, :root[data-stream="battery"] { --a: #0057ff; --a2: #00c2ff; --deep: #04204f; --tint: #eff6ff; --tint2: #d6e8ff; --a-line: #a9cdff; --lite: #c8ff3e; }
 :root[data-stream="oil"] { --a: #bd4500; --a2: #ffa000; --deep: #3a1804; --tint: #fff7ec; --tint2: #ffe8c7; --a-line: #ffd08f; --lite: #ffe14a; }
 :root[data-stream="ewaste"] { --a: #007f5f; --a2: #00c99a; --deep: #03302b; --tint: #ebfbf5; --tint2: #c9f7e5; --a-line: #97e8cb; --lite: #d7ff3a; }
