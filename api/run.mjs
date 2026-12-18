@@ -19,6 +19,7 @@ import { buildGstIndex, GST_SOURCES, INDEX_PATH } from '../scripts/gst-index.mjs
 import { advance, historyText, checksPath, addToMonth } from '../scripts/history.mjs';
 import { CHECKS_PATH, checkRecord, addCheck, logText } from '../scripts/check-log.mjs';
 import { writeLive, readLive } from '../scripts/live-status.mjs';
+import { saveCommit } from '../scripts/save-commit.mjs';
 import { fetchNews, buildNewsUpdate, NEWS_DIR } from '../scripts/news.mjs';
 const SUMMARIES_PATH = `${NEWS_DIR}/summaries.json`;
 
@@ -190,18 +191,10 @@ export default async function handler(req, res) {
       t.sha = (await gh('git/blobs', { method: 'POST', body: { content: t.content, encoding: 'utf-8' } })).sha;
       delete t.content;
     }));
-    const baseTree = (await gh(`git/commits/${head}`)).tree.sha;
-    const newTree = await gh('git/trees', { method: 'POST', body: { base_tree: baseTree, tree } });
-    const commit = await gh('git/commits', {
-      method: 'POST',
-      body: { message: `${published ? 'Portal data refresh' : 'Portal check, nothing new'} ${istStamp(checkedAt)} IST (${{ timer: 'scheduled, Vercel', backup: 'backup timer, GitHub', button: 'manual, from website' }[source]})${newsAdded ? `, ${newsAdded} new EPR update(s)` : ''}`, tree: newTree.sha, parents: [head] },
-    });
-    try {
-      await gh(`git/refs/heads/${BRANCH}`, { method: 'PATCH', body: { sha: commit.sha, force: false } });
-    } catch (e) {
-      if (e.status === 422) await finished(false);
-      if (e.status === 422) return res.status(409).json({ ok: false, error: 'The data was updated by another check at the same moment - try again' });
-      throw e;
+    const saved = await saveCommit(gh, BRANCH, { head, tree, message: `${published ? 'Portal data refresh' : 'Portal check, nothing new'} ${istStamp(checkedAt)} IST (${{ timer: 'scheduled, Vercel', backup: 'backup timer, GitHub', button: 'manual, from website' }[source]})${newsAdded ? `, ${newsAdded} new EPR update(s)` : ''}` });
+    if (saved.conflict) {
+      await finished(false);
+      return res.status(409).json({ ok: false, error: 'The data was updated by another check at the same moment - try again' });
     }
     await finished(true, published);
     return res.status(200).json({ ...summary, published, publishedAt });
