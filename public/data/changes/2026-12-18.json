@@ -1,7 +1,12 @@
 {
  "date": "2026-12-18",
  "runs": [
-  {"at":"2026-12-17T19:22:53.186Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-17T19:22:53.186Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-18T08:18:57.007Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
- "changes": []
+ "changes": [
+  {"at":"2026-12-18T08:18:57.007Z","section":"Summary","type":"COUNT CHANGED","name":"Under Process","state":"Used Oil Importer","city":"","old":"1","new":"2","key":"SUMMARY|Used Oil Importer|Under Process"},
+  {"at":"2026-12-18T08:18:57.007Z","section":"Summary","type":"COUNT CHANGED","name":"Incomplete","state":"Used Oil Importer","city":"","old":"6","new":"5","key":"SUMMARY|Used Oil Importer|Incomplete"},
+  {"at":"2026-12-18T08:18:57.007Z","section":"Used Oil Importer","type":"STATUS CHANGED","name":"MEGHA GARG","state":"Delhi","city":"North West","old":"Incomplete","new":"Under Process","key":"APP|Used Oil Importer|MEGHA GARG|ZP 60, MAURYA ENCLAVE, PITAMPURA|13-02-2026"}
+ ]
 }

@@ -5,7 +5,8 @@
   {"at":"2026-12-18T04:40:12.191Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-18T05:47:14.070Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-18T07:00:32.916Z","count":4,"baseline":false,"warnings":[],"source":"manual"},
-  {"at":"2026-12-18T07:10:00.908Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-18T07:10:00.908Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-18T08:18:57.008Z","count":7,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-18T04:40:12.191Z","section":"Dashboard","name":"FY 2026-2027 – Generated – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – domestic","type":"VALUE CHANGED","old":"1614501.71","new":"1614696.795"},
@@ -21,6 +22,13 @@
   {"at":"2026-12-18T07:00:32.916Z","section":"Dashboard","name":"FY 2026-2027 – Available – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – domestic","type":"VALUE CHANGED","old":"906592.609","new":"907341.426"},
   {"at":"2026-12-18T07:00:32.916Z","section":"Dashboard","name":"FY 2026-2027 – Available – imported","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – imported","type":"VALUE CHANGED","old":"415287.925","new":"415357.227"},
   {"at":"2026-12-18T07:10:00.908Z","section":"Dashboard","name":"FY 2026-2027 – Generated – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – domestic","type":"VALUE CHANGED","old":"1615794.431","new":"1615951.306"},
-  {"at":"2026-12-18T07:10:00.908Z","section":"Dashboard","name":"FY 2026-2027 – Available – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – domestic","type":"VALUE CHANGED","old":"907341.426","new":"907498.301"}
+  {"at":"2026-12-18T07:10:00.908Z","section":"Dashboard","name":"FY 2026-2027 – Available – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – domestic","type":"VALUE CHANGED","old":"907341.426","new":"907498.301"},
+  {"at":"2026-12-18T08:18:57.008Z","section":"Dashboard","name":"Producer – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Applications Received","type":"VALUE CHANGED","old":"457","new":"458"},
+  {"at":"2026-12-18T08:18:57.008Z","section":"Dashboard","name":"Producer – domestic (P1–P5) – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer – domestic (P1–P5)|Applications Received","type":"VALUE CHANGED","old":"178","new":"179"},
+  {"at":"2026-12-18T08:18:57.008Z","section":"Dashboard","name":"Producer – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Incomplete","type":"VALUE CHANGED","old":"34","new":"35"},
+  {"at":"2026-12-18T08:18:57.008Z","section":"Dashboard","name":"Producer – domestic (P1–P5) – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer – domestic (P1–P5)|Incomplete","type":"VALUE CHANGED","old":"13","new":"14"},
+  {"at":"2026-12-18T08:18:57.008Z","section":"Dashboard","name":"FY 2026-2027 – Generated – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – domestic","type":"VALUE CHANGED","old":"1615951.306","new":"1616833.921"},
+  {"at":"2026-12-18T08:18:57.008Z","section":"Dashboard","name":"FY 2026-2027 – Available – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – domestic","type":"VALUE CHANGED","old":"907498.301","new":"908380.916"},
+  {"at":"2026-12-18T08:18:57.008Z","section":"Producer","name":"NIPHA LIMITED","state":"West Bengal","city":"","key":"REG|Producer|13515","type":"NEW ENTRY","old":"","new":"Status: Incomplete | Received 18-12-2026 | Domestic (P1–P5)","status":"Incomplete"}
  ]
 }

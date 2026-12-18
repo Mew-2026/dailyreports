@@ -3,12 +3,14 @@
  "runs": [
   {"at":"2026-12-17T19:22:53.193Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-18T05:47:14.078Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-18T07:00:32.923Z","count":3,"baseline":false,"warnings":[],"source":"manual"}
+  {"at":"2026-12-18T07:00:32.923Z","count":3,"baseline":false,"warnings":[],"source":"manual"},
+  {"at":"2026-12-18T08:18:57.021Z","count":1,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-18T07:00:32.923Z","section":"Battery – credits bought (producers)","type":"CREDITS","key":"BAT|lead|4202","name":"UNO MINDA LIMITED","gst":"05AAACM1152C5Z5","state":"Uttarakhand","city":"Udham Singh Nagar","item":"Lead","old":234.953,"new":1034.953,"delta":800,"target":7756.288651,"from":{"key":"BATR|lead|2864","name":"SHREE MAHAVEER INDUSTRIES","state":"Rajasthan","city":"Parabatpura Industrial Area","gst":"","avail":0}},
   {"at":"2026-12-18T07:00:32.923Z","section":"Battery – credits transferred (recyclers)","type":"CREDITS","key":"BATR|lead|2864","name":"SHREE MAHAVEER INDUSTRIES","gst":"","state":"Rajasthan","city":"Parabatpura Industrial Area","item":"Lead","old":3903,"new":4703,"delta":800,"avail":0,"to":{"key":"BAT|lead|4202","name":"UNO MINDA LIMITED","state":"Uttarakhand","city":"Udham Singh Nagar","gst":"05AAACM1152C5Z5","target":7756.288651}},
-  {"at":"2026-12-18T07:00:32.923Z","section":"Battery – credits generated (recyclers)","type":"CREDITS","key":"BATG|lead|2864","name":"SHREE MAHAVEER INDUSTRIES","gst":"","state":"Rajasthan","city":"Parabatpura Industrial Area","item":"Lead","old":3903,"new":4703,"delta":800,"avail":0}
+  {"at":"2026-12-18T07:00:32.923Z","section":"Battery – credits generated (recyclers)","type":"CREDITS","key":"BATG|lead|2864","name":"SHREE MAHAVEER INDUSTRIES","gst":"","state":"Rajasthan","city":"Parabatpura Industrial Area","item":"Lead","old":3903,"new":4703,"delta":800,"avail":0},
+  {"at":"2026-12-18T08:18:57.021Z","section":"Battery – credits generated (recyclers)","type":"CREDITS","key":"BATG|lead|3050","name":"ADARSH GALAI UDYOG","gst":"","state":"West Bengal","city":"Howrah","item":"Lead","old":1001,"new":5926,"delta":4925,"avail":5926}
  ],
  "national": {"Lead":800},
  "decreases": [

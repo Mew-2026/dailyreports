@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-17T19:22:53.186Z",
+ "updatedAt": "2026-12-18T08:18:57.007Z",
  "cards": [
   {"tab":"Producers","card":"Applications Received (Total)","display":"278","value":278},
   {"tab":"Producers","card":"Under Process","display":"36","value":36},
@@ -22,8 +22,8 @@
   {"tab":"Collection Agents","card":"Granted (Total)","display":"0","value":0},
   {"tab":"Collection Agents","card":"Rejected (Total)","display":"0","value":0},
   {"tab":"Used Oil Importer","card":"Applications Received (Total)","display":"7","value":7},
-  {"tab":"Used Oil Importer","card":"Under Process","display":"1","value":1},
-  {"tab":"Used Oil Importer","card":"Incomplete","display":"6","value":6},
+  {"tab":"Used Oil Importer","card":"Under Process","display":"2","value":2},
+  {"tab":"Used Oil Importer","card":"Incomplete","display":"5","value":5},
   {"tab":"Used Oil Importer","card":"Granted (Total)","display":"0","value":0},
   {"tab":"Used Oil Importer","card":"Rejected (Total)","display":"0","value":0},
   {"tab":"Collection Agent1","card":"Applications Received (Total)","display":"21","value":21},
@@ -670,7 +670,7 @@
   {"key":"APP|Used Oil Importer|REHM THERMAL SYSTEMS INDIA PRIVATE LIMITED|15/1 OLD NO 76, SOMESHWARPURA, 7TH CROSS CAMBRIDGE LAYOUT, KFC SIGNAL, ULSOOR, BENGALURU, BENGALURU URBAN, KARNATAKA, 560008|01-10-2026","category":"Used Oil Importer","sno":2,"unit":"REHM THERMAL SYSTEMS INDIA PRIVATE LIMITED","address":"15/1 Old No 76, Someshwarpura, 7th Cross Cambridge layout, KFC Signal, Ulsoor, Bengaluru, Bengaluru Urban, Karnataka, 560008","state":"Karnataka","district":"Bengaluru Urban","date":"01-10-2026","status":"Incomplete","statusCode":7,"cid":"C4837XJ7E"},
   {"key":"APP|Used Oil Importer|BHOLU|SHOP NO. 11, YUVRAJ COMPLEX, RAYMOND CHOWK, SAUSAR, KHAIRITAYGAON, CHHINDWARA|20-08-2026","category":"Used Oil Importer","sno":3,"unit":"BHOLU","address":"Shop No. 11, Yuvraj Complex, Raymond Chowk, Sausar, Khairitaygaon, Chhindwara","state":"Madhya Pradesh","district":"Chhindwara","date":"20-08-2026","status":"Incomplete","statusCode":7,"cid":"C3QJVZZYC"},
   {"key":"APP|Used Oil Importer|SHREE NANDSAI STEELS PRIVATE LIMITED|FF 1, NATRAJ ESTATE, OPP NAGARVEL HANUMAN, RAKHIAL|12-08-2026","category":"Used Oil Importer","sno":4,"unit":"SHREE NANDSAI STEELS PRIVATE LIMITED","address":"FF 1, NATRAJ ESTATE, OPP NAGARVEL HANUMAN, RAKHIAL","state":"Gujarat","district":"Ahmedabad","date":"12-08-2026","status":"Incomplete","statusCode":7,"cid":"CYE3W7SGB"},
-  {"key":"APP|Used Oil Importer|MEGHA GARG|ZP 60, MAURYA ENCLAVE, PITAMPURA|13-02-2026","category":"Used Oil Importer","sno":5,"unit":"MEGHA GARG","address":"Zp 60, maurya enclave, pitampura","state":"Delhi","district":"North West","date":"13-02-2026","status":"Incomplete","statusCode":7,"cid":"CDFYT6JA2"},
+  {"key":"APP|Used Oil Importer|MEGHA GARG|ZP 60, MAURYA ENCLAVE, PITAMPURA|13-02-2026","category":"Used Oil Importer","sno":5,"unit":"MEGHA GARG","address":"Zp 60, maurya enclave, pitampura","state":"Delhi","district":"North West","date":"13-02-2026","status":"Under Process","statusCode":5,"cid":"CDFYT6JA2"},
   {"key":"APP|Used Oil Importer|MAMTA SUDARSHAN CHAURASIYA|B WING, B-2401, CHANDAK NISCHAY, SWAMI VIVEKANAND MARG, 24TH FLOOR, DAHISAR EAST, MUMBAI, MUMBAI SUBURBAN, MAHARASHTRA, 400068|04-11-2025","category":"Used Oil Importer","sno":6,"unit":"MAMTA SUDARSHAN CHAURASIYA","address":"B Wing, B-2401, Chandak Nischay, Swami Vivekanand Marg, 24th Floor, Dahisar East, Mumbai, Mumbai Suburban, Maharashtra, 400068","state":"Maharashtra","district":"Mumbai","date":"04-11-2025","status":"Incomplete","statusCode":7,"cid":"C8BZBB848"},
   {"key":"APP|Used Oil Importer|FAIZANULLA FASIULLAH KHAN|F-101, KOHINOOR CITY MALL, KIROL ROAD, KURLA WEST,|28-07-2025","category":"Used Oil Importer","sno":7,"unit":"FAIZANULLA FASIULLAH KHAN","address":"F-101, Kohinoor City Mall, Kirol Road, Kurla West,","state":"Maharashtra","district":"Mumbai","date":"28-07-2025","status":"Incomplete","statusCode":7,"cid":"C1YZ0Z3EJ"},
   {"key":"APP|Collection Agent1|GANESAN GANDHI|8/221, MARUTHU NAGAR, SAMANDHA PURAM, RAJAPALAYAM|27-07-2026","category":"Collection Agent1","sno":1,"unit":"Ganesan Gandhi","address":"8/221, Maruthu Nagar, Samandha Puram, Rajapalayam","state":"Tamil Nadu","district":"Virudhunagar","date":"27-07-2026","status":"Under Process","statusCode":2,"cid":"CEENNZCMX"},
