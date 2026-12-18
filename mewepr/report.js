@@ -913,8 +913,8 @@
     $('recday').onchange = (e) => { const d = e.target.value; if (d >= min && d <= max) $('recfig').innerHTML = figures(d); };
   }
 
-  const STREAM_DOT = { 'E-Waste': '#7048e8', Battery: '#f59f00', 'Used Oil': '#0ca678' };
-  const streamTag = (s) => `<span class="stag"><span class="dot" style="--c:${STREAM_DOT[s] || '#999'}"></span>${esc(s)}</span>`;
+  const STREAM_DOT = { 'E-Waste': '#00a074', Battery: '#0057ff', 'Used Oil': '#f07800' };
+  const streamTag = (s) => `<span class="stag" style="--c:${STREAM_DOT[s] || '#566178'}"><span class="dot"></span>${esc(s)}</span>`;
 
   async function companyPage() {
     const body = $('company-body');
@@ -1381,6 +1381,7 @@
   const addr = () => (PAGES[page].solo ? `/company${coKey ? `?c=${encodeURIComponent(coKey)}` : ''}` : `${PAGES[page].path}/${tab}#${day}`);
   tab = tabOf(location.pathname);
   let page = pageOf(location.pathname);
+  document.documentElement.dataset.stream = page;
   let last = null;
   let ticket = 0;
 
@@ -1395,8 +1396,10 @@
     const P = PAGES[page];
     const TL = TABS.find(([k]) => k === tab)[1];
     document.body.classList.toggle('solo', !!P.solo);
+    document.documentElement.dataset.stream = page;                                     // each stream has its own colours (report.css)
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--a').trim());
     document.title = P.solo ? 'Company search · MEW EPR' : `${P.label} · ${TL} · ${dmy(day)} · MEW EPR`;
-    $('title').textContent = P.solo ? 'Company search' : `${P.label} · ${dmy(day)}`;
+    $('title').textContent = P.solo ? 'Company search' : `${P.label} · ${dmy(day).replace(/-/g, '\u2011')}`;
     $('crumb').textContent = P.solo ? P.label : `${P.label} · ${TL}`;
     $('sub').textContent = P.solo ? 'One company across the E-Waste, Battery and Used Oil portals' : sub();
     checksLine();
@@ -1577,89 +1580,35 @@
     // ---- live portal check: an animation while it runs, then one ending for new data and another for none ----
     // /live says whether a check is running (written by api/run.mjs at its start and end)
     const LIVE = (() => {
-      // ---- the screen itself reacts: it looks like a failing display while a check starts ----
+      // ---- the screen while a portal check runs: a calm scanning light in the stream's own colours ----
       // No words and nothing to click; the page stays usable under it. Off when the device asks for reduced motion.
-      // Only one short blackout, never a repeated full-screen flash.
       const FX = (() => {
         const off = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden;
         const fx = Object.assign(document.createElement('div'), { className: 'fx', hidden: true });
         fx.setAttribute('aria-hidden', 'true');
-        fx.innerHTML = '<svg class="fx-lcd"></svg><canvas></canvas><div class="fx-black"></div><svg class="fx-crack"></svg><div class="fx-sweep"></div>';
+        fx.innerHTML = '<div class="fx-frame"></div><div class="fx-scan"></div><i class="fx-wave"></i><i class="fx-wave"></i><i class="fx-wave"></i>';
         document.body.append(fx);
-        const cv = fx.querySelector('canvas'), R = (a, b) => a + Math.random() * (b - a);
-        const PIECES = '.brand, .side-label, .side-nav a, .side-foot, .top-in > *, .bnav a, #title, #sub, #checks, #refresh, .tabs, .cap, main h2, main h3, main .tw tr, main .dir-foot, main .pager, main .dir-bar, main .hint';
-        let jobs = [], pulse = 0, beat = 0, torn = [];
-        const later = (f, ms) => jobs.push(setTimeout(f, ms));
-        const mend = () => { clearInterval(beat); torn.forEach((x) => { x.el.style.translate = x.el.style.textShadow = ''; }); torn = []; cv.getContext('2d').clearRect(0, 0, cv.width, cv.height); document.documentElement.classList.remove('fx-clip'); };
-        const reset = () => { jobs.forEach(clearTimeout); jobs = []; clearInterval(pulse); mend(); fx.className = 'fx'; fx.hidden = true; };
-        // picture tearing: strips of the real page jump sideways and their colours come apart
-        function tear(force, ms) {
-          mend(); fx.hidden = false; document.documentElement.classList.add('fx-clip');
-          const W = cv.width = innerWidth, H = cv.height = innerHeight, g = cv.getContext('2d'), t0 = performance.now();
-          torn = [...document.querySelectorAll(PIECES)].map((el) => ({ el, r: el.getBoundingClientRect() })).filter((x) => x.r.height && x.r.bottom > 0 && x.r.top < H).map((x) => ({ el: x.el, y: (x.r.top + x.r.bottom) / 2 }));
-          const step = () => {
-            const left = 1 - (performance.now() - t0) / ms;
-            if (left <= 0) return mend();
-            const f = force * (.35 + left * .65), bands = Array.from({ length: 5 }, () => ({ y: R(-20, H), h: R(14, H * .2), dx: R(-f, f) })), s = f * .09;
-            for (const p of torn) {
-              const b = bands.find((x) => p.y > x.y && p.y < x.y + x.h);
-              p.el.style.translate = b ? `${b.dx.toFixed(1)}px ${R(-1, 1).toFixed(1)}px` : '';
-              p.el.style.textShadow = `${(s + (b ? 1.5 : .3)).toFixed(1)}px 0 rgb(255 0 60 / .6), ${(-s - (b ? 1.5 : .3)).toFixed(1)}px 0 rgb(0 210 255 / .6)`;
-            }
-            g.clearRect(0, 0, W, H);
-            for (const b of bands) {                                                     // broken pixel rows along the edges of a strip
-              g.fillStyle = `rgb(0 0 0 / ${R(.03, .1)})`; g.fillRect(0, b.y, W, b.h);
-              for (let i = 0; i < 3; i++) for (let x = R(-60, 60); x < W; x += R(8, 130)) { g.fillStyle = `hsl(${[0, 190, 130, 300, 0][i + (Math.random() * 3 | 0)]} ${Math.random() < .5 ? 0 : 90}% ${R(8, 92)}% / ${R(.25, .85)})`; g.fillRect(x, b.y + i * 2 + R(-1, 1), R(4, 80), R(1, 2.4)); }
-            }
-          };
-          step(); beat = setInterval(step, 75);
-        }
-        // a hit on the glass: uneven cracks that thin out and branch, small splinters around the point, and the panel behind it bleeding
-        function hit() {
-          const W = innerWidth, H = innerHeight, cx = W * R(.55, .72), cy = H * R(.26, .4), far = Math.hypot(W, H), n = 13, seg = [[], [], []], arms = [];
-          const P = (p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
-          const grow = (x, y, a, len, w, depth) => {
-            const pts = [[x, y]]; let gone = 0;
-            while (gone < len) {
-              const d = R(14, 34) * (1 + gone / 130); a += R(-.13, .13); const q = [x + Math.cos(a) * d, y + Math.sin(a) * d];
-              seg[Math.min(2, w + (gone > len * .35) + (gone > len * .7))].push(`M${P([x, y])}L${P(q)}`); [x, y] = q; gone += d; pts.push(q);
-              if (depth && gone > 50 && Math.random() < .13) grow(x, y, a + (Math.random() < .5 ? -1 : 1) * R(.35, .8), (len - gone) * R(.2, .6), w + 1, depth - 1);
-            }
-            return pts;
-          };
-          for (let i = 0; i < n; i++) arms.push(grow(cx, cy, (i + R(0, .75)) / n * Math.PI * 2, far * (Math.random() < .45 ? R(.5, .95) : R(.12, .34)), 0, 2));
-          let glass = '';
-          arms.forEach((p, i) => {
-            const q = arms[(i + 1) % n];
-            [1, 2, 4].forEach((k) => { if (p[k] && q[k] && Math.random() < (k < 3 ? .8 : .4)) seg[k < 3 ? 1 : 2].push(`M${P(p[k])}Q${P([(p[k][0] + q[k][0]) / 2 + R(-4, 4), (p[k][1] + q[k][1]) / 2 + R(-4, 4)])} ${P(q[k])}`); });
-            const m = Math.min(p.length, q.length, 9) - 1;
-            glass += `<path d="M${P([cx, cy])}L${p.slice(1, m + 1).map(P).join('L')}L${q.slice(1, m + 1).reverse().map(P).join('L')}Z" fill="${Math.random() < .5 ? '#fff' : '#000'}" opacity="${R(.02, .13).toFixed(2)}"/>`;
-          });
-          for (let i = 0; i < 26; i++) { const a = R(0, 6.28), d = R(0, 20), x = cx + Math.cos(a) * d, y = cy + Math.sin(a) * d; glass += `<path d="M${P([x, y])}l${P([R(-6, 6), R(-6, 6)])}l${P([R(-6, 6), R(-6, 6)])}z" fill="${i % 3 ? '#fff' : '#1a1a1a'}" opacity="${R(.35, .9).toFixed(2)}"/>`; }
-          const line = (k, w) => `<path d="${seg[k].join('')}" stroke="#000" stroke-opacity=".55" stroke-width="${w + 1}" transform="translate(1 1.2)"/><path d="${seg[k].join('')}" stroke="#f4f8fa" stroke-opacity="${[.95, .8, .6][k]}" stroke-width="${w}"/>`;
-          const box = `0 0 ${W} ${H}`, crack = fx.querySelector('.fx-crack'), lcd = fx.querySelector('.fx-lcd');
-          crack.setAttribute('viewBox', box); lcd.setAttribute('viewBox', box);
-          crack.innerHTML = `${glass}<g fill="none" stroke-linecap="round">${line(0, 1.5)}${line(1, .9)}${line(2, .5)}</g>`;
-          // the liquid-crystal damage behind the glass: an ink stain and dead columns
-          const r0 = Math.min(W, H) * .16, w1 = R(0, 6), w2 = R(0, 6), blot = (k) => { const pts = Array.from({ length: 22 }, (_, i) => { const a = i / 22 * 6.283, r = r0 * k * (1 + .2 * Math.sin(a * 2 + w1) + .11 * Math.sin(a * 3 + w2) + R(-.035, .035)); return [cx + Math.cos(a) * r * 1.15, cy + Math.sin(a) * r]; }); const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; return `M${P(mid(pts[21], pts[0]))}${pts.map((p, i) => `Q${P(p)} ${P(mid(p, pts[(i + 1) % 22]))}`).join('')}Z`; };
-          const cols = Array.from({ length: 13 }, (_, i) => { const x = i < 8 ? cx + R(-r0 * 1.2, r0 * 1.2) : R(0, W); return `<rect x="${x.toFixed(1)}" y="0" width="${i % 5 === 0 ? R(5, 16).toFixed(1) : R(.8, 2.4).toFixed(1)}" height="${H}" fill="${['#00ff6a', '#ff2bd6', '#fff', '#12d8ff', '#000', '#ff2a2a'][i % 6]}" opacity="${i % 5 === 0 ? .22 : R(.55, .95).toFixed(2)}"/>`; }).join('');
-          lcd.innerHTML = `<defs><filter id="fxb" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter></defs>${cols}<g class="ink" style="transform-origin:${cx.toFixed(0)}px ${cy.toFixed(0)}px"><path d="${blot(1.22)}" fill="#4a1a8c" opacity=".55" filter="url(#fxb)"/><path d="${blot(1)}" fill="#07040c" opacity=".97"/></g>`;
-        }
+        let t = 0;
+        const set = (cls, ms) => {
+          clearTimeout(t); fx.hidden = false; fx.className = 'fx'; void fx.offsetWidth; fx.className = `fx ${cls}`;
+          if (ms) t = setTimeout(() => { fx.className = 'fx'; fx.hidden = true; }, ms);
+        };
+        const stop = () => { clearTimeout(t); fx.className = 'fx'; fx.hidden = true; };
         return {
-          run() {
-            if (off()) return;
-            reset(); hit(); fx.hidden = false; void fx.offsetWidth; fx.className = 'fx broke'; tear(46, 620);
-            later(() => tear(16, 260), 1050);
-            later(() => { fx.classList.add('dark'); }, 1600);                              // the panel goes out, the cracked glass still catches the light
-            later(() => { fx.className = 'fx back'; tear(22, 300); }, 2350);               // power returns, nothing is broken
-            later(() => { fx.className = 'fx'; fx.hidden = true; }, 3000);
-            pulse = setInterval(() => { if (!off()) { tear(9, 230); later(() => { fx.hidden = true; }, 300); } }, 9000);   // a faint glitch now and then while it runs
+          run() { if (!off()) set('run'); },
+          // new figures: waves of colour open from the button, and the updated page rises into place behind them
+          fresh() {
+            if (off()) return stop();
+            const b = $('refresh').getBoundingClientRect(), W = innerWidth, H = innerHeight;
+            const x = Math.min(W, Math.max(0, b.left + b.width / 2)), y = Math.min(H, Math.max(0, b.top + b.height / 2)), r = Math.hypot(Math.max(x, W - x), Math.max(y, H - y));
+            fx.querySelectorAll('.fx-wave').forEach((w) => { w.style.cssText = `left:${x - r}px;top:${y - r}px;width:${2 * r}px;height:${2 * r}px`; });
+            set('fresh', 1900);
+            const seen = [...document.querySelectorAll('.hero, .tabbar, .stream:not([hidden]) .stream-head, .stream:not([hidden]) .pane:not([hidden]) > *')].filter((e) => { const q = e.getBoundingClientRect(); return q.height && q.bottom > 0 && q.top < H; });
+            seen.forEach((e, i) => e.animate([{ opacity: 0, transform: 'translateY(22px)' }, { opacity: 1, transform: 'none' }], { duration: 620, delay: 320 + Math.min(i, 9) * 55, easing: 'cubic-bezier(.2, .7, .2, 1)', fill: 'backwards' }));
           },
-          // new figures: the picture tears apart hard, cuts out for a blink and comes back clean under a pass of light
-          fresh() { reset(); if (off()) return; fx.hidden = false; tear(85, 850); later(() => { fx.className = 'fx dark'; }, 850); later(() => { fx.className = 'fx back sweep'; }, 1080); later(reset, 2400); },
-          // nothing new: no tearing, the picture only dims and wakes again
-          quiet() { reset(); if (off()) return; fx.hidden = false; void fx.offsetWidth; fx.className = 'fx dim'; later(reset, 1900); },
-          fail() { reset(); if (off()) return; fx.hidden = false; tear(14, 400); later(() => { fx.className = 'fx dim'; }, 400); later(reset, 2300); },
+          // nothing new: the light comes to rest in the middle, closes to a point and is gone
+          quiet() { if (off()) return stop(); set('quiet', 1500); },
+          fail() { if (off()) return stop(); set('fail', 1700); },
         };
       })();
       const NAMES = { battery: 'Battery', credits: 'Transfers', usedOil: 'Used Oil', ewaste: 'E-Waste' };   // what this site shows
