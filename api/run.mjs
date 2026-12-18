@@ -18,6 +18,7 @@ import { toJson } from '../scripts/stream-core.mjs';
 import { buildGstIndex, GST_SOURCES, INDEX_PATH } from '../scripts/gst-index.mjs';
 import { advance, historyText, checksPath, addToMonth } from '../scripts/history.mjs';
 import { CHECKS_PATH, checkRecord, addCheck, logText } from '../scripts/check-log.mjs';
+import { writeLive, readLive } from '../scripts/live-status.mjs';
 import { fetchNews, buildNewsUpdate, NEWS_DIR } from '../scripts/news.mjs';
 const SUMMARIES_PATH = `${NEWS_DIR}/summaries.json`;
 
@@ -84,14 +85,24 @@ export default async function handler(req, res) {
   const cron = req.method === 'GET' && /vercel-cron/i.test(req.headers['user-agent'] || '');
   if (req.method !== 'POST' && !cron) return res.status(405).json({ ok: false, error: 'Use POST' });
   const origin = req.headers.origin;
-  if (origin && new URL(origin).host !== req.headers.host) return res.status(403).json({ ok: false, error: 'Not allowed' });
+  if (origin && ![req.headers.host, 'mewepr.vercel.app'].includes(new URL(origin).host)) return res.status(403).json({ ok: false, error: 'Not allowed' });
   if (!TOKEN) return res.status(500).json({ ok: false, error: 'GITHUB_TOKEN is not set in Vercel' });
   if (Date.now() - lastStart < COOLDOWN_MS) return res.status(429).json({ ok: false, error: 'A check just ran - try again in a minute' });
-  lastStart = Date.now();
-  const startedAt = new Date().toISOString();
   // who started it: Vercel's timer, GitHub's backup timer (curl) or the button on the site
   const source = cron ? 'timer' : /^curl/i.test(req.headers['user-agent'] || '') ? 'backup' : 'button';
-  const portals = {};
+  // never two checks at once, and the button not again within a minute (the memory above is only this one server's)
+  const now = await readLive(gh).catch(() => null);
+  if (now?.state === 'running') return source === 'button' ? res.status(409).json({ ok: false, error: 'A check is running right now' }) : res.status(200).json({ ok: true, skipped: 'a check is running' });
+  if (source === 'button' && now?.finishedAt && Date.now() - Date.parse(now.finishedAt) < COOLDOWN_MS) return res.status(429).json({ ok: false, error: 'A check just ran - try again in a minute' });
+  lastStart = Date.now();
+  const startedAt = new Date().toISOString();
+  const portals = {}, found = {};
+  // tell the website that a check is running, and at the end how it went; never holds up or breaks the check itself
+  const begun = writeLive(gh, BRANCH, { state: 'running', startedAt, source }).catch((e) => console.warn('live status:', e.message));
+  const finished = async (ok, published = false) => {
+    await begun;
+    await writeLive(gh, BRANCH, { state: 'done', startedAt, source, finishedAt: new Date().toISOString(), ok, published, found }).catch((e) => console.warn('live status:', e.message));
+  };
 
   try {
     const head = (await gh(`git/ref/heads/${BRANCH}`)).object.sha;
@@ -107,6 +118,8 @@ export default async function handler(req, res) {
       portals[x.p.id] = { ok: true, changes: x.r.changes.length, warnings: [...x.r.warnings, ...(x.historyError ? [`full record not updated: ${x.historyError}`] : [])], published: !!x.r.files };
       if (x.history) tree.push({ path: `${x.p.dir}/history.json`, mode: '100644', type: 'blob', content: x.history });
       changes += x.r.changes.length;
+      const day = Object.entries(x.r.files || {}).find(([f]) => f.startsWith('changes/'))?.[1];
+      found[x.p.id] = x.r.changes.length + (day?.decreases || []).filter((d) => d.at === x.at).length;   // rises, falls and registrations
       if (x.at > checkedAt) checkedAt = x.at;
       if (x.r.files && x.at > publishedAt) publishedAt = x.at;
       if (x.r.files) for (const [rel, obj] of Object.entries(x.r.files)) tree.push({ path: `${x.p.dir}/${rel}`, mode: '100644', type: 'blob', content: toJson(obj) });
@@ -168,7 +181,7 @@ export default async function handler(req, res) {
       tree.push({ path: CHECKS_PATH, mode: '100644', type: 'blob', content: logText(addCheck(log, rec)) });
       tree.push({ path: month, mode: '100644', type: 'blob', content: addToMonth(await repoFile(month, head), rec) });   // kept for good
     } catch (e) { portals.checkLog = { ok: false, error: e.message }; }        // never lose new data over the log
-    if (!tree.length) return res.status(200).json({ ...summary, published: false });
+    if (!tree.length) { await finished(true); return res.status(200).json({ ...summary, published: false }); }
 
     // one commit with all changed files
     // big files (Plastic / E-Waste lists are several MB) go up as blobs first instead of inline tree content
@@ -186,12 +199,15 @@ export default async function handler(req, res) {
     try {
       await gh(`git/refs/heads/${BRANCH}`, { method: 'PATCH', body: { sha: commit.sha, force: false } });
     } catch (e) {
+      if (e.status === 422) await finished(false);
       if (e.status === 422) return res.status(409).json({ ok: false, error: 'The data was updated by another check at the same moment - try again' });
       throw e;
     }
+    await finished(true, published);
     return res.status(200).json({ ...summary, published, publishedAt });
   } catch (e) {
     lastStart = 0;
+    await finished(false);
     await recordFailure(checkRecord({ at: startedAt, source, portals, error: e.message })).catch(() => {});
     return res.status(502).json({ ok: false, error: e.message });
   }

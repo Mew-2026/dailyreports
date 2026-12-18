@@ -23,8 +23,45 @@
 
   // ---- table helper ----
   // group: { key: (row) => string, cols: n } - rows with the same key are kept together and share their first n cells
-  function table(cols, rows, { total, empty = 'Nothing today', group, expand } = {}) {
-    const head = cols.map((c) => `<th class="${c.num ? 'num' : ''}">${esc(c.h)}</th>`).join('');
+  // Every report table gets a # column and pages of 5 rows (company search and company pages keep theirs as they are).
+  // All rows stay in the page, only hidden, so printing and "Copy image" still have the whole table.
+  // from: the caller already cut the page out of a longer list; numbering goes on from there
+  const SIZES = [5, 10, 20, 50, 100];
+  function pageFoot(n, pg, per, extra = '') {
+    const pages = Math.max(1, Math.ceil(n / per)), from = (pg - 1) * per;
+    const near = [...new Set([1, pg - 1, pg, pg + 1, pages])].filter((p) => p >= 1 && p <= pages).sort((x, y) => x - y);
+    const btn = (p, label, aria) => `<button type="button" data-pg="${p}" aria-label="${aria}"${p === pg ? ' aria-current="page"' : ''}${p < 1 || p > pages ? ' disabled' : ''}>${label}</button>`;
+    const nums = near.map((p, k) => (k && p - near[k - 1] > 1 ? '<span class="gap">…</span>' : '') + btn(p, p, `Page ${p}`)).join('');
+    return `<div class="dir-foot"><span class="muted">${n ? `${num(from + 1, 0)}–${num(Math.min(from + per, n), 0)} of ${num(n, 0)}` : '0'}${extra ? ` · ${extra}` : ''}</span><span class="co-tools"><label class="co-rows">Rows per page <select data-per>${SIZES.map((x) => `<option${x === per ? ' selected' : ''}>${x}</option>`).join('')}</select></label></span></div>`
+      + (pages > 1 ? `<nav class="pager" aria-label="Pages">${btn(pg - 1, '‹', 'Previous page')}${nums}${btn(pg + 1, '›', 'Next page')}</nav>` : '');
+  }
+  function setPage(box, pg, per) {
+    const n = +box.dataset.n; pg = Math.min(Math.max(1, pg), Math.ceil(n / per));
+    box.dataset.cur = pg; box.dataset.size = per;
+    let lastRow = null;
+    for (const tr of box.previousElementSibling.querySelectorAll('tr[data-u]')) {
+      const on = Math.floor(+tr.dataset.u / per) === pg - 1;
+      tr.classList.toggle('pg-off', !on); tr.classList.remove('pg-last'); if (on) lastRow = tr;
+    }
+    lastRow?.classList.add('pg-last');
+    box.innerHTML = pageFoot(n, pg, per);
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('.pgx [data-pg]'); if (!b || b.disabled) return;
+    const box = b.closest('.pgx'); setPage(box, +b.dataset.pg, +box.dataset.size);
+    box.querySelector('.pager [aria-current]')?.focus({ preventScroll: true });
+  });
+  document.addEventListener('change', (e) => {
+    const box = e.target.matches('[data-per]') && e.target.closest('.pgx'); if (!box) return;
+    const per = +e.target.value; setPage(box, Math.floor(((+box.dataset.cur - 1) * +box.dataset.size) / per) + 1, per);
+    box.querySelector('[data-per]').focus({ preventScroll: true });
+  });
+  function table(cols, rows, { total, empty = 'Nothing today', group, expand, from = -1 } = {}) {
+    const numbered = page !== 'company', start = Math.max(0, from), PER = SIZES[0];
+    let unit = -1;
+    const no = (n = 1) => (numbered ? `<td class="no"${n > 1 ? ` rowspan="${n}"` : ''}>${start + unit + 1}</td>` : '');
+    const at = (cls = '') => (numbered ? ` data-u="${unit}" class="${cls}${from < 0 && unit >= PER ? ' pg-off' : ''}"` : cls ? ` class="${cls}"` : '');
+    const head = (numbered ? '<th class="no">#</th>' : '') + cols.map((c) => `<th class="${c.num ? 'num' : ''}">${esc(c.h)}</th>`).join('');
     const cell = (c, r, extra = '') => `<td class="${c.cls || (c.num ? 'num' : '')}" data-h="${esc(c.h)}"${extra}>${c.html ? c.v(r) : esc(c.v(r))}</td>`;
     let list = rows;
     const span = new Map();
@@ -38,15 +75,16 @@
     let left = 0;
     const body = list.length
       ? list.map((r) => {
+          if (!group || span.has(r)) unit++;
           if (expand && r.parts && r.parts.length > 1) {
             // company row (metals added up) + hidden metal-wise rows under it
             const id = 'x' + (++xid);
-            const main = `<tr class="xrow" data-x="${id}">${cols.map((c, i) => (i === 0
+            const main = `<tr${at('xrow')} data-x="${id}">${no()}${cols.map((c, i) => (i === 0
               ? `<td class="${c.cls || ''}" data-h="${esc(c.h)}"><button type="button" class="xt" aria-expanded="false" aria-label="Show metal-wise">▸</button>${c.html ? c.v(r) : esc(c.v(r))}</td>`
               : i === cols.length - 1   // name the metals under the total while the row is closed
                 ? cell(c, r).slice(0, -5) + `<span class="mtag xmt">${esc([...new Set(r.parts.map((p) => p.item))].join(' · '))}</span></td>`
                 : cell(c, r))).join('')}</tr>`;
-            const subs = r.parts.map((p) => `<tr class="xsub" data-of="${id}" hidden>${cols.map((c, i) => (i === 0
+            const subs = r.parts.map((p) => `<tr${at('xsub')} data-of="${id}" hidden>${numbered ? '<td class="no"></td>' : ''}${cols.map((c, i) => (i === 0
               ? `<td class="xm">↳ ${esc(p.item)}</td>`
               : i < expand.lead ? '<td></td>' : cell(c, p))).join('')}</tr>`).join('');
             return main + subs;
@@ -56,18 +94,19 @@
             const tds = cols.map((c, i) => (i === cols.length - 1
               ? cell(c, r).slice(0, -5) + `<span class="mtag">${esc(r.parts[0].item)}</span></td>`
               : cell(c, r)));
-            return `<tr>${tds.join('')}</tr>`;
+            return `<tr${at()}>${no()}${tds.join('')}</tr>`;
           }
-          if (!group) return `<tr>${cols.map((c) => cell(c, r)).join('')}</tr>`;
+          if (!group) return `<tr${at()}>${no()}${cols.map((c) => cell(c, r)).join('')}</tr>`;
           const n = span.get(r);
           if (n) left = n;
           left--;
           const cls = [n ? 'g-start' : 'g-cont', left > 0 ? 'g-more' : ''].filter(Boolean).join(' ');
-          return `<tr class="${cls}">${cols.map((c, i) => (i < group.cols ? (n ? cell(c, r, n > 1 ? ` rowspan="${n}"` : '') : '') : cell(c, r))).join('')}</tr>`;
+          return `<tr${at(cls)}>${n ? no(n) : ''}${cols.map((c, i) => (i < group.cols ? (n ? cell(c, r, n > 1 ? ` rowspan="${n}"` : '') : '') : cell(c, r))).join('')}</tr>`;
         }).join('')
-      : `<tr class="empty"><td colspan="${cols.length}">${esc(empty)}</td></tr>`;
-    const foot = total && rows.length ? `<tr class="total"><td colspan="${Math.max(1, cols.length - 2)}">${esc(total.label)}</td><td class="num" colspan="${cols.length > 2 ? 2 : 1}">${total.value}</td></tr>` : '';
-    return `<div class="tw"><table><thead><tr>${head}</tr></thead><tbody>${body}${foot}</tbody></table></div>`;
+      : `<tr class="empty"><td colspan="${cols.length + numbered}">${esc(empty)}</td></tr>`;
+    const foot = total && rows.length ? `<tr class="total"><td colspan="${Math.max(1, cols.length - 2) + numbered}">${esc(total.label)}</td><td class="num" colspan="${cols.length > 2 ? 2 : 1}">${total.value}</td></tr>` : '';
+    const pager = numbered && from < 0 && unit >= PER ? `<div class="pgx" data-n="${unit + 1}" data-cur="1" data-size="${PER}">${pageFoot(unit + 1, 1, PER)}</div>` : '';
+    return `<div class="tw"><table><thead><tr>${head}</tr></thead><tbody>${body}${foot}</tbody></table></div>${pager}`;
   }
   let xid = 0;
   const h3 = (n, text, note = '') => `<h3><span class="n">${n}</span>${esc(text)}${note ? `<span class="note">${esc(note)}</span>` : ''}</h3>`;
@@ -95,7 +134,7 @@
     const wide = Math.max(...parts.map((p) => p.scrollWidth), ...parts.flatMap((p) => [...(p.matches('table') ? [p] : p.querySelectorAll('table'))].map((t) => t.scrollWidth)), innerWidth <= 720 ? 1000 : 360);   // phones show rows as cards: the picture keeps the full table
     box.style.width = Math.ceil(wide + 42) + 'px';
     box.innerHTML = `<div class="cap-top">${esc(stream)} · ${esc(dmy(day))}</div>`;
-    for (const p of parts) { const c = p.cloneNode(true); c.querySelectorAll('.cap, .mw, .xt').forEach((x) => x.remove()); c.querySelectorAll('.dir').forEach((x) => { const b = x.closest('.blk'); const g = b?.previousElementSibling; if (g?.matches('.group')) g.remove(); b?.remove(); }); c.hidden = false; box.appendChild(c); }
+    for (const p of parts) { const c = p.cloneNode(true); c.querySelectorAll('.cap, .mw, .xt, .pgx').forEach((x) => x.remove()); c.querySelectorAll('.pg-off').forEach((x) => x.classList.remove('pg-off')); c.querySelectorAll('.dir').forEach((x) => { const b = x.closest('.blk'); const g = b?.previousElementSibling; if (g?.matches('.group')) g.remove(); b?.remove(); }); c.hidden = false; box.appendChild(c); }
     box.insertAdjacentHTML('beforeend', '<div class="cap-foot">MEW EPR · from the CPCB EPR portals</div>');
     document.body.appendChild(box);
     try {
@@ -495,31 +534,25 @@
     const { list, skipped } = topBuyers(src, el.dataset.top);
     const top = list.slice(0, 100).map((e, i) => ({ ...e, n: i + 1 }));
     // 5 rows by default, page numbers and a rows-per-page choice (remembered on this device)
-    const SIZES = [5, 10, 20, 50, 100];
     let PER = 5, pg = 1; try { const v = +localStorage.getItem('mewepr-top-rows'); if (SIZES.includes(v)) PER = v; } catch { /* storage blocked */ }
     const draw = () => {
       const pages = Math.max(1, Math.ceil(top.length / PER)), from = ((pg = Math.min(Math.max(1, pg), pages)) - 1) * PER;
-      const near = [...new Set([1, pg - 1, pg, pg + 1, pages])].filter((p) => p >= 1 && p <= pages).sort((x, y) => x - y);
-      const btn = (p, label, aria) => `<button type="button" data-pg="${p}" aria-label="${aria}"${p < 1 || p > pages ? ' disabled' : ''}>${label}</button>`;
-      const nums = near.map((p, k) => (k && p - near[k - 1] > 1 ? '<span class="gap">…</span>' : '') + (p === pg ? `<button type="button" data-pg="${p}" aria-current="page" aria-label="Page ${p}">${p}</button>` : btn(p, p, `Page ${p}`))).join('');
       el.innerHTML = table([
-        { h: '#', num: true, v: (r) => r.n },
         { h: 'Company', html: true, v: (r) => coLink(r.name), cls: 'co' },
         { h: 'State', v: (r) => (r.states.size > 2 ? `${r.states.size} states` : [...r.states].join(', ') || '–') },
         { h: 'Still to buy', num: true, v: (r) => num(r.need, 3) },
         { h: 'Target', num: true, v: (r) => num(r.target, 3) },
         { h: 'Received', num: true, v: (r) => num(r.got, 3) },
-      ], top.slice(from, from + PER), { empty: 'No company still has credits to buy' })
-        + `<div class="dir-foot"><span class="muted">${top.length ? `${num(from + 1, 0)}–${num(Math.min(from + PER, top.length), 0)} of ${num(top.length, 0)}` : '0'} · ${num(list.length, 0)} producers still have credits to buy</span><span class="co-tools"><label class="co-rows">Rows per page <select class="top-rows">${SIZES.map((n) => `<option${n === PER ? ' selected' : ''}>${n}</option>`).join('')}</select></label></span></div>`
-        + (pages > 1 ? `<nav class="pager" aria-label="Pages">${btn(pg - 1, '‹', 'Previous page')}${nums}${btn(pg + 1, '›', 'Next page')}</nav>` : '')
+      ], top.slice(from, from + PER), { from, empty: 'No company still has credits to buy' })
+        + pageFoot(top.length, pg, PER, `${num(list.length, 0)} producers still have credits to buy`)
         + hint(`Tonnes, current year${data.updatedAt ? `, as of ${atDate(data.updatedAt)} ${atTime(data.updatedAt)} IST` : ''}, whichever day is selected above. Still to buy is the target minus credits received, counted for each metal and registration, so extra credits in one do not reduce another.${skipped ? ` ${skipped === 1 ? 'One entry is' : `${skipped} entries are`} left out: the portal lists the same GST number under another company name.` : ''}`);
     };
     el.addEventListener('click', (e) => { const b = e.target.closest('[data-pg]'); if (b && !b.disabled) { pg = +b.dataset.pg; draw(); el.querySelector('.pager [aria-current]')?.focus({ preventScroll: true }); } });
     el.addEventListener('change', (e) => {
-      if (!e.target.matches('.top-rows')) return;
+      if (!e.target.matches('[data-per]')) return;
       const first = (pg - 1) * PER; PER = +e.target.value; pg = Math.floor(first / PER) + 1;   // stay at the same companies
       try { localStorage.setItem('mewepr-top-rows', PER); } catch { /* not remembered */ }
-      draw(); el.querySelector('.top-rows').focus({ preventScroll: true });
+      draw(); el.querySelector('[data-per]').focus({ preventScroll: true });
     });
     draw();
   }
@@ -530,7 +563,7 @@
     const all = (data?.regs || []).filter((r) => cats.includes(r.category)).map((r) => ({ ...r, cap: capOf(r.info), type: String(r.info || '').split('|')[0].trim() }));
     if (!all.length) { el.innerHTML = '<div class="na">The list could not be loaded.</div>'; return; }
     const hasCap = cats.includes('Recycler');
-    const st = { cat: cats[0], status: 'Authorized', q: '', sort: hasCap ? 'cap' : 'name', shown: 50 };
+    const st = { cat: cats[0], status: 'Authorized', q: '', sort: hasCap ? 'cap' : 'name', pg: 1, per: 5 };
     const count = (fn) => all.filter(fn).length;
     const statuses = [...STATUS_ORDER, ...[...new Set(all.map((r) => r.status))].filter((x) => x && !STATUS_ORDER.includes(x)).sort()];
     el.innerHTML = `
@@ -559,16 +592,18 @@
         { h: 'Status', html: true, v: (r) => stagePill(r.status) },
       ];
       const capSum = capCol ? list.reduce((t, r) => t + (r.cap || 0), 0) : 0;
-      el.querySelector('.dir-out').innerHTML = table(cols, list.slice(0, st.shown), { empty: 'No company matches' })
-        + `<div class="dir-foot"><span class="muted">Showing ${num(Math.min(st.shown, total), 0)} of ${num(total, 0)}${capCol && total ? ` · total capacity ${num(capSum, 0)} MTA` : ''}</span>${total > st.shown ? '<button type="button" class="dir-more">Show 50 more</button>' : ''}</div>`;
+      const from = ((st.pg = Math.min(Math.max(1, st.pg), Math.max(1, Math.ceil(total / st.per)))) - 1) * st.per;
+      el.querySelector('.dir-out').innerHTML = table(cols, list.slice(from, from + st.per), { from, empty: 'No company matches' })
+        + pageFoot(total, st.pg, st.per, capCol && total ? `total capacity ${num(capSum, 0)} MTA` : '');
     };
     el.addEventListener('click', (e) => {
-      const c = e.target.closest('.dir-cats button'); if (c) { st.cat = c.dataset.cat; st.shown = 50; draw(); return; }
-      if (e.target.closest('.dir-more')) { st.shown += 50; draw(); }
+      const c = e.target.closest('.dir-cats button'); if (c) { st.cat = c.dataset.cat; st.pg = 1; draw(); return; }
+      const b = e.target.closest('[data-pg]'); if (b && !b.disabled) { st.pg = +b.dataset.pg; draw(); el.querySelector('.pager [aria-current]')?.focus({ preventScroll: true }); }
     });
-    el.querySelector('.dir-status').onchange = (e) => { st.status = e.target.value; st.shown = 50; draw(); };
-    if (hasCap) el.querySelector('.dir-sort').onchange = (e) => { st.sort = e.target.value; draw(); };
-    let tq; el.querySelector('.dir-q').oninput = (e) => { clearTimeout(tq); tq = setTimeout(() => { st.q = e.target.value; st.shown = 50; draw(); }, 150); };
+    el.addEventListener('change', (e) => { if (e.target.matches('[data-per]')) { const f = (st.pg - 1) * st.per; st.per = +e.target.value; st.pg = Math.floor(f / st.per) + 1; draw(); } });
+    el.querySelector('.dir-status').onchange = (e) => { st.status = e.target.value; st.pg = 1; draw(); };
+    if (hasCap) el.querySelector('.dir-sort').onchange = (e) => { st.sort = e.target.value; st.pg = 1; draw(); };
+    let tq; el.querySelector('.dir-q').oninput = (e) => { clearTimeout(tq); tq = setTimeout(() => { st.q = e.target.value; st.pg = 1; draw(); }, 150); };
     draw();
   }
 
@@ -775,8 +810,8 @@
     el.dataset.ready = '1';
     let D; try { D = await LISTS[el.dataset.list](el.dataset.arg); } catch (e) { console.warn('list', el.dataset.list, e); }
     if (!D) { el.innerHTML = '<div class="na">The list could not be loaded.</div>'; return; }
-    const SIZES = [10, 20, 50, 100], named = D.cols.some((c) => c.cls === 'co'), fv = {};
-    let per = 10, pg = 1, q = '', sort = 0;
+    const named = D.cols.some((c) => c.cls === 'co'), fv = {};
+    let per = 5, pg = 1, q = '', sort = 0;
     const opts = (k) => [...new Set(D.rows.map((r) => r[k]).filter(Boolean))].sort();
     el.innerHTML = (named ? `<div class="dir-bar">${(D.filters || []).map(([t, k]) => `<select data-k="${k}" aria-label="${t}"><option value="">${t}</option>${opts(k).map((x) => `<option>${esc(x)}</option>`).join('')}</select>`).join('')}${D.sorts ? `<select data-sort aria-label="Sort">${D.sorts.map(([t], i) => `<option value="${i}">${t}</option>`).join('')}</select>` : ''}<input type="search" placeholder="Search company" aria-label="Search company"></div>` : '') + '<div class="dir-out"></div>';
     const draw = () => {
@@ -784,12 +819,8 @@
       let list = D.rows.filter((r) => Object.entries(fv).every(([k, v]) => !v || r[k] === v) && (!w.length || w.every((x) => nkey(r.name).includes(x))));
       if (D.sorts?.[sort]?.[1]) list = list.slice().sort(D.sorts[sort][1]);
       const pages = Math.max(1, Math.ceil(list.length / per)), from = ((pg = Math.min(Math.max(1, pg), pages)) - 1) * per;
-      const near = [...new Set([1, pg - 1, pg, pg + 1, pages])].filter((p) => p >= 1 && p <= pages).sort((x, y) => x - y);
-      const btn = (p, label, aria) => `<button type="button" data-pg="${p}" aria-label="${aria}"${p < 1 || p > pages ? ' disabled' : ''}>${label}</button>`;
-      const nums = near.map((p, k) => (k && p - near[k - 1] > 1 ? '<span class="gap">…</span>' : '') + (p === pg ? `<button type="button" data-pg="${p}" aria-current="page" aria-label="Page ${p}">${p}</button>` : btn(p, p, `Page ${p}`))).join('');
-      el.querySelector('.dir-out').innerHTML = table(D.cols, list.slice(from, from + per), { empty: D.rows.length ? 'Nothing matches' : D.empty || 'Nothing recorded' })
-        + `<div class="dir-foot"><span class="muted">${list.length ? `${num(from + 1, 0)}–${num(Math.min(from + per, list.length), 0)} of ${num(list.length, 0)}` : '0'}${D.total && list.length ? ` · ${D.total(list)}` : ''}</span><span class="co-tools"><label class="co-rows">Rows per page <select data-per>${SIZES.map((n) => `<option${n === per ? ' selected' : ''}>${n}</option>`).join('')}</select></label></span></div>`
-        + (pages > 1 ? `<nav class="pager" aria-label="Pages">${btn(pg - 1, '‹', 'Previous page')}${nums}${btn(pg + 1, '›', 'Next page')}</nav>` : '') + hint(D.note);
+      el.querySelector('.dir-out').innerHTML = table(D.cols, list.slice(from, from + per), { from, empty: D.rows.length ? 'Nothing matches' : D.empty || 'Nothing recorded' })
+        + pageFoot(list.length, pg, per, D.total && list.length ? D.total(list) : '') + hint(D.note);
     };
     el.addEventListener('click', (e) => { const b = e.target.closest('[data-pg]'); if (b && !b.disabled) { pg = +b.dataset.pg; draw(); el.querySelector('.pager [aria-current]')?.focus({ preventScroll: true }); } });
     el.addEventListener('change', (e) => {
@@ -1318,7 +1349,7 @@
       });
       const dp = cOld || cCur ? 2 : 6;
       let t = table([{ h: 'End product', v: (r) => r.label, cls: 'co' }, ...dayCols((r, k) => r[k]), { h: 'Difference', num: true, html: true, v: (r) => r.d }], cur ? rows : [], { empty: 'No figures for this day' });
-      if (cur) t = t.replace('</tbody>', `<tr class="total tm"><td data-h="">Total (MT)</td><td class="num" data-h="${pd ? dmy(pd) : 'Previous'}">${okA ? num(ta, cOld ? 2 : 6) : '–'}</td><td class="num" data-h="${dmy(d)}">${okB ? num(tb, cCur ? 2 : 6) : '–'}</td><td class="num" data-h="Difference">${okA && okB ? signed(+(tb - ta).toFixed(dp), dp) : '–'}</td></tr></tbody>`);
+      if (cur) t = t.replace('</tbody>', `<tr class="total tm"><td data-h="" colspan="2">Total (MT)</td><td class="num" data-h="${pd ? dmy(pd) : 'Previous'}">${okA ? num(ta, cOld ? 2 : 6) : '–'}</td><td class="num" data-h="${dmy(d)}">${okB ? num(tb, cCur ? 2 : 6) : '–'}</td><td class="num" data-h="Difference">${okA && okB ? signed(+(tb - ta).toFixed(dp), dp) : '–'}</td></tr></tbody>`);
       return t + hint(cOld || cCur ? '* Saved to 2 decimals (tonnes) before 8 Dec 2026; exact figures (to the gram) from then on.' : '');
     };
     const fyNote = [fy && `FY ${fy}`, span].filter(Boolean).join(' · ');
@@ -1505,7 +1536,8 @@
     addEventListener('hashchange', () => go(location.hash.slice(1)));
     // ---- auto-refresh: look for a newer portal check every 5 minutes (and when the tab comes back into view) ----
     let checking = false;
-    const checkNew = async () => {
+    const rowName = (tr) => (tr.querySelector('td.co') || tr.cells[0]).textContent;
+    const checkNew = async (silent) => {
       if (checking || document.hidden) return;
       checking = true;
       try {
@@ -1524,7 +1556,8 @@
         const pane = () => document.querySelector(`#${page} .pane:not([hidden])`);
         const blocks = () => [...(pane()?.querySelectorAll('.blk') || [])];
         const pressed = blocks().map((b) => b.querySelector('button.mw')?.getAttribute('aria-pressed') === 'true');
-        const opened = blocks().map((b) => [...b.querySelectorAll('tr.xrow.open')].map((tr) => tr.cells[0].textContent));
+        const opened = blocks().map((b) => [...b.querySelectorAll('tr.xrow.open')].map(rowName));
+        const pagesOpen = [...(pane()?.querySelectorAll('.pgx') || [])].map((x) => [x.closest('.blk')?.querySelector('h3')?.textContent, +x.dataset.cur, +x.dataset.size]);
         cache.clear();
         last = await loadDays();
         $('date').innerHTML = days.map((d) => `<option value="${d}">${dmy(d)}</option>`).join('');
@@ -1532,14 +1565,88 @@
         await show();
         blocks().forEach((b, i) => {
           if (pressed[i]) b.querySelector('button.mw')?.click();
-          else b.querySelectorAll('tr.xrow').forEach((tr) => { if (opened[i]?.includes(tr.cells[0].textContent)) tr.querySelector('.xt')?.click(); });
+          else b.querySelectorAll('tr.xrow').forEach((tr) => { if (opened[i]?.includes(rowName(tr))) tr.querySelector('.xt')?.click(); });
         });
+        [...(pane()?.querySelectorAll('.pgx') || [])].forEach((x, i) => { const o = pagesOpen[i]; if (o && o[0] === x.closest('.blk')?.querySelector('h3')?.textContent && (o[1] > 1 || o[2] !== 5)) setPage(x, o[1], o[2]); });
         scrollTo(0, y);
-        toast(`Updated with the ${atTime(last)} IST portal check`);
+        if (!silent) toast(`Updated with the ${atTime(last)} IST portal check`);
       } finally { checking = false; }
     };
-    setInterval(checkNew, 5 * 60 * 1000);
+    setInterval(() => checkNew(), 5 * 60 * 1000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) checkNew(); });
+    // ---- live portal check: an animation while it runs, then one ending for new data and another for none ----
+    // /live says whether a check is running (written by api/run.mjs at its start and end)
+    const LIVE = (() => {
+      const NAMES = { battery: 'Battery', credits: 'Transfers', usedOil: 'Used Oil', ewaste: 'E-Waste' };   // what this site shows
+      const el = Object.assign(document.createElement('div'), { id: 'live', className: 'live', hidden: true });
+      el.innerHTML = '<span class="live-ic" aria-hidden="true"><i></i><i></i><i></i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d=""/></svg></span><span class="live-tx"><b role="status"></b><small></small></span>';
+      const bar = Object.assign(document.createElement('div'), { className: 'live-bar', hidden: true });
+      bar.setAttribute('aria-hidden', 'true');
+      document.querySelector('.top').append(bar); document.body.append(el);
+      const head = el.querySelector('b'), note = el.querySelector('small'), path = el.querySelector('path');
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      const MARK = { fresh: 'M5 12.5l4.5 4.5L19 7.5', quiet: 'M6 12h12', fail: 'M12 6v7M12 17.5v.1' };
+      const btn = $('refresh'), btnT = btn.querySelector('span');
+      const busy = (on) => { btn.disabled = on; btn.classList.toggle('on', on); btnT.textContent = on ? 'Refreshing…' : 'Refresh data'; };
+      let asked = 0;                                  // when this page's button was pressed, until its own check shows up
+      let running = '', ended = null, offset = 0, hideT = 0, tick = 0, polls = 0;
+      const text = (h, n) => { if (head.textContent !== h) head.textContent = h; note.textContent = n; };
+      const clock = () => { const s = Math.max(0, Math.round((Date.now() + offset - Date.parse(running)) / 1000)); note.textContent = `Started ${atTime(running)} IST · ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+      function begin(at) {
+        clearTimeout(hideT); clearInterval(tick); running = at; busy(true);
+        el.hidden = bar.hidden = false; el.dataset.s = bar.dataset.s = 'run';
+        text('Checking the CPCB portals', ''); clock(); tick = setInterval(clock, 1000);
+      }
+      function finish(kind, h, n) {
+        clearInterval(tick); clearTimeout(hideT); running = ''; asked = 0; busy(false);
+        path.setAttribute('d', MARK[kind]);
+        el.hidden = bar.hidden = false; el.dataset.s = bar.dataset.s = kind; text(h, n);
+        hideT = setTimeout(() => { el.dataset.s += ' out'; hideT = setTimeout(() => { el.hidden = bar.hidden = true; }, 600); }, kind === 'fresh' ? 9000 : 5000);
+      }
+      async function end(s) {
+        const found = Object.entries(NAMES).map(([k, t]) => [t, s.found?.[k] || 0]).filter(([, n]) => n);
+        const total = found.reduce((a, [, n]) => a + n, 0);
+        if (!s.ok) return finish('fail', 'This check did not finish', 'The next one runs within the hour');
+        if (!total) return finish('quiet', 'Nothing new', `Checked ${atTime(s.finishedAt)} IST · same as the last check`);
+        // the new files take some seconds to reach the site: keep moving until they are on the page
+        if (!running) begin(s.startedAt);
+        clearInterval(tick); text('New data found', 'Adding it to this page');
+        const until = Date.now() + 180_000;
+        while (last < s.startedAt && Date.now() < until) { await checkNew(true); if (last < s.startedAt) await wait(6000); }
+        finish('fresh', `${total} new change${total > 1 ? 's' : ''}`, found.map(([t, n]) => `${t} ${n}`).join(' · '));
+      }
+      async function poll() {
+        if (!document.hidden) {
+          const s = await fetch('/live').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+          if (s?.now) offset = Date.parse(s.now) - Date.now();
+          if (asked && Date.now() - asked > 340_000) finish('fail', 'This check did not finish', 'Please try again');
+          if (asked && s && !(Date.parse(s.startedAt) > asked + offset - 5000)) { /* still the previous check's answer */ }
+          else if (s?.state === 'running') { asked = 0; if (running !== s.startedAt && s.startedAt !== ended) begin(s.startedAt); }
+          else if (s?.state === 'done') {
+            // an ending is shown only for a check this page saw running, or one that came and went between two looks
+            if (ended !== s.startedAt && (running || polls)) { ended = s.startedAt; await end(s); }
+            ended = s.startedAt;
+          }
+          if (s) polls++;
+        }
+        timer = setTimeout(poll, running ? 5000 : 20000);
+      }
+      let timer = setTimeout(poll, 300);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden && !running) { clearTimeout(timer); timer = setTimeout(poll, 100); } });
+      // "Refresh data": start a check now. The request itself can outlive the connection, so the ending comes from /live.
+      btn.onclick = async () => {
+        if (running) return;
+        asked = Date.now(); begin(new Date(asked + offset).toISOString());
+        const next = (ms) => { clearTimeout(timer); timer = setTimeout(poll, ms); };
+        next(4000);
+        const res = await fetch('/refresh', { method: 'POST' }).catch(() => null);
+        const code = res?.status;
+        if (code === 409) { asked = 0; next(100); }                                   // one is running already: follow that one
+        else if (code === 429) finish('quiet', 'Already up to date', 'A check ended less than a minute ago');
+        else if (code === 403 || code === 404 || code === 405 || code === 500) finish('fail', 'The check could not be started', 'The hourly check still runs by itself');
+        else if (running) next(100);
+      };
+    })();
     $('menu').onclick = () => setMenu(!document.body.classList.contains('menu-open'));
     $('backdrop').onclick = () => setMenu(false);
     addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });

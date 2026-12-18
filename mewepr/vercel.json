@@ -6,6 +6,14 @@
   "outputDirectory": ".",
   "rewrites": [
     {
+      "source": "/live",
+      "destination": "https://mew-epr.vercel.app/api/live"
+    },
+    {
+      "source": "/refresh",
+      "destination": "https://mew-epr.vercel.app/api/run"
+    },
+    {
       "source": "/data/:path*",
       "destination": "https://mew-epr.vercel.app/data/:path*"
     },

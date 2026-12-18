@@ -15,7 +15,7 @@
       ]
     },
     {
-      "source": "/api/(.*)",
+      "source": "/api/run",
       "headers": [
         {
           "key": "Cache-Control",
