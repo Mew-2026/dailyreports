@@ -4,7 +4,8 @@
   {"at":"2026-12-17T19:22:53.190Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-17T21:42:21.933Z","count":7,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-17T22:46:37.940Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-18T04:40:12.195Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-18T04:40:12.195Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-18T05:47:14.074Z","count":9,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-17T21:42:21.933Z","section":"Dashboard","name":"Producer – Registration Granted","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Registration Granted","type":"VALUE CHANGED","old":"14,631","new":"14,709"},
@@ -19,6 +20,15 @@
   {"at":"2026-12-17T22:46:37.940Z","section":"Producer","name":"Cosmic Energy Solutions","state":"Gujarat","city":"Ahmedabad","key":"REG|Producer|98686","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
   {"at":"2026-12-18T04:40:12.195Z","section":"Dashboard","name":"Producer – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Applications Received","type":"VALUE CHANGED","old":"17,285","new":"17,286"},
   {"at":"2026-12-18T04:40:12.195Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"426","new":"427"},
-  {"at":"2026-12-18T04:40:12.195Z","section":"Producer","name":"RSA TURBOTECH PRIVATE LIMITED","state":"Karnataka","city":"Bangalore","key":"REG|Producer|98667","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
+  {"at":"2026-12-18T04:40:12.195Z","section":"Producer","name":"RSA TURBOTECH PRIVATE LIMITED","state":"Karnataka","city":"Bangalore","key":"REG|Producer|98667","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
+  {"at":"2026-12-18T05:47:14.074Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,65,798.178718","new":"2,65,864.288718"},
+  {"at":"2026-12-18T05:47:14.074Z","section":"Dashboard","name":"Aluminium – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Generated","type":"VALUE CHANGED","old":"33,014.859865","new":"33,041.304865"},
+  {"at":"2026-12-18T05:47:14.074Z","section":"Dashboard","name":"Iron – Credits Transferred","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Transferred","type":"VALUE CHANGED","old":"2,40,368.597678","new":"2,40,501.943678"},
+  {"at":"2026-12-18T05:47:14.074Z","section":"Dashboard","name":"Gold – Credits Transferred","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Gold|Credits Transferred","type":"VALUE CHANGED","old":"0.105572","new":"0.105926"},
+  {"at":"2026-12-18T05:47:14.074Z","section":"Dashboard","name":"Copper – Credits Transferred","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Transferred","type":"VALUE CHANGED","old":"25,141.871467","new":"25,144.331467"},
+  {"at":"2026-12-18T05:47:14.074Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"3,05,642.535606","new":"3,05,575.299606"},
+  {"at":"2026-12-18T05:47:14.074Z","section":"Dashboard","name":"Gold – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Gold|Credits Available","type":"VALUE CHANGED","old":"0.203146","new":"0.202792"},
+  {"at":"2026-12-18T05:47:14.074Z","section":"Dashboard","name":"Copper – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Available","type":"VALUE CHANGED","old":"31,815.031756","new":"31,812.571756"},
+  {"at":"2026-12-18T05:47:14.074Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,604.664758","new":"33,631.109758"}
  ]
 }

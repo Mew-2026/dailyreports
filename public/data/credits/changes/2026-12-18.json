@@ -1,8 +1,12 @@
 {
  "date": "2026-12-18",
  "runs": [
-  {"at":"2026-12-17T19:22:53.193Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-17T19:22:53.193Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-18T05:47:14.078Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [],
- "national": {}
+ "national": {},
+ "decreases": [
+  {"at":"2026-12-18T05:47:14.078Z","section":"Battery – credits bought (producers)","key":"BAT|manganese|77","name":"HALONIX TECHNOLOGIES PVT LTD","item":"Manganese","old":9.947321,"new":5.243311,"delta":-4.70401}
+ ]
 }

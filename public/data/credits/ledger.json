@@ -140,7 +140,8 @@
   {"at":"2026-12-17T12:31:49.041Z","stream":"Battery","side":"rec","key":"BATR|zinc|6631","name":"CLEANWASTE RECYCLING INDIA PRIVATE LIMITED","state":"Uttar Pradesh","city":"Bulandshahr","gst":"","item":"Zinc","old":871.445609,"new":877.271984,"delta":5.826375},
   {"at":"2026-12-17T12:31:49.041Z","stream":"Battery","side":"prod","key":"BAT|lithium|77","name":"HALONIX TECHNOLOGIES PVT LTD","state":"Uttaranchal","city":"Hariwar","gst":"05AACCH1914R1ZF","item":"Lithium","old":0.202607,"new":0,"delta":-0.202607},
   {"at":"2026-12-17T12:31:49.041Z","stream":"Battery","side":"prod","key":"BAT|nickel|77","name":"HALONIX TECHNOLOGIES PVT LTD","state":"Uttaranchal","city":"Hariwar","gst":"05AACCH1914R1ZF","item":"Nickel","old":5.454889,"new":0,"delta":-5.454889},
-  {"at":"2026-12-17T12:31:49.041Z","stream":"Battery","side":"prod","key":"BAT|cobalt|77","name":"HALONIX TECHNOLOGIES PVT LTD","state":"Uttaranchal","city":"Hariwar","gst":"05AACCH1914R1ZF","item":"Cobalt","old":0.961841,"new":0,"delta":-0.961841}
+  {"at":"2026-12-17T12:31:49.041Z","stream":"Battery","side":"prod","key":"BAT|cobalt|77","name":"HALONIX TECHNOLOGIES PVT LTD","state":"Uttaranchal","city":"Hariwar","gst":"05AACCH1914R1ZF","item":"Cobalt","old":0.961841,"new":0,"delta":-0.961841},
+  {"at":"2026-12-18T05:47:14.078Z","stream":"Battery","side":"prod","key":"BAT|manganese|77","name":"HALONIX TECHNOLOGIES PVT LTD","state":"Uttaranchal","city":"Hariwar","gst":"05AACCH1914R1ZF","item":"Manganese","old":9.947321,"new":5.243311,"delta":-4.70401}
  ],
  "gone": {}
 }

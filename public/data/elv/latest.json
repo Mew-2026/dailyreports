@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-17T19:22:53.188Z",
+ "updatedAt": "2026-12-18T05:47:14.071Z",
  "metrics": [
   {"table":"Application Status","row":"Producer","col":"Applications Received","display":"24","value":24},
   {"table":"Application Status","row":"Producer","col":"In Process","display":"3","value":3},
@@ -7,8 +7,8 @@
   {"table":"Application Status","row":"Producer","col":"Granted","display":"17","value":17},
   {"table":"Application Status","row":"Producer","col":"Rejected","display":"0","value":0},
   {"table":"Application Status","row":"RVSF","col":"Applications Received","display":"69","value":69},
-  {"table":"Application Status","row":"RVSF","col":"In Process","display":"48","value":48},
-  {"table":"Application Status","row":"RVSF","col":"Incomplete","display":"5","value":5},
+  {"table":"Application Status","row":"RVSF","col":"In Process","display":"47","value":47},
+  {"table":"Application Status","row":"RVSF","col":"Incomplete","display":"6","value":6},
   {"table":"Application Status","row":"RVSF","col":"Granted","display":"16","value":16},
   {"table":"Application Status","row":"RVSF","col":"Rejected","display":"0","value":0},
   {"table":"Application Status","row":"Bulk Consumer","col":"Applications Received","display":"2","value":2},
@@ -48,7 +48,6 @@
   {"key":"REG|RVSF|BHOSALE AUTOMOTIVE|GATE NO 227 KHED KURULI CHAKAN PUNE MAHARASHTRA 410501","category":"RVSF","name":"BHOSALE AUTOMOTIVE","address":"Gate No 227 Khed Kuruli Chakan Pune Maharashtra 410501","state":"Maharashtra","status":"In Process","date":"25-03-2026","dateLabel":"Submitted","cid":"CA22MZRWF"},
   {"key":"REG|RVSF|GARHWAL SCRAP PRIVATE LIMITED|KHASRA NO. 214, 215, 216, 217, 218 DEVHOOMI INDUSTRIAL AREA ROORKEE, DISTT. HARIDWAR, PINCODE 247668","category":"RVSF","name":"GARHWAL SCRAP PRIVATE LIMITED","address":"Khasra No. 214, 215, 216, 217, 218 Devhoomi Industrial area Roorkee, Distt. Haridwar, Pincode 247668","state":"Uttarakhand","status":"In Process","date":"31-03-2026","dateLabel":"Submitted","cid":"C7VWRNT2Y"},
   {"key":"REG|RVSF|SHRI DEVELOPERS|KHEWAT NO 1198, VPO DHANDOOR BIR, SIRSA ROAD, DURJANPUR, HISAR HARYANA 125052","category":"RVSF","name":"SHRI DEVELOPERS","address":"KHEWAT NO 1198, VPO DHANDOOR BIR, SIRSA ROAD, DURJANPUR, Hisar Haryana 125052","state":"Haryana","status":"In Process","date":"07-04-2026","dateLabel":"Submitted","cid":"CHBY18QYF"},
-  {"key":"REG|RVSF|SERVE UTTAM VENTURES PRIVATE LIMITED|KHASRA NO. 25,14,22 3,19, 15,2 2,11, VILLAGE LOHAT TEHSIL BADLIDISTRICT JHAJJAR 124105","category":"RVSF","name":"SERVE UTTAM VENTURES PRIVATE LIMITED","address":"KHASRA NO. 25,14,22 3,19, 15,2 2,11, VILLAGE LOHAT TEHSIL BADLIDISTRICT JHAJJAR 124105","state":"Haryana","status":"In Process","date":"09-04-2026","dateLabel":"Submitted","cid":"CG736TVQS"},
   {"key":"REG|RVSF|GANGANAGAR VAAHAN UDYOG PRIVATE LIMITED|KHASRA NO 252, NASNODA, DUDU, JAIPUR","category":"RVSF","name":"GANGANAGAR VAAHAN UDYOG PRIVATE LIMITED","address":"Khasra No 252, Nasnoda, Dudu, Jaipur","state":"Rajasthan","status":"In Process","date":"10-04-2026","dateLabel":"Submitted","cid":"C72D4KTFE"},
   {"key":"REG|RVSF|RAIPUR GREEN ENERGY PRIVATE LIMITED|RAIPUR GREEN ENERGY , RING ROAD NO3 VIDHAN SABHA ROAD , NEAR SANGWARI DHABHA , GIRAUD, DHANELI , KHASARA NO 661 3, 660 2, 660 3","category":"RVSF","name":"RAIPUR GREEN ENERGY PRIVATE LIMITED","address":"raipur green energy , ring road no3 vidhan sabha road , near sangwari dhabha , giraud, dhaneli , khasara no 661 3, 660 2, 660 3","state":"Chhattisgarh","status":"In Process","date":"15-04-2026","dateLabel":"Submitted","cid":"CTHA8XM4X"},
   {"key":"REG|RVSF|NEOGREENFLEET RECYCLING UNIT PRIVATE LIMITED|BEGAMPUR KHATOLA, GAIRATHI HOUSE, KRISHNA KANHIYA GARDEN,","category":"RVSF","name":"NEOGREENFLEET RECYCLING UNIT PRIVATE LIMITED","address":"BEGAMPUR KHATOLA, GAIRATHI HOUSE, KRISHNA KANHIYA GARDEN,","state":"Haryana","status":"In Process","date":"07-05-2026","dateLabel":"Submitted","cid":"C9MZ5SFZA"},
@@ -90,6 +89,7 @@
   {"key":"REG|RVSF|HERO MOTOCORP LTD.|37TH KM STONE, DELHI JAIPUR HIGHWAY, SECTOR 33, GURGAON","category":"RVSF","name":"Hero MotoCorp Ltd.","address":"37th KM Stone, Delhi Jaipur Highway, Sector 33, Gurgaon","state":"Haryana","status":"In Process","date":"26-11-2026","dateLabel":"Submitted","cid":"CCSWKB424"},
   {"key":"REG|RVSF|TATA INTERNATIONAL VEHICLE APPLICATIONS PRIVATE LIMITED|GAT NO 281 1 AND 284 1STREET SANTOSH NAGAR VILLAGE WAKI BUDRUK DISTRICT PUNE STATE MAHARASHTRA PIN CODE 410501","category":"RVSF","name":"TATA INTERNATIONAL VEHICLE APPLICATIONS PRIVATE LIMITED","address":"GAT No 281 1 and 284 1Street Santosh Nagar Village Waki Budruk District Pune State Maharashtra PIN Code 410501","state":"Maharashtra","status":"In Process","date":"01-12-2026","dateLabel":"Submitted","cid":"CWCW62FW7"},
   {"key":"REG|RVSF|HINDUSTAN RECYCLING HUB|1ST FLOOR, PLOT NO 17 18, BLOCK19PHASE IV, APIIC INDUSTRIAL AREA, GUNTUR 522001","category":"RVSF","name":"HINDUSTAN RECYCLING HUB","address":"1st Floor, Plot No 17 18, Block19Phase IV, APIIC Industrial Area, Guntur 522001","state":"Andhra Pradesh","status":"In Process","date":"07-12-2026","dateLabel":"Submitted","cid":"CECDWVVDT"},
+  {"key":"REG|RVSF|SERVE UTTAM VENTURES PRIVATE LIMITED|KHASRA NO. 25,14,22 3,19, 15,2 2,11, VILLAGE LOHAT TEHSIL BADLIDISTRICT JHAJJAR 124105","category":"RVSF","name":"SERVE UTTAM VENTURES PRIVATE LIMITED","address":"KHASRA NO. 25,14,22 3,19, 15,2 2,11, VILLAGE LOHAT TEHSIL BADLIDISTRICT JHAJJAR 124105","state":"Haryana","status":"Incomplete","date":"09-04-2026","dateLabel":"Submitted","cid":"CG736TVQS"},
   {"key":"REG|RVSF|WORTECH ENGINEERS PRIVATE LIMITED|SURVEY NO. 4278,4062, VILLAGE GOPAL NAGAR, MADHORAJPURA, JAIPUR","category":"RVSF","name":"WORTECH ENGINEERS PRIVATE LIMITED","address":"SURVEY NO. 4278,4062, VILLAGE GOPAL NAGAR, MADHORAJPURA, JAIPUR","state":"Rajasthan","status":"Incomplete","date":"10-04-2026","dateLabel":"Submitted","cid":"C7Z8EAZY3"},
   {"key":"REG|RVSF|MKP-KATARIA RECYCLING PRIVATE LIMITED|PLOT NO.6, MASCOT SUMAR INDUSTRIAL PARK, KHEDA DHOLKA HIGHWAY, VASANA BUJARAG, KHEDA","category":"RVSF","name":"MKP-Kataria Recycling Private Limited","address":"Plot no.6, Mascot Sumar Industrial Park, Kheda Dholka Highway, Vasana Bujarag, Kheda","state":"Gujarat","status":"Incomplete","date":"14-04-2026","dateLabel":"Submitted","cid":"CDXX352EF"},
   {"key":"REG|RVSF|VARDHMAN AUTO RECYCLING LLP|K. NO 18, MUSTTIL NO 6, MS 54, MATHURA RD, PALWAL, HARYANA 121002","category":"RVSF","name":"VARDHMAN AUTO RECYCLING LLP","address":"K. No 18, Musttil No 6, MS 54, Mathura Rd, Palwal, Haryana 121002","state":"Haryana","status":"Incomplete","date":"16-05-2026","dateLabel":"Submitted","cid":"C3CAP3MN1"},
