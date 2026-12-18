@@ -3,7 +3,8 @@
  "runs": [
   {"at":"2026-12-17T19:22:53.190Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-17T21:42:21.933Z","count":7,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-17T22:46:37.940Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-17T22:46:37.940Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-18T04:40:12.195Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-17T21:42:21.933Z","section":"Dashboard","name":"Producer – Registration Granted","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Registration Granted","type":"VALUE CHANGED","old":"14,631","new":"14,709"},
@@ -15,6 +16,9 @@
   {"at":"2026-12-17T21:42:21.933Z","section":"Dashboard","name":"Aluminium – Target Achieved","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Target Achieved","type":"VALUE CHANGED","old":"31,986.40064","new":"32,110.44224"},
   {"at":"2026-12-17T22:46:37.940Z","section":"Dashboard","name":"Producer – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Applications Received","type":"VALUE CHANGED","old":"17,284","new":"17,285"},
   {"at":"2026-12-17T22:46:37.940Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"425","new":"426"},
-  {"at":"2026-12-17T22:46:37.940Z","section":"Producer","name":"Cosmic Energy Solutions","state":"Gujarat","city":"Ahmedabad","key":"REG|Producer|98686","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
+  {"at":"2026-12-17T22:46:37.940Z","section":"Producer","name":"Cosmic Energy Solutions","state":"Gujarat","city":"Ahmedabad","key":"REG|Producer|98686","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"},
+  {"at":"2026-12-18T04:40:12.195Z","section":"Dashboard","name":"Producer – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Applications Received","type":"VALUE CHANGED","old":"17,285","new":"17,286"},
+  {"at":"2026-12-18T04:40:12.195Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"426","new":"427"},
+  {"at":"2026-12-18T04:40:12.195Z","section":"Producer","name":"RSA TURBOTECH PRIVATE LIMITED","state":"Karnataka","city":"Bangalore","key":"REG|Producer|98667","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB"}
  ]
 }
