@@ -580,23 +580,17 @@ tr.total td { border-top-color: var(--a-line); }
 .fx { position: fixed; inset: 0; z-index: 60; overflow: hidden; pointer-events: none; contain: strict; }
 .fx[hidden] { display: none; }
 .fx > * { position: absolute; opacity: 0; }
-.fx-frame { inset: 0; border: 3px solid var(--a); }
-.fx-scan { left: 0; right: 0; top: 0; height: 3px; background: var(--a); }
-.fx-scan::before { content: ""; position: absolute; left: 0; right: 0; top: -9vh; bottom: -9vh; background: var(--a); opacity: .1; }
-.fx-panel { inset: 0; background: var(--lite); transform: translateY(100%); }
-.fx-panel:last-child { background: var(--a); }
-.fx.run .fx-frame { opacity: 1; animation: fxIn .4s var(--ease) both; }
-.fx.run .fx-scan { opacity: 1; will-change: transform; animation: fxScan 2.4s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
-.fx.fresh .fx-panel { opacity: 1; will-change: transform; animation: fxPanel 1.15s cubic-bezier(.76, 0, .24, 1) both; }
-.fx.fresh .fx-panel:last-child { animation-delay: .1s; }
-.fx.quiet .fx-scan { top: 50%; animation: fxRest 1.2s cubic-bezier(.6, 0, .2, 1) both; }
+.fx-frame { inset: 0; border: 2px solid #b42318; }                      /* only for a failed check */
+.fx-scan { left: 0; right: 0; top: 0; height: 1px; background: color-mix(in srgb, var(--a) 45%, transparent); }
+.fx-scan::before { content: ""; position: absolute; left: 0; right: 0; top: -5vh; bottom: -5vh; background: var(--a); opacity: .08; }
+.fx.run .fx-scan { opacity: 1; will-change: transform; animation: fxScan 4.5s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
+.fx.fresh .fx-scan { will-change: transform; animation: fxPass .9s cubic-bezier(.4, 0, .2, 1) both; }
+.fx.quiet .fx-scan { top: 50%; animation: fxRest .9s cubic-bezier(.6, 0, .2, 1) both; }
 .fx.quiet .fx-scan::before { display: none; }
-.fx.quiet .fx-frame { animation: fxIn .7s ease reverse both; }
-.fx.fail .fx-frame { border-color: #b42318; animation: fxFail 1.6s ease-in-out both; }
-@keyframes fxIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes fxScan { from { transform: translateY(0); } to { transform: translateY(calc(100vh - 3px)); } }
-@keyframes fxPanel { 0% { transform: translateY(100%); } 45%, 55% { transform: translateY(0); } 100% { transform: translateY(-100%); } }
+.fx.fail .fx-frame { animation: fxFail 1.6s ease-in-out both; }
+@keyframes fxScan { from { transform: translateY(0); } to { transform: translateY(calc(100vh - 1px)); } }
+@keyframes fxPass { 0% { opacity: 0; transform: translateY(0); } 20%, 70% { opacity: 1; } 100% { opacity: 0; transform: translateY(100vh); } }
 @keyframes fxRest { 0% { opacity: 1; transform: scaleX(1); } 80% { opacity: 1; transform: scaleX(.02); } 100% { opacity: 0; transform: scaleX(0); } }
-@keyframes fxFail { 0%, 100% { opacity: 0; } 35%, 60% { opacity: 1; } }
+@keyframes fxFail { 0%, 100% { opacity: 0; } 35%, 60% { opacity: .7; } }
 @media (prefers-reduced-motion: reduce) { .fx { display: none; } }
 @media print { .fx { display: none !important; } }

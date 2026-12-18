@@ -1586,7 +1586,7 @@
         const off = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden;
         const fx = Object.assign(document.createElement('div'), { className: 'fx', hidden: true });
         fx.setAttribute('aria-hidden', 'true');
-        fx.innerHTML = '<div class="fx-frame"></div><div class="fx-scan"></div><div class="fx-panel"></div><div class="fx-panel"></div>';
+        fx.innerHTML = '<div class="fx-frame"></div><div class="fx-scan"></div>';
         document.body.append(fx);
         let t = 0;
         const set = (cls, ms) => {
@@ -1596,16 +1596,16 @@
         const stop = () => { clearTimeout(t); fx.className = 'fx'; fx.hidden = true; };
         return {
           run() { if (!off()) set('run'); },
-          // new figures: two solid panels pass over the screen and the updated page rises into place behind them
+          // new figures: the light passes once from top to bottom and the updated page settles in gently behind it
           fresh() {
             if (off()) return stop();
             const H = innerHeight;
-            set('fresh', 1400);
+            set('fresh', 1000);
             const seen = [...document.querySelectorAll('.hero, .tabbar, .stream:not([hidden]) .stream-head, .stream:not([hidden]) .pane:not([hidden]) > *')].filter((e) => { const q = e.getBoundingClientRect(); return q.height && q.bottom > 0 && q.top < H; });
-            seen.forEach((e, i) => e.animate([{ opacity: 0, transform: 'translateY(22px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 620 + Math.min(i, 9) * 40, easing: 'cubic-bezier(.2, .7, .2, 1)', fill: 'backwards' }));
+            seen.forEach((e, i) => e.animate([{ opacity: .35, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 500, delay: 120 + Math.min(i, 9) * 45, easing: 'cubic-bezier(.2, .7, .2, 1)', fill: 'backwards' }));
           },
           // nothing new: the light comes to rest in the middle, closes to a point and is gone
-          quiet() { if (off()) return stop(); set('quiet', 1300); },
+          quiet() { if (off()) return stop(); set('quiet', 1000); },
           fail() { if (off()) return stop(); set('fail', 1700); },
         };
       })();
