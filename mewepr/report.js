@@ -1522,23 +1522,22 @@
   let upT = 0;
   addEventListener('scroll', () => { if (upT) return; upT = requestAnimationFrame(() => { upT = 0; upBtn.classList.toggle('show', scrollY > innerHeight * 1.2); }); }, { passive: true });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { setMenu(false); $('menu').focus(); } });
-  // ---- outline: the sections of the open page, the one being read is marked (sidebar; on phones behind a button) ----
+  // ---- outline: the sections of the open page, the one being read is marked: lines at the right edge that open into names on hover; on phones behind a button ----
   const OUTLINE = (() => {
     const nav = Object.assign(document.createElement('nav'), { id: 'outline', className: 'outline', hidden: true });
     nav.setAttribute('aria-label', 'On this page');
     nav.innerHTML = '<div class="side-label">On this page</div><div class="ol-list"></div>';
-    document.querySelector('.side-foot').before(nav);
+    document.body.append(nav);
     const list = nav.querySelector('.ol-list');
     const btn = Object.assign(document.createElement('button'), { type: 'button', className: 'ol-btn', hidden: true, title: 'Sections of this page', innerHTML: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M8 12h12M8 18h12"/></svg>' });
     btn.setAttribute('aria-label', 'Sections of this page'); btn.setAttribute('aria-controls', 'outline'); btn.setAttribute('aria-expanded', 'false');
     document.body.append(btn);
     const small = matchMedia('(max-width: 900px)');
-    const place = () => { open(false); if (small.matches) document.body.append(nav); else document.querySelector('.side-foot').before(nav); };
-    let items = [], sig = '', cur = -1, held = 0, raf = 0;
+    let rt = 0, shut = 0, items = [], sig = '', cur = -1, held = 0, raf = 0;
     const name = (h) => (h.matches('.group') ? h.textContent : [...h.childNodes].filter((n) => n.nodeType === 3).map((n) => n.data).join('')).trim();
-    function open(on) { nav.classList.toggle('open', on); btn.setAttribute('aria-expanded', String(on)); if (on) { mark(); reveal(); } }
+    function open(on) { nav.classList.toggle('open', on); btn.setAttribute('aria-expanded', String(on)); clearTimeout(rt); if (on) { mark(); reveal(); rt = setTimeout(reveal, 240); } else if (!small.matches) list.scrollTop = 0; }
     function reveal() {
-      const a = list.children[cur]; if (!a) return;
+      const a = list.children[cur]; if (!a || !nav.classList.contains('open')) return;
       const t = a.offsetTop - list.offsetTop;
       if (t < list.scrollTop + 8 || t + a.offsetHeight > list.scrollTop + list.clientHeight - 8) list.scrollTo({ top: t - list.clientHeight / 2 });
     }
@@ -1563,16 +1562,19 @@
       if (s !== sig) {
         sig = s; cur = -1;
         list.replaceChildren(...items.map((h, i) => {
-          const b = Object.assign(document.createElement('button'), { type: 'button', textContent: name(h), title: name(h) });
+          const b = Object.assign(document.createElement('button'), { type: 'button' });
+          b.append(Object.assign(document.createElement('span'), { textContent: name(h) }));
           if (h.tagName === 'H3') b.className = 'sub';
           b.onclick = () => {
             const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-            open(false); set(i); held = Date.now() + (calm ? 100 : 900);
+            if (small.matches) open(false);
+            set(i); held = Date.now() + (calm ? 100 : 900);
             scrollTo({ top: items[i].getBoundingClientRect().top + scrollY - line(), behavior: calm ? 'auto' : 'smooth' });
           };
           return b;
         }));
       }
+      nav.style.setProperty('--n', items.length);
       nav.hidden = btn.hidden = items.length < 2;
       mark();
     }
@@ -1580,11 +1582,17 @@
     new MutationObserver(() => { clearTimeout(bt); bt = setTimeout(build, 120); }).observe(document.querySelector('main'), { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
     addEventListener('scroll', () => { raf ||= requestAnimationFrame(mark); }, { passive: true });
     addEventListener('resize', () => { raf ||= requestAnimationFrame(mark); });
+    // computers: open under the mouse or keyboard focus; a first tap on a touch screen only opens it
+    nav.addEventListener('pointerenter', (e) => { clearTimeout(shut); if (!small.matches && e.pointerType === 'mouse') open(true); });
+    nav.addEventListener('pointerleave', (e) => { if (!small.matches && e.pointerType === 'mouse') shut = setTimeout(() => open(false), 160); });
+    nav.addEventListener('click', (e) => { if (!small.matches && !nav.classList.contains('open')) { e.stopPropagation(); e.preventDefault(); open(true); } }, true);
+    nav.addEventListener('focusin', (e) => { if (!small.matches && e.target.matches(':focus-visible')) open(true); });
+    nav.addEventListener('focusout', (e) => { if (!small.matches && !nav.contains(e.relatedTarget) && !nav.matches(':hover')) open(false); });
     btn.onclick = () => open(!nav.classList.contains('open'));
     document.addEventListener('click', (e) => { if (!nav.contains(e.target) && !btn.contains(e.target)) open(false); });
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { open(false); btn.focus(); } });
     for (const t of ['wheel', 'touchmove']) addEventListener(t, () => { held = 0; }, { passive: true });   // the reader scrolls on: follow at once
-    small.addEventListener('change', place); place(); build();
+    small.addEventListener('change', () => open(false)); build();
   })();
   function setMenu(open) {
     document.body.classList.toggle('menu-open', open);
