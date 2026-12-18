@@ -583,6 +583,7 @@ tr.total td { border-top-color: var(--a-line); }
 /* a soft light travels round the border of the screen over a faint steady glow; the page itself stays untouched.
    Only transform and opacity change, so the graphics card does all of it and nothing is repainted. */
 .fx { --g: color-mix(in srgb, var(--a) 72%, var(--a-t)); position: fixed; inset: 0; z-index: 60; overflow: hidden; pointer-events: none; contain: strict; }
+:root[data-stream="oil"] .fx { --g: #f4ea2a; }                             /* yellow mixed with its dark shade would turn olive */
 .fx[hidden] { display: none; }
 .fx > * { position: absolute; opacity: 0; }
 .fx-frame { inset: 0; border: 2px solid #b42318; }                      /* only for a failed check */
