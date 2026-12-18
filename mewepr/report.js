@@ -675,6 +675,13 @@
     return out;
   };
   const MOVE = { battery: 'Received', batteryTarget: 'Target', batteryRecycler: 'Transferred', batteryGenerated: 'Generated', usedOilBought: 'Received', usedOilTarget: 'Target', usedOil: 'Transferred', usedOilGenerated: 'Generated' };
+  // Battery rows are kept only while the figure is above 0, so a missing one means 0 on the portal: the company is still listed there
+  const noteOf = (s, bat, h) => {
+    if (s.new === null) return bat ? 'Back to 0 on the portal' : 'No longer on the portal list';
+    if (s.old !== null) return '';
+    if (h.some(([at, f]) => f === null && at < s.at)) return bat ? 'Above 0 again' : 'Back on the portal list';
+    return bat ? 'Up from 0' : 'First time on the list';
+  };
   const MOVE_OLD = { Procured: 'Received', Denominated: 'Balance changed' };
   const moveKey = (r) => r.at || `${r.day}T00:00:00Z`;
   // all movements of a stream, newest first: our hourly record plus the older daily reports
@@ -684,7 +691,7 @@
     const out = [], rep = (t) => [t, 'Daily report'].filter(Boolean).join(' · ');
     for (const r of Object.values(H?.rows || {})) {
       if (!MOVE[r.s] || r.s.startsWith('battery') !== bat) continue;
-      for (const s of stepsOf(r, H.from[r.s], 'value')) out.push({ at: s.at, name: r.n, state: r.st, what: MOVE[r.s], item: bat ? r.i : String(r.i).replace(/^Used oil ?/, ''), q: r6((s.new ?? 0) - (s.old ?? 0)), note: s.new === null ? 'Left the portal list' : s.old === null ? 'First time on the list' : '' });
+      for (const s of stepsOf(r, H.from[r.s], 'value')) out.push({ at: s.at, name: r.n, state: r.st, what: MOVE[r.s], item: bat ? r.i : String(r.i).replace(/^Used oil ?/, ''), q: r6((s.new ?? 0) - (s.old ?? 0)), note: noteOf(s, bat, r.h) });
     }
     for (const m of old?.moves || []) out.push({ day: m.at, from: m.from, name: m.name, state: m.state, what: MOVE_OLD[m.what] || m.what, item: 'Lead', q: m.q, note: rep(m.first ? 'First time on the list' : '') });
     for (const m of old?.targets || []) out.push({ day: m.at, name: m.name, state: m.state, what: 'Target', item: '', q: m.q, note: rep(m.what === 'Generated' ? 'New target' : m.what === 'Increased' ? 'Target raised' : 'Target lowered') });
@@ -1485,6 +1492,70 @@
   let upT = 0;
   addEventListener('scroll', () => { if (upT) return; upT = requestAnimationFrame(() => { upT = 0; upBtn.classList.toggle('show', scrollY > innerHeight * 1.2); }); }, { passive: true });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { setMenu(false); $('menu').focus(); } });
+  // ---- outline: the sections of the open page, the one being read is marked (sidebar; on phones behind a button) ----
+  const OUTLINE = (() => {
+    const nav = Object.assign(document.createElement('nav'), { id: 'outline', className: 'outline', hidden: true });
+    nav.setAttribute('aria-label', 'On this page');
+    nav.innerHTML = '<div class="side-label">On this page</div><div class="ol-list"></div>';
+    document.querySelector('.side-foot').before(nav);
+    const list = nav.querySelector('.ol-list');
+    const btn = Object.assign(document.createElement('button'), { type: 'button', className: 'ol-btn', hidden: true, title: 'Sections of this page', innerHTML: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M8 12h12M8 18h12"/></svg>' });
+    btn.setAttribute('aria-label', 'Sections of this page'); btn.setAttribute('aria-controls', 'outline'); btn.setAttribute('aria-expanded', 'false');
+    document.body.append(btn);
+    const small = matchMedia('(max-width: 900px)');
+    const place = () => { open(false); if (small.matches) document.body.append(nav); else document.querySelector('.side-foot').before(nav); };
+    let items = [], sig = '', cur = -1, held = 0, raf = 0;
+    const name = (h) => (h.matches('.group') ? h.textContent : [...h.childNodes].filter((n) => n.nodeType === 3).map((n) => n.data).join('')).trim();
+    function open(on) { nav.classList.toggle('open', on); btn.setAttribute('aria-expanded', String(on)); if (on) { mark(); reveal(); } }
+    function reveal() {
+      const a = list.children[cur]; if (!a) return;
+      const t = a.offsetTop - list.offsetTop;
+      if (t < list.scrollTop + 8 || t + a.offsetHeight > list.scrollTop + list.clientHeight - 8) list.scrollTo({ top: t - list.clientHeight / 2 });
+    }
+    const line = () => document.querySelector('.top').offsetHeight + 24;
+    function set(i) {
+      if (i === cur) return;
+      list.children[cur]?.removeAttribute('aria-current'); cur = i;
+      list.children[cur]?.setAttribute('aria-current', 'true'); reveal();
+    }
+    function mark() {
+      raf = 0;
+      if (!items.length || Date.now() < held) return;
+      const y = line() + 8; let i = 0;
+      items.forEach((h, k) => { if (h.getBoundingClientRect().top <= y) i = k; });
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2 && scrollY > 0) i = items.length - 1;
+      set(i);
+    }
+    function build() {
+      const root = document.querySelector('.stream:not([hidden])');
+      items = root ? [...root.querySelectorAll('.group, h3')].filter((h) => h.getClientRects().length && name(h)) : [];
+      const s = items.map((h) => h.tagName + name(h)).join('|');
+      if (s !== sig) {
+        sig = s; cur = -1;
+        list.replaceChildren(...items.map((h, i) => {
+          const b = Object.assign(document.createElement('button'), { type: 'button', textContent: name(h), title: name(h) });
+          if (h.tagName === 'H3') b.className = 'sub';
+          b.onclick = () => {
+            const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            open(false); set(i); held = Date.now() + (calm ? 100 : 900);
+            scrollTo({ top: items[i].getBoundingClientRect().top + scrollY - line(), behavior: calm ? 'auto' : 'smooth' });
+          };
+          return b;
+        }));
+      }
+      nav.hidden = btn.hidden = items.length < 2;
+      mark();
+    }
+    let bt = 0;
+    new MutationObserver(() => { clearTimeout(bt); bt = setTimeout(build, 120); }).observe(document.querySelector('main'), { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+    addEventListener('scroll', () => { raf ||= requestAnimationFrame(mark); }, { passive: true });
+    addEventListener('resize', () => { raf ||= requestAnimationFrame(mark); });
+    btn.onclick = () => open(!nav.classList.contains('open'));
+    document.addEventListener('click', (e) => { if (!nav.contains(e.target) && !btn.contains(e.target)) open(false); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { open(false); btn.focus(); } });
+    for (const t of ['wheel', 'touchmove']) addEventListener(t, () => { held = 0; }, { passive: true });   // the reader scrolls on: follow at once
+    small.addEventListener('change', place); place(); build();
+  })();
   function setMenu(open) {
     document.body.classList.toggle('menu-open', open);
     $('menu').setAttribute('aria-expanded', String(open));
