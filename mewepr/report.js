@@ -1586,7 +1586,7 @@
         const off = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden;
         const fx = Object.assign(document.createElement('div'), { className: 'fx', hidden: true });
         fx.setAttribute('aria-hidden', 'true');
-        fx.innerHTML = '<div class="fx-frame"></div><div class="fx-scan"></div><i class="fx-wave"></i><i class="fx-wave"></i><i class="fx-wave"></i>';
+        fx.innerHTML = '<div class="fx-frame"></div><div class="fx-scan"></div><div class="fx-panel"></div><div class="fx-panel"></div>';
         document.body.append(fx);
         let t = 0;
         const set = (cls, ms) => {
@@ -1596,18 +1596,16 @@
         const stop = () => { clearTimeout(t); fx.className = 'fx'; fx.hidden = true; };
         return {
           run() { if (!off()) set('run'); },
-          // new figures: waves of colour open from the button, and the updated page rises into place behind them
+          // new figures: two solid panels pass over the screen and the updated page rises into place behind them
           fresh() {
             if (off()) return stop();
-            const b = $('refresh').getBoundingClientRect(), W = innerWidth, H = innerHeight;
-            const x = Math.min(W, Math.max(0, b.left + b.width / 2)), y = Math.min(H, Math.max(0, b.top + b.height / 2)), r = Math.hypot(Math.max(x, W - x), Math.max(y, H - y));
-            fx.querySelectorAll('.fx-wave').forEach((w) => { w.style.cssText = `left:${x - r}px;top:${y - r}px;width:${2 * r}px;height:${2 * r}px`; });
-            set('fresh', 1900);
+            const H = innerHeight;
+            set('fresh', 1400);
             const seen = [...document.querySelectorAll('.hero, .tabbar, .stream:not([hidden]) .stream-head, .stream:not([hidden]) .pane:not([hidden]) > *')].filter((e) => { const q = e.getBoundingClientRect(); return q.height && q.bottom > 0 && q.top < H; });
-            seen.forEach((e, i) => e.animate([{ opacity: 0, transform: 'translateY(22px)' }, { opacity: 1, transform: 'none' }], { duration: 620, delay: 320 + Math.min(i, 9) * 55, easing: 'cubic-bezier(.2, .7, .2, 1)', fill: 'backwards' }));
+            seen.forEach((e, i) => e.animate([{ opacity: 0, transform: 'translateY(22px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 620 + Math.min(i, 9) * 40, easing: 'cubic-bezier(.2, .7, .2, 1)', fill: 'backwards' }));
           },
           // nothing new: the light comes to rest in the middle, closes to a point and is gone
-          quiet() { if (off()) return stop(); set('quiet', 1500); },
+          quiet() { if (off()) return stop(); set('quiet', 1300); },
           fail() { if (off()) return stop(); set('fail', 1700); },
         };
       })();
@@ -1623,18 +1621,17 @@
       const btn = $('refresh'), btnT = btn.querySelector('span');
       const busy = (on) => { btn.disabled = on; btn.classList.toggle('on', on); btnT.textContent = on ? 'Refreshing…' : 'Refresh data'; };
       let asked = 0;                                  // when this page's button was pressed, until its own check shows up
-      let running = '', ended = null, offset = 0, hideT = 0, tick = 0, polls = 0;
+      let running = '', ended = null, offset = 0, hideT = 0, polls = 0;
       const text = (h, n) => { if (head.textContent !== h) head.textContent = h; note.textContent = n; };
-      const clock = () => { const s = Math.max(0, Math.round((Date.now() + offset - Date.parse(running)) / 1000)); note.textContent = `Started ${atTime(running)} IST · ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
       function begin(at, loud = true) {
         if (loud && !running) FX.run();
-        clearTimeout(hideT); clearInterval(tick); running = at; busy(true);
+        clearTimeout(hideT); running = at; busy(true);
         el.hidden = bar.hidden = false; el.dataset.s = bar.dataset.s = 'run';
-        text('Checking the CPCB portals', ''); clock(); tick = setInterval(clock, 1000);
+        text('Checking the CPCB portals', '');
       }
       function finish(kind, h, n) {
         FX[kind]();
-        clearInterval(tick); clearTimeout(hideT); running = ''; asked = 0; busy(false);
+        clearTimeout(hideT); running = ''; asked = 0; busy(false);
         el.hidden = bar.hidden = false; el.dataset.s = bar.dataset.s = kind; text(h, n);
         hideT = setTimeout(() => { el.dataset.s += ' out'; hideT = setTimeout(() => { el.hidden = bar.hidden = true; }, 600); }, kind === 'fresh' ? 9000 : 5000);
       }
@@ -1645,9 +1642,11 @@
         if (!total) return finish('quiet', 'Nothing new', `Checked ${atTime(s.finishedAt)} IST · same as the last check`);
         // the new files take some seconds to reach the site: keep moving until they are on the page
         if (!running) begin(s.startedAt, false);
-        clearInterval(tick); text('New data found', 'Adding it to this page');
+        text('New data found', 'Adding it to this page');
         const until = Date.now() + 180_000;
         while (last < s.startedAt && Date.now() < until) { await checkNew(true); if (last < s.startedAt) await wait(6000); }
+        for (let i = 0; i < 40 && [...document.querySelectorAll('.ld')].some((x) => { const q = x.getBoundingClientRect(); return q.height && q.top < innerHeight && q.bottom > 0; }); i++) await wait(100);
+        await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 60)));
         finish('fresh', `${total} new change${total > 1 ? 's' : ''}`, found.map(([t, n]) => `${t} ${n}`).join(' · '));
       }
       async function poll() {
