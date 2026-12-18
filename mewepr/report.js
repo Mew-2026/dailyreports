@@ -1405,13 +1405,13 @@
   let ticket = 0;
 
   const sub = () => longDay(day);
-  // the portals are read every 30 minutes from 10:00 to 19:00 IST; same rules as scripts/schedule.mjs on the server
+  // the portals are read every 30 minutes from 10:00 to 19:00 IST and once at 23:30; same rules as scripts/schedule.mjs on the server
   const SLOT = (() => {
     const MIN = 60_000, DAY = 86_400_000, IST = 330 * MIN;
     const at = (now) => { const d = Math.floor((now + IST) / DAY) * DAY - IST; return [d, (now - d) / MIN]; };
     return {
-      now(t) { const [d, m] = at(t); return m < 600 || m >= 1170 ? null : d + Math.floor(m / 30) * 30 * MIN; },
-      next(t) { const [d, m] = at(t); const n = m < 600 ? 600 : (Math.floor(m / 30) + 1) * 30; return n <= 1140 ? d + n * MIN : d + DAY + 600 * MIN; },
+      now(t) { const [d, m] = at(t); if (m >= 1410 && m < 1436) return d + 1410 * MIN; return m < 600 || m >= 1170 ? null : d + Math.floor(m / 30) * 30 * MIN; },
+      next(t) { const [d, m] = at(t); const n = m < 600 ? 600 : (Math.floor(m / 30) + 1) * 30; return n <= 1140 ? d + n * MIN : m < 1410 ? d + 1410 * MIN : d + DAY + 600 * MIN; },
     };
   })();
   // "Last updated": the last time this page's portals were read without a problem

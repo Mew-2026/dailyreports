@@ -59,7 +59,7 @@ function renderKpis() {
   const changes = vals.reduce((a, d) => a + d.todayCount, 0);
   const registered = IDS.filter((id) => id !== 'credits').reduce((a, id) => a + headline(id, DATA[id].hist).rows.reduce((b, r) => b + (r.main || 0), 0), 0);
   const last = vals.map((d) => d.idx?.updatedAt).filter(Boolean).sort().pop();
-  const now = new Date(), m = ((now.getTime() / 60000 + 330) % 1440), n = m < 600 ? 600 : m >= 1140 ? 2040 : (Math.floor(m / 30) + 1) * 30, next = new Date(now.getTime() + (n - m) * 60000);   // scripts/schedule.mjs
+  const now = new Date(), m = ((now.getTime() / 60000 + 330) % 1440), n = m < 600 ? 600 : m >= 1410 ? 2040 : m >= 1140 ? 1410 : (Math.floor(m / 30) + 1) * 30, next = new Date(now.getTime() + (n - m) * 60000);   // scripts/schedule.mjs
   const k = (icon, v, l, cls = '') => `<div class="col-6 col-lg-3"><div class="card card-sm h-100"><div class="card-body d-flex align-items-center gap-3">
     <span class="avatar ${cls}"><i class="ti ${icon}"></i></span><div><div class="h2 mb-0">${v}</div><div class="small text-secondary">${l}</div></div></div></div></div>`;
   $('#kpis').innerHTML = k('ti-bolt', fmt(changes), 'changes recorded today', changes ? 'bg-red-lt' : 'bg-secondary-lt')

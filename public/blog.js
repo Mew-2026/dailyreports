@@ -109,7 +109,7 @@ function renderKpis() {
     + k(docs.length, 'portal documents tracked', 'ti-files', 'bg-secondary-lt');
   $('#cnt-latest').textContent = live.length;
   $('#cnt-docs').textContent = docs.length;
-  $('#status').textContent = updatedAt ? `Last new update added ${istStamp(updatedAt)} · checked every 30 minutes, 10:00 to 19:00 IST` : '';
+  $('#status').textContent = updatedAt ? `Last new update added ${istStamp(updatedAt)} · checked every 30 minutes, 10:00 to 19:00 IST, and at 23:30` : '';
 }
 
 function renderChips() {

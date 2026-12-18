@@ -328,7 +328,7 @@ $('#runbtn').addEventListener('click', async () => {
   TABLES = deriveTables();
   HAS = { status: LATEST.regs.some((r) => r.status), district: LATEST.regs.some((r) => r.district) };
   const lr = INDEX.lastRun || {};
-  $('#updated').textContent = `Data last changed ${istTime(INDEX.updatedAt)} IST · checked every 30 minutes, 10:00 to 19:00`;
+  $('#updated').textContent = `Data last changed ${istTime(INDEX.updatedAt)} IST · checked every 30 minutes, 10:00 to 19:00, and at 23:30`;
   if (lr.warnings?.length) { $('#warn').hidden = false; $('#warn').textContent = 'Last refresh warning: ' + lr.warnings.join('; '); }
 
   $('#day').innerHTML = DayPick.options(INDEX.days);
