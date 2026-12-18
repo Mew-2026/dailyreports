@@ -16,7 +16,8 @@
   {"at":"2026-12-18T11:39:17.737Z","count":7,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-18T12:21:58.268Z","count":4,"baseline":false,"warnings":[],"source":"manual"},
   {"at":"2026-12-18T12:31:14.157Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-18T13:00:38.150Z","count":7,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-18T13:00:38.150Z","count":7,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-18T18:04:28.334Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-18T04:40:12.191Z","section":"Dashboard","name":"FY 2026-2027 – Generated – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – domestic","type":"VALUE CHANGED","old":"1614501.71","new":"1614696.795"},
@@ -79,6 +80,10 @@
   {"at":"2026-12-18T13:00:38.150Z","section":"Dashboard","name":"Producer – imported (P6) – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|Producer – imported (P6)|Incomplete","type":"VALUE CHANGED","old":"22","new":"23"},
   {"at":"2026-12-18T13:00:38.150Z","section":"Dashboard","name":"FY 2026-2027 – Generated – imported","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – imported","type":"VALUE CHANGED","old":"495973.729","new":"496008.933"},
   {"at":"2026-12-18T13:00:38.150Z","section":"Dashboard","name":"FY 2026-2027 – Available – imported","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – imported","type":"VALUE CHANGED","old":"417063.489","new":"417098.693"},
-  {"at":"2026-12-18T13:00:38.150Z","section":"Producer","name":"INDO GREEN RECYCLERS","state":"Punjab","city":"","key":"REG|Producer|13558","type":"NEW ENTRY","old":"","new":"Status: Incomplete | Received 18-12-2026 | Imported (P6)","status":"Incomplete"}
+  {"at":"2026-12-18T13:00:38.150Z","section":"Producer","name":"INDO GREEN RECYCLERS","state":"Punjab","city":"","key":"REG|Producer|13558","type":"NEW ENTRY","old":"","new":"Status: Incomplete | Received 18-12-2026 | Imported (P6)","status":"Incomplete"},
+  {"at":"2026-12-18T18:04:28.334Z","section":"Dashboard","name":"FY 2026-2027 – Generated – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – domestic","type":"VALUE CHANGED","old":"1622019.5","new":"1623074.507"},
+  {"at":"2026-12-18T18:04:28.334Z","section":"Dashboard","name":"FY 2026-2027 – Generated – imported","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – imported","type":"VALUE CHANGED","old":"496008.933","new":"496042.925"},
+  {"at":"2026-12-18T18:04:28.334Z","section":"Dashboard","name":"FY 2026-2027 – Available – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – domestic","type":"VALUE CHANGED","old":"913566.495","new":"914621.502"},
+  {"at":"2026-12-18T18:04:28.334Z","section":"Dashboard","name":"FY 2026-2027 – Available – imported","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – imported","type":"VALUE CHANGED","old":"417098.693","new":"417132.685"}
  ]
 }
