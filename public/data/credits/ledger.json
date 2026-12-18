@@ -141,7 +141,10 @@
   {"at":"2026-12-17T12:31:49.041Z","stream":"Battery","side":"prod","key":"BAT|lithium|77","name":"HALONIX TECHNOLOGIES PVT LTD","state":"Uttaranchal","city":"Hariwar","gst":"05AACCH1914R1ZF","item":"Lithium","old":0.202607,"new":0,"delta":-0.202607},
   {"at":"2026-12-17T12:31:49.041Z","stream":"Battery","side":"prod","key":"BAT|nickel|77","name":"HALONIX TECHNOLOGIES PVT LTD","state":"Uttaranchal","city":"Hariwar","gst":"05AACCH1914R1ZF","item":"Nickel","old":5.454889,"new":0,"delta":-5.454889},
   {"at":"2026-12-17T12:31:49.041Z","stream":"Battery","side":"prod","key":"BAT|cobalt|77","name":"HALONIX TECHNOLOGIES PVT LTD","state":"Uttaranchal","city":"Hariwar","gst":"05AACCH1914R1ZF","item":"Cobalt","old":0.961841,"new":0,"delta":-0.961841},
-  {"at":"2026-12-18T05:47:14.078Z","stream":"Battery","side":"prod","key":"BAT|manganese|77","name":"HALONIX TECHNOLOGIES PVT LTD","state":"Uttaranchal","city":"Hariwar","gst":"05AACCH1914R1ZF","item":"Manganese","old":9.947321,"new":5.243311,"delta":-4.70401}
+  {"at":"2026-12-18T05:47:14.078Z","stream":"Battery","side":"prod","key":"BAT|manganese|77","name":"HALONIX TECHNOLOGIES PVT LTD","state":"Uttaranchal","city":"Hariwar","gst":"05AACCH1914R1ZF","item":"Manganese","old":9.947321,"new":5.243311,"delta":-4.70401},
+  {"at":"2026-12-18T07:00:32.923Z","stream":"Battery","side":"prod","key":"BAT|lead|4202","name":"UNO MINDA LIMITED","state":"Uttarakhand","city":"Udham Singh Nagar","gst":"05AAACM1152C5Z5","item":"Lead","old":234.953,"new":1034.953,"delta":800},
+  {"at":"2026-12-18T07:00:32.923Z","stream":"Battery","side":"rec","key":"BATR|lead|2864","name":"SHREE MAHAVEER INDUSTRIES","state":"Rajasthan","city":"Parabatpura Industrial Area","gst":"","item":"Lead","old":3903,"new":4703,"delta":800},
+  {"at":"2026-12-18T07:00:32.923Z","stream":"Battery","side":"prod","key":"BAT|manganese|77","name":"HALONIX TECHNOLOGIES PVT LTD","state":"Uttaranchal","city":"Hariwar","gst":"05AACCH1914R1ZF","item":"Manganese","old":5.243311,"new":0.943311,"delta":-4.3}
  ],
  "gone": {}
 }

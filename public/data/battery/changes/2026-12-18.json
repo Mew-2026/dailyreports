@@ -1,7 +1,12 @@
 {
  "date": "2026-12-18",
  "runs": [
-  {"at":"2026-12-17T19:22:53.187Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-17T19:22:53.187Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-18T07:00:32.916Z","count":3,"baseline":false,"warnings":[],"source":"manual"}
  ],
- "changes": []
+ "changes": [
+  {"at":"2026-12-18T07:00:32.916Z","section":"Dashboard","name":"Lead – Credits Procured (t)","state":"EPR Targets","city":"","key":"METRIC|EPR Targets|Lead|Credits Procured (t)","type":"VALUE CHANGED","old":"1654259.459","new":"1655059.459"},
+  {"at":"2026-12-18T07:00:32.916Z","section":"Dashboard","name":"Lead – Credits Generated (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lead|Credits Generated (t)","type":"VALUE CHANGED","old":"2501972.343","new":"2502772.343"},
+  {"at":"2026-12-18T07:00:32.916Z","section":"Dashboard","name":"Lead – Credits Transferred (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Lead|Credits Transferred (t)","type":"VALUE CHANGED","old":"1654259.459","new":"1655059.459"}
+ ]
 }
