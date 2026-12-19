@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-19T05:32:02.520Z",
+ "updatedAt": "2026-12-19T07:11:42.588Z",
  "metrics": [
   {"table":"EPR Targets","row":"Lead","col":"EPR Target (t)","display":"2822578.865","value":2822578.865},
   {"table":"EPR Targets","row":"Lead","col":"Credits Procured (t)","display":"1655059.459","value":1655059.459},
@@ -31,7 +31,7 @@
   {"table":"Application Status","row":"Recycler","col":"Rejected","display":"0","value":0},
   {"table":"Application Status","row":"Recycler","col":"Incomplete","display":"146","value":146},
   {"table":"Application Status","row":"Recycler","col":"Registration Issued","display":"605","value":605},
-  {"table":"Application Status","row":"Refurbisher","col":"Total Received","display":"2","value":2},
+  {"table":"Application Status","row":"Refurbisher","col":"Total Received","display":"3","value":3},
   {"table":"Application Status","row":"Refurbisher","col":"In-Process","display":"0","value":0},
   {"table":"Application Status","row":"Refurbisher","col":"Rejected","display":"0","value":0},
   {"table":"Application Status","row":"Refurbisher","col":"Incomplete","display":"0","value":0},
