@@ -1,4 +1,4 @@
-{"upTo":"2026-12-18T12:21:58.268Z","gaps":[],"from":{"Producer":"2026-12-07T05:53:31.813Z","RVSF":"2026-12-07T05:53:31.813Z","Bulk Consumer":"2026-12-07T05:53:31.813Z"},
+{"upTo":"2026-12-19T04:40:14.020Z","gaps":[],"from":{"Producer":"2026-12-07T05:53:31.813Z","RVSF":"2026-12-07T05:53:31.813Z","Bulk Consumer":"2026-12-07T05:53:31.813Z"},
 "metrics":{
 "Application Status|Producer|Applications Received":[["2026-12-07T05:53:31.813Z",24]],
 "Application Status|Producer|In Process":[["2026-12-07T05:53:31.813Z",7],["2026-12-14T10:07:33.841Z",3]],
