@@ -13,7 +13,8 @@
   {"at":"2026-12-19T10:08:45.471Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-19T10:36:21.715Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-19T11:06:15.664Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-19T11:30:56.604Z","count":9,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-19T11:30:56.604Z","count":9,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-19T12:20:31.468Z","count":9,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-19T05:32:02.521Z","section":"Dashboard","name":"FY 2026-2027 – Generated – imported","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – imported","type":"VALUE CHANGED","old":"496042.925","new":"496189.621"},
@@ -67,6 +68,15 @@
   {"at":"2026-12-19T11:30:56.604Z","section":"Dashboard","name":"FY 2026-2027 – Generated – imported","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – imported","type":"VALUE CHANGED","old":"497396.597","new":"497484.028"},
   {"at":"2026-12-19T11:30:56.604Z","section":"Dashboard","name":"FY 2026-2027 – Available – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – domestic","type":"VALUE CHANGED","old":"920672.933","new":"920765.123"},
   {"at":"2026-12-19T11:30:56.604Z","section":"Dashboard","name":"FY 2026-2027 – Available – imported","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – imported","type":"VALUE CHANGED","old":"418486.357","new":"418573.788"},
-  {"at":"2026-12-19T11:30:56.604Z","section":"Producer","name":"PAIRAN INDUSTRIES PRIVATE LIMITED","state":"Tamil Nadu","city":"","key":"REG|Producer|13561","type":"NEW ENTRY","old":"","new":"Status: Incomplete | Received 19-12-2026 | Imported (P6)","status":"Incomplete"}
+  {"at":"2026-12-19T11:30:56.604Z","section":"Producer","name":"PAIRAN INDUSTRIES PRIVATE LIMITED","state":"Tamil Nadu","city":"","key":"REG|Producer|13561","type":"NEW ENTRY","old":"","new":"Status: Incomplete | Received 19-12-2026 | Imported (P6)","status":"Incomplete"},
+  {"at":"2026-12-19T12:20:31.468Z","section":"Dashboard","name":"FY 2023-2024 – Transferred – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2023-2024|Transferred – domestic","type":"VALUE CHANGED","old":"1734437.537","new":"1734438.372"},
+  {"at":"2026-12-19T12:20:31.468Z","section":"Dashboard","name":"FY 2023-2024 – Available – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2023-2024|Available – domestic","type":"VALUE CHANGED","old":"142724.132","new":"142723.297"},
+  {"at":"2026-12-19T12:20:31.468Z","section":"Dashboard","name":"FY 2024-2025 – Transferred – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2024-2025|Transferred – domestic","type":"VALUE CHANGED","old":"2701220.8","new":"2701221.323"},
+  {"at":"2026-12-19T12:20:31.468Z","section":"Dashboard","name":"FY 2024-2025 – Available – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2024-2025|Available – domestic","type":"VALUE CHANGED","old":"692165.789","new":"692165.266"},
+  {"at":"2026-12-19T12:20:31.468Z","section":"Dashboard","name":"FY 2025-2026 – Transferred – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2025-2026|Transferred – domestic","type":"VALUE CHANGED","old":"2145944.782","new":"2145945.474"},
+  {"at":"2026-12-19T12:20:31.468Z","section":"Dashboard","name":"FY 2025-2026 – Available – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2025-2026|Available – domestic","type":"VALUE CHANGED","old":"921375.352","new":"921374.66"},
+  {"at":"2026-12-19T12:20:31.468Z","section":"Dashboard","name":"FY 2026-2027 – Generated – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Generated – domestic","type":"VALUE CHANGED","old":"1629218.128","new":"1629402.289"},
+  {"at":"2026-12-19T12:20:31.468Z","section":"Dashboard","name":"FY 2026-2027 – Transferred – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Transferred – domestic","type":"VALUE CHANGED","old":"708453.005","new":"708546.065"},
+  {"at":"2026-12-19T12:20:31.468Z","section":"Dashboard","name":"FY 2026-2027 – Available – domestic","state":"EPR Certificates (MT)","city":"","key":"METRIC|EPR Certificates (MT)|FY 2026-2027|Available – domestic","type":"VALUE CHANGED","old":"920765.123","new":"920856.224"}
  ]
 }
