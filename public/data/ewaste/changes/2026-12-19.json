@@ -10,7 +10,8 @@
   {"at":"2026-12-19T07:38:25.367Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-19T08:42:09.629Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-19T09:01:49.314Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-19T09:47:45.618Z","count":10,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-19T09:47:45.618Z","count":10,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-19T10:08:45.473Z","count":6,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-19T04:40:14.022Z","section":"Dashboard","name":"Producer – Registration Granted","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Registration Granted","type":"VALUE CHANGED","old":"14,709","new":"14,716"},
@@ -91,6 +92,12 @@
   {"at":"2026-12-19T09:47:45.618Z","section":"Dashboard","name":"Copper – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Available","type":"VALUE CHANGED","old":"31,830.337792","new":"31,831.000792"},
   {"at":"2026-12-19T09:47:45.618Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,634.883507","new":"33,635.493507"},
   {"at":"2026-12-19T09:47:45.618Z","section":"Producer","name":"JAITRA OVERSEAS","state":"Maharashtra","city":"Thane","key":"REG|Producer|98704","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB","address":"J 427, A P M C FRUIT MARKET, VASHI, TURBHE, SECTOR 19, Navi Mumbai, Thane, Maharashtra, 400705 Thane"},
-  {"at":"2026-12-19T09:47:45.618Z","section":"Producer","name":"VIBHOT ELECTRIC PRIVATE LIMITED","state":"Delhi","city":"South Delhi","key":"REG|Producer|98709","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB","address":"SECOND FLOOR, H IN KH NO 293,SAIDULAJAB,KHER SINGH ESTATE,H IN KH NO 293 S/F VISION CO WORK,WESTERN MARG,NEAR KHER SINGH ESTATE,NEAR SAKET METRO STATION,NEW DELHI, SOUTH DELHI, DELHI 110030 DELHI"}
+  {"at":"2026-12-19T09:47:45.618Z","section":"Producer","name":"VIBHOT ELECTRIC PRIVATE LIMITED","state":"Delhi","city":"South Delhi","key":"REG|Producer|98709","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB","address":"SECOND FLOOR, H IN KH NO 293,SAIDULAJAB,KHER SINGH ESTATE,H IN KH NO 293 S/F VISION CO WORK,WESTERN MARG,NEAR KHER SINGH ESTATE,NEAR SAKET METRO STATION,NEW DELHI, SOUTH DELHI, DELHI 110030 DELHI"},
+  {"at":"2026-12-19T10:08:45.473Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,66,988.888498","new":"2,66,990.288498"},
+  {"at":"2026-12-19T10:08:45.473Z","section":"Dashboard","name":"Copper – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Generated","type":"VALUE CHANGED","old":"27,149.610283","new":"27,149.681783"},
+  {"at":"2026-12-19T10:08:45.473Z","section":"Dashboard","name":"Aluminium – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Generated","type":"VALUE CHANGED","old":"33,095.234865","new":"33,096.063365"},
+  {"at":"2026-12-19T10:08:45.473Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"3,06,357.514058","new":"3,06,358.914058"},
+  {"at":"2026-12-19T10:08:45.473Z","section":"Dashboard","name":"Copper – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Available","type":"VALUE CHANGED","old":"31,831.000792","new":"31,831.072292"},
+  {"at":"2026-12-19T10:08:45.473Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,635.493507","new":"33,636.322007"}
  ]
 }
