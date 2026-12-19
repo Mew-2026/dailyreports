@@ -1,7 +1,8 @@
 {
  "date": "2026-12-19",
  "runs": [
-  {"at":"2026-12-19T04:40:14.022Z","count":18,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-19T04:40:14.022Z","count":18,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-19T04:59:47.238Z","count":2,"baseline":false,"warnings":[],"source":"manual"}
  ],
  "changes": [
   {"at":"2026-12-19T04:40:14.022Z","section":"Dashboard","name":"Producer – Registration Granted","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Registration Granted","type":"VALUE CHANGED","old":"14,709","new":"14,716"},
@@ -21,6 +22,8 @@
   {"at":"2026-12-19T04:40:14.022Z","section":"Producer","name":"PREMIER PLASMOTEC PRIVATE LIMITED","state":"Haryana","city":"Faridabad","key":"REG|Producer|97434","type":"STATUS CHANGED","old":"Status: Pending at CPCB | Authorization","new":"Status: Authorized | Authorization","oldStatus":"Pending at CPCB","status":"Authorized","address":"PLOT NO. 1100 SECTOR 58, FARIDABAD, FARIDABAD, HARYANA, 121004 FARIDABAD"},
   {"at":"2026-12-19T04:40:14.022Z","section":"Producer","name":"PREMIER PLASMOTEC PRIVATE LIMITED","state":"Rajasthan","city":"Alwar","key":"REG|Producer|97440","type":"STATUS CHANGED","old":"Status: Pending at CPCB | Authorization","new":"Status: Authorized | Authorization","oldStatus":"Pending at CPCB","status":"Authorized","address":"B-6 INDUSTRIAL AREA, KAROLI, BHIWADI, ALWAR, RAJASTHAN, 301019 BHIWADI"},
   {"at":"2026-12-19T04:40:14.022Z","section":"Producer","name":"SRI ARUL TEX LLP","state":"Tamil Nadu","city":"Erode","key":"REG|Producer|98625","type":"STATUS CHANGED","old":"Status: Pending at CPCB | Authorization","new":"Status: Authorized | Authorization","oldStatus":"Pending at CPCB","status":"Authorized","address":"85/6 PANICKAMPALAYAM, CHENNIMALAI ROAD, PERUNDURAI, ERODE, TAMIL NADU, 638052 PERUNDURAI"},
-  {"at":"2026-12-19T04:40:14.022Z","section":"Producer","name":"UPS SCS INDIA PVT LTD","state":"Maharashtra","city":"Mumbai","key":"REG|Producer|98673","type":"STATUS CHANGED","old":"Status: Pending at CPCB | Authorization","new":"Status: Authorized | Authorization","oldStatus":"Pending at CPCB","status":"Authorized","address":"FIRST COMPARTMENT NO. 10/11, PLOT NO 2 BHAGWATI COMPOUND, MAROL CO-OPERATIVE INDUSTRIAL ESTATE OFF M.V ROAD ANDHERI EAST MUMBAI MUMBAI SUBURBAN MAHARASHTRA 400059 MUMBAI"}
+  {"at":"2026-12-19T04:40:14.022Z","section":"Producer","name":"UPS SCS INDIA PVT LTD","state":"Maharashtra","city":"Mumbai","key":"REG|Producer|98673","type":"STATUS CHANGED","old":"Status: Pending at CPCB | Authorization","new":"Status: Authorized | Authorization","oldStatus":"Pending at CPCB","status":"Authorized","address":"FIRST COMPARTMENT NO. 10/11, PLOT NO 2 BHAGWATI COMPOUND, MAROL CO-OPERATIVE INDUSTRIAL ESTATE OFF M.V ROAD ANDHERI EAST MUMBAI MUMBAI SUBURBAN MAHARASHTRA 400059 MUMBAI"},
+  {"at":"2026-12-19T04:59:47.238Z","section":"Dashboard","name":"Aluminium – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Generated","type":"VALUE CHANGED","old":"33,063.119865","new":"33,072.779865"},
+  {"at":"2026-12-19T04:59:47.238Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,604.585343","new":"33,614.245343"}
  ]
 }
