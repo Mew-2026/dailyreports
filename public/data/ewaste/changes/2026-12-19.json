@@ -11,7 +11,8 @@
   {"at":"2026-12-19T08:42:09.629Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-19T09:01:49.314Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-19T09:47:45.618Z","count":10,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-19T10:08:45.473Z","count":6,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-19T10:08:45.473Z","count":6,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-19T10:36:21.718Z","count":7,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-19T04:40:14.022Z","section":"Dashboard","name":"Producer – Registration Granted","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Registration Granted","type":"VALUE CHANGED","old":"14,709","new":"14,716"},
@@ -98,6 +99,13 @@
   {"at":"2026-12-19T10:08:45.473Z","section":"Dashboard","name":"Aluminium – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Generated","type":"VALUE CHANGED","old":"33,095.234865","new":"33,096.063365"},
   {"at":"2026-12-19T10:08:45.473Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"3,06,357.514058","new":"3,06,358.914058"},
   {"at":"2026-12-19T10:08:45.473Z","section":"Dashboard","name":"Copper – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Available","type":"VALUE CHANGED","old":"31,831.000792","new":"31,831.072292"},
-  {"at":"2026-12-19T10:08:45.473Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,635.493507","new":"33,636.322007"}
+  {"at":"2026-12-19T10:08:45.473Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,635.493507","new":"33,636.322007"},
+  {"at":"2026-12-19T10:36:21.718Z","section":"Dashboard","name":"Producer – Pending at Applicant","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Pending at Applicant","type":"VALUE CHANGED","old":"1,136","new":"1,135"},
+  {"at":"2026-12-19T10:36:21.718Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"460","new":"461"},
+  {"at":"2026-12-19T10:36:21.718Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,66,990.288498","new":"2,67,027.768498"},
+  {"at":"2026-12-19T10:36:21.718Z","section":"Dashboard","name":"Aluminium – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Generated","type":"VALUE CHANGED","old":"33,096.063365","new":"33,127.120365"},
+  {"at":"2026-12-19T10:36:21.718Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"3,06,358.914058","new":"3,06,396.394058"},
+  {"at":"2026-12-19T10:36:21.718Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,636.322007","new":"33,667.379007"},
+  {"at":"2026-12-19T10:36:21.718Z","section":"Producer","name":"AVANTI HARDWARE PRIVATE LIMITED","state":"Uttar Pradesh","city":"Ghaziabad","key":"REG|Producer|97793","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB","address":"28/2, SITE-4 INDUSTRIAL AREA Uttar Pradesh SAHIBABAD"}
  ]
 }
