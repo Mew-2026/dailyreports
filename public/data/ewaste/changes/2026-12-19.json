@@ -7,7 +7,8 @@
   {"at":"2026-12-19T06:01:03.085Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-19T06:36:05.490Z","count":14,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-19T07:11:42.591Z","count":12,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-19T07:38:25.367Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-19T07:38:25.367Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-19T08:42:09.629Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-19T04:40:14.022Z","section":"Dashboard","name":"Producer – Registration Granted","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Registration Granted","type":"VALUE CHANGED","old":"14,709","new":"14,716"},
@@ -71,6 +72,9 @@
   {"at":"2026-12-19T07:38:25.367Z","section":"Dashboard","name":"Producer – Pending at Applicant","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Pending at Applicant","type":"VALUE CHANGED","old":"1,137","new":"1,136"},
   {"at":"2026-12-19T07:38:25.367Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"455","new":"457"},
   {"at":"2026-12-19T07:38:25.367Z","section":"Producer","name":"SECUREFENCE INDIA PRIVATE LIMITED","state":"Delhi","city":"South Delhi","key":"REG|Producer|97698","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB","address":"FF, A 228-229 STREET NO B 3 CHATTARPUR ENCLAVE PHASE 2, Chaudhary Nehpal Pardhan Marg, Chandan Hola New Delhi"},
-  {"at":"2026-12-19T07:38:25.367Z","section":"Producer","name":"SOLAR STORIES","state":"Kerala","city":"Kozhikode","key":"REG|Producer|92257","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB","address":"12/417 SHAH ARCADE VENGERI RAMANATTUKARA BY PASS ROAD MALAPRARMBA PO, KOZHIKODE KOZHIKODE"}
+  {"at":"2026-12-19T07:38:25.367Z","section":"Producer","name":"SOLAR STORIES","state":"Kerala","city":"Kozhikode","key":"REG|Producer|92257","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB","address":"12/417 SHAH ARCADE VENGERI RAMANATTUKARA BY PASS ROAD MALAPRARMBA PO, KOZHIKODE KOZHIKODE"},
+  {"at":"2026-12-19T08:42:09.629Z","section":"Dashboard","name":"Producer – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Applications Received","type":"VALUE CHANGED","old":"17,308","new":"17,309"},
+  {"at":"2026-12-19T08:42:09.629Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"457","new":"458"},
+  {"at":"2026-12-19T08:42:09.629Z","section":"Producer","name":"PRIMA EQUIPMENT","state":"Gujarat","city":"Vadodara","key":"REG|Producer|98707","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB","address":"BLOCK NO. 128, DABHASA-UMRAYA ROAD, DABHASA, Vadodara, Gujarat, 391440 Vadodara"}
  ]
 }

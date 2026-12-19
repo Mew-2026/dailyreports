@@ -1,8 +1,13 @@
 {
  "date": "2026-12-19",
  "runs": [
-  {"at":"2026-12-19T04:40:14.026Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-19T04:40:14.026Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-19T08:42:09.633Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
- "changes": [],
+ "changes": [
+  {"at":"2026-12-19T08:42:09.633Z","section":"Battery – credits generated (recyclers)","type":"CREDITS","key":"BATG|aluminium|7422","name":"NAVPRAKRITI GREEN ENERGIES PRIVATE LIMITED","gst":"","state":"West Bengal","city":"West Bengal Pin","item":"Aluminium","old":0,"new":0.001,"delta":0.001,"avail":0.001},
+  {"at":"2026-12-19T08:42:09.633Z","section":"Battery – credits generated (recyclers)","type":"CREDITS","key":"BATG|iron|7422","name":"NAVPRAKRITI GREEN ENERGIES PRIVATE LIMITED","gst":"","state":"West Bengal","city":"West Bengal Pin","item":"Iron","old":0.25,"new":0.251,"delta":0.001,"avail":0.151},
+  {"at":"2026-12-19T08:42:09.633Z","section":"Battery – credits generated (recyclers)","type":"CREDITS","key":"BATG|copper|7422","name":"NAVPRAKRITI GREEN ENERGIES PRIVATE LIMITED","gst":"","state":"West Bengal","city":"West Bengal Pin","item":"Copper","old":0,"new":0.001,"delta":0.001,"avail":0.001}
+ ],
  "national": {}
 }
