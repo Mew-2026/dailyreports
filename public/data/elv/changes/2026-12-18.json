@@ -1,0 +1,20 @@
+{
+ "date": "2026-12-18",
+ "runs": [
+  {"at":"2026-12-17T19:22:53.188Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-18T05:47:14.071Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-18T11:05:53.973Z","count":3,"baseline":false,"warnings":[],"source":"manual"},
+  {"at":"2026-12-18T12:21:58.268Z","count":3,"baseline":false,"warnings":[],"source":"manual"}
+ ],
+ "changes": [
+  {"at":"2026-12-18T05:47:14.071Z","section":"Dashboard","name":"RVSF – In Process","state":"Application Status","city":"","key":"METRIC|Application Status|RVSF|In Process","type":"VALUE CHANGED","old":"48","new":"47"},
+  {"at":"2026-12-18T05:47:14.071Z","section":"Dashboard","name":"RVSF – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|RVSF|Incomplete","type":"VALUE CHANGED","old":"5","new":"6"},
+  {"at":"2026-12-18T05:47:14.071Z","section":"RVSF","name":"SERVE UTTAM VENTURES PRIVATE LIMITED","state":"Haryana","city":"","key":"REG|RVSF|SERVE UTTAM VENTURES PRIVATE LIMITED|KHASRA NO. 25,14,22 3,19, 15,2 2,11, VILLAGE LOHAT TEHSIL BADLIDISTRICT JHAJJAR 124105","type":"STATUS CHANGED","old":"Status: In Process | Submitted 09-04-2026","new":"Status: Incomplete | Submitted 09-04-2026","oldStatus":"In Process","status":"Incomplete"},
+  {"at":"2026-12-18T11:05:53.973Z","section":"Dashboard","name":"RVSF – In Process","state":"Application Status","city":"","key":"METRIC|Application Status|RVSF|In Process","type":"VALUE CHANGED","old":"47","new":"48"},
+  {"at":"2026-12-18T11:05:53.973Z","section":"Dashboard","name":"RVSF – Incomplete","state":"Application Status","city":"","key":"METRIC|Application Status|RVSF|Incomplete","type":"VALUE CHANGED","old":"6","new":"5"},
+  {"at":"2026-12-18T11:05:53.973Z","section":"RVSF","name":"WORTECH ENGINEERS PRIVATE LIMITED","state":"Rajasthan","city":"","key":"REG|RVSF|WORTECH ENGINEERS PRIVATE LIMITED|SURVEY NO. 4278,4062, VILLAGE GOPAL NAGAR, MADHORAJPURA, JAIPUR","type":"STATUS CHANGED","old":"Status: Incomplete | Submitted 10-04-2026","new":"Status: In Process | Submitted 10-04-2026","oldStatus":"Incomplete","status":"In Process"},
+  {"at":"2026-12-18T12:21:58.268Z","section":"Dashboard","name":"Bulk Consumer – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Bulk Consumer|Applications Received","type":"VALUE CHANGED","old":"2","new":"3"},
+  {"at":"2026-12-18T12:21:58.268Z","section":"Dashboard","name":"Bulk Consumer – In Process","state":"Application Status","city":"","key":"METRIC|Application Status|Bulk Consumer|In Process","type":"VALUE CHANGED","old":"2","new":"3"},
+  {"at":"2026-12-18T12:21:58.268Z","section":"Bulk Consumer","name":"WICKEDRIDE ADVENTURE SERVICES PRIVATE LIMITED","state":"Karnataka","city":"","key":"REG|Bulk Consumer|WICKEDRIDE ADVENTURE SERVICES PRIVATE LIMITED|ABHAYA HEIGHTS, NO.11 , SERVICE ROAD, J.P. NAGAR, 3RD PHASE, BANERGHATTA ROAD, JP NAGAR III PHASE, BANGALORE, BANGALORE SOUTH, KARNATAKA, INDIA, 560078","type":"NEW ENTRY","old":"","new":"Status: In Process | Submitted 18-12-2026","status":"In Process"}
+ ]
+}

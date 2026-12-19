@@ -1,0 +1,37 @@
+name: Portal check (cloud)
+
+# The portals are read every 30 minutes from 10:00 to 19:00 IST and once at 23:30 (scripts/schedule.mjs). This job is one of several
+# timers that ask for it; the website itself decides whether a check is due, so asking often is harmless.
+# GitHub's servers can't reach the CPCB portals themselves, so this job only presses
+# the website's "Check portal now" button (POST /api/run). That function runs in Vercel's Mumbai region,
+# checks every portal and commits any changes, exactly like a click on the site.
+on:
+  schedule:
+    - cron: '*/10 4-13 * * *'  # every 10 minutes, 09:30-19:20 IST; GitHub starts late and leaves many out
+    - cron: '*/5 17 * * *'     # 22:30-23:25 IST, for the late check at 23:30
+    - cron: '0-25/5 18 * * *'  # 23:30-23:55 IST
+  workflow_dispatch:           # "Run workflow" button on the Actions tab (does nothing when no check is due)
+
+concurrency:
+  group: portal-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Press the website's check button
+        env:
+          URL: https://mew-epr.vercel.app/api/run
+        run: |
+          for attempt in 1 2 3; do
+            code=$(curl -sS -o out.json -w '%{http_code}' -X POST --max-time 310 "$URL" || echo 000)
+            echo "Attempt $attempt: HTTP $code"
+            cat out.json 2>/dev/null; echo
+            if [ "$code" = "200" ]; then exit 0; fi
+            # 429 = a check just ran, 409 = another check committed at the same moment, 5xx = portal/GitHub hiccup
+            sleep 90
+          done
+          echo "::error::Portal check failed after 3 attempts"
+          exit 1

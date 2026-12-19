@@ -1,0 +1,39 @@
+{
+ "date": "2026-12-16",
+ "runs": [
+  {"at":"2026-12-15T19:22:53.003Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-16T07:10:00.861Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-16T08:18:56.992Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-16T10:07:34.156Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-16T11:17:12.986Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-16T12:31:49.142Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"}
+ ],
+ "changes": [
+  {"at":"2026-12-16T08:18:56.992Z","section":"Battery – credits bought (producers)","type":"CREDITS","key":"BAT|lead|648","name":"AMARA RAJA ENERGY & MOBILITY LIMITED","gst":"37AABCA9264E1ZO","state":"Andhra Pradesh","city":"Tirupati","item":"Lead","old":29673.49,"new":37473.49,"delta":7800,"target":544253.457895,"from":{"key":"BATR|lead|3263","name":"Pilot Industries Limited","state":"Rajasthan","city":"Bhiwadi (Rajasthan)","gst":"","avail":0}},
+  {"at":"2026-12-16T08:18:56.992Z","section":"Battery – credits transferred (recyclers)","type":"CREDITS","key":"BATR|lead|3263","name":"Pilot Industries Limited","gst":"","state":"Rajasthan","city":"Bhiwadi (Rajasthan)","item":"Lead","old":45596,"new":53396,"delta":7800,"avail":0,"to":{"key":"BAT|lead|648","name":"AMARA RAJA ENERGY & MOBILITY LIMITED","state":"Andhra Pradesh","city":"Tirupati","gst":"37AABCA9264E1ZO","target":544253.457895}},
+  {"at":"2026-12-16T08:18:56.992Z","section":"Battery – credits generated (recyclers)","type":"CREDITS","key":"BATG|lead|3263","name":"Pilot Industries Limited","gst":"","state":"Rajasthan","city":"Bhiwadi (Rajasthan)","item":"Lead","old":45596,"new":53396,"delta":7800,"avail":0},
+  {"at":"2026-12-16T10:07:34.156Z","section":"Battery – credits bought (producers)","type":"CREDITS","key":"BAT|iron|3175","name":"JAGUAR LAND ROVER INDIA LIMITED","gst":"27AADCJ0039Q1ZA","state":"Maharashtra","city":"Mumbai – 400 013","item":"Iron","old":0,"new":5.826375,"delta":5.826375,"target":5.826375,"from":{"key":"BATR|iron|6631","name":"CLEANWASTE RECYCLING INDIA PRIVATE LIMITED","state":"Uttar Pradesh","city":"Bulandshahr","gst":"","avail":2575.451406}},
+  {"at":"2026-12-16T10:07:34.156Z","section":"Battery – credits transferred (recyclers)","type":"CREDITS","key":"BATR|iron|6631","name":"CLEANWASTE RECYCLING INDIA PRIVATE LIMITED","gst":"","state":"Uttar Pradesh","city":"Bulandshahr","item":"Iron","old":819.74393,"new":825.570305,"delta":5.826375,"avail":2575.451406,"to":{"key":"BAT|iron|3175","name":"JAGUAR LAND ROVER INDIA LIMITED","state":"Maharashtra","city":"Mumbai – 400 013","gst":"27AADCJ0039Q1ZA","target":5.826375}},
+  {"at":"2026-12-16T10:07:34.156Z","section":"Battery – credits generated (recyclers)","type":"CREDITS","key":"BATG|iron|6631","name":"CLEANWASTE RECYCLING INDIA PRIVATE LIMITED","gst":"","state":"Uttar Pradesh","city":"Bulandshahr","item":"Iron","old":3395.195336,"new":3401.021711,"delta":5.826375,"avail":2575.451406},
+  {"at":"2026-12-16T11:17:12.986Z","section":"Battery – credits bought (producers)","type":"CREDITS","key":"BAT|lead|648","name":"AMARA RAJA ENERGY & MOBILITY LIMITED","gst":"37AABCA9264E1ZO","state":"Andhra Pradesh","city":"Tirupati","item":"Lead","old":37473.49,"new":37533.49,"delta":60,"target":544253.457895,"from":{"key":"BATR|lead|2365","name":"PSR METALS PRIVATE LIMITED","state":"Uttar Pradesh","city":"Begrajpur Industrial Area","gst":"","avail":109.64994}},
+  {"at":"2026-12-16T11:17:12.986Z","section":"Battery – credits transferred (recyclers)","type":"CREDITS","key":"BATR|lead|2365","name":"PSR METALS PRIVATE LIMITED","gst":"","state":"Uttar Pradesh","city":"Begrajpur Industrial Area","item":"Lead","old":12128.467,"new":12188.467,"delta":60,"avail":109.64994,"to":{"key":"BAT|lead|648","name":"AMARA RAJA ENERGY & MOBILITY LIMITED","state":"Andhra Pradesh","city":"Tirupati","gst":"37AABCA9264E1ZO","target":544253.457895}},
+  {"at":"2026-12-16T11:17:12.986Z","section":"Battery – credits generated (recyclers)","type":"CREDITS","key":"BATG|lead|2365","name":"PSR METALS PRIVATE LIMITED","gst":"","state":"Uttar Pradesh","city":"Begrajpur Industrial Area","item":"Lead","old":12288.11694,"new":12298.11694,"delta":10,"avail":109.64994}
+ ],
+ "national": {"Lead":7860,"Iron":5.826},
+ "decreases": [
+  {"at":"2026-12-16T07:10:00.861Z","section":"Battery – credits bought (producers)","key":"BAT|lithium|150","name":"RAPIPAY FINTECH PRIVATE LIMITED","item":"Lithium","old":0.15642,"new":null,"delta":-0.15642,"gone":true},
+  {"at":"2026-12-16T10:07:34.156Z","section":"Battery – credits bought (producers)","key":"BAT|copper|105","name":"Canon India Private Limited","item":"Copper","old":0.1563,"new":0.065,"delta":-0.0913},
+  {"at":"2026-12-16T10:07:34.156Z","section":"Battery – credits bought (producers)","key":"BAT|lithium|105","name":"Canon India Private Limited","item":"Lithium","old":0.041,"new":null,"delta":-0.041,"gone":true},
+  {"at":"2026-12-16T10:07:34.156Z","section":"Battery – credits bought (producers)","key":"BAT|nickel|105","name":"Canon India Private Limited","item":"Nickel","old":0.526,"new":null,"delta":-0.526,"gone":true},
+  {"at":"2026-12-16T10:07:34.156Z","section":"Battery – credits bought (producers)","key":"BAT|cobalt|105","name":"Canon India Private Limited","item":"Cobalt","old":0.108,"new":null,"delta":-0.108,"gone":true},
+  {"at":"2026-12-16T12:31:49.142Z","section":"Used Oil – certificates transferred (recyclers)","key":"UO|UNISON GLOBAL INDUSTRIES|PLOT NO.4-2, SECTOR 3 , INDUSTRIAL AREA PITHAMPUR DHAR","name":"UNISON GLOBAL INDUSTRIES","item":"Used oil","old":3161.9,"new":3089.9,"delta":-72},
+  {"at":"2026-12-16T12:31:49.142Z","section":"Used Oil – certificates transferred (recyclers)","key":"UO|GOLDEN PETRO|PLOT NO C-45 INDUSTRIAL FOCAL POINT CHANALON DIST SAS NAGAR PUNJAB","name":"GOLDEN PETRO","item":"Used oil","old":1439.2,"new":1239.2,"delta":-200},
+  {"at":"2026-12-16T12:31:49.142Z","section":"Used Oil – certificates transferred (recyclers)","key":"UO|VARINDER KUMAR KAPOOR|D-51,SPORTS AND SURGICAL COMPLEX, KAPURTHALA ROAD,","name":"VARINDER KUMAR KAPOOR","item":"Used oil","old":551,"new":548,"delta":-3},
+  {"at":"2026-12-16T12:31:49.142Z","section":"Used Oil – certificates bought (producers)","key":"UOB|27AAICS1404P1Z3","name":"SHELL INDIA MARKETS PRIVATE LIMITED","item":"Used oil","old":10655.5,"new":10583.5,"delta":-72},
+  {"at":"2026-12-16T12:31:49.142Z","section":"Used Oil – certificates bought (producers)","key":"UOB|29AAACM9840P1ZP","name":"BOSCH LIMITED","item":"Used oil","old":2403.1,"new":2203.1,"delta":-200},
+  {"at":"2026-12-16T12:31:49.142Z","section":"Used Oil – certificates bought (producers)","key":"UOB|09AABCI7552F1ZI","name":"INDIA YAMAHA MOTOR PRIVATE LIMITED","item":"Used oil","old":277,"new":274,"delta":-3}
+ ],
+ "relisted": [
+  {"at":"2026-12-16T12:31:49.142Z","section":"Used Oil – certificates bought (producers)","key":"UOB|07ALDPB2831L1ZC","name":"SHARAD BANSAL","state":"Gujarat","city":"Noida Sector -238","value":1.6,"last":null}
+ ]
+}

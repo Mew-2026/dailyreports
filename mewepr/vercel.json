@@ -1,0 +1,73 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "",
+  "installCommand": "",
+  "outputDirectory": ".",
+  "rewrites": [
+    {
+      "source": "/live",
+      "destination": "https://mew-epr.vercel.app/api/live"
+    },
+    {
+      "source": "/refresh",
+      "destination": "https://mew-epr.vercel.app/api/run"
+    },
+    {
+      "source": "/data/:path*",
+      "destination": "https://mew-epr.vercel.app/data/:path*"
+    },
+    {
+      "source": "/(battery|used-oil|e-waste)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/(battery|used-oil|e-waste)/(recycler|producer|transfer)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/company",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guide",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/data/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/contacts.json",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/company",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/battery",
+      "permanent": false
+    }
+  ]
+}

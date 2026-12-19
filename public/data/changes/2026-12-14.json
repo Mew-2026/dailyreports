@@ -1,0 +1,32 @@
+{
+ "date": "2026-12-14",
+ "runs": [
+  {"at":"2026-12-13T19:22:52.969Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-14T06:40:21.370Z","count":3,"baseline":false,"warnings":[],"source":"manual"},
+  {"at":"2026-12-14T10:07:33.839Z","count":15,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-14T14:38:47.055Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
+ ],
+ "changes": [
+  {"at":"2026-12-14T06:40:21.370Z","section":"Summary","type":"COUNT CHANGED","name":"Under Process","state":"Recyclers","city":"","old":"59","new":"60","key":"SUMMARY|Recyclers|Under Process"},
+  {"at":"2026-12-14T06:40:21.370Z","section":"Summary","type":"COUNT CHANGED","name":"Incomplete","state":"Recyclers","city":"","old":"86","new":"85","key":"SUMMARY|Recyclers|Incomplete"},
+  {"at":"2026-12-14T06:40:21.370Z","section":"Recycler","type":"STATUS CHANGED","name":"GULSHAN CHEMICAL INDS","state":"Uttar Pradesh","city":"Shamli","old":"Incomplete","new":"Under Process","key":"APP|Recycler|GULSHAN CHEMICAL INDS|1, MUZAFFARNAGAR ROAD, SHAMLI, SHAMALI, UTTAR PRADESH, 247776|31-03-2026"},
+  {"at":"2026-12-14T10:07:33.839Z","section":"Summary","type":"COUNT CHANGED","name":"Under Process","state":"Producers","city":"","old":"30","new":"25","key":"SUMMARY|Producers|Under Process"},
+  {"at":"2026-12-14T10:07:33.839Z","section":"Summary","type":"COUNT CHANGED","name":"Incomplete","state":"Producers","city":"","old":"106","new":"107","key":"SUMMARY|Producers|Incomplete"},
+  {"at":"2026-12-14T10:07:33.839Z","section":"Summary","type":"COUNT CHANGED","name":"Granted (Total)","state":"Producers","city":"","old":"124","new":"128","key":"SUMMARY|Producers|Granted (Total)"},
+  {"at":"2026-12-14T10:07:33.839Z","section":"Summary","type":"COUNT CHANGED","name":"2024-2025","state":"Producers","city":"","old":"69701.15 MT","new":"69795.35 MT","key":"SUMMARY|Producers|2024-2025"},
+  {"at":"2026-12-14T10:07:33.839Z","section":"Summary","type":"COUNT CHANGED","name":"2025-2026","state":"Producers","city":"","old":"140438.60 MT","new":"140630.19 MT","key":"SUMMARY|Producers|2025-2026"},
+  {"at":"2026-12-14T10:07:33.839Z","section":"Summary","type":"COUNT CHANGED","name":"Under Process","state":"Recyclers","city":"","old":"60","new":"59","key":"SUMMARY|Recyclers|Under Process"},
+  {"at":"2026-12-14T10:07:33.839Z","section":"Summary","type":"COUNT CHANGED","name":"Granted (Total)","state":"Recyclers","city":"","old":"178","new":"179","key":"SUMMARY|Recyclers|Granted (Total)"},
+  {"at":"2026-12-14T10:07:33.839Z","section":"Producer","type":"STATUS CHANGED","name":"PLATINA OIL FIELD PRIVATE LIMITED","state":"Gujarat","city":"Valsad","old":"Under Process","new":"Granted","key":"APP|Producer|PLATINA OIL FIELD PRIVATE LIMITED|3222, C-1/B, GIDC, CHEMICAL ZONE, SARIGAM, VALSAD, GUJARAT, 396155|18-07-2026"},
+  {"at":"2026-12-14T10:07:33.839Z","section":"Producer","type":"STATUS CHANGED","name":"MOKSH MOHAN SURI","state":"Uttar Pradesh","city":"Ghaziabad","old":"Under Process","new":"Granted","key":"APP|Producer|MOKSH MOHAN SURI|KHASRA NO. 1266, DELHI MEERUT ROAD, OPP. MANAN DHAAM MANDIR, GHAZIABAD, UTTAR PRADESH - 201003|18-07-2026"},
+  {"at":"2026-12-14T10:07:33.839Z","section":"Producer","type":"STATUS CHANGED","name":"LUCAS INDIAN SERVICE LTD","state":"Tamil Nadu","city":"Chennai","old":"Under Process","new":"Granted","key":"APP|Producer|LUCAS INDIAN SERVICE LTD|NO. 11, PATULLOS ROAD, MOUNT ROAD, CHENNAI|20-06-2026"},
+  {"at":"2026-12-14T10:07:33.839Z","section":"Producer","type":"STATUS CHANGED","name":"IPSA TEXCHEM PVT LTD","state":"The Dadra And Nagar Haveli And Daman And Diu","city":"Daman","old":"Under Process","new":"Granted","key":"APP|Producer|IPSA TEXCHEM PVT LTD|57/4 , 13 A B, BHENSLORE, DAMAN COLLEGE ROAD, NANI DAMAN|16-05-2026"},
+  {"at":"2026-12-14T10:07:33.839Z","section":"Producer","type":"STATUS CHANGED","name":"RAZAKBHAI TAJDINBHAI GADHIA","state":"Gujarat","city":"Rajkot","old":"Under Process","new":"Incomplete","key":"APP|Producer|RAZAKBHAI TAJDINBHAI GADHIA|1 ST FLOOR, PLOT NO.13, GB LUBRICANTS, SOKHADA ROAD, SHREE HARI INDUSTRIAL AREA, SOKHADA, SOKHADA, RAJKOT, GUJARAT,|11-02-2026"},
+  {"at":"2026-12-14T10:07:33.839Z","section":"Recycler","type":"STATUS CHANGED","name":"N K LUBRICANTS PRIVATE LIMITED","state":"Gujarat","city":"Kheda","old":"Under Process","new":"Incomplete","key":"APP|Recycler|N K LUBRICANTS PRIVATE LIMITED|SR.NO. 741/A, VILLAGE : VASNA-BUJARG, BEHIND KHEDA INDUSTRIAL PARK, KHEDA DHOLKA HIGHWAY ROAD, KHEDA, GUJARAT|20-07-2026"},
+  {"at":"2026-12-14T10:07:33.839Z","section":"Recycler","type":"STATUS CHANGED","name":"ROYAL PETRO OIL REFINERY LLP","state":"Gujarat","city":"Kachchh","old":"Under Process","new":"Granted","key":"APP|Recycler|ROYAL PETRO OIL REFINERY LLP|PLOT NO 3/3, SECTOR - III, KANDLA SEZ, GANDHIDHAM|13-03-2026"},
+  {"at":"2026-12-14T10:07:33.839Z","section":"Recycler","type":"STATUS CHANGED","name":"AYUB BHAI YUNUSBHAI GALIYARA","state":"Gujarat","city":"Kheda","old":"Incomplete","new":"Under Process","key":"APP|Recycler|AYUB BHAI YUNUSBHAI GALIYARA|SUB PLOT NO: 07, KHEDA INDUSTRIAL PARK,VILLAGE : VASNA – BUZARG,TA DIST : KHEDA-387560,GUJARAT|27-12-2025"},
+  {"at":"2026-12-14T14:38:47.055Z","section":"Summary","type":"COUNT CHANGED","name":"Applications Received (Total)","state":"Producers","city":"","old":"260","new":"261","key":"SUMMARY|Producers|Applications Received (Total)"},
+  {"at":"2026-12-14T14:38:47.055Z","section":"Summary","type":"COUNT CHANGED","name":"Under Process","state":"Producers","city":"","old":"25","new":"26","key":"SUMMARY|Producers|Under Process"},
+  {"at":"2026-12-14T14:38:47.055Z","section":"Producer","type":"NEW ENTRY","name":"AMBEROL LUBTECH PRIVATE LIMITED","state":"Maharashtra","city":"Raigad","old":"","new":"Under Process","key":"APP|Producer|AMBEROL LUBTECH PRIVATE LIMITED|SILVER SPRING, A-621 , PLOT NO.6, OPP. DENA BANK, TALOJA MIDC, TALOJA, NAVI MUMBAI-410208|14-12-2026"}
+ ]
+}

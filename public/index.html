@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPCB EPR Tracker</title>
+<!-- UI: Tabler (https://github.com/tabler/tabler, MIT) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.8.1/dist/css/tabler.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.34.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%227%22 fill=%22%23206bc4%22/%3E%3C/svg%3E">
+<script>document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('theme') || 'light');</script>
+</head>
+<body data-stream="home">
+<div class="page">
+  <header class="navbar navbar-expand-md d-print-none">
+    <div class="container-xl">
+      <a class="navbar-brand d-flex align-items-center gap-2 pe-3" href="./">
+        <span class="brand-mark"><i class="ti ti-radar-2"></i></span>
+        <span>
+          <span class="d-block lh-1">CPCB EPR Tracker</span>
+          <small class="text-secondary fw-normal">Home</small>
+        </span>
+      </a>
+      <div id="streams-nav" class="btn-group portal-switch me-auto" role="group" aria-label="Waste stream"></div>
+      <div class="navbar-nav flex-row order-md-last align-items-center gap-2">
+        <span id="runmsg" class="small text-secondary d-none d-lg-inline"></span>
+        <button id="runbtn" class="btn btn-success" title="Fetch every CPCB EPR portal right now and record any changes">
+          <i class="ti ti-refresh me-1"></i> Check portal now
+        </button>
+        <button id="theme" class="btn btn-ghost-secondary btn-icon" title="Light / dark"><i class="ti ti-moon"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-wrapper">
+    <div class="page-body">
+      <div class="container-xl">
+        <div id="runmsg-sm" class="d-lg-none small mb-2"></div>
+
+        <!-- hero -->
+        <div class="home-hero mb-4">
+          <div class="page-pretitle">CPCB EPR portals · checked every 30 minutes, 10:00 to 19:00 IST, and at 23:30</div>
+          <h1 class="home-title">Every EPR registration change, in one place</h1>
+          <p class="text-secondary mb-0">New registrations, status changes and portal figures from the CPCB Used Oil, Battery, Tyre, ELV, Plastic and E-Waste
+            EPR portals, plus credit transfers, recorded automatically through the working day with GST numbers and a unique Company ID for every company.</p>
+        </div>
+
+        <div class="row row-cards mb-4" id="kpis"></div>
+
+        <!-- search across every portal -->
+        <div class="card mb-4">
+          <div class="card-body">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+              <h3 class="card-title mb-0"><i class="ti ti-search me-2"></i>Find a company on any portal</h3>
+              <span id="searchnote" class="small text-secondary ms-auto"></span>
+            </div>
+            <div class="input-icon">
+              <span class="input-icon-addon"><i class="ti ti-building"></i></span>
+              <input id="hq" type="search" class="form-control form-control-lg" placeholder="Company name, GST number or Company ID (at least 3 characters)" autocomplete="off">
+            </div>
+            <div id="hresults" class="mt-3" hidden></div>
+          </div>
+        </div>
+
+        <!-- watchlist: changes for the companies this browser follows (companies.html#watch) -->
+        <div class="card mb-4" id="watchcard" hidden>
+          <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-star-filled text-yellow me-2"></i>Your watchlist – last 7 days</h3>
+            <a class="btn btn-sm btn-outline-primary ms-auto" href="companies.html#watch">Watchlist <i class="ti ti-arrow-right ms-1"></i></a>
+          </div>
+          <div class="list-group list-group-flush" id="watchlist"></div>
+        </div>
+
+        <!-- latest EPR news and official notices (blog.html) -->
+        <div class="card mb-4 home-news" id="newscard" hidden>
+          <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-news me-2"></i>Latest EPR updates</h3>
+            <a class="btn btn-sm btn-outline-primary ms-auto" href="blog.html">All updates <i class="ti ti-arrow-right ms-1"></i></a>
+          </div>
+          <div id="newslist" class="list-group list-group-flush"></div>
+        </div>
+
+        <div class="d-flex align-items-end mb-2">
+          <div><div class="page-pretitle">Portals</div><h2 class="page-title">Waste streams</h2></div>
+        </div>
+        <div class="row row-cards mb-4" id="streams"></div>
+
+        <div class="card mb-3">
+          <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-activity me-2"></i>Latest changes today</h3>
+            <span id="feedcount" class="badge bg-secondary-lt ms-auto"></span>
+          </div>
+          <div class="table-responsive"><table class="table table-vcenter card-table table-sm" id="feed"></table></div>
+        </div>
+      </div>
+    </div>
+    <footer class="footer footer-transparent d-print-none">
+      <div class="container-xl small text-secondary">
+        Data: public CPCB EPR national dashboards (contact details are not stored); GST numbers from the portals and public GST records.
+        UI: <a href="https://github.com/tabler/tabler" target="_blank" rel="noopener">Tabler</a>.
+      </div>
+    </footer>
+  </div>
+</div>
+<script src="streams-config.js"></script>
+<script src="nav.js"></script>
+<script src="copy-image.js" defer></script>
+<script src="gst-match.js"></script>
+<script src="company-data.js"></script>
+<script type="text/x-page" src="home.js"></script>
+<script src="router.js"></script>
+</body>
+</html>

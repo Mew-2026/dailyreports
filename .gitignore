@@ -1,0 +1,8 @@
+node_modules/
+.vercel/
+.claude/
+.cache/
+
+# private contacts: never in this public repo (only the encrypted mewepr/contacts.enc.json)
+contacts-private.json
+*.xlsx

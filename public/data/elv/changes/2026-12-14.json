@@ -1,0 +1,15 @@
+{
+ "date": "2026-12-14",
+ "runs": [
+  {"at":"2026-12-13T19:22:52.970Z","count":0,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-14T10:07:33.841Z","count":6,"baseline":false,"warnings":[],"source":"scheduled"}
+ ],
+ "changes": [
+  {"at":"2026-12-14T10:07:33.841Z","section":"Dashboard","name":"Producer – In Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|In Process","type":"VALUE CHANGED","old":"7","new":"3"},
+  {"at":"2026-12-14T10:07:33.841Z","section":"Dashboard","name":"Producer – Granted","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Granted","type":"VALUE CHANGED","old":"13","new":"17"},
+  {"at":"2026-12-14T10:07:33.841Z","section":"Producer","name":"Hero MotoCorp Ltd.","state":"Delhi","city":"","key":"REG|Producer|HERO MOTOCORP LTD.|THE GRAND PLAZA, PLOT NO.2, NELSON MANDELA ROAD, VASANT KUNJ, PHASE II, NEW DELHI 110070","type":"STATUS CHANGED","old":"Status: In Process | Submitted 27-03-2026","new":"Status: Granted | Submitted 27-03-2026","oldStatus":"In Process","status":"Granted"},
+  {"at":"2026-12-14T10:07:33.841Z","section":"Producer","name":"TATA MOTORS LIMITED","state":"Maharashtra","city":"","key":"REG|Producer|TATA MOTORS LIMITED|2ND FLOOR, BOMBAY HOUSE,24 HOMI MODY STREET, FORT, MUMBAI400001, MAHARASHTRA, INDIA","type":"STATUS CHANGED","old":"Status: In Process | Submitted 25-03-2026","new":"Status: Granted | Submitted 25-03-2026","oldStatus":"In Process","status":"Granted"},
+  {"at":"2026-12-14T10:07:33.841Z","section":"Producer","name":"TATA MOTORS PASSENGER VEHICLES LIMITED","state":"Maharashtra","city":"","key":"REG|Producer|TATA MOTORS PASSENGER VEHICLES LIMITED|1ST FLOOR, BOMBAY HOUSE, BOMBAY HOUSE, 24, HOMI MODY STREET, MUMBAI, MUMBAI, MAHARASHTRA, 400001","type":"STATUS CHANGED","old":"Status: In Process | Submitted 08-06-2026","new":"Status: Granted | Submitted 08-06-2026","oldStatus":"In Process","status":"Granted"},
+  {"at":"2026-12-14T10:07:33.841Z","section":"Producer","name":"HONDA MOTORCYCLE & SCOOTER INDIA PVT. LTD.","state":"Haryana","city":"","key":"REG|Producer|HONDA MOTORCYCLE & SCOOTER INDIA PVT. LTD.|PLOT NO 1 AND 2, HONDA MOTORCYCLE AND SCOOTER INDIA PVT LTD,SECTOR 3, IMT MANESAR, GURGAON, HARYANA, 122051","type":"STATUS CHANGED","old":"Status: In Process | Submitted 27-07-2026","new":"Status: Granted | Submitted 27-07-2026","oldStatus":"In Process","status":"Granted"}
+ ]
+}
