@@ -148,7 +148,9 @@
   {"at":"2026-12-18T08:56:51.998Z","stream":"Battery","side":"prod","key":"BAT|iron|77","name":"HALONIX TECHNOLOGIES PVT LTD","state":"Uttaranchal","city":"Hariwar","gst":"05AACCH1914R1ZF","item":"Iron","old":7.539894,"new":7.534873,"delta":-0.005021},
   {"at":"2026-12-18T08:56:51.998Z","stream":"Battery","side":"prod","key":"BAT|manganese|77","name":"HALONIX TECHNOLOGIES PVT LTD","state":"Uttaranchal","city":"Hariwar","gst":"05AACCH1914R1ZF","item":"Manganese","old":0.943311,"new":0,"delta":-0.943311},
   {"at":"2026-12-18T10:07:33.998Z","stream":"Battery","side":"prod","key":"BAT|iron|77","name":"HALONIX TECHNOLOGIES PVT LTD","state":"Uttaranchal","city":"Hariwar","gst":"05AACCH1914R1ZF","item":"Iron","old":7.534873,"new":1.810721,"delta":-5.724152},
-  {"at":"2026-12-18T11:05:53.981Z","stream":"Battery","side":"prod","key":"BAT|iron|77","name":"HALONIX TECHNOLOGIES PVT LTD","state":"Uttaranchal","city":"Hariwar","gst":"05AACCH1914R1ZF","item":"Iron","old":1.810721,"new":0,"delta":-1.810721}
+  {"at":"2026-12-18T11:05:53.981Z","stream":"Battery","side":"prod","key":"BAT|iron|77","name":"HALONIX TECHNOLOGIES PVT LTD","state":"Uttaranchal","city":"Hariwar","gst":"05AACCH1914R1ZF","item":"Iron","old":1.810721,"new":0,"delta":-1.810721},
+  {"at":"2026-12-19T09:01:49.317Z","stream":"Battery","side":"prod","key":"BAT|aluminium|778","name":"RELIANCE JIO INFOCOMM LIMITED","state":"Gujarat","city":"Gujarat","gst":"27AABCI6363G1ZJ","item":"Aluminium","old":19,"new":19.001,"delta":0.001},
+  {"at":"2026-12-19T09:01:49.317Z","stream":"Battery","side":"rec","key":"BATR|aluminium|7422","name":"NAVPRAKRITI GREEN ENERGIES PRIVATE LIMITED","state":"West Bengal","city":"West Bengal Pin","gst":"","item":"Aluminium","old":0,"new":0.001,"delta":0.001}
  ],
  "gone": {}
 }

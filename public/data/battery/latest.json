@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-19T08:42:09.624Z",
+ "updatedAt": "2026-12-19T09:01:49.306Z",
  "metrics": [
   {"table":"EPR Targets","row":"Lead","col":"EPR Target (t)","display":"2822578.865","value":2822578.865},
   {"table":"EPR Targets","row":"Lead","col":"Credits Procured (t)","display":"1655059.459","value":1655059.459},
@@ -16,7 +16,7 @@
   {"table":"EPR Targets","row":"Iron","col":"EPR Target (t)","display":"8878.761","value":8878.761},
   {"table":"EPR Targets","row":"Iron","col":"Credits Procured (t)","display":"2500.303","value":2500.303},
   {"table":"EPR Targets","row":"Aluminium","col":"EPR Target (t)","display":"3266.154","value":3266.154},
-  {"table":"EPR Targets","row":"Aluminium","col":"Credits Procured (t)","display":"2191.039","value":2191.039},
+  {"table":"EPR Targets","row":"Aluminium","col":"Credits Procured (t)","display":"2191.04","value":2191.04},
   {"table":"EPR Targets","row":"Copper","col":"EPR Target (t)","display":"3554.322","value":3554.322},
   {"table":"EPR Targets","row":"Copper","col":"Credits Procured (t)","display":"2291.158","value":2291.158},
   {"table":"EPR Targets","row":"Zinc","col":"EPR Target (t)","display":"6445.325","value":6445.325},
@@ -52,8 +52,8 @@
   {"table":"Recycler Credits","row":"Cobalt","col":"Credits Transferred (t)","display":"4361.555","value":4361.555},
   {"table":"Recycler Credits","row":"Cobalt","col":"Credits Available (t)","display":"940.86","value":940.86},
   {"table":"Recycler Credits","row":"Aluminium","col":"Credits Generated (t)","display":"3306.425","value":3306.425},
-  {"table":"Recycler Credits","row":"Aluminium","col":"Credits Transferred (t)","display":"2191.039","value":2191.039},
-  {"table":"Recycler Credits","row":"Aluminium","col":"Credits Available (t)","display":"1115.386","value":1115.386},
+  {"table":"Recycler Credits","row":"Aluminium","col":"Credits Transferred (t)","display":"2191.04","value":2191.04},
+  {"table":"Recycler Credits","row":"Aluminium","col":"Credits Available (t)","display":"1115.385","value":1115.385},
   {"table":"Recycler Credits","row":"Iron","col":"Credits Generated (t)","display":"5304.093","value":5304.093},
   {"table":"Recycler Credits","row":"Iron","col":"Credits Transferred (t)","display":"2500.303","value":2500.303},
   {"table":"Recycler Credits","row":"Iron","col":"Credits Available (t)","display":"2803.789","value":2803.789},

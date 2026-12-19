@@ -8,7 +8,8 @@
   {"at":"2026-12-19T06:36:05.490Z","count":14,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-19T07:11:42.591Z","count":12,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-19T07:38:25.367Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-19T08:42:09.629Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-19T08:42:09.629Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-19T09:01:49.314Z","count":4,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-19T04:40:14.022Z","section":"Dashboard","name":"Producer – Registration Granted","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Registration Granted","type":"VALUE CHANGED","old":"14,709","new":"14,716"},
@@ -75,6 +76,10 @@
   {"at":"2026-12-19T07:38:25.367Z","section":"Producer","name":"SOLAR STORIES","state":"Kerala","city":"Kozhikode","key":"REG|Producer|92257","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB","address":"12/417 SHAH ARCADE VENGERI RAMANATTUKARA BY PASS ROAD MALAPRARMBA PO, KOZHIKODE KOZHIKODE"},
   {"at":"2026-12-19T08:42:09.629Z","section":"Dashboard","name":"Producer – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Applications Received","type":"VALUE CHANGED","old":"17,308","new":"17,309"},
   {"at":"2026-12-19T08:42:09.629Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"457","new":"458"},
-  {"at":"2026-12-19T08:42:09.629Z","section":"Producer","name":"PRIMA EQUIPMENT","state":"Gujarat","city":"Vadodara","key":"REG|Producer|98707","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB","address":"BLOCK NO. 128, DABHASA-UMRAYA ROAD, DABHASA, Vadodara, Gujarat, 391440 Vadodara"}
+  {"at":"2026-12-19T08:42:09.629Z","section":"Producer","name":"PRIMA EQUIPMENT","state":"Gujarat","city":"Vadodara","key":"REG|Producer|98707","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB","address":"BLOCK NO. 128, DABHASA-UMRAYA ROAD, DABHASA, Vadodara, Gujarat, 391440 Vadodara"},
+  {"at":"2026-12-19T09:01:49.314Z","section":"Dashboard","name":"Iron – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Generated","type":"VALUE CHANGED","old":"2,66,965.928498","new":"2,66,970.178498"},
+  {"at":"2026-12-19T09:01:49.314Z","section":"Dashboard","name":"Copper – Credits Generated","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Generated","type":"VALUE CHANGED","old":"27,148.677283","new":"27,148.947283"},
+  {"at":"2026-12-19T09:01:49.314Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"3,06,334.554058","new":"3,06,338.804058"},
+  {"at":"2026-12-19T09:01:49.314Z","section":"Dashboard","name":"Copper – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Available","type":"VALUE CHANGED","old":"31,830.067792","new":"31,830.337792"}
  ]
 }

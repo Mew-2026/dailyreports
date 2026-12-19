@@ -5,7 +5,8 @@
   {"at":"2026-12-19T05:32:02.520Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-19T07:11:42.588Z","count":1,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-19T08:01:09.599Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-19T08:42:09.624Z","count":9,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-19T08:42:09.624Z","count":9,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-19T09:01:49.306Z","count":3,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-19T04:40:14.019Z","section":"Dashboard","name":"Producer – Total Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Total Received","type":"VALUE CHANGED","old":"7025","new":"7026"},
@@ -23,6 +24,9 @@
   {"at":"2026-12-19T08:42:09.624Z","section":"Dashboard","name":"Iron – Credits Generated (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Iron|Credits Generated (t)","type":"VALUE CHANGED","old":"5304.092","new":"5304.093"},
   {"at":"2026-12-19T08:42:09.624Z","section":"Dashboard","name":"Iron – Credits Available (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Iron|Credits Available (t)","type":"VALUE CHANGED","old":"2803.788","new":"2803.789"},
   {"at":"2026-12-19T08:42:09.624Z","section":"Dashboard","name":"Copper – Credits Generated (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Copper|Credits Generated (t)","type":"VALUE CHANGED","old":"3745.86","new":"3745.861"},
-  {"at":"2026-12-19T08:42:09.624Z","section":"Dashboard","name":"Copper – Credits Available (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Copper|Credits Available (t)","type":"VALUE CHANGED","old":"1454.702","new":"1454.703"}
+  {"at":"2026-12-19T08:42:09.624Z","section":"Dashboard","name":"Copper – Credits Available (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Copper|Credits Available (t)","type":"VALUE CHANGED","old":"1454.702","new":"1454.703"},
+  {"at":"2026-12-19T09:01:49.306Z","section":"Dashboard","name":"Aluminium – Credits Procured (t)","state":"EPR Targets","city":"","key":"METRIC|EPR Targets|Aluminium|Credits Procured (t)","type":"VALUE CHANGED","old":"2191.039","new":"2191.04"},
+  {"at":"2026-12-19T09:01:49.306Z","section":"Dashboard","name":"Aluminium – Credits Transferred (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Aluminium|Credits Transferred (t)","type":"VALUE CHANGED","old":"2191.039","new":"2191.04"},
+  {"at":"2026-12-19T09:01:49.306Z","section":"Dashboard","name":"Aluminium – Credits Available (t)","state":"Recycler Credits","city":"","key":"METRIC|Recycler Credits|Aluminium|Credits Available (t)","type":"VALUE CHANGED","old":"1115.386","new":"1115.385"}
  ]
 }
