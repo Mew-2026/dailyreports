@@ -6,7 +6,8 @@
   {"at":"2026-12-19T05:32:02.523Z","count":9,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-19T06:01:03.085Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-19T06:36:05.490Z","count":14,"baseline":false,"warnings":[],"source":"scheduled"},
-  {"at":"2026-12-19T07:11:42.591Z","count":12,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-19T07:11:42.591Z","count":12,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-19T07:38:25.367Z","count":5,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-19T04:40:14.022Z","section":"Dashboard","name":"Producer – Registration Granted","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Registration Granted","type":"VALUE CHANGED","old":"14,709","new":"14,716"},
@@ -65,6 +66,11 @@
   {"at":"2026-12-19T07:11:42.591Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"3,06,339.155808","new":"3,06,334.554058"},
   {"at":"2026-12-19T07:11:42.591Z","section":"Dashboard","name":"Copper – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Available","type":"VALUE CHANGED","old":"31,829.877919","new":"31,830.067792"},
   {"at":"2026-12-19T07:11:42.591Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,633.540343","new":"33,634.883507"},
-  {"at":"2026-12-19T07:11:42.591Z","section":"Producer","name":"DARKMATTER","state":"West Bengal","city":"Howrah","key":"REG|Producer|98705","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB","address":"NORTH GHOSH PARA, NEAR BALLY HALT STATION BALLY, HOWRAH, WEST BENGAL, 711227 HOWRAH"}
+  {"at":"2026-12-19T07:11:42.591Z","section":"Producer","name":"DARKMATTER","state":"West Bengal","city":"Howrah","key":"REG|Producer|98705","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB","address":"NORTH GHOSH PARA, NEAR BALLY HALT STATION BALLY, HOWRAH, WEST BENGAL, 711227 HOWRAH"},
+  {"at":"2026-12-19T07:38:25.367Z","section":"Dashboard","name":"Producer – Applications Received","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Applications Received","type":"VALUE CHANGED","old":"17,307","new":"17,308"},
+  {"at":"2026-12-19T07:38:25.367Z","section":"Dashboard","name":"Producer – Pending at Applicant","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Pending at Applicant","type":"VALUE CHANGED","old":"1,137","new":"1,136"},
+  {"at":"2026-12-19T07:38:25.367Z","section":"Dashboard","name":"Producer – Under Process","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Under Process","type":"VALUE CHANGED","old":"455","new":"457"},
+  {"at":"2026-12-19T07:38:25.367Z","section":"Producer","name":"SECUREFENCE INDIA PRIVATE LIMITED","state":"Delhi","city":"South Delhi","key":"REG|Producer|97698","type":"NEW ENTRY","old":"","new":"Status: Pending at CPCB | Authorization","status":"Pending at CPCB","address":"FF, A 228-229 STREET NO B 3 CHATTARPUR ENCLAVE PHASE 2, Chaudhary Nehpal Pardhan Marg, Chandan Hola New Delhi"},
+  {"at":"2026-12-19T07:38:25.367Z","section":"Producer","name":"SOLAR STORIES","state":"Kerala","city":"Kozhikode","key":"REG|Producer|92257","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB","address":"12/417 SHAH ARCADE VENGERI RAMANATTUKARA BY PASS ROAD MALAPRARMBA PO, KOZHIKODE KOZHIKODE"}
  ]
 }
