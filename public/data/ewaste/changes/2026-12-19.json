@@ -3,7 +3,8 @@
  "runs": [
   {"at":"2026-12-19T04:40:14.022Z","count":18,"baseline":false,"warnings":[],"source":"scheduled"},
   {"at":"2026-12-19T04:59:47.238Z","count":2,"baseline":false,"warnings":[],"source":"manual"},
-  {"at":"2026-12-19T05:32:02.523Z","count":9,"baseline":false,"warnings":[],"source":"scheduled"}
+  {"at":"2026-12-19T05:32:02.523Z","count":9,"baseline":false,"warnings":[],"source":"scheduled"},
+  {"at":"2026-12-19T06:01:03.085Z","count":2,"baseline":false,"warnings":[],"source":"scheduled"}
  ],
  "changes": [
   {"at":"2026-12-19T04:40:14.022Z","section":"Dashboard","name":"Producer – Registration Granted","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Registration Granted","type":"VALUE CHANGED","old":"14,709","new":"14,716"},
@@ -34,6 +35,8 @@
   {"at":"2026-12-19T05:32:02.523Z","section":"Dashboard","name":"Iron – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Iron|Credits Available","type":"VALUE CHANGED","old":"3,06,222.927278","new":"3,06,334.682278"},
   {"at":"2026-12-19T05:32:02.523Z","section":"Dashboard","name":"Copper – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Copper|Credits Available","type":"VALUE CHANGED","old":"31,819.002919","new":"31,829.227919"},
   {"at":"2026-12-19T05:32:02.523Z","section":"Dashboard","name":"Aluminium – Credits Available","state":"EPR Targets & Credits FY 2026-2027 (tonnes)","city":"","key":"METRIC|EPR Targets & Credits FY 2026-2027 (tonnes)|Aluminium|Credits Available","type":"VALUE CHANGED","old":"33,614.245343","new":"33,633.025343"},
-  {"at":"2026-12-19T05:32:02.523Z","section":"Producer","name":"ZOMATO ENTERTAINMENT PRIVATE LIMITED","state":"Delhi","city":"South Delhi","key":"REG|Producer|97759","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB","address":"Ground Floor, 94, 12A, Nehru Place, New Delhi, South Delhi, Delhi, 110019 Delhi"}
+  {"at":"2026-12-19T05:32:02.523Z","section":"Producer","name":"ZOMATO ENTERTAINMENT PRIVATE LIMITED","state":"Delhi","city":"South Delhi","key":"REG|Producer|97759","type":"STATUS CHANGED","old":"Status: Pending at Applicant | Authorization","new":"Status: Pending at CPCB | Authorization","oldStatus":"Pending at Applicant","status":"Pending at CPCB","address":"Ground Floor, 94, 12A, Nehru Place, New Delhi, South Delhi, Delhi, 110019 Delhi"},
+  {"at":"2026-12-19T06:01:03.085Z","section":"Dashboard","name":"Producer – Registration / Renewal / Amendment Issued","state":"Application Status","city":"","key":"METRIC|Application Status|Producer|Registration / Renewal / Amendment Issued","type":"VALUE CHANGED","old":"15,162","new":"15,163"},
+  {"at":"2026-12-19T06:01:03.085Z","section":"Producer","name":"RAY-Q- INTERCONNECTION TECHNOLOGIES (I) (P) LTD","state":"Karnataka","city":"Bangalore","key":"REG|Producer|95739","type":"STATUS CHANGED","old":"Status: Pending at CPCB | Authorization","new":"Status: Authorized | Authorization","oldStatus":"Pending at CPCB","status":"Authorized","address":"1ST FLOOR PLOT NO SP NO 10 NGEF ANCILIARY IND ESTATE WHITEFIELD ROAD MAHADEVAPURA POST BENGALURU URBAN KARNATAKA BANGALORE"}
  ]
 }
